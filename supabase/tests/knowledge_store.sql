@@ -622,7 +622,7 @@ begin
 end $$;
 
 -- test: a key is looked up once per query, not once per record it reads
--- [guards #1553: an agent's theme lookup timed out because every row re-hashed its key]
+-- [guards F137.3 partial: that an agent key's theme lookup answers in time (#1553); this checks only that the records rule reads the key once per query]
 do $$
 declare
   l text;
