@@ -630,8 +630,10 @@ declare
 begin
   perform pg_temp.act('build');
   for l in execute 'explain (verbose, costs off) select count(*) from knowledge.records' loop
-    if l ~ '^\s*(->\s*)?(Seq Scan|Index Scan|Index Only Scan|Bitmap Heap Scan)' then per_row := ''; end if;
-    if l ~ 'Filter:.*(can_see|_agent)\(' and l !~ '\$\d|InitPlan' then per_row := per_row || l; end if;
+    -- a call read once per query shows as (InitPlan n).coln; any call left on a Filter line runs per row
+    if l ~ 'Filter:' and regexp_replace(l, '\(InitPlan \d+\)\.col\d+', '', 'g') ~ '(can_see|_agent|_sight|has_key|is_operator)\(' then
+      per_row := per_row || l;
+    end if;
   end loop;
   assert per_row = '', 'the records rule calls the key lookup on every row: ' || per_row;
 end $$;
