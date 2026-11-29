@@ -156,6 +156,9 @@ code tier, one line each, generated from the rulings inline in socialus-plan's s
 product docs. Read it before building;
 it is the only rulings file this repo points at. Never edit it — change the tag on
 the decision in socialus-plan. It lists only live rulings; superseded ones are gone.
+Rulings that moved into the knowledge store (Pages and groups: PH-0047, PH-0048 and the
+decisions linked to them) are no longer in that file: ask the store (`live`, security and
+privacy, and the concern you touch) before building on schema, RLS or auth.
 
 **If two live rulings conflict, build to the newer, then retire the older in the knowledge store** so one remains (see § When to ask the store). Never stop to ask Don which is true, and never split the difference.
 
