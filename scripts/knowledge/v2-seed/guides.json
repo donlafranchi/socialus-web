@@ -856,5 +856,26 @@
     "was": [
       "D-0369"
     ]
+  },
+  {
+    "slug": "practice.how-the-store-is-built",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "The planning model: three views of one set of stories (opportunity tree, delivery hierarchy, story map) plus the guides, each in its source's own terms; the PM's words are other names.",
+    "was": [
+      "PR-0011",
+      "D-0465",
+      "D-0466",
+      "D-0467"
+    ]
+  },
+  {
+    "slug": "practice.record-only-what-agents-reuse",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "Record only what another agent on different work needs; a one-off call goes into the thing it shapes. Records hold what is true now.",
+    "was": []
   }
 ]
