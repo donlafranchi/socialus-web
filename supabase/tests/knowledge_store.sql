@@ -620,3 +620,20 @@ begin
   assert pg_temp.refused(format('select knowledge.link(%L, %L, %L)', current_setting('t.d'), c, 'not_a_link_type')) ~ 'link type',
     'an unknown link type was accepted';
 end $$;
+
+-- test: a key is looked up once per query, not once per record it reads
+-- [guards F137.3 partial: that an agent key's theme lookup answers in time (#1553); this checks only that the records rule reads the key once per query]
+do $$
+declare
+  l text;
+  per_row text := '';
+begin
+  perform pg_temp.act('build');
+  for l in execute 'explain (verbose, costs off) select count(*) from knowledge.records' loop
+    -- a call read once per query shows as (InitPlan n).coln; any call left on a Filter line runs per row
+    if l ~ 'Filter:' and regexp_replace(l, '\(InitPlan \d+\)\.col\d+', '', 'g') ~ '(can_see|_agent|_sight|has_key|is_operator)\(' then
+      per_row := per_row || l;
+    end if;
+  end loop;
+  assert per_row = '', 'the records rule calls the key lookup on every row: ' || per_row;
+end $$;
