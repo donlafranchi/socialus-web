@@ -546,19 +546,6 @@
     "check": null
   },
   {
-    "slug": "practice.legal-questions-go-to-counsel",
-    "kind": "practice",
-    "name": "Legal questions go to counsel",
-    "text": "Whether money, entities or tax must be handled per state is a question for socialus-legal and counsel, not a product call for the PM.",
-    "why": "The PM (2026-10-12): a state line is a political boundary, not a physical one, and the Tahoe basin spans one.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0162"
-    ],
-    "check": null
-  },
-  {
     "slug": "practice.design-for-one-part-time-operator",
     "kind": "practice",
     "name": "Design for one part-time operator",
@@ -615,7 +602,7 @@
     "slug": "practice.copy-voice",
     "kind": "practice",
     "name": "Copy voice",
-    "text": "Copy is chill, brief and plain (plainlanguage.gov): one line per rule, toast or error; say Page and post; \"Be decent.\"",
+    "text": "Copy follows the copy tone guide; new user-facing copy is approved by the copywriter (the PM, for now).",
     "why": "The PM (2026-10-26), after a friend who said it, because the safety paragraph read as policy. Tone approved, option A (2026-10-06).",
     "holds": "for-now",
     "status": "live",
@@ -638,19 +625,6 @@
     "status": "live",
     "was": [
       "D-0279"
-    ],
-    "check": null
-  },
-  {
-    "slug": "practice.records-are-model-neutral",
-    "kind": "practice",
-    "name": "Records are model-neutral",
-    "text": "A record says what is true or wanted, not which model or agent it is for; many models will use the store.",
-    "why": "The PM, for F125 (2026-11-10).",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0415"
     ],
     "check": null
   },
@@ -941,6 +915,17 @@
     "status": "proposed",
     "was": [
       "PH-0046"
+    ]
+  },
+  {
+    "slug": "practice.park-what-needs-an-expert",
+    "kind": "practice",
+    "holds": "for-now",
+    "status": "draft",
+    "text": "An issue needing knowledge we don't have in-house is not guessed at: it is parked in the store as an open question for that field and the PM is told in one line.",
+    "why": "The PM, 2026-11-29: a catch-all for any department we don't currently have; issues needing special knowledge get deferred and captured.",
+    "was": [
+      "D-0162"
     ]
   }
 ]
