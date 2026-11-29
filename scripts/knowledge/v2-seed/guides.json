@@ -1,0 +1,960 @@
+[
+ {
+  "slug": "principle.coarse-public-locality",
+  "kind": "principle",
+  "name": "Coarse locality in public",
+  "text": "In public, locality is coarse; precision stays private. No distance is shown anywhere.",
+  "why": "PRINCIPLES.md (2026-10-25): suggestions may use roughly where a member is, for their benefit; no other member learns their precise location. The PM, on F094 (2026-09-30): no distance is shown anywhere.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0013",
+   "D-0168",
+   "D-0334"
+  ]
+ },
+ {
+  "slug": "principle.people-not-shells",
+  "kind": "principle",
+  "name": "People, not shells",
+  "text": "People, not shells: one word for a person, member; every role is derived, never stored; a business is the people doing its work.",
+  "why": "PRINCIPLES.md (2026-10-12): no account types, no business entity, no corporate shells, no ownership transfer, no succession. Every role derives from state (2026-09-14).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0020",
+   "D-0323"
+  ]
+ },
+ {
+  "slug": "principle.joined-not-assigned",
+  "kind": "principle",
+  "name": "Joined, not assigned",
+  "text": "Groups are joined, never assigned: nobody is put on a Page by geography, follow graph or attendance; joining is the member's act.",
+  "why": "PRINCIPLES.md (2026-10-12): suggesting a Group is fine, joining is the member's act. 2026-11-26: auto-enrolment with reach is the anonymous-complaint-feed pattern arriving through another door.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0021",
+   "D-0440"
+  ],
+  "note": "D-0440 held always; PH-0021 holds for now. Kept the target's for-now; PH-0048 [always] already says join by choice."
+ },
+ {
+  "slug": "principle.records-facts-not-legal-acts",
+  "kind": "principle",
+  "name": "Facts, not legal acts",
+  "text": "The platform records facts; it never performs legal acts or speaks legal language between members.",
+  "why": "PRINCIPLES.md (2026-10-12). The PM (2026-09-30): legal-entity details are asked only at business registration, and only of members who have a legal entity.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0022",
+   "D-0274"
+  ]
+ },
+ {
+  "slug": "principle.locals-supporting-locals",
+  "kind": "principle",
+  "name": "Locals, finding and supporting locals",
+  "text": "Locals, finding and supporting locals: every kind of local supporting local people, not another business listing site.",
+  "why": "The PM (2026-10-30): \"I essentially don't want this to be another business listing site.\" (2026-11-06): \"we simplify our message and landing page to Locals, finding and supporting locals.\" Same line on sign-up (2026-11-12).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0033",
+   "D-0276",
+   "D-0280",
+   "D-0365"
+  ]
+ },
+ {
+  "slug": "principle.discovery-and-cooperation",
+  "kind": "principle",
+  "name": "Discovery and cooperation",
+  "text": "SocialUs is two things: local discovery, and an engine for cooperation, collaboration and community development.",
+  "why": "PRINCIPLES.md (2026-11-15): discovery is the way in; bringing things to life together is where it's headed. The PM (2026-09-30): \"We are not a fully built out any platform except to help with discovery and support of locals.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0034",
+   "D-0281"
+  ]
+ },
+ {
+  "slug": "principle.only-extraction-is-fixed",
+  "kind": "principle",
+  "name": "Only never-extracting is fixed",
+  "text": "Nothing is set in stone except never extracting wealth; every other ruling can change when something better comes.",
+  "why": "The PM (2026-11-21): \"nothing is set in stone that can't change except for the wealth extraction. That's the only thing that will never change.\" (2026-10-04): \"We need to be successful first to help our members. We want to be successful together.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0036",
+   "D-0206",
+   "D-0207",
+   "D-0406"
+  ],
+  "note": "D-0406 held always (monetization open to anything that benefits the many); PH-0036 itself is marked for now."
+ },
+ {
+  "slug": "principle.when-rules-dont-cover",
+  "kind": "principle",
+  "name": "When the rules don't cover it",
+  "text": "For any decision the rules don't cover: trust first; offer a choice; share the benefit; make it self-serve; pick the well-worn path.",
+  "why": "PRINCIPLES.md (2026-10-25). The PM (2026-09-30): \"we want people to be kind and safe and helpful to us and each other.\" Good faith is held by visibility and peer pressure, not ID checks (2026-09-14).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0037",
+   "D-0106",
+   "D-0329"
+  ]
+ },
+ {
+  "slug": "principle.find-and-discover",
+  "kind": "principle",
+  "name": "Find and Discover",
+  "text": "Two sides: Find, the plain tool for something specific, and Discover, where a member explores and ranking may serve them.",
+  "why": "PRINCIPLES.md (2026-10-12). The PM approved (2026-10-25): the tools other apps use are ours too, for everyone's benefit, each one something a member can turn off; only extraction stays out.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0038",
+   "D-0278"
+  ],
+  "note": "Check against concept.ask (2026-11-26, ask-first): Find and Discover may now both be answers to an ask."
+ },
+ {
+  "slug": "principle.data-serves-members",
+  "kind": "principle",
+  "name": "Data serves members",
+  "text": "Data serves the members it comes from: collected to serve them, said plainly, never sold; opting out is one easy step.",
+  "why": "The PM (2026-10-11): \"We collect data to benefit our members, never to enrich shareholders or investors, and we make it easy to opt out.\" Option C, tightened (2026-10-25).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0039",
+   "D-0171",
+   "D-0252"
+  ],
+  "note": "D-0171 held always; PH-0039 holds for now."
+ },
+ {
+  "slug": "principle.no-stalking",
+  "kind": "principle",
+  "name": "No stalking",
+  "text": "Sellers decide how and when they are found, and no one can stalk a member in the app, signed in or out.",
+  "why": "The PM (2026-11-15): \"stalking means when one person obsesses about another person and tracks every single item of their being individually separate occasions random they can't be connected is fine.\" (2026-09-14): \"We want people who interact with each other to not be hidden.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0040",
+   "D-0326",
+   "D-0404"
+  ]
+ },
+ {
+  "slug": "principle.local-means-money-comes-back",
+  "kind": "principle",
+  "name": "Local means money comes back",
+  "text": "Local means money comes back to where it was generated; it is never a distance, a map or a metro.",
+  "why": "PRINCIPLES.md (2026-10-16). The PM (2026-10-11): an owner who sends give-back to the business's own town counts as local; (2026-10-12) locally owned asks whether the income generated here comes back here.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0044",
+   "D-0165",
+   "D-0289"
+  ]
+ },
+ {
+  "slug": "principle.page-is-people",
+  "kind": "principle",
+  "name": "A Page is people",
+  "text": "A Page is people showing up, never a company on its own; it organizes around an entity, and its people say who they are.",
+  "why": "Don, 2026-11-26/27: these are up to the page owners; he prefers they introduce themselves on their pages. The PM (2026-09-12): a Page is \"an organizing entity for something that needs more than one of anything.\"",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "PH-0047",
+   "D-0250",
+   "D-0433"
+  ]
+ },
+ {
+  "slug": "principle.inclusion-and-choice",
+  "kind": "principle",
+  "name": "Inclusion and choice",
+  "text": "Show everything unless there is a recorded reason not to; show a quiet Page less but never end it; people join Pages by choice.",
+  "why": "The PM (2026-09-12): \"browse is everything, why wouldn't it be all kinds of things?\" 2026-11-27: hiding and assigning decide for people what they should choose for themselves.",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "PH-0048",
+   "D-0020",
+   "D-0434",
+   "D-0438"
+  ]
+ },
+ {
+  "slug": "principle.send-traffic-out",
+  "kind": "principle",
+  "name": "Send traffic out",
+  "text": "We send traffic to a venue's own site and channels rather than capturing it; anything pulled in carries attribution and a link back.",
+  "why": "The PM (2026-09-30): \"we want to be generous and not steal a places web traffic. We need to find a way to have a symbiotic relationship.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0137"
+  ]
+ },
+ {
+  "slug": "principle.three-public-promises",
+  "kind": "principle",
+  "name": "Three public promises",
+  "text": "Three public promises: surplus returns to the community; every decision weighs member against product benefit; not extractive.",
+  "why": "The PM (2026-09-07): exactly three public promises; every other prior commitment is withdrawn; nothing is published until he says so.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0209"
+  ]
+ },
+ {
+  "slug": "principle.visibility-follows-social-norms",
+  "kind": "principle",
+  "name": "Visibility follows social norms",
+  "text": "Visibility defaults to social norms: what people would expect socially.",
+  "why": "The PM (2026-09-30): \"For all of these I am defaulting to social norms.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0238"
+  ]
+ },
+ {
+  "slug": "principle.own-agent-for-our-domain",
+  "kind": "principle",
+  "name": "Our own agent for our domain",
+  "text": "If agent search replaces keyword search, SocialUs is the agent for its own domain, not the free data layer under someone else's.",
+  "why": "The PM (2026-09-21): \"we don't want to be cut out yet we also don't want to offer up easy information\" and \"I want to offer that LLM answering capability inside of our own app.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0256"
+  ]
+ },
+ {
+  "slug": "rule.owners-reach-without-holding-contacts",
+  "kind": "rule",
+  "name": "Owners reach people without their contacts",
+  "text": "A Page owner reaches the people who get their updates without holding their contact details; support alone sends no notification.",
+  "why": "The PM (2026-09-17): \"There could be a get updates button. This should be in place of emails from vendors with offers etc.\" / \"Where a support is perhaps a softer signal.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0039",
+   "D-0037",
+   "D-0038"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.follow-graph-private",
+  "kind": "rule",
+  "name": "The follow graph is private",
+  "text": "Nobody sees who follows whom, and a stranger does not see a Page's roster; a Page's owner sees their own followers by name.",
+  "why": "The PM, on socialus-web #246 and #248 (2026-09-30).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0040",
+   "D-0305"
+  ],
+  "check": "socialus-web tests/follower-privacy-db.test.ts; tests/page-owner-follow-db.test.ts"
+ },
+ {
+  "slug": "rule.disclose-only-to-legal-process",
+  "kind": "rule",
+  "name": "Disclose only to legal process",
+  "text": "Member data is disclosed only in response to valid legal process; we don't take part in disputes between members unless a court orders it.",
+  "why": "The PM said yes (2026-10-01): the law reaches further than a court order, and a promise to refuse a valid subpoena may not be one we can keep. Counsel finalises the wording.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0092",
+   "D-0319"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.demand-is-not-a-promise",
+  "kind": "rule",
+  "name": "Demand is not a promise",
+  "text": "Showing unmet demand is not a promise that acting on it pays.",
+  "why": "2026-09-15: forty searches are forty searches, not forty customers; the voice guide forbids promises the product can't back.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0118"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.values-are-private",
+  "kind": "rule",
+  "name": "Values are private",
+  "text": "A member's values are known only to them and kept apart from tags; they feed recommendations and are never searchable.",
+  "why": "The PM (2026-10-01): \"A persons values are only known to them. This will stay private.\" and \"We probably shouldn't let consumers or producers search on values.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0141",
+   "D-0140"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.child-safety-is-legal-duty",
+  "kind": "rule",
+  "name": "Child safety is a legal duty",
+  "text": "Apparent CSAM is a legal duty, not a moderation call: no AI, no auto-restore, not returned to the poster; preserved and reported to NCMEC.",
+  "why": "Ruled 2026-10-05/06: a US provider must report apparent CSAM to NCMEC \"as soon as reasonably possible\" and preserve it (18 U.S.C. 2258A). Images are first checked against known-CSAM hashes.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0155",
+   "D-0150"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.no-hashtags",
+  "kind": "rule",
+  "name": "No hashtags",
+  "text": "Members never type hashtags and no hashtag shows on a card; a '#word' is plain text; search text is plain lowercase words.",
+  "why": "The PM (2026-10-12, #137): it puts no work on posters and keeps cards in plain words. Search box text is plain words, as Google writes it (2026-10-11).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0173",
+   "D-0127"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.tags-match-not-rank",
+  "kind": "rule",
+  "name": "Tags match, they don't rank",
+  "text": "Tags decide what matches, not who comes first.",
+  "why": "The PM asked for the rule to be defined, and doesn't like \"never\" (2026-10-01).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0227"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.transactions-visible-to-parties",
+  "kind": "rule",
+  "name": "Transactions are visible to their parties",
+  "text": "A transaction, RSVP or one-on-one is visible to its parties, as far as it needs; without a transaction, it can be visible.",
+  "why": "The PM (2026-09-30): \"Whoever is party to the rsvp sees it. If it's for a group of folks they all do. If it's for one on one then only the parties.\" / \"If no transaction it can be visible.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0233",
+   "D-0029",
+   "D-0237"
+  ],
+  "check": "socialus-web tests/visibility.test.ts (visibility matrix)"
+ },
+ {
+  "slug": "rule.visibility-is-union",
+  "kind": "rule",
+  "name": "Several relations see the union",
+  "text": "A member with several relationships to a Page sees the union of what each allows, and nothing extra.",
+  "why": "The PM (2026-09-30): \"H yes.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0241"
+  ],
+  "check": "socialus-web tests/visibility.test.ts (visibility matrix)"
+ },
+ {
+  "slug": "rule.no-public-member-profile",
+  "kind": "rule",
+  "name": "No public member profile",
+  "text": "Members have no public profile or link; a signed-in stranger reads no member field; anyone who wants to be found makes a Page.",
+  "why": "The PM (2026-10-01): You is private; someone who wants to be followed, such as an artist, creates a Page. URL decision 5 (2026-10-06): a guessable handle would reveal who is on SocialUs.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0318",
+   "D-0316",
+   "D-0321",
+   "D-0322"
+  ],
+  "check": "socialus-web tests/member-reads-db.test.ts; tests/members-anon-rest.test.ts"
+ },
+ {
+  "slug": "rule.one-canonical-page-address",
+  "kind": "rule",
+  "name": "One canonical Page address",
+  "text": "One canonical address per Page, many indexes onto it; the Place in a URL is never part of a Page's identity.",
+  "why": "The PM asked whether a Page can live at two endpoints (2026-09-21): yes to many organisations, no to many addresses.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0333"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.staleness-sorts-last",
+  "kind": "rule",
+  "name": "Quiet things sort last",
+  "text": "Anything quiet for 90 days sorts last rather than being hidden; a post's shelf life, when it ends, is separate.",
+  "why": "The PM (2026-09-15): \"We should date these things and not display things that haven't had any interaction in 90 days. Or show them last.\" Sorting last was taken.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0300",
+   "D-0188",
+   "D-0299"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.owner-sets-location-precision",
+  "kind": "rule",
+  "name": "The owner sets location precision",
+  "text": "A Page's location is the address or neighbourhood its owner chose, never a guess; the platform never snaps, rounds or coarsens it.",
+  "why": "Confirmed 2026-09-12. 2026-11-27: a pin the owner did not choose is a confident wrong answer. The address field says it is public before anyone types (2026-09-09).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0314",
+   "D-0008",
+   "D-0312",
+   "D-0457"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.real-person-claim",
+  "kind": "rule",
+  "name": "The real-person claim",
+  "text": "Say \"Every member is a real person with a real phone.\" It goes in the Terms; we never claim zero bots.",
+  "why": "The PM (2026-11-12): \"we can position this as eliminating Bots\", then \"I like this approach.\" (2026-11-27): \"every member is a person will be in terms and I'll come up with where else.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0364",
+   "D-0460"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.signed-out-reads-as-stranger",
+  "kind": "rule",
+  "name": "Signed out reads as a stranger",
+  "text": "Visitors read what a signed-in stranger to the Page can; every write needs an account; no member's privacy loosens for a visitor.",
+  "why": "The PM, picking A for F134 (2026-11-12). (2026-09-30): \"Signed out and signed in see a front door.\" An account buys continuity, not identity (2026-09-18).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0373",
+   "D-0239",
+   "D-0348",
+   "D-0374"
+  ],
+  "check": "SQL policies (F134); socialus-web tests/f134-signed-out-explore.test.tsx"
+ },
+ {
+  "slug": "rule.producers-see-aggregates-only",
+  "kind": "rule",
+  "name": "Producers see aggregates only",
+  "text": "Producers see searches and feedback only anonymized and in aggregate, never who searched or any one member's activity.",
+  "why": "The PM (2026-11-15): \"We're not gonna tell producers what each individual user search, but it should say such so many people search for this thing in these areas\". (2026-10-01): \"We aren't 'rating' people.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0398",
+   "D-0120",
+   "D-0254"
+  ],
+  "check": "socialus-web tests/search-demand-db.test.ts"
+ },
+ {
+  "slug": "rule.analytics-in-house",
+  "kind": "rule",
+  "name": "Analytics stay in house",
+  "text": "Product analytics are counts in our own database, with no member id and nothing sent outside; a member who opts out is never counted.",
+  "why": "The PM, picking A for F133 (2026-11-12).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0408"
+  ],
+  "check": "socialus-web tests/usage-counts-db.test.ts"
+ },
+ {
+  "slug": "rule.learn-from-deliberate-acts",
+  "kind": "rule",
+  "name": "Learn from deliberate acts",
+  "text": "Taste is learned from asks and deliberate acts (saves, 'More like this', follows); never from opens, views, time spent or scrolling.",
+  "why": "The PM (2026-11-25): \"I essentially want the likes or \"show me more like this\" button to be something the user doesn't need to manage and perhaps is ephemeral and always evolving.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0426",
+   "D-0298",
+   "D-0425"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.recognition-only",
+  "kind": "rule",
+  "name": "Recognition only",
+  "text": "Recognition for helping a community grow (points, a rank, a Founder badge) carries no money, perks or promise of future value.",
+  "why": "The PM (2026-11-28): \"We want the people who help us grow gain status and be recognized for helping shape the future.\" Any wording about future value goes to socialus-legal first.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0463",
+   "D-0180"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.two-privacy-levels",
+  "kind": "rule",
+  "name": "Two privacy levels",
+  "text": "Privacy has two levels: member to member is strict; staff see the data their role needs, gated by roles and permissions.",
+  "why": "The PM (2026-10-09): small-count suppression on staff metrics is \"too far\". (2026-10-12): \"We are tracking, just not for shareholder benefit.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0451",
+   "D-0170",
+   "D-0452"
+  ],
+  "check": null
+ },
+ {
+  "slug": "rule.page-ownership-is-membership",
+  "kind": "rule",
+  "name": "Ownership is membership",
+  "text": "Page ownership is a membership row and nothing else: owners are co-equal; adding the row grants access, removing it revokes.",
+  "why": "2026-11-26: so access is auditable; when owners disagree, that is a conversation between people, not platform machinery.",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "D-0437"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.legal-questions-go-to-counsel",
+  "kind": "practice",
+  "name": "Legal questions go to counsel",
+  "text": "Whether money, entities or tax must be handled per state is a question for socialus-legal and counsel, not a product call for the PM.",
+  "why": "The PM (2026-10-12): a state line is a political boundary, not a physical one, and the Tahoe basin spans one.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0162"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.design-for-one-part-time-operator",
+  "kind": "practice",
+  "name": "Design for one part-time operator",
+  "text": "Ops work runs unattended and batches to the operator's days (Friday to Monday); only severity 1 asks for attention midweek.",
+  "why": "2026-10-05: one person operates the platform alongside a day job; a design that needs a person midweek fails.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0158"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.members-self-correct-first",
+  "kind": "practice",
+  "name": "Members self-correct first",
+  "text": "Members self-correct before staff work, until the operator has help.",
+  "why": "The PM (2026-10-11): issues go back to the people involved before the team steps in; we don't take on work we can't keep up with.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0328"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.no-bare-vague-terms",
+  "kind": "practice",
+  "name": "No bare vague terms",
+  "text": "A vague term is never used by itself: item, kind, group and follower are qualified where used; 'event' is on the watch list.",
+  "why": "The PM (2026-09-15): \"Item or kind or any other vague term is never to be used by itself.\" It governs prose and renames no schema column.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0247",
+   "D-0246"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.value-test",
+  "kind": "practice",
+  "name": "The value test",
+  "text": "Every feature and field passes the value test first: lives elsewhere? only locals know? gets people together? stays fresh?",
+  "why": "The PM (2026-10-05): \"go\". Every scenario after F102 answers the six questions in ## Why.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0259"
+  ],
+  "check": "socialus-plan scripts/lint.sh (value test in ## Why)"
+ },
+ {
+  "slug": "practice.copy-voice",
+  "kind": "practice",
+  "name": "Copy voice",
+  "text": "Copy is chill, brief and plain (plainlanguage.gov): one line per rule, toast or error; say Page and post; \"Be decent.\"",
+  "why": "The PM (2026-10-26), after a friend who said it, because the safety paragraph read as policy. Tone approved, option A (2026-10-06).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0261",
+   "D-0263",
+   "D-0264",
+   "D-0265",
+   "D-0266"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.untagged-rulings-are-for-now",
+  "kind": "practice",
+  "name": "Untagged rulings are for now",
+  "text": "A ruling not marked [always] is for now; the release-planning pass keeps, hardens or retires each one.",
+  "why": "2026-10-25, by the defaults (trust first; well-worn).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0279"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.records-are-model-neutral",
+  "kind": "practice",
+  "name": "Records are model-neutral",
+  "text": "A record says what is true or wanted, not which model or agent it is for; many models will use the store.",
+  "why": "The PM, for F125 (2026-11-10).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0415"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.knowledge-in-store-code-by-pr",
+  "kind": "practice",
+  "name": "Knowledge in the store, code by PR",
+  "text": "Code, migrations, CI and agent config change by PR; knowledge changes through the store with propose, not as markdown files.",
+  "why": "2026-11-29: a PR exists so checks catch breakage before production; knowledge has no production to break. The PM (2026-11-11): \"the goal of all of this is to move away from documents as record keeping\".",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0464",
+   "D-0190",
+   "D-0201",
+   "D-0368"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.planning-views",
+  "kind": "practice",
+  "name": "Three planning views",
+  "text": "Work lives in three views of one set of stories: opportunity tree (why), delivery tree (how), story map (the member's walk).",
+  "why": "The PM (2026-11-29): \"I want A and now because this is what agents will use to build\"; then, on #1558: use each standard's own terms, the PM's words become other names, add the Patton story map, a story is stored once.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0465",
+   "D-0466",
+   "D-0467"
+  ],
+  "check": null,
+  "note": "D-0466 (every node carries its parent's slug) held always. The proposed practice.how-the-store-is-built still says journey = epic; the PM's later #1558 comment says journeys are story maps."
+ },
+ {
+  "slug": "practice.builder-accounts",
+  "kind": "practice",
+  "name": "Builder accounts",
+  "text": "Build agents use per-persona builder accounts that never count in numbers; the PM's test profile is one; one call hides or wipes them.",
+  "why": "Agents must see every view as a persona (2026-10-01). The PM's test profile (2026-10-12): testing on real data from a phone must not touch any number staff read.",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "D-0174"
+  ],
+  "check": "socialus-web .github/workflows/builders-daily.yml; .github/workflows/builder-content.yml"
+ },
+ {
+  "slug": "practice.direction-then-options",
+  "kind": "practice",
+  "name": "Direction, then options",
+  "text": "The PM gives direction; agents research it into options; the PM decides. Agents read and propose; the PM rules.",
+  "why": "Don's model for building the app (2026-11-01). The cloud key reaches every department but not the PM's right to decide, until a second person shares deciding (2026-11-10).",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "D-0350"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.flags-of-our-own",
+  "kind": "practice",
+  "name": "Flags of our own",
+  "text": "Unfinished work merges dark behind our own database flags, builders first, each with a removal date; no flag vendor until go-live.",
+  "why": "The flag rule had no flags behind it. The PM, picking A of the LaunchDarkly review (2026-11-10).",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "D-0352"
+  ],
+  "check": "socialus-web .github/workflows/flags.yml; src/lib/flags/registry.ts"
+ },
+ {
+  "slug": "practice.load-sim-and-checkpoints",
+  "kind": "practice",
+  "name": "Load simulation at checkpoints",
+  "text": "Re-benchmark at member checkpoints and load-test locally with free tools, never on production; upgrade a plan only for a proven limit.",
+  "why": "Production holds real members. The PM, \"A\" (2026-11-12), after the first load simulation found the database was not the limit.",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "D-0369"
+  ],
+  "check": null
+ },
+ {
+  "slug": "practice.no-new-paid-tools",
+  "kind": "practice",
+  "name": "No new paid tools yet",
+  "text": "No new paid tool before go-live unless it saves PM time; from go-live, paid services that help the platform perform are in.",
+  "why": "Bootstrapped and member-funded. The PM, for F128 (2026-11-10).",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "D-0353"
+  ],
+  "check": null
+ },
+ {
+  "slug": "principle.never-extractive",
+  "kind": "principle",
+  "name": "Never extractive",
+  "text": "Never extractive.",
+  "why": "PRINCIPLES.md (2026-10-25): the one \"never\" we keep.",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "PH-0008"
+  ]
+ },
+ {
+  "slug": "principle.works-for-the-member",
+  "kind": "principle",
+  "name": "Works for the member",
+  "text": "SocialUs works for the member; the member does not work for it.",
+  "why": "PRINCIPLES.md (2026-10-25): algorithms rank for the member, not the platform.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0010"
+  ]
+ },
+ {
+  "slug": "principle.technology-not-bank",
+  "kind": "principle",
+  "name": "Technology layer, not the bank",
+  "text": "The platform is the technology layer, never the bank.",
+  "why": "PRINCIPLES.md (2026-10-12): a chartered partner holds member funds; the platform holds none and stores no card numbers.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0019"
+  ]
+ },
+ {
+  "slug": "principle.measure-time-and-money",
+  "kind": "principle",
+  "name": "Time and money together",
+  "text": "Measure what happens inside the app; the north star is time and money together.",
+  "why": "PRINCIPLES.md (2026-10-25): a number tunes the app for members and is not raised for its own sake; no claimed economic-impact multipliers.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0023"
+  ]
+ },
+ {
+  "slug": "principle.what-extraction-rules-out",
+  "kind": "principle",
+  "name": "What never-extractive rules out",
+  "text": "What never-extractive rules out: selling member data, and a revenue line that works better when a member is stuck.",
+  "why": "PRINCIPLES.md (2026-10-25; venture-capital clause dropped 2026-10-31: funding source is undecided).",
+  "holds": "always",
+  "status": "live",
+  "was": [
+   "PH-0027"
+  ]
+ },
+ {
+  "slug": "principle.assume-the-best",
+  "kind": "principle",
+  "name": "Assume the best",
+  "text": "We assume the best of each other.",
+  "why": "PRINCIPLES.md (2026-10-25): people are decent, so we design for decency. \"Thank you for being decent to each other.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0028"
+  ]
+ },
+ {
+  "slug": "principle.benefits-all-of-us",
+  "kind": "principle",
+  "name": "Benefits all of us",
+  "text": "Everything we do benefits all of us, not a few.",
+  "why": "PRINCIPLES.md (2026-10-25): the problem was never the tools; it's a small group getting rich from them. Here the benefit flows back to members.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0029"
+  ]
+ },
+ {
+  "slug": "principle.you-choose",
+  "kind": "principle",
+  "name": "You choose",
+  "text": "You choose.",
+  "why": "PRINCIPLES.md (2026-10-25): we give people options and let them decide, and push choices down as close to each person as we can.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0030"
+  ]
+ },
+ {
+  "slug": "principle.build-then-step-back",
+  "kind": "principle",
+  "name": "Build, then step back",
+  "text": "We build the system, then get out of the way.",
+  "why": "PRINCIPLES.md (2026-10-25): people organize, discover and help each other; we make that easy, then step back.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0031"
+  ]
+ },
+ {
+  "slug": "principle.it-works-for-you",
+  "kind": "principle",
+  "name": "It works for you",
+  "text": "It works for you.",
+  "why": "PRINCIPLES.md (2026-10-25): local discovery and organizing that comes to you, without chasing followers or feeding a platform.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0032"
+  ]
+ },
+ {
+  "slug": "principle.evolve-with-members",
+  "kind": "principle",
+  "name": "Evolve with members",
+  "text": "We need to be fluid and evolve with our members however they evolve.",
+  "why": "The PM (2026-11-01): \"We should be able to adapt to each members preferences in a way that serves them. For example I only plan one day ahead whereas someone else may plan a year ahead.\"",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0035"
+  ]
+ },
+ {
+  "slug": "principle.promotion-serves-members",
+  "kind": "principle",
+  "name": "Promotion serves members",
+  "text": "Promotion earns its place by serving members.",
+  "why": "PRINCIPLES.md (2026-10-25, changed 2026-10-31): on Discover a promoted placement is marked, wanted, and can be turned off; where surplus goes is undecided.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0041"
+  ]
+ },
+ {
+  "slug": "principle.ai-helps-people",
+  "kind": "principle",
+  "name": "AI helps people",
+  "text": "AI helps people and doesn't stand in for them; what an assistant knows belongs to the member.",
+  "why": "PRINCIPLES.md (2026-10-25): context is exportable and deletable, and it is never sold or used to train anyone else's models.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0042"
+  ]
+ },
+ {
+  "slug": "principle.grow-as-fast-as-it-pays",
+  "kind": "principle",
+  "name": "Grow as fast as it pays",
+  "text": "SocialUs grows only as fast as it can pay for itself.",
+  "why": "PRINCIPLES.md (2026-11-01): with no venture money, a market opens when income covers what it costs to run.",
+  "holds": "for-now",
+  "status": "live",
+  "was": [
+   "PH-0043"
+  ]
+ },
+ {
+  "slug": "principle.people-come-first",
+  "kind": "principle",
+  "name": "People come first",
+  "text": "People come first: SocialUs helps people know and choose who they interact with, including who is behind a Page.",
+  "why": "Don (2026-11-26): the original point is that people are centered; people interact with people who have Pages, and the app helps them know and choose who.",
+  "holds": "for-now",
+  "status": "proposed",
+  "was": [
+   "PH-0045"
+  ]
+ },
+ {
+  "slug": "principle.money-serves-people",
+  "kind": "principle",
+  "name": "Money serves people",
+  "text": "Money serves the people it is for; when it matters more than those people, that is the problem SocialUs exists to fix.",
+  "why": "Don (2026-11-26): money can do many things, but when it becomes more important than the people it serves it becomes a problem, and that is one of the problems we aim to fix.",
+  "holds": "for-now",
+  "status": "proposed",
+  "was": [
+   "PH-0046"
+  ]
+ }
+]

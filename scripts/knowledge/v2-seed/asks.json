@@ -1,0 +1,156 @@
+[
+ {
+  "id": "D-0047",
+  "concern": "none",
+  "question": "Categories retired (tags only) vs interest categories (D-0173), granular categories (D-0145), collections (D-0245): which is the concept?",
+  "related": [
+   "D-0145",
+   "D-0173",
+   "D-0245"
+  ],
+  "current": "One vocabulary: tags only. Categories are retired, not reduced."
+ },
+ {
+  "id": "D-0068",
+  "concern": "words-and-voice",
+  "question": "Real names out of scope (D-0068) vs legal name shown to counterparties (D-0070/D-0071): are D-0070/71 still live?",
+  "related": [
+   "D-0070",
+   "D-0071"
+  ],
+  "current": "Real names between people who dealt with each other (F077, `socialus-web` #219) are out of scope; revisit with legal counsel."
+ },
+ {
+  "id": "D-0070",
+  "concern": "none",
+  "question": "Legal name legible 12 months on an interaction record: still wanted, given D-0068 and display-name-only identity?",
+  "related": [
+   "D-0068"
+  ],
+  "current": "A legal name stays legible on an interaction record for 12 months, then the record shows the display name."
+ },
+ {
+  "id": "D-0071",
+  "concern": "none",
+  "question": "Legal name disclosed to a counterparty: still true, given D-0068 and D-0382?",
+  "related": [
+   "D-0068",
+   "D-0382"
+  ],
+  "current": "A member's legal name is disclosed to a counterparty, and never on a public surface."
+ },
+ {
+  "id": "D-0179",
+  "concern": "sign-in-and-you",
+  "question": "'Sign-up is never gated' vs D-0387 zip-gated sign-up with waitlist for closed markets: is gating retired?",
+  "related": [
+   "D-0387"
+  ],
+  "current": "Sign-up is never gated or slowed: no invite is required. Every invite link and Page add is recorded in an append-only log (inviter, invitee or claimed Page, time, market, channel), first touch permanent. Someone who arrives without a link is asked \"Who told you about us?\" once, after sign-up, skippa"
+ },
+ {
+  "id": "D-0208",
+  "concern": "none",
+  "question": "'There are no Items' vs 'Pages are built from kind.items' (D-0454): which model is current?",
+  "related": [
+   "D-0454"
+  ],
+  "current": "There are no Items. What a creator offers is described on their Page and in its posts; it is not a separately listed thing that browse indexes."
+ },
+ {
+  "id": "D-0229",
+  "concern": "posts",
+  "question": "Creators edit tags on Pages/posts (D-0229, D-0443) vs members never type tags (D-0173): do creators still tag?",
+  "related": [
+   "D-0173",
+   "D-0443"
+  ],
+  "current": "Tags go on Pages and on posts, and can be edited at any time, forever."
+ },
+ {
+  "id": "D-0231",
+  "concern": "pages",
+  "question": "Page = components any owner adds vs Page kind carries its own controls (D-0330): which is the model?",
+  "related": [
+   "D-0330"
+  ],
+  "current": "A Page is currently composed of components any owner can add for any reason: followers, members (with join approval), announcements and RSVP gatherings, and later RSVP on a single post and transactions or one-on-ones. Each comes with a short explanation of how it can be used. Visibility is defined p"
+ },
+ {
+  "id": "D-0243",
+  "concern": "none",
+  "question": "Role words (Patron, Creator, Follower…) rejected here but used in D-0432/C-0001: drop D-0243?",
+  "related": [
+   "D-0432"
+  ],
+  "current": "Person is rejected as a noun, and the role words go with it: Creator, Organizer, Follower, Patron, Vendor."
+ },
+ {
+  "id": "D-0311",
+  "concern": "pages",
+  "question": "'Local' = where a thing is (D-0311) vs money comes back (PH-0044): keep both senses or one?",
+  "related": [
+   "PH-0044"
+  ],
+  "current": "\"Local\" means where a thing is, not who may see it. A Page's own settings decide whether it is open to the public."
+ },
+ {
+  "id": "D-0324",
+  "concern": "security",
+  "question": "member_public_group_memberships a defect (D-0324) vs three member_public_* views accepted risk (D-0325): same view?",
+  "related": [
+   "D-0325"
+  ],
+  "current": "`member_public_group_memberships` is a defect, not accepted risk: a stranger may not read it."
+ },
+ {
+  "id": "D-0325",
+  "concern": "none",
+  "question": "Accepted-risk views: belongs in the advisor allowlist in code, but is it one of the views D-0324 calls a defect?",
+  "related": [
+   "D-0324"
+  ],
+  "current": "Three `member_public_*` SECURITY DEFINER views are accepted risk, not a defect: the advisor ERROR stands and the views stay."
+ },
+ {
+  "id": "D-0355",
+  "concern": "ontology",
+  "question": "Concept records keep dated rename/split events: does that survive 'records hold what is true now, no history'?",
+  "related": [],
+  "current": "A concept keeps one identity from first idea to what got built; renames, splits, cuts and returns are dated events on it, each with its evidence and the PM's words."
+ },
+ {
+  "id": "D-0376",
+  "concern": "ontology",
+  "question": "Routine runs saving dated records is history by design: keep as practice, or move run logs out of the store?",
+  "related": [],
+  "current": "Each run of a repeated routine saves a dated record in the knowledge store, linked to its practice, with the numbers, what broke first, what changed after and ideas for next time; runs record themselves, load simulation first."
+ },
+ {
+  "id": "D-0443",
+  "concern": "none",
+  "question": "PM-authored search dictionary with creator-submitted tags: still current after D-0173 internal categories?",
+  "related": [
+   "D-0173"
+  ],
+  "current": "the PM authors the search dictionary, seeded with farmers market items. Creators pick or submit tags, and submissions grow the reference list."
+ },
+ {
+  "id": "D-0454",
+  "concern": "none",
+  "question": "Pages built from kind.items: does this replace D-0208 'no Items'?",
+  "related": [
+   "D-0208"
+  ],
+  "current": "the PM's model, carried into the restore: \"Pages are built from kind.items.\""
+ },
+ {
+  "id": "D-0458",
+  "concern": "pages",
+  "question": "Community Pages dissolve after 90 days dormant, but PH-0048 says a quiet Page is never ended: which holds?",
+  "related": [
+   "PH-0048"
+  ],
+  "current": "Community-kind Pages (everything that is not a business) go dormant after 90 days and are then dissolved, and any member can extend them without limit."
+ }
+]
