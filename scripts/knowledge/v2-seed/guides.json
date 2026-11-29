@@ -546,59 +546,6 @@
     "check": null
   },
   {
-    "slug": "practice.design-for-one-part-time-operator",
-    "kind": "practice",
-    "name": "Design for one part-time operator",
-    "text": "Ops work runs unattended and batches to the operator's days (Friday to Monday); only severity 1 asks for attention midweek.",
-    "why": "2026-10-05: one person operates the platform alongside a day job; a design that needs a person midweek fails.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0158"
-    ],
-    "check": null
-  },
-  {
-    "slug": "practice.members-self-correct-first",
-    "kind": "practice",
-    "name": "Members self-correct first",
-    "text": "Members self-correct before staff work, until the operator has help.",
-    "why": "The PM (2026-10-11): issues go back to the people involved before the team steps in; we don't take on work we can't keep up with.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0328"
-    ],
-    "check": null
-  },
-  {
-    "slug": "practice.no-bare-vague-terms",
-    "kind": "practice",
-    "name": "No bare vague terms",
-    "text": "A vague term is never used by itself: item, kind, group and follower are qualified where used; 'event' is on the watch list.",
-    "why": "The PM (2026-09-15): \"Item or kind or any other vague term is never to be used by itself.\" It governs prose and renames no schema column.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0247",
-      "D-0246"
-    ],
-    "check": null
-  },
-  {
-    "slug": "practice.value-test",
-    "kind": "practice",
-    "name": "The value test",
-    "text": "Every feature and field passes the value test first: lives elsewhere? only locals know? gets people together? stays fresh?",
-    "why": "The PM (2026-10-05): \"go\". Every scenario after F102 answers the six questions in ## Why.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0259"
-    ],
-    "check": "socialus-plan scripts/lint.sh (value test in ## Why)"
-  },
-  {
     "slug": "practice.copy-voice",
     "kind": "practice",
     "name": "Copy voice",
@@ -612,19 +559,6 @@
       "D-0264",
       "D-0265",
       "D-0266"
-    ],
-    "check": null
-  },
-  {
-    "slug": "practice.untagged-rulings-are-for-now",
-    "kind": "practice",
-    "name": "Untagged rulings are for now",
-    "text": "A ruling not marked [always] is for now; the release-planning pass keeps, hardens or retires each one.",
-    "why": "2026-10-25, by the defaults (trust first; well-worn).",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0279"
     ],
     "check": null
   },
@@ -645,70 +579,15 @@
     "check": null
   },
   {
-    "slug": "practice.planning-views",
-    "kind": "practice",
-    "name": "Three planning views",
-    "text": "Work lives in three views of one set of stories: opportunity tree (why), delivery tree (how), story map (the member's walk).",
-    "why": "The PM (2026-11-29): \"I want A and now because this is what agents will use to build\"; then, on #1558: use each standard's own terms, the PM's words become other names, add the Patton story map, a story is stored once.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0465",
-      "D-0466",
-      "D-0467"
-    ],
-    "check": null,
-    "note": "D-0466 (every node carries its parent's slug) held always. The proposed practice.how-the-store-is-built still says journey = epic; the PM's later #1558 comment says journeys are story maps."
-  },
-  {
-    "slug": "practice.builder-accounts",
-    "kind": "practice",
-    "name": "Builder accounts",
-    "text": "Build agents use per-persona builder accounts that never count in numbers; the PM's test profile is one; one call hides or wipes them.",
-    "why": "Agents must see every view as a persona (2026-10-01). The PM's test profile (2026-10-12): testing on real data from a phone must not touch any number staff read.",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "D-0174"
-    ],
-    "check": "socialus-web .github/workflows/builders-daily.yml; .github/workflows/builder-content.yml"
-  },
-  {
     "slug": "practice.direction-then-options",
     "kind": "practice",
     "name": "Direction, then options",
-    "text": "The PM gives direction; agents research it into options; the PM decides. Agents read and propose; the PM rules.",
+    "text": "The PM gives direction; agents research options with precedents and a recommendation; the PM decides. For how-we-work questions, research checks DORA and 12-Factor Agents first.",
     "why": "Don's model for building the app (2026-11-01). The cloud key reaches every department but not the PM's right to decide, until a second person shares deciding (2026-11-10).",
-    "holds": "always",
-    "status": "live",
+    "holds": "lasting",
+    "status": "pm-reviewed",
     "was": [
       "D-0350"
-    ],
-    "check": null
-  },
-  {
-    "slug": "practice.flags-of-our-own",
-    "kind": "practice",
-    "name": "Flags of our own",
-    "text": "Unfinished work merges dark behind our own database flags, builders first, each with a removal date; no flag vendor until go-live.",
-    "why": "The flag rule had no flags behind it. The PM, picking A of the LaunchDarkly review (2026-11-10).",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "D-0352"
-    ],
-    "check": "socialus-web .github/workflows/flags.yml; src/lib/flags/registry.ts"
-  },
-  {
-    "slug": "practice.load-sim-and-checkpoints",
-    "kind": "practice",
-    "name": "Load simulation at checkpoints",
-    "text": "Re-benchmark at member checkpoints and load-test locally with free tools, never on production; upgrade a plan only for a proven limit.",
-    "why": "Production holds real members. The PM, \"A\" (2026-11-12), after the first load simulation found the database was not the limit.",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "D-0369"
     ],
     "check": null
   },
@@ -716,10 +595,10 @@
     "slug": "practice.no-new-paid-tools",
     "kind": "practice",
     "name": "No new paid tools yet",
-    "text": "No new paid tool before go-live unless it saves PM time; from go-live, paid services that help the platform perform are in.",
+    "text": "Keep what we pay for to a minimum: add a paid tool only when it clearly saves the PM's time or the platform needs it.",
     "why": "Bootstrapped and member-funded. The PM, for F128 (2026-11-10).",
-    "holds": "for-now",
-    "status": "live",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
     "was": [
       "D-0353"
     ],
@@ -926,6 +805,56 @@
     "why": "The PM, 2026-11-29: a catch-all for any department we don't currently have; issues needing special knowledge get deferred and captured.",
     "was": [
       "D-0162"
+    ]
+  },
+  {
+    "slug": "practice.runs-unattended",
+    "kind": "practice",
+    "text": "Work runs on its own; people are asked only for judgment.",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0158"
+    ]
+  },
+  {
+    "slug": "practice.unfinished-work-ships-switched-off",
+    "kind": "practice",
+    "text": "Unfinished work merges switched off behind a flag, each flag with a removal date.",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0352"
+    ]
+  },
+  {
+    "slug": "practice.one-part-time-operator",
+    "kind": "practice",
+    "text": "Interruptions batch to the PM's days (Friday to Monday); only severity 1 interrupts midweek.",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0158"
+    ]
+  },
+  {
+    "slug": "practice.our-own-flags",
+    "kind": "practice",
+    "text": "Flags live in our own database rather than a paid flag service.",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0352"
+    ]
+  },
+  {
+    "slug": "practice.load-test-locally",
+    "kind": "practice",
+    "text": "Load-test locally with free tools, not on production; upgrade a plan only for a proven limit.",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0369"
     ]
   }
 ]
