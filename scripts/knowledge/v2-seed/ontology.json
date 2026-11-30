@@ -1309,7 +1309,7 @@
   {
     "slug": "concept.delivery-hierarchy",
     "kind": "concept",
-    "name": "Delivery tree",
+    "name": "Delivery hierarchy",
     "text": "The how view (SAFe): strategic theme, then epic, then feature, then story.",
     "why": "practice.planning-views (2026-11-29).",
     "other_names": [
@@ -1359,6 +1359,10 @@
       {
         "rel": "has",
         "to": "concept.proposal"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.offer-model"
       }
     ],
     "status": "live",
@@ -1479,6 +1483,42 @@
       {
         "rel": "part-of",
         "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.offer-model",
+    "kind": "concept",
+    "name": "Agent, promise, object (GoodRelations)",
+    "text": "The app view (Martin Hepp, GoodRelations, adopted into schema.org): an agent (a member or Page) makes a promise (Offer, Demand, or our adapted Proposal) about an object (an Item: Product, Service, Event or Project). Things are nodes; promises are connections that carry their own terms.",
+    "why": "The PM (2026-11-30): store it like the SAFe and Torres models; adopt schema.org, adapt what it lacks.",
+    "other_names": [
+      "GoodRelations",
+      "offer model",
+      "things and connections"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Offer",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.item"
+      },
+      {
+        "rel": "has",
+        "to": "concept.offer"
+      },
+      {
+        "rel": "has",
+        "to": "concept.demand"
+      },
+      {
+        "rel": "has",
+        "to": "concept.proposal"
       }
     ],
     "status": "live",
