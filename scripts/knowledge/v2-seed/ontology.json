@@ -1561,5 +1561,32 @@
     "was": [
       "D-0311"
     ]
+  },
+  {
+    "slug": "concept.dormant-page",
+    "kind": "concept",
+    "name": "Dormant Page",
+    "text": "A Page with no activity for 90 days: hidden from discovery and shown as quiet, never deleted for being quiet. Any member or owner can wake it; only its owner closes it.",
+    "why": "The PM (2026-11-30). Precedents: Facebook archived groups, Meetup's notice before closing.",
+    "other_names": [
+      "quiet Page",
+      "archived"
+    ],
+    "broader": [
+      "concept.page"
+    ],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0458"
+    ]
   }
 ]

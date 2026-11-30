@@ -1,11 +1,1 @@
-[
-  {
-    "id": "D-0458",
-    "concern": "pages",
-    "question": "Community Pages dissolve after 90 days dormant, but PH-0048 says a quiet Page is never ended: which holds?",
-    "related": [
-      "PH-0048"
-    ],
-    "current": "Community-kind Pages (everything that is not a business) go dormant after 90 days and are then dissolved, and any member can extend them without limit."
-  }
-]
+[]
