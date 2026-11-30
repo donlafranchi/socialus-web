@@ -824,7 +824,14 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "Torres, Continuous Discovery Habits (2021), a video-streaming service: outcome 'more minutes watched per week' → opportunity 'I can't find anything to watch' → solutions compared side by side → a small test for each.",
+    "checks": [
+      "One outcome at the top",
+      "Opportunities in the customer's words",
+      "Several solutions per opportunity, compared",
+      "Each solution's riskiest assumption tested"
+    ]
   },
   {
     "slug": "concept.outcome",
@@ -850,7 +857,13 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "Increase average minutes watched per week.",
+    "checks": [
+      "Measurable, with a number that can move",
+      "A change in behavior or the business, not something we ship",
+      "One the team can influence"
+    ]
   },
   {
     "slug": "concept.opportunity",
@@ -876,7 +889,14 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "\"I can't find anything to watch\" (under it, smaller: \"I don't know what my friends are watching\").",
+    "checks": [
+      "A need, pain or desire, in the customer's words",
+      "Not a feature in disguise",
+      "Meeting it would move the outcome",
+      "Big ones broken into smaller ones"
+    ]
   },
   {
     "slug": "concept.solution",
@@ -918,7 +938,13 @@
         "Fresh on its own? Doesn't go stale or need constant updating.",
         "Low upkeep? Doesn't need the PM or an owner to keep it current."
       ]
-    }
+    },
+    "sample": "Show a row of what my friends are watching.",
+    "checks": [
+      "Answers one opportunity",
+      "At least two or three compared side by side",
+      "Small enough to test before building"
+    ]
   },
   {
     "slug": "concept.assumption-test",
@@ -940,7 +966,14 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "We believe viewers will choose a show because a friend watched it. We watch: picks from a 'friends are watching' row in a prototype. Pass: at least 1 in 5 of 50 testers, set before running.",
+    "checks": [
+      "Names one assumption (desirable, viable, feasible, usable or ethical)",
+      "Watches what people do, not what they say",
+      "Pass line set before it runs",
+      "Small and quick; result is pass, fail or inconclusive"
+    ]
   },
   {
     "slug": "concept.strategic-theme",
@@ -969,6 +1002,12 @@
     "was": [],
     "replaces_note": [
       "theme (TH- records)"
+    ],
+    "sample": "Win the small-business market.",
+    "checks": [
+      "A business objective, not a project",
+      "Few at a time",
+      "Epics trace to it"
     ]
   },
   {
@@ -993,7 +1032,13 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "Epic hypothesis: For small-business owners who run payroll by hand, self-serve payroll is a web service that cuts payroll time. Business outcome: 20% of small-business customers use it within a year. Leading indicator: trial sign-ups.",
+    "checks": [
+      "Written as a hypothesis (for whom, what, why)",
+      "Business outcomes and leading indicators",
+      "A smallest first version to learn from"
+    ]
   },
   {
     "slug": "concept.feature",
@@ -1020,6 +1065,12 @@
     "was": [],
     "replaces_note": [
       "scenario (F### records)"
+    ],
+    "sample": "Direct deposit setup. Benefit hypothesis: owners finish setup without calling support. Acceptance: an owner adds a bank and runs a test payment.",
+    "checks": [
+      "Name plus benefit hypothesis",
+      "Acceptance criteria",
+      "Fits in one release"
     ]
   },
   {
@@ -1048,6 +1099,12 @@
     "replaces_note": [
       "feature slice (F###-S# records)",
       "detail (JY-*.D# records)"
+    ],
+    "sample": "As a small-business owner, I want to add an employee's bank account so they're paid on time. Done when: the account is saved and verified with a test deposit.",
+    "checks": [
+      "Who, what, why in the user's voice",
+      "Acceptance criteria",
+      "INVEST: independent, negotiable, valuable, estimable, small, testable"
     ]
   },
   {
@@ -1075,6 +1132,13 @@
     "was": [],
     "replaces_note": [
       "journey (JY- records)"
+    ],
+    "sample": "Patton, User Story Mapping (2014), a morning routine: activities 'wake up', 'get ready', 'leave' left to right; under 'get ready': shower, dress, make breakfast; a 'running late' slice keeps only what gets you out the door.",
+    "checks": [
+      "Backbone of activities in the order people do them",
+      "Steps as verbs from the person's view",
+      "Stories beneath, most important on top",
+      "Slices are the smallest set that reaches an outcome"
     ]
   },
   {
@@ -1102,6 +1166,12 @@
     "was": [],
     "replaces_note": [
       "activity (JY-*.A# records)"
+    ],
+    "sample": "Get ready.",
+    "checks": [
+      "A big thing a person does",
+      "Named from their view",
+      "Sits in time order on the backbone"
     ]
   },
   {
@@ -1129,6 +1199,11 @@
     "was": [],
     "replaces_note": [
       "task (JY-*.A#.T# records)"
+    ],
+    "sample": "Make breakfast.",
+    "checks": [
+      "One thing a person does within an activity",
+      "A verb phrase"
     ]
   },
   {
@@ -1154,6 +1229,11 @@
     "was": [],
     "replaces_note": [
       "journey slice (JY-*-S# records)"
+    ],
+    "sample": "Running late: shower, dress, grab coffee; skip breakfast.",
+    "checks": [
+      "Cuts across every activity",
+      "The smallest set that still reaches the outcome"
     ]
   },
   {
@@ -1338,7 +1418,12 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "Scaled Agile Framework (SAFe), a payroll product: theme 'win small businesses' → epic 'self-serve payroll' → feature 'direct deposit setup' → story 'add an employee's bank account'.",
+    "checks": [
+      "Each level breaks the one above into smaller work",
+      "Each level states the value it delivers"
+    ]
   },
   {
     "slug": "concept.item",
@@ -1534,7 +1619,13 @@
     ],
     "status": "live",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "sample": "GoodRelations / schema.org: a camera shop (agent) offers (promise: $299, in stock, pick up in store) a camera (object: Product).",
+    "checks": [
+      "An agent, a promise and an object",
+      "Terms (price, availability) sit on the promise, not the object",
+      "The same object can carry many offers"
+    ]
   },
   {
     "slug": "concept.local",

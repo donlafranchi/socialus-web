@@ -429,7 +429,7 @@
     "kind": "practice",
     "holds": "lasting",
     "status": "pm-reviewed",
-    "text": "The planning model: three views of one set of stories (opportunity tree, delivery hierarchy, story map) plus the guides, each in its source's own terms; what the app holds follows schema.org and GoodRelations (agent, promise, object); the PM's words are other names.",
+    "text": "The planning model: three views of one set of stories (opportunity tree, delivery hierarchy, story map) plus the guides, each in its source's own terms; what the app holds follows schema.org and GoodRelations (agent, promise, object); the PM's words are other names. Each model and level carries its source's sample and checks; anything new at that level is compared to them before it goes in.",
     "was": [
       "PR-0011",
       "D-0465",
