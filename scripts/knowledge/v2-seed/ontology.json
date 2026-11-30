@@ -138,8 +138,8 @@
     "slug": "concept.post",
     "kind": "concept",
     "name": "Post",
-    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way. A post can point to an Item (an event, a proposal). A member who doesn't need a Page can post a one-time thing (an event, something for sale or free) on their own.",
-    "why": "The PM (2026-10-01): \"Posts will replace announcements as the noun but an announcement is a post so could remain in the ontology as pointing to the post.\"",
+    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way. A post can point to an Item (an event, a proposal). A member who doesn't need a Page can post a one-time thing (an event, something for sale or free) on their own. A local tip is what members know about a Page or place, shared for others, including flagging a claim that seems dishonest or misleading: a kind of review without star ratings or a review site.",
+    "why": "The PM (2026-10-01): \"Posts will replace announcements as the noun but an announcement is a post so could remain in the ontology as pointing to the post.\" / The PM (2026-11-30): local tips are how members flag dishonest claims, a review without becoming a review site. Precedents: Nextdoor recommendations, Community Notes.",
     "other_names": [
       "announcement",
       "local tip",
@@ -234,7 +234,7 @@
     "slug": "concept.page-owner",
     "kind": "concept",
     "name": "Page owner",
-    "text": "A member who runs or represents a Page, by owner authority on it; a person's relation to a Page, not a stored type.",
+    "text": "A member who runs or represents a Page, by owner authority on it; a person's relation to a Page, not a stored type. An owner self-attests when making or claiming a Page, backed by their verified phone number; members can flag a dishonest claim with a local tip; stronger checks only if false claims show up.",
     "why": "The PM (2026-11-26): people are the center, so a Page owner and a Page supporter are two relations to a Page, not two kinds of person. Internal vocabulary; member-facing copy uses verbs (2026-09-14).",
     "other_names": [
       "creator (retired 2026-11-16; shorthand per C-0001)",

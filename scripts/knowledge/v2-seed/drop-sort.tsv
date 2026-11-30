@@ -54,7 +54,7 @@ D-0103	moves-to	F082 rules agreement spec	75	likely	Form of the rules step is on
 D-0104	moves-to	F082 rules agreement spec	75	likely	When the rules step fires is one feature's rule
 D-0105	moves-to	F082 rules agreement spec	75	likely	Gate on publish not draft is one feature's rule
 D-0107	moves-to	F082 rules agreement spec	70	likely	Scope of the step is feature detail; uses retired term creator
-D-0108	moves-to	F082 spec	65	likely	Self-attestation only is a verification call for one step; trust baseline is concept.member and rule.real-person-claim
+D-0108	covered	concept.page-owner / concept.post (local tip)	100	yes	The PM (2026-11-30)
 D-0109	moves-to	code: copy module (F084)	70	likely	Where copy strings live is a code structure choice; approval is practice.copy-voice
 D-0110	moves-to	F085 /join spec	80	yes	One page's role
 D-0111	moves-to	F085 /join copy	85	yes	A copy requirement for one heading
