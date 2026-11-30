@@ -952,5 +952,17 @@
     "example": "know-your-page-owner",
     "map_step": "step.pick-a-page",
     "release_slice": "release-slice.back-someone-local-first"
+  },
+  {
+    "slug": "solution.member-ai-assistant",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "An AI assistant that can do anything a member can",
+    "text": "Anything a person can do in SocialUs, an assistant can do for them: search, recommend, discover, plan, organize. Candidate tool for its quick sorting and scoring calls: Jev (TypeSafe), which returns calibrated confidence; weigh against the paid-tools practice when it's built.",
+    "why": "The PM (2026-11-30): park Jev as an idea for use in the platform; heavy AI assistance for members in every way.",
+    "parent": "opportunity.technology-that-works-for-me",
+    "status": "idea",
+    "built": null,
+    "was": []
   }
 ]
