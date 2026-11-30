@@ -254,3 +254,5 @@ D-0456	uncovered	socialus-plan planning/scenario-F136.md and its code	one featur
 D-0459	uncovered	socialus-plan planning/scenario-F080.md and its code	one feature's call; lives in scenario F080 / its code
 D-0461	uncovered	socialus-plan planning/scenario-F110.md and its code	one feature's call; lives in scenario F110 / its code
 D-0462	uncovered	socialus-plan planning/scenario-F111.md and its code	one feature's call; lives in scenario F111 / its code
+D-0208	concept.item		resolved 2026-11-30: items exist (schema.org things); Page houses them
+D-0454	concept.page		resolved 2026-11-30: Page is the store that houses Items; sections owners add

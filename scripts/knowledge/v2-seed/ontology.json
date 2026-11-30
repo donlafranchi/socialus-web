@@ -33,21 +33,28 @@
     "slug": "concept.page",
     "kind": "concept",
     "name": "Page",
-    "text": "An organization on SocialUs, a business or a social group: an organizing entity for something that needs more than one of anything.",
-    "why": "The PM (2026-09-12): \"an organizing entity for something that needs more than one of anything.\" Principle: principle.page-is-people.",
+    "text": "The organizing entity for its owner, like a store: everything the entity does or sells is housed there (its Items, posts and offers), and it is the online gathering place for the owner and its patrons. One mechanism: owners add sections; the kind of Page (business, group, market) only sets which sections it starts with.",
+    "why": "The PM (2026-09-12): \"an organizing entity for something that needs more than one of anything.\" Principle: principle.page-is-people. / The PM (2026-11-30): \"a page is the organizing entity for the page owner. it's like a store where all the things an entity does or sells is 'housed'. it will be the online gathering place for the page and page owner and patrons.\"",
     "other_names": [
       "group (the groups table)",
       "organization",
       "listing (not used in copy, 2026-10-08)",
-      "shop"
+      "shop",
+      "store",
+      "storefront",
+      "gathering place"
     ],
     "broader": [],
     "narrower": [
       "concept.business-page",
       "concept.social-group"
     ],
-    "schema_org": "schema:Organization",
+    "schema_org": "schema:Organization (the agent in concept.offer-model)",
     "links": [
+      {
+        "rel": "has",
+        "to": "concept.item"
+      },
       {
         "rel": "has",
         "to": "concept.post"
