@@ -1,9 +1,9 @@
 id	covered_by	where_today	note
-D-0001	principle.coarse-public-locality		no-distance copy; markets replaced metro
-D-0002	principle.coarse-public-locality		no-distance copy; markets replaced metro
+D-0001	guideline.owner-sets-location-precision		no-distance copy; markets replaced metro
+D-0002	guideline.owner-sets-location-precision		no-distance copy; markets replaced metro
 D-0003	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
 D-0004	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
-D-0005	rule.owner-sets-location-precision		neighbourhood instead of a street
+D-0005	guideline.owner-sets-location-precision		neighbourhood instead of a street
 D-0006	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
 D-0007	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
 D-0009	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
@@ -83,7 +83,7 @@ D-0115	uncovered	socialus-plan planning/scenario-F087.md and its code	one featur
 D-0116	uncovered	socialus-plan planning/scenario-F087.md and its code	one feature's call; lives in scenario F087 / its code
 D-0117	uncovered	socialus-plan planning/scenario-F089.md and its code	one feature's call; lives in scenario F089 / its code
 D-0121	uncovered	socialus-plan planning/scenario-F089.md and its code	one feature's call; lives in scenario F089 / its code
-D-0122	rule.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
+D-0122	guideline.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
 D-0123	uncovered	socialus-plan planning/scenario-F090.md and its code	one feature's call; lives in scenario F090 / its code
 D-0124	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0126	uncovered	socialus-plan planning/scenario-F091.md and its code	one feature's call; lives in scenario F091 / its code
@@ -91,9 +91,9 @@ D-0128	uncovered	socialus-plan planning/scenario-F092.md and its code	one featur
 D-0133	uncovered	socialus-plan planning/scenario-F095.md and its code	one feature's call; lives in scenario F095 / its code
 D-0134	uncovered	socialus-plan planning/scenario-F095.md and its code	one feature's call; lives in scenario F095 / its code
 D-0135	uncovered	socialus-plan planning/scenario-F095.md and its code	one feature's call; lives in scenario F095 / its code
-D-0136	principle.send-traffic-out		card opens the venue's own event page
+D-0136	drop		card opens the venue's own event page
 D-0138	uncovered	socialus-plan planning/scenario-F096.md and its code	one feature's call; lives in scenario F096 / its code
-D-0139	principle.own-agent-for-our-domain		
+D-0139	drop		
 D-0142	concept.value		
 D-0143	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0145	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
@@ -102,10 +102,10 @@ D-0149	uncovered	socialus-plan planning/scenario-F100.md and its code	one featur
 D-0151	uncovered	socialus-plan planning/scenario-F100.md and its code	one feature's call; lives in scenario F100 / its code
 D-0152	uncovered	socialus-plan planning/scenario-F101.md and its code	one feature's call; lives in scenario F101 / its code
 D-0153	uncovered	history only (old store / git)	history: records a past change, nothing to act on now
-D-0154	rule.child-safety-is-legal-duty		NCMEC reporting and hash scanning; the how stays in F100/F102
+D-0154	rule.illegal-content-preserved-and-reported		NCMEC reporting and hash scanning; the how stays in F100/F102
 D-0156	uncovered	socialus-plan planning/scenario-F102.md and its code	one feature's call; lives in scenario F102 / its code
 D-0157	uncovered	socialus-plan planning/scenario-F102.md and its code	one feature's call; lives in scenario F102 / its code
-D-0159	practice.members-self-correct-first		poster answers first
+D-0159	principle.encourage-dont-police		poster answers first
 D-0161	concept.market		zip decides; nobody is assigned a place
 D-0163	concept.market-ring		60-minute reach became the one-hour method
 D-0164	concept.vantage		
@@ -127,7 +127,7 @@ D-0195	practice.knowledge-in-store-code-by-pr		store mechanics; the store keeps 
 D-0197	practice.knowledge-in-store-code-by-pr		store mechanics; the store keeps history and why
 D-0198	uncovered	socialus-plan planning/scenario-F125.md and its code	one feature's call; lives in scenario F125 / its code
 D-0199	uncovered	socialus-plan planning/scenario-F126.md and its code	one feature's call; lives in scenario F126 / its code
-D-0200	practice.planning-views		Patton story mapping is now the story-map view
+D-0200	practice.how-the-store-is-built		Patton story mapping is now the story-map view
 D-0202	uncovered	socialus-plan planning/scenario-F128.md and its code	one feature's call; lives in scenario F128 / its code
 D-0203	uncovered	socialus-plan product/foundation/messaging-problem.md	spec detail; lives in foundation/messaging-problem.md
 D-0204	uncovered	socialus-plan product/foundation/metrics.md	spec detail; lives in foundation/metrics.md
@@ -147,7 +147,7 @@ D-0242	concept.post		Bulletin refused, kept as other name
 D-0244	concept.event		occasion parked, kept as other name; 'no goal object' not restated
 D-0245	uncovered	socialus-plan product/foundation/nouns.md	spec detail; lives in foundation/nouns.md
 D-0251	uncovered	history only (old store / git)	history: records a past change, nothing to act on now
-D-0257	rule.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
+D-0257	guideline.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
 D-0260	uncovered	socialus-plan product/foundation/verbs.md	spec detail; lives in foundation/verbs.md
 D-0262	practice.copy-voice		'Be decent.' dedication
 D-0268	uncovered	history only (old store / git)	history: records a past change, nothing to act on now
@@ -167,7 +167,7 @@ D-0291	uncovered	socialus-plan product/systems/page-owner.md	spec detail; lives 
 D-0292	concept.page-owner		internal vocabulary; authority vs founder; vendor retired
 D-0293	uncovered	history only (old store / git)	history: records a past change, nothing to act on now
 D-0295	concept.rsvp		
-D-0296	rule.learn-from-deliberate-acts		views superseded by D-0426
+D-0296	guideline.learn-from-deliberate-acts		views superseded by D-0426
 D-0297	uncovered	socialus-plan product/systems/discovery.md	spec detail; lives in systems/discovery.md
 D-0301	uncovered	socialus-plan product/systems/groups.md	spec detail; lives in systems/groups.md
 D-0302	uncovered	socialus-plan product/systems/groups.md	spec detail; lives in systems/groups.md
@@ -190,7 +190,7 @@ D-0341	uncovered	socialus-plan product/ui/design-language.md	spec detail; lives 
 D-0342	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0343	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
 D-0344	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
-D-0345	rule.learn-from-deliberate-acts		views superseded by D-0426
+D-0345	guideline.learn-from-deliberate-acts		views superseded by D-0426
 D-0346	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
 D-0347	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
 D-0349	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
@@ -204,7 +204,7 @@ D-0366	uncovered	socialus-plan planning/scenario-F081.md and its code	one featur
 D-0367	uncovered	socialus-plan planning/scenario-F102.md and its code	one feature's call; lives in scenario F102 / its code
 D-0370	uncovered	socialus-plan planning/scenario-F129.md and its code	one feature's call; lives in scenario F129 / its code
 D-0371	uncovered	socialus-plan planning/scenario-F131.md and its code	one feature's call; lives in scenario F131 / its code
-D-0372	practice.planning-views		Patton story mapping is now the story-map view
+D-0372	practice.how-the-store-is-built		Patton story mapping is now the story-map view
 D-0375	uncovered	socialus-plan planning/scenario-F134.md and its code	one feature's call; lives in scenario F134 / its code
 D-0379	uncovered	socialus-plan planning/scenario-F080.md and its code	one feature's call; lives in scenario F080 / its code
 D-0381	uncovered	socialus-plan planning/scenario-F081.md and its code	one feature's call; lives in scenario F081 / its code
@@ -222,7 +222,7 @@ D-0397	uncovered	socialus-plan planning/scenario-F136.md and its code	one featur
 D-0399	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0400	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0401	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0402	rule.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
+D-0402	guideline.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
 D-0403	uncovered	socialus-plan planning/scenario-F136.md and its code	one feature's call; lives in scenario F136 / its code
 D-0405	uncovered	socialus-plan planning/scenario-F132.md and its code	one feature's call; lives in scenario F132 / its code
 D-0411	feature.page-owner-clips		video option A folded into the clips feature
@@ -245,7 +245,7 @@ D-0444	uncovered	socialus-plan planning/scenario-F078.md (duplicate of D-0442)	e
 D-0445	uncovered	socialus-plan planning/scenario-F078.md and its code	one feature's call; lives in scenario F078 / its code
 D-0446	uncovered	socialus-plan planning/scenario-F078.md and its code	one feature's call; lives in scenario F078 / its code
 D-0447	uncovered	socialus-plan planning/scenario-F089.md and its code	one feature's call; lives in scenario F089 / its code
-D-0448	rule.child-safety-is-legal-duty		NCMEC reporting and hash scanning; the how stays in F100/F102
+D-0448	rule.illegal-content-preserved-and-reported		NCMEC reporting and hash scanning; the how stays in F100/F102
 D-0449	uncovered	socialus-plan planning/scenario-F100.md and its code	one feature's call; lives in scenario F100 / its code
 D-0450	uncovered	socialus-plan planning/scenario-F117.md and its code	one feature's call; lives in scenario F117 / its code
 D-0453	uncovered	history only (old store / git)	history: records a past change, nothing to act on now

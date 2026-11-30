@@ -808,7 +808,7 @@
     "kind": "concept",
     "name": "Opportunity solution tree",
     "text": "The why view (Teresa Torres): outcome, then opportunity, then solution, then assumption test.",
-    "why": "practice.planning-views (2026-11-29).",
+    "why": "practice.how-the-store-is-built (2026-11-29).",
     "other_names": [
       "direction tree",
       "why tree"
@@ -1241,7 +1241,7 @@
     "kind": "concept",
     "name": "Guide",
     "text": "Knowledge outside the views that governs work: a principle, guideline, hard rule, concept or practice.",
-    "why": "practice.planning-views (2026-11-29).",
+    "why": "practice.how-the-store-is-built (2026-11-29).",
     "other_names": [],
     "broader": [],
     "narrower": [
@@ -1402,7 +1402,7 @@
     "kind": "concept",
     "name": "Delivery hierarchy",
     "text": "The how view (SAFe): strategic theme, then epic, then feature, then story.",
-    "why": "practice.planning-views (2026-11-29).",
+    "why": "practice.how-the-store-is-built (2026-11-29).",
     "other_names": [
       "delivery tree",
       "SAFe"
