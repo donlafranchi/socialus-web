@@ -10,7 +10,7 @@
 - product docs: business-jurisdiction 222 283-288 · nouns 219 220 225 226 245 · design-language 337-341 · surfaces 343 344 346 347 349 · groups 301-303 391 · item 306 307 309 · location 313 315 429 · messaging-problem 203 · metrics 204 · model 205 · verbs 260 · contributions 290 · page-owner 291 · discovery 297 · moderation 327 · places 332 · page-kinds 455
 - code/infra: Supabase advisor allowlist 282 · socialus-web INFRASTRUCTURE.md 431 · history only, nothing to act on: 056 060 153 230 251 268-270 273 293 453
 
-**needs-pm-name (30):** waitlist: outcome.members-grow-their-town, opportunity.say-what-im-after (#1558: outcome and need wording go to the PM). Know your Page owner: outcome.locals-find-and-support-locals, opportunity.know-who-im-supporting, assumption-test.owners-write-cards, strategic-theme.who-is-local-here (working name), feature.page-owner-card, feature.page-owner-clips, all 7 stories, story-map.who-is-local-here, its 5 activities and 8 steps, release-slice.owner-card-and-clips (brief awaiting his A/B/C).
+**needs-pm-name (30):** waitlist: outcome.more-towns-open-with-active-members, opportunity.i-want-socialus-in-my-town (#1558: outcome and need wording go to the PM). Know your Page owner: outcome.locals-find-and-support-locals, opportunity.know-who-im-supporting, assumption-test.owners-write-cards, strategic-theme.who-is-local-here (working name), feature.page-owner-card, feature.page-owner-clips, all 7 stories, story-map.who-is-local-here, its 5 activities and 8 steps, release-slice.owner-card-and-clips (brief awaiting his A/B/C).
 
 **Unsure:**
 - Strategic theme "Opening a town" and epic "Sacramento opens" treated as approved because they were in the example he approved; JY-LAUNCH activity/step names treated as approved (from his 11-22 words), JY-LOCAL's not.
@@ -18,5 +18,5 @@
 - practice.how-the-store-is-built (proposed) still says journey = epic; the PM's later #1558 comment says journeys are story maps. Followed the comment.
 - `check` paths were matched by file name in socialus-web/socialus-plan, not read; rule.transactions-visible-to-parties and rule.visibility-is-union both point at the visibility matrix test.
 - Tree `status` carries needs-pm-name per the brief, so build state moved to a separate `built` field (built / part-built / not-built; JY-LAUNCH activity build states are my reading).
-- Epic was ["CO-0070","D-0412"] and solution.open-your-town keeps CO-0002's "deferred" though its waitlist part is built. The "by December 4" date for the PM's walk came from the task, not a record.
+- Epic was ["CO-0070","D-0412"] and solution.waitlist keeps CO-0002's "deferred" though its waitlist part is built. The "by December 4" date for the PM's walk came from the task, not a record.
 - concept.tag touches open ASKs D-0047, D-0229, D-0443; concept.page vs D-0208/D-0454 (Items) and D-0231 (components) is open too. principle.find-and-discover may be overtaken by concept.ask (noted).

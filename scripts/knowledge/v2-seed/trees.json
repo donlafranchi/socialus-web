@@ -1,39 +1,39 @@
 [
   {
-    "slug": "outcome.members-grow-their-town",
+    "slug": "outcome.more-towns-open-with-active-members",
     "view": "opportunity-tree",
     "level": "outcome",
-    "name": "Members grow their town",
+    "name": "More towns open with active members",
     "text": "Members bring their own town onto SocialUs, by their own act, until it opens.",
     "why": "Shown to the PM as the worked example he approved (2026-11-29, \"A\"); #1558: outcome names are new words the PM approves before they go live.",
     "parent": null,
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": null,
     "was": [],
     "example": "waitlist-join"
   },
   {
-    "slug": "opportunity.say-what-im-after",
+    "slug": "opportunity.i-want-socialus-in-my-town",
     "view": "opportunity-tree",
     "level": "opportunity",
-    "name": "Say what I'm after",
+    "name": "I want SocialUs in my town",
     "text": "A newcomer wants to say what they'd do here, simply, one question at a time, and be told when their town opens.",
     "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in a format that allows them to answer one question at a time and walk though some screens.\"",
-    "parent": "outcome.members-grow-their-town",
-    "status": "needs-pm-name",
+    "parent": "outcome.more-towns-open-with-active-members",
+    "status": "approved",
     "built": null,
     "was": [],
     "example": "waitlist-join"
   },
   {
-    "slug": "solution.open-your-town",
+    "slug": "solution.waitlist",
     "view": "opportunity-tree",
     "level": "solution",
-    "name": "Open your town",
+    "name": "The waitlist",
     "text": "Communities open their own town by meeting public thresholds; until then, people wait on its list.",
     "why": "The PM (2026-06-22, returned in F118, 2026-10-31). CO-0002 is marked deferred; its waitlist part is built.",
-    "parent": "opportunity.say-what-im-after",
-    "status": "deferred",
+    "parent": "opportunity.i-want-socialus-in-my-town",
+    "status": "built",
     "built": "part-built",
     "was": [
       "CO-0002"
@@ -47,7 +47,7 @@
     "name": "The PM walks the waitlist on his phone by December 4",
     "text": "Assumption: a newcomer says what they're after in four or five phone screens. Test: the PM walks it live on his phone.",
     "why": "Brief criterion (approved 2026-11-13): the PM walks the whole journey on his phone at a live socialus.org link before anyone else sees it.",
-    "parent": "solution.open-your-town",
+    "parent": "solution.waitlist",
     "status": "planned",
     "built": null,
     "was": [],
@@ -103,7 +103,7 @@
       "D-0392"
     ],
     "example": "waitlist-join",
-    "serves": "solution.open-your-town",
+    "serves": "solution.waitlist",
     "code_area": [
       "src/app/join",
       "src/components/waitlist",
