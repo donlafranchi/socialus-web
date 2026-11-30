@@ -59,15 +59,6 @@
     "current": "Tags go on Pages and on posts, and can be edited at any time, forever."
   },
   {
-    "id": "D-0231",
-    "concern": "pages",
-    "question": "Page = components any owner adds vs Page kind carries its own controls (D-0330): which is the model?",
-    "related": [
-      "D-0330"
-    ],
-    "current": "A Page is currently composed of components any owner can add for any reason: followers, members (with join approval), announcements and RSVP gatherings, and later RSVP on a single post and transactions or one-on-ones. Each comes with a short explanation of how it can be used. Visibility is defined p"
-  },
-  {
     "id": "D-0243",
     "concern": "none",
     "question": "Role words (Patron, Creator, Follower…) rejected here but used in D-0432/C-0001: drop D-0243?",
