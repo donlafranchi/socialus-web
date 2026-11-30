@@ -1024,5 +1024,20 @@
     "text": "A business sends its give-back where it chooses; SocialUs uses that to show whether money stays local. An idea.",
     "parent": "opportunity.my-spending-makes-my-place-better",
     "status": "idea"
+  },
+  {
+    "slug": "solution.direct-messaging",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Direct messaging",
+    "text": "Messages between people with a relationship, or between a member and a Page about that Page; blocking and reporting built in; the phone number is the safeguard. Details designed when built.",
+    "why": "The PM (2026-11-30). Precedents: Meetup, Nextdoor messaging. Opportunity not yet named.",
+    "parent": null,
+    "principle": "principle.real-relationships-in-real-life",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0203"
+    ]
   }
 ]
