@@ -89,7 +89,7 @@ D-0183	history	feature.waitlist-join	70	likely	Superseded by the four-screen wai
 D-0185	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
 D-0186	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
 D-0192	moves-to	F125 knowledge store spec	75	likely	Serving outside agents from a snapshot is one feature's design
-D-0193	moves-to	F125 knowledge store spec	65	unsure	Department list is one feature's starting data; may be superseded by the v2 kinds
+D-0193	covered	practice.how-the-store-is-built (domain field); web #1558	100	yes	The PM (2026-11-30)
 D-0194	moves-to	F125 spec / store infra code	80	yes	Where the old store is hosted is one feature's setup, not a reusable rule.
 D-0198	moves-to	F125 spec / store infra code	80	yes	Stage-1 login reach is a setup detail of one feature.
 D-0199	moves-to	F126 spec	75	likely	How store conditions unlock is one feature's design.
