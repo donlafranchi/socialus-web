@@ -236,7 +236,7 @@ D-0421	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0422	uncovered	socialus-plan planning/scenario-F074.md and its code	one feature's call; lives in scenario F074 / its code
 D-0423	uncovered	socialus-plan planning/scenario-F074.md and its code	one feature's call; lives in scenario F074 / its code
 D-0424	uncovered	socialus-plan planning/scenario-F081.md and its code	one feature's call; lives in scenario F081 / its code
-D-0427	concept.local-tip		
+D-0427	concept.post		
 D-0429	uncovered	socialus-plan product/systems/location.md	spec detail; lives in systems/location.md
 D-0431	uncovered	socialus-web INFRASTRUCTURE.md	infra fact; lives in socialus-web INFRASTRUCTURE.md
 D-0439	rule.one-canonical-page-address		address does not follow a rename; name locality not restated
