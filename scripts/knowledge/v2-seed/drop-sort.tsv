@@ -100,7 +100,7 @@ D-0205	history	principle.real-relationships-in-real-life	100	yes	The charter and
 D-0219	moves-to	unclaimed Pages / venue events spec (web #997)	70	likely	Posting a venue's public shows is one feature's sourcing rule; touches crediting and source legality.
 D-0220	moves-to	Pages products and services section spec	75	likely	The 12-item cap is a feature detail; the aggregate-search part is covered by guideline.producers-see-aggregates-only.
 D-0222	moves-to	release-slice.sacramento-beta / badges spec	75	likely	Badges being cut from beta is a release scope call, not a reusable rule.
-D-0225	covered	concept.tag	60	likely	Owners describe themselves in their own words (tags, owner card); badges themselves are cut and belong in their spec.
+D-0225	covered	solution.identity-badges	100	yes	The PM (2026-11-30)
 D-0226	covered	solution.ownership-tips	100	yes	The PM (2026-11-30): a tip, with per-member warnings; needs careful design
 D-0230	history		95	yes	Records a past pruning; nothing to act on.
 D-0245	history	concept.tag	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model

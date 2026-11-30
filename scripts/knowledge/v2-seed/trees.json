@@ -1053,5 +1053,19 @@
     "was": [
       "D-0226"
     ]
+  },
+  {
+    "slug": "solution.identity-badges",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Identity badges",
+    "text": "Owners may show badges about who they are (veteran-owned, woman-owned, family-owned…), self-declared and shown only if the owner chooses.",
+    "why": "The PM (2026-11-30). Precedent: Google Business Profile attributes.",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0225"
+    ]
   }
 ]
