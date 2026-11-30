@@ -3,7 +3,7 @@
     "slug": "concept.member",
     "kind": "concept",
     "name": "Member",
-    "text": "One real person: one US mobile number and a display name; no legal name, no passwords; never anonymous to the platform.",
+    "text": "One real person: one US mobile number and a display name; no legal name, no password; known to the platform as a real person.",
     "why": "The PM (2026-11-12): \"The goal is to get a phone number and a name (don't ask for a legal name), a zip code and then what they plan on doing in the app.\" (2026-09-14): never anonymous to the platform, pseudonymous to everyone else.",
     "other_names": [
       "person (refused as a noun, 2026-09-19)",
@@ -134,28 +134,25 @@
     "slug": "concept.post",
     "kind": "concept",
     "name": "Post",
-    "text": "What a Page publishes, and later what a person without a Page asks or offers; an announcement and an event are kinds of post.",
+    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way; an event is a post with a time.",
     "why": "The PM (2026-10-01): \"Posts will replace announcements as the noun but an announcement is a post so could remain in the ontology as pointing to the post.\"",
     "other_names": [
-      "announcement (a kind of post)",
-      "update",
-      "bulletin (refused: a delivery mode)",
-      "page_posts (table)"
+      "announcement",
+      "local tip",
+      "member post",
+      "lost and found",
+      "free / for sale",
+      "update"
     ],
     "broader": [],
     "narrower": [
-      "concept.announcement",
+      "concept.post",
       "concept.event",
-      "concept.member-post",
+      "concept.post",
       "concept.proposal"
     ],
     "schema_org": "schema:SocialMediaPosting",
-    "links": [
-      {
-        "rel": "part-of",
-        "to": "concept.page"
-      }
-    ],
+    "links": [],
     "status": "live",
     "holds": "for-now",
     "was": [
@@ -168,37 +165,10 @@
     ]
   },
   {
-    "slug": "concept.announcement",
-    "kind": "concept",
-    "name": "Announcement",
-    "text": "A post with no start or end time; members see it called a Post.",
-    "why": "2026-09-10: a post with no start and end time is an announcement; the same post with times is an event.",
-    "other_names": [
-      "Announcement (retired as a member-facing word, 2026-10-05)",
-      "news",
-      "update",
-      "bulletin (refused)"
-    ],
-    "broader": [
-      "concept.post"
-    ],
-    "narrower": [],
-    "schema_org": "schema:SocialMediaPosting",
-    "links": [
-      {
-        "rel": "kind-of",
-        "to": "concept.post"
-      }
-    ],
-    "status": "live",
-    "holds": "for-now",
-    "was": []
-  },
-  {
     "slug": "concept.event",
     "kind": "concept",
     "name": "Event",
-    "text": "A post with a start and end time; an organization holds events, and there is currently no Page per event.",
+    "text": "A post with a start and end time.",
     "why": "The PM (2026-10-01): \"there is no page for an event unless it's something like a once a year event that's recurring kind of like BottleRock but even still BottleRock is an organization\".",
     "other_names": [
       "gathering (internal)",
@@ -216,60 +186,6 @@
       {
         "rel": "kind-of",
         "to": "concept.post"
-      }
-    ],
-    "status": "live",
-    "holds": "for-now",
-    "was": []
-  },
-  {
-    "slug": "concept.member-post",
-    "kind": "concept",
-    "name": "Member post",
-    "text": "What a member posts without a Page: Lost & found, Free / for sale, or a Local tip.",
-    "why": "2026-11-26: so people with no organization can also ask or offer something to their community, not only Pages.",
-    "other_names": [
-      "post without a Page",
-      "Ask a neighbor (retired)"
-    ],
-    "broader": [
-      "concept.post"
-    ],
-    "narrower": [
-      "concept.local-tip"
-    ],
-    "schema_org": "schema:SocialMediaPosting",
-    "links": [
-      {
-        "rel": "kind-of",
-        "to": "concept.post"
-      }
-    ],
-    "status": "live",
-    "holds": "for-now",
-    "was": []
-  },
-  {
-    "slug": "concept.local-tip",
-    "kind": "concept",
-    "name": "Local tip",
-    "text": "A local tells one specific thing about a place or Page; it shows in an answer when relevant and rates nothing.",
-    "why": "The PM (2026-11-24): \"the Locals Tip should show up when it's relevant.\"",
-    "other_names": [
-      "locals tip",
-      "tip",
-      "review (refused)",
-      "warn (later)"
-    ],
-    "broader": [
-      "concept.member-post"
-    ],
-    "narrower": [],
-    "schema_org": "schema:Comment",
-    "links": [
-      {
-        "rel": "kind-of",
-        "to": "concept.member-post"
       }
     ],
     "status": "live",
@@ -401,9 +317,10 @@
         "to": "concept.page-supporter"
       }
     ],
-    "status": "live",
+    "status": "under-review",
     "holds": "for-now",
-    "was": []
+    "was": [],
+    "note": "One-way; tension with principle.real-relationships-in-real-life. May suit special cases (PM, 2026-11-30)."
   },
   {
     "slug": "concept.page-member",
@@ -581,7 +498,7 @@
     "slug": "concept.place",
     "kind": "concept",
     "name": "Place",
-    "text": "Platform-curated geography, neighbourhood up to state; members don't add places.",
+    "text": "A place SocialUs reserves (a neighborhood, town or city up to a state), not claimed by members; kept for official uses such as a place's dashboard.",
     "why": "places.md: a place is an infrastructural scope nobody declares, kept apart from Locations.",
     "other_names": [
       "place tree",
@@ -589,41 +506,12 @@
     ],
     "broader": [],
     "narrower": [
-      "concept.hood",
+      "concept.neighborhood",
       "concept.town",
       "concept.market"
     ],
     "schema_org": "schema:AdministrativeArea",
     "links": [],
-    "status": "live",
-    "holds": "for-now",
-    "was": []
-  },
-  {
-    "slug": "concept.hood",
-    "kind": "concept",
-    "name": "Hood",
-    "text": "A recognised neighbourhood: the finest ordering band, not a scope on its own.",
-    "why": "Approved 2026-10-11 (F103 to F106): three rings, hood, town, market.",
-    "other_names": [
-      "neighbourhood",
-      "neighborhood"
-    ],
-    "broader": [
-      "concept.place"
-    ],
-    "narrower": [],
-    "schema_org": "schema:Place",
-    "links": [
-      {
-        "rel": "kind-of",
-        "to": "concept.place"
-      },
-      {
-        "rel": "part-of",
-        "to": "concept.town"
-      }
-    ],
     "status": "live",
     "holds": "for-now",
     "was": []
@@ -798,7 +686,7 @@
     "slug": "concept.value",
     "kind": "concept",
     "name": "Value",
-    "text": "What a member or Page owner cares about when buying; known only to them unless an owner shows one as a badge.",
+    "text": "What a member or Page owner cares about when buying; the member chooses whether it is private, shared or public.",
     "why": "The PM (2026-10-01): \"A persons values are only known to them.\" (2026-11-25): what you stand for can be public or private. Rule: rule.values-are-private.",
     "other_names": [
       "values tag (not a tag)",
@@ -1044,29 +932,6 @@
     "was": []
   },
   {
-    "slug": "concept.delivery-tree",
-    "kind": "concept",
-    "name": "Delivery tree",
-    "text": "The how view (SAFe): strategic theme, then epic, then feature, then story.",
-    "why": "practice.planning-views (2026-11-29).",
-    "other_names": [
-      "SAFe",
-      "delivery"
-    ],
-    "broader": [],
-    "narrower": [],
-    "schema_org": null,
-    "links": [
-      {
-        "rel": "has",
-        "to": "concept.strategic-theme"
-      }
-    ],
-    "status": "live",
-    "holds": "for-now",
-    "was": []
-  },
-  {
     "slug": "concept.strategic-theme",
     "kind": "concept",
     "name": "Strategic theme",
@@ -1081,7 +946,7 @@
     "links": [
       {
         "rel": "part-of",
-        "to": "concept.delivery-tree"
+        "to": "concept.delivery-hierarchy"
       },
       {
         "rel": "has",
@@ -1284,11 +1149,9 @@
     "slug": "concept.guide",
     "kind": "concept",
     "name": "Guide",
-    "text": "Knowledge outside the trees that governs work: a principle, rule, concept or practice.",
+    "text": "Knowledge outside the views that governs work: a principle, guideline, hard rule, concept or practice.",
     "why": "practice.planning-views (2026-11-29).",
-    "other_names": [
-      "guideline"
-    ],
+    "other_names": [],
     "broader": [],
     "narrower": [
       "concept.principle",
@@ -1393,6 +1256,73 @@
       {
         "rel": "kind-of",
         "to": "concept.guide"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.neighborhood",
+    "kind": "concept",
+    "name": "Hood",
+    "text": "A recognised neighborhood: the finest place band.",
+    "why": "Approved 2026-10-11 (F103 to F106): three rings, hood, town, market.",
+    "other_names": [
+      "hood",
+      "neighbourhood"
+    ],
+    "broader": [
+      "concept.place"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Place",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.place"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.town"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.relationship",
+    "kind": "concept",
+    "text": "A connection both people chose.",
+    "other_names": [
+      "connection"
+    ],
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.member"
+      }
+    ],
+    "schema_org": "schema:knows"
+  },
+  {
+    "slug": "concept.delivery-hierarchy",
+    "kind": "concept",
+    "name": "Delivery tree",
+    "text": "The how view (SAFe): strategic theme, then epic, then feature, then story.",
+    "why": "practice.planning-views (2026-11-29).",
+    "other_names": [
+      "delivery tree",
+      "SAFe"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.strategic-theme"
       }
     ],
     "status": "live",
