@@ -574,7 +574,8 @@
       "D-0464",
       "D-0190",
       "D-0201",
-      "D-0368"
+      "D-0368",
+      "practice.branch-and-pr-always"
     ],
     "check": null
   },
@@ -885,5 +886,109 @@
     "status": "pm-reviewed",
     "text": "Before adding or changing a practice, check DORA (how code ships) and 12-Factor Agents (how agents work); adapt what fits a one-person team with agents.",
     "was": []
+  },
+  {
+    "slug": "practice.pm-sees-only-judgment-calls",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 1,
+    "text": "The reviewer fixes rule breaks itself; every PR says whether the PM needs to look, and where.",
+    "was": [
+      "practice.reviewer-checks-rules-pm-gets-judgement",
+      "practice.pr-review-call"
+    ]
+  },
+  {
+    "slug": "practice.roles",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 2,
+    "text": "The PM rules; the planning agent doesn't commit code; the build agent does.",
+    "was": [
+      "practice.roles-and-firewall",
+      "practice.pm-directs-agents-edit"
+    ]
+  },
+  {
+    "slug": "practice.every-ask-becomes-an-issue",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 3,
+    "text": "Every PM ask is filed as an Issue, sorted as feature, change, bug, process or chore; only launch blockers jump the line.",
+    "was": [
+      "practice.intake-files-not-acts",
+      "practice.five-kinds-of-work"
+    ]
+  },
+  {
+    "slug": "practice.tests-first",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 4,
+    "text": "A failing test for each criterion, and for every bug, before the fix.",
+    "was": [
+      "practice.tests-first-red"
+    ]
+  },
+  {
+    "slug": "practice.check-every-deploy",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 5,
+    "text": "Each deploy checks the database, a read-only smoke opens changed screens, a nightly phone speed check runs; red files a bug.",
+    "was": [
+      "practice.deploy-health-check",
+      "practice.live-smoke-read-only",
+      "practice.tap-speed-budgets"
+    ]
+  },
+  {
+    "slug": "practice.cheapest-model-that-works",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 6,
+    "text": "A light model for routine work; the top model for design, money, privacy rules and tricky builds.",
+    "was": [
+      "practice.match-model-to-work"
+    ]
+  },
+  {
+    "slug": "practice.secrets-out-of-code",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 7,
+    "text": "The code repo is public: secrets only in GitHub and Vercel settings, and no personal names.",
+    "was": [
+      "practice.public-repo-secrets"
+    ]
+  },
+  {
+    "slug": "practice.measure-the-method",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 8,
+    "text": "Measure the method: Issue to merge time, bugs, and how often the PM had to look.",
+    "was": [
+      "practice.measure-cost-and-learning"
+    ]
+  },
+  {
+    "slug": "practice.previews-off",
+    "kind": "practice",
+    "holds": "while-one-person-team",
+    "status": "pm-reviewed",
+    "text": "Only main builds; previews are off so the PM isn't asked to review every PR.",
+    "why": "PM time, not money: one reviewer is the bottleneck.",
+    "was": [
+      "practice.previews-off"
+    ]
   }
 ]
