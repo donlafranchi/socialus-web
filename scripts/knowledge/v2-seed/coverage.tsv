@@ -260,3 +260,6 @@ D-0231	concept.page		resolved 2026-11-30: sections any owner adds; kind sets the
 D-0047	concept.tag		resolved 2026-11-30: owner tags, mapped to a dictionary in search
 D-0229	concept.tag		resolved 2026-11-30
 D-0443	concept.tag		resolved 2026-11-30
+D-0068	concept.member		resolved 2026-11-30: display name now; phone held; legal name later
+D-0070	drop		superseded 2026-11-30
+D-0071	drop		superseded 2026-11-30

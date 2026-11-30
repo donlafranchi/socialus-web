@@ -1,34 +1,5 @@
 [
   {
-    "id": "D-0068",
-    "concern": "words-and-voice",
-    "question": "Real names out of scope (D-0068) vs legal name shown to counterparties (D-0070/D-0071): are D-0070/71 still live?",
-    "related": [
-      "D-0070",
-      "D-0071"
-    ],
-    "current": "Real names between people who dealt with each other (F077, `socialus-web` #219) are out of scope; revisit with legal counsel."
-  },
-  {
-    "id": "D-0070",
-    "concern": "none",
-    "question": "Legal name legible 12 months on an interaction record: still wanted, given D-0068 and display-name-only identity?",
-    "related": [
-      "D-0068"
-    ],
-    "current": "A legal name stays legible on an interaction record for 12 months, then the record shows the display name."
-  },
-  {
-    "id": "D-0071",
-    "concern": "none",
-    "question": "Legal name disclosed to a counterparty: still true, given D-0068 and D-0382?",
-    "related": [
-      "D-0068",
-      "D-0382"
-    ],
-    "current": "A member's legal name is disclosed to a counterparty, and never on a public surface."
-  },
-  {
     "id": "D-0179",
     "concern": "sign-in-and-you",
     "question": "'Sign-up is never gated' vs D-0387 zip-gated sign-up with waitlist for closed markets: is gating retired?",

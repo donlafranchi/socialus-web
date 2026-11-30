@@ -3,8 +3,8 @@
     "slug": "concept.member",
     "kind": "concept",
     "name": "Member",
-    "text": "One real person: one US mobile number and a display name; no legal name, no password; known to the platform as a real person.",
-    "why": "The PM (2026-11-12): \"The goal is to get a phone number and a name (don't ask for a legal name), a zip code and then what they plan on doing in the app.\" (2026-09-14): never anonymous to the platform, pseudonymous to everyone else.",
+    "text": "One real person: one US mobile number and a display name; no legal name, no password; known to the platform as a real person. Others see their display name. SocialUs holds a verified phone number, not shown to anyone, to act if someone deals in bad faith; a legal name is gathered later (when members interact, especially once payment is connected), how is deferred.",
+    "why": "The PM (2026-11-12): \"The goal is to get a phone number and a name (don't ask for a legal name), a zip code and then what they plan on doing in the app.\" (2026-09-14): never anonymous to the platform, pseudonymous to everyone else. / The PM (2026-11-30): legal names are for SocialUs to use against bad faith; phone numbers serve that for now; display name for now, legal name later.",
     "other_names": [
       "person (refused as a noun, 2026-09-19)",
       "user",
