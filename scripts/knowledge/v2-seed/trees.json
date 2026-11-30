@@ -1039,5 +1039,19 @@
     "was": [
       "D-0203"
     ]
+  },
+  {
+    "slug": "solution.ownership-tips",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Ownership tips and warnings",
+    "text": "Members share tips about who owns a business (private equity, B Corp, family), as a post with a public source. A member can turn on warnings on their own account, e.g. warn me about any business suspected of private-equity ownership, so they can avoid supporting it. Needs careful design: accuracy, 'suspected' wording, sources, the owner's reply.",
+    "why": "The PM (2026-11-30): belongs as a tip; needs to be well designed. Precedents: Buycott, Goods Unite Us, Community Notes (sources).",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0226"
+    ]
   }
 ]
