@@ -1,237 +1,5 @@
 [
   {
-    "slug": "principle.coarse-public-locality",
-    "kind": "principle",
-    "name": "Coarse locality in public",
-    "text": "In public, locality is coarse; precision stays private. No distance is shown anywhere.",
-    "why": "PRINCIPLES.md (2026-10-25): suggestions may use roughly where a member is, for their benefit; no other member learns their precise location. The PM, on F094 (2026-09-30): no distance is shown anywhere.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0013",
-      "D-0168",
-      "D-0334"
-    ]
-  },
-  {
-    "slug": "principle.people-not-shells",
-    "kind": "principle",
-    "name": "People, not shells",
-    "text": "People, not shells: one word for a person, member; every role is derived, never stored; a business is the people doing its work.",
-    "why": "PRINCIPLES.md (2026-10-12): no account types, no business entity, no corporate shells, no ownership transfer, no succession. Every role derives from state (2026-09-14).",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0020",
-      "D-0323"
-    ]
-  },
-  {
-    "slug": "principle.records-facts-not-legal-acts",
-    "kind": "principle",
-    "name": "Facts, not legal acts",
-    "text": "The platform records facts; it never performs legal acts or speaks legal language between members.",
-    "why": "PRINCIPLES.md (2026-10-12). The PM (2026-09-30): legal-entity details are asked only at business registration, and only of members who have a legal entity.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0022",
-      "D-0274"
-    ]
-  },
-  {
-    "slug": "principle.locals-supporting-locals",
-    "kind": "principle",
-    "name": "Locals, finding and supporting locals",
-    "text": "Locals, finding and supporting locals: every kind of local supporting local people, not another business listing site.",
-    "why": "The PM (2026-10-30): \"I essentially don't want this to be another business listing site.\" (2026-11-06): \"we simplify our message and landing page to Locals, finding and supporting locals.\" Same line on sign-up (2026-11-12).",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0033",
-      "D-0276",
-      "D-0280",
-      "D-0365"
-    ]
-  },
-  {
-    "slug": "principle.discovery-and-cooperation",
-    "kind": "principle",
-    "name": "Discovery and cooperation",
-    "text": "SocialUs is two things: local discovery, and an engine for cooperation, collaboration and community development.",
-    "why": "PRINCIPLES.md (2026-11-15): discovery is the way in; bringing things to life together is where it's headed. The PM (2026-09-30): \"We are not a fully built out any platform except to help with discovery and support of locals.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0034",
-      "D-0281"
-    ]
-  },
-  {
-    "slug": "principle.only-extraction-is-fixed",
-    "kind": "principle",
-    "name": "Only never-extracting is fixed",
-    "text": "Nothing is set in stone except never extracting wealth; every other ruling can change when something better comes.",
-    "why": "The PM (2026-11-21): \"nothing is set in stone that can't change except for the wealth extraction. That's the only thing that will never change.\" (2026-10-04): \"We need to be successful first to help our members. We want to be successful together.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0036",
-      "D-0206",
-      "D-0207",
-      "D-0406"
-    ],
-    "note": "D-0406 held always (monetization open to anything that benefits the many); PH-0036 itself is marked for now."
-  },
-  {
-    "slug": "principle.when-rules-dont-cover",
-    "kind": "principle",
-    "name": "When the rules don't cover it",
-    "text": "For any decision the rules don't cover: trust first; offer a choice; share the benefit; make it self-serve; pick the well-worn path.",
-    "why": "PRINCIPLES.md (2026-10-25). The PM (2026-09-30): \"we want people to be kind and safe and helpful to us and each other.\" Good faith is held by visibility and peer pressure, not ID checks (2026-09-14).",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0037",
-      "D-0106",
-      "D-0329"
-    ]
-  },
-  {
-    "slug": "principle.find-and-discover",
-    "kind": "principle",
-    "name": "Find and Discover",
-    "text": "Two sides: Find, the plain tool for something specific, and Discover, where a member explores and ranking may serve them.",
-    "why": "PRINCIPLES.md (2026-10-12). The PM approved (2026-10-25): the tools other apps use are ours too, for everyone's benefit, each one something a member can turn off; only extraction stays out.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0038",
-      "D-0278"
-    ],
-    "note": "Check against concept.ask (2026-11-26, ask-first): Find and Discover may now both be answers to an ask."
-  },
-  {
-    "slug": "principle.data-serves-members",
-    "kind": "principle",
-    "name": "Data serves members",
-    "text": "Data serves the members it comes from: collected to serve them, said plainly, never sold; opting out is one easy step.",
-    "why": "The PM (2026-10-11): \"We collect data to benefit our members, never to enrich shareholders or investors, and we make it easy to opt out.\" Option C, tightened (2026-10-25).",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0039",
-      "D-0171",
-      "D-0252"
-    ],
-    "note": "D-0171 held always; PH-0039 holds for now."
-  },
-  {
-    "slug": "principle.no-stalking",
-    "kind": "principle",
-    "name": "No stalking",
-    "text": "Sellers decide how and when they are found, and no one can stalk a member in the app, signed in or out.",
-    "why": "The PM (2026-11-15): \"stalking means when one person obsesses about another person and tracks every single item of their being individually separate occasions random they can't be connected is fine.\" (2026-09-14): \"We want people who interact with each other to not be hidden.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0040",
-      "D-0326",
-      "D-0404"
-    ]
-  },
-  {
-    "slug": "principle.local-means-money-comes-back",
-    "kind": "principle",
-    "name": "Local means money comes back",
-    "text": "Local means money comes back to where it was generated; it is never a distance, a map or a metro.",
-    "why": "PRINCIPLES.md (2026-10-16). The PM (2026-10-11): an owner who sends give-back to the business's own town counts as local; (2026-10-12) locally owned asks whether the income generated here comes back here.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0044",
-      "D-0165",
-      "D-0289"
-    ]
-  },
-  {
-    "slug": "principle.page-is-people",
-    "kind": "principle",
-    "name": "A Page is people",
-    "text": "A Page is people showing up, never a company on its own; it organizes around an entity, and its people say who they are.",
-    "why": "Don, 2026-11-26/27: these are up to the page owners; he prefers they introduce themselves on their pages. The PM (2026-09-12): a Page is \"an organizing entity for something that needs more than one of anything.\"",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "PH-0047",
-      "D-0250",
-      "D-0433"
-    ]
-  },
-  {
-    "slug": "principle.inclusion-and-choice",
-    "kind": "principle",
-    "name": "Inclusion and choice",
-    "text": "Show everything unless there is a recorded reason not to; show a quiet Page less but never end it; people join Pages by choice.",
-    "why": "The PM (2026-09-12): \"browse is everything, why wouldn't it be all kinds of things?\" 2026-11-27: hiding and assigning decide for people what they should choose for themselves.",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "PH-0048",
-      "D-0020",
-      "D-0434",
-      "D-0438"
-    ]
-  },
-  {
-    "slug": "principle.send-traffic-out",
-    "kind": "principle",
-    "name": "Send traffic out",
-    "text": "We send traffic to a venue's own site and channels rather than capturing it; anything pulled in carries attribution and a link back.",
-    "why": "The PM (2026-09-30): \"we want to be generous and not steal a places web traffic. We need to find a way to have a symbiotic relationship.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0137"
-    ]
-  },
-  {
-    "slug": "principle.three-public-promises",
-    "kind": "principle",
-    "name": "Three public promises",
-    "text": "Three public promises: surplus returns to the community; every decision weighs member against product benefit; not extractive.",
-    "why": "The PM (2026-09-07): exactly three public promises; every other prior commitment is withdrawn; nothing is published until he says so.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0209"
-    ]
-  },
-  {
-    "slug": "principle.visibility-follows-social-norms",
-    "kind": "principle",
-    "name": "Visibility follows social norms",
-    "text": "Visibility defaults to social norms: what people would expect socially.",
-    "why": "The PM (2026-09-30): \"For all of these I am defaulting to social norms.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0238"
-    ]
-  },
-  {
-    "slug": "principle.own-agent-for-our-domain",
-    "kind": "principle",
-    "name": "Our own agent for our domain",
-    "text": "If agent search replaces keyword search, SocialUs is the agent for its own domain, not the free data layer under someone else's.",
-    "why": "The PM (2026-09-21): \"we don't want to be cut out yet we also don't want to offer up easy information\" and \"I want to offer that LLM answering capability inside of our own app.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0256"
-    ]
-  },
-  {
     "slug": "rule.owners-reach-without-holding-contacts",
     "kind": "rule",
     "name": "Owners reach people without their contacts",
@@ -245,20 +13,6 @@
       "D-0038"
     ],
     "check": null
-  },
-  {
-    "slug": "principle.relationships-go-both-ways",
-    "kind": "principle",
-    "name": "The follow graph is private",
-    "text": "A relationship goes both ways. One-way attention isn't a relationship and can be unhealthy or unsafe (stalking, for one); the design favours connections both people choose.",
-    "why": "The PM, on socialus-web #246 and #248 (2026-09-30).",
-    "holds": "guideline",
-    "status": "live",
-    "was": [
-      "D-0040",
-      "D-0305"
-    ],
-    "check": "socialus-web tests/follower-privacy-db.test.ts; tests/page-owner-follow-db.test.ts"
   },
   {
     "slug": "rule.disclose-only-to-legal-process",
@@ -590,198 +344,6 @@
     "check": null
   },
   {
-    "slug": "principle.never-extractive",
-    "kind": "principle",
-    "name": "Never extractive",
-    "text": "Never extractive.",
-    "why": "PRINCIPLES.md (2026-10-25): the one \"never\" we keep.",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "PH-0008"
-    ]
-  },
-  {
-    "slug": "principle.works-for-the-member",
-    "kind": "principle",
-    "name": "Works for the member",
-    "text": "SocialUs works for the member; the member does not work for it.",
-    "why": "PRINCIPLES.md (2026-10-25): algorithms rank for the member, not the platform.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0010"
-    ]
-  },
-  {
-    "slug": "principle.technology-not-bank",
-    "kind": "principle",
-    "name": "Technology layer, not the bank",
-    "text": "The platform is the technology layer, never the bank.",
-    "why": "PRINCIPLES.md (2026-10-12): a chartered partner holds member funds; the platform holds none and stores no card numbers.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0019"
-    ]
-  },
-  {
-    "slug": "principle.measure-time-and-money",
-    "kind": "principle",
-    "name": "Time and money together",
-    "text": "Measure what happens inside the app; the north star is time and money together.",
-    "why": "PRINCIPLES.md (2026-10-25): a number tunes the app for members and is not raised for its own sake; no claimed economic-impact multipliers.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0023"
-    ]
-  },
-  {
-    "slug": "principle.what-extraction-rules-out",
-    "kind": "principle",
-    "name": "What never-extractive rules out",
-    "text": "What never-extractive rules out: selling member data, and a revenue line that works better when a member is stuck.",
-    "why": "PRINCIPLES.md (2026-10-25; venture-capital clause dropped 2026-10-31: funding source is undecided).",
-    "holds": "always",
-    "status": "live",
-    "was": [
-      "PH-0027"
-    ]
-  },
-  {
-    "slug": "principle.assume-the-best",
-    "kind": "principle",
-    "name": "Assume the best",
-    "text": "We assume the best of each other.",
-    "why": "PRINCIPLES.md (2026-10-25): people are decent, so we design for decency. \"Thank you for being decent to each other.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0028"
-    ]
-  },
-  {
-    "slug": "principle.benefits-all-of-us",
-    "kind": "principle",
-    "name": "Benefits all of us",
-    "text": "Everything we do benefits all of us, not a few.",
-    "why": "PRINCIPLES.md (2026-10-25): the problem was never the tools; it's a small group getting rich from them. Here the benefit flows back to members.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0029"
-    ]
-  },
-  {
-    "slug": "principle.you-choose",
-    "kind": "principle",
-    "name": "You choose",
-    "text": "You choose.",
-    "why": "PRINCIPLES.md (2026-10-25): we give people options and let them decide, and push choices down as close to each person as we can.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0030"
-    ]
-  },
-  {
-    "slug": "principle.build-then-step-back",
-    "kind": "principle",
-    "name": "Build, then step back",
-    "text": "We build the system, then get out of the way.",
-    "why": "PRINCIPLES.md (2026-10-25): people organize, discover and help each other; we make that easy, then step back.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0031"
-    ]
-  },
-  {
-    "slug": "principle.it-works-for-you",
-    "kind": "principle",
-    "name": "It works for you",
-    "text": "It works for you.",
-    "why": "PRINCIPLES.md (2026-10-25): local discovery and organizing that comes to you, without chasing followers or feeding a platform.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0032"
-    ]
-  },
-  {
-    "slug": "principle.evolve-with-members",
-    "kind": "principle",
-    "name": "Evolve with members",
-    "text": "We need to be fluid and evolve with our members however they evolve.",
-    "why": "The PM (2026-11-01): \"We should be able to adapt to each members preferences in a way that serves them. For example I only plan one day ahead whereas someone else may plan a year ahead.\"",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0035"
-    ]
-  },
-  {
-    "slug": "principle.promotion-serves-members",
-    "kind": "principle",
-    "name": "Promotion serves members",
-    "text": "Promotion earns its place by serving members.",
-    "why": "PRINCIPLES.md (2026-10-25, changed 2026-10-31): on Discover a promoted placement is marked, wanted, and can be turned off; where surplus goes is undecided.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0041"
-    ]
-  },
-  {
-    "slug": "principle.ai-helps-people",
-    "kind": "principle",
-    "name": "AI helps people",
-    "text": "AI helps people and doesn't stand in for them; what an assistant knows belongs to the member.",
-    "why": "PRINCIPLES.md (2026-10-25): context is exportable and deletable, and it is never sold or used to train anyone else's models.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0042"
-    ]
-  },
-  {
-    "slug": "principle.grow-as-fast-as-it-pays",
-    "kind": "principle",
-    "name": "Grow as fast as it pays",
-    "text": "SocialUs grows only as fast as it can pay for itself.",
-    "why": "PRINCIPLES.md (2026-11-01): with no venture money, a market opens when income covers what it costs to run.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "PH-0043"
-    ]
-  },
-  {
-    "slug": "principle.people-come-first",
-    "kind": "principle",
-    "name": "People come first",
-    "text": "People come first: SocialUs helps people know and choose who they interact with, including who is behind a Page.",
-    "why": "Don (2026-11-26): the original point is that people are centered; people interact with people who have Pages, and the app helps them know and choose who.",
-    "holds": "for-now",
-    "status": "proposed",
-    "was": [
-      "PH-0045"
-    ]
-  },
-  {
-    "slug": "principle.money-serves-people",
-    "kind": "principle",
-    "name": "Money serves people",
-    "text": "Money serves the people it is for; when it matters more than those people, that is the problem SocialUs exists to fix.",
-    "why": "Don (2026-11-26): money can do many things, but when it becomes more important than the people it serves it becomes a problem, and that is one of the problems we aim to fix.",
-    "holds": "for-now",
-    "status": "proposed",
-    "was": [
-      "PH-0046"
-    ]
-  },
-  {
     "slug": "practice.park-what-needs-an-expert",
     "kind": "practice",
     "holds": "for-now",
@@ -982,14 +544,159 @@
     "holds": "guideline",
     "status": "needs-copywriter",
     "text": "Be kind to one another. Apologize when it's needed. Treat others as they wish to be treated. Don't push your beliefs on others. Members hold each other accountable, helped by the design; working around the spirit of these isn't welcome here.",
-    "why": "The PM, 2026-11-30: keep them very plain; \"I don't want to have to be policing people.\""
+    "why": "The PM, 2026-11-30: keep them very plain; \"I don't want to have to be policing people.\"",
+    "order": 8
   },
   {
-    "slug": "principle.guidelines-over-brittle-rules",
+    "slug": "principle.people-organize-to-shape-their-future",
     "kind": "principle",
     "holds": "guideline",
     "status": "pm-reviewed",
-    "text": "Prefer guidelines to hard rules: state the intent and design to encourage it. Hard rules are brittle and break on cases nobody foresaw; keep them for legal duties.",
-    "why": "The PM, 2026-11-30: \"Hard rules are brittle and that causes issues... We continually get caught by those.\""
+    "order": 1,
+    "text": "People organize to shape their future: a place to discover, cooperate and vote with their dollars, evolving as members do.",
+    "was": [
+      "PH-0034",
+      "D-0281",
+      "PH-0035"
+    ]
+  },
+  {
+    "slug": "principle.real-relationships-in-real-life",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 2,
+    "text": "Real relationships, in real life: we optimize for people meeting and knowing each other, not attention or follower counts. A relationship goes both ways.",
+    "was": [
+      "D-0040",
+      "D-0305"
+    ]
+  },
+  {
+    "slug": "principle.local-money-stays-local",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 3,
+    "text": "Local means the money stays local: locals find and support locals, money comes back to where it was made, and we send people to a business's own site.",
+    "was": [
+      "PH-0033",
+      "D-0276",
+      "D-0280",
+      "D-0365",
+      "PH-0044",
+      "D-0165",
+      "D-0289",
+      "D-0137",
+      "PH-0047",
+      "D-0250",
+      "D-0433",
+      "PH-0020",
+      "D-0323"
+    ]
+  },
+  {
+    "slug": "principle.you-choose",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 4,
+    "text": "You choose: members decide what they share, who sees it and how they're found, and control how their data is used; defaults follow what people would expect.",
+    "was": [
+      "PH-0030",
+      "D-0238",
+      "PH-0048",
+      "D-0020",
+      "D-0434",
+      "D-0438",
+      "PH-0040",
+      "D-0326",
+      "D-0404",
+      "PH-0013",
+      "D-0168",
+      "D-0334"
+    ]
+  },
+  {
+    "slug": "principle.technology-works-for-people",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 5,
+    "text": "Technology works for people, not on them: data is used to benefit members, not to let one party profit from another's; we don't sell member data to data brokers; AI helps people rather than replacing them; the benefit goes to the many.",
+    "was": [
+      "PH-0008",
+      "PH-0027",
+      "PH-0046",
+      "PH-0029",
+      "D-0209",
+      "PH-0039",
+      "D-0171",
+      "D-0252",
+      "PH-0042",
+      "PH-0010",
+      "PH-0032",
+      "PH-0045",
+      "D-0256",
+      "PH-0036",
+      "D-0206",
+      "D-0207",
+      "D-0406"
+    ]
+  },
+  {
+    "slug": "principle.grow-as-fast-as-it-pays",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 6,
+    "text": "Grow only as fast as it pays: SocialUs pays its own way; success is time and money spent together; promotion earns its place by serving members.",
+    "was": [
+      "PH-0043",
+      "PH-0023",
+      "PH-0041"
+    ]
+  },
+  {
+    "slug": "principle.encourage-dont-police",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 7,
+    "text": "Encourage, don't police: design for the behavior we want, assume the best, let members hold each other accountable, then step back. Prefer guidelines to brittle rules.",
+    "was": [
+      "PH-0028",
+      "PH-0031",
+      "PH-0037",
+      "D-0106",
+      "D-0329"
+    ]
+  },
+  {
+    "slug": "rule.records-facts-not-legal-acts",
+    "kind": "rule",
+    "name": "Facts, not legal acts",
+    "text": "The platform records facts; it never performs legal acts or speaks legal language between members.",
+    "why": "PRINCIPLES.md (2026-10-12). The PM (2026-09-30): legal-entity details are asked only at business registration, and only of members who have a legal entity.",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "PH-0022",
+      "D-0274"
+    ],
+    "hard": true
+  },
+  {
+    "slug": "rule.technology-not-bank",
+    "kind": "rule",
+    "name": "Technology layer, not the bank",
+    "text": "The platform is the technology layer, never the bank.",
+    "why": "PRINCIPLES.md (2026-10-12): a chartered partner holds member funds; the platform holds none and stores no card numbers.",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "PH-0019"
+    ],
+    "hard": true
   }
 ]
