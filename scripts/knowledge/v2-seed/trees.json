@@ -428,14 +428,14 @@
     "example": "know-your-page-owner"
   },
   {
-    "slug": "strategic-theme.who-is-local-here",
+    "slug": "strategic-theme.members-choose-local-pages",
     "view": "delivery",
     "level": "strategic-theme",
-    "name": "Who is local here?",
-    "text": "For Page owners: let people know who you are; for supporters: know who you're supporting.",
-    "why": "The PM (2026-11-24): \"This should be a theme correct?\" Working name; others: Know your neighbor, The people behind it.",
+    "name": "Members choose locally owned Pages",
+    "text": "A business objective: members choose locally owned Pages first.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": null,
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": null,
     "was": [
       "TH-LOCAL"
@@ -447,9 +447,9 @@
     "view": "delivery",
     "level": "epic",
     "name": "Know your Page owner",
-    "text": "The person behind each Page, in their own words, kept alive as part of owning a Page.",
-    "why": "The PM (2026-11-23): \"this kinda needs to be a big part of owning a page\".",
-    "parent": "strategic-theme.who-is-local-here",
+    "text": "Hypothesis: for members who want to back local people, Know your Page owner shows the person behind each Page so they can choose by who. Outcome: more members support a local Page each month. Early sign: owners who add a card.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "strategic-theme.members-choose-local-pages",
     "status": "idea",
     "built": "not-built",
     "was": [],
@@ -461,10 +461,10 @@
     "view": "delivery",
     "level": "feature",
     "name": "The Page owner's card",
-    "text": "Each Page owner may add a card about themself: the name they go by, a photo if they like, their town, since when, a few short answers.",
-    "why": "Brief option A (recommended, awaiting the PM's pick). The PM (2026-11-13): \"we want to be able to allow people to tell others about who they are.\"",
+    "text": "Each Page owner may add a card about themself: the name they go by, a photo if they like, their town, since when, a few short answers. Benefit: Pages with a card get picked more often.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": "epic.know-your-page-owner",
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": "not-built",
     "was": [],
     "example": "know-your-page-owner",
@@ -472,6 +472,10 @@
     "code_area": [
       "src/app/g/[handle]",
       "src/components/group"
+    ],
+    "done_when": [
+      "The card shows on the Page only, not on result cards, in search or in ranking",
+      "A Page whose owner adds nothing looks and reads exactly as it does today"
     ]
   },
   {
@@ -479,10 +483,10 @@
     "view": "delivery",
     "level": "feature",
     "name": "The Page owner's own clips",
-    "text": "An owner pastes up to three links to their own TikTok, YouTube or Instagram clips, with their own still picture; a tap plays it.",
-    "why": "The PM (2026-11-05), video option A: tap-to-play, at most 3 clips, nothing loading before a tap, no autoplay. Brief A adds Instagram.",
+    "text": "An owner pastes up to three links to their own TikTok, YouTube or Instagram clips, with their own still picture; a tap plays it. Benefit: owners keep their story fresh using posts they already make.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": "epic.know-your-page-owner",
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": "not-built",
     "was": [
       "D-0411"
@@ -492,6 +496,10 @@
     "code_area": [
       "src/app/g/[handle]",
       "src/components/media"
+    ],
+    "done_when": [
+      "Only an owner of a claimed Page adds clips, removable in one tap; none added for them or in a seeding run",
+      "Nothing loads before a tap"
     ]
   },
   {
@@ -499,10 +507,10 @@
     "view": "delivery+story-map",
     "level": "story",
     "name": "Add who I am",
-    "text": "An owner adds the name they go by, a photo if they like, the town they live or work in, and since when.",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "text": "As a Page owner, I want to add the name I go by, a photo if I like, my town and since when, so people know who they're supporting.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": "feature.page-owner-card",
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": "not-built",
     "was": [
       "JY-LOCAL.A2.T1.D1"
@@ -519,10 +527,10 @@
     "view": "delivery+story-map",
     "level": "story",
     "name": "Say why I do this",
-    "text": "An owner answers up to three short questions in their own words (the PM writes the questions).",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "text": "As a Page owner, I want to answer up to three short questions in my own words (the PM writes the questions), so people know why I do this.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": "feature.page-owner-card",
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": "not-built",
     "was": [
       "JY-LOCAL.A2.T1.D2"
@@ -535,54 +543,14 @@
     ]
   },
   {
-    "slug": "story.card-inside-the-page",
-    "view": "delivery+story-map",
-    "level": "story",
-    "name": "The card stays inside the Page",
-    "text": "The card shows on the Page only, not on result cards, in search or in ranking.",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-    "parent": "feature.page-owner-card",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T1.D3"
-    ],
-    "example": "know-your-page-owner",
-    "map_step": "step.see-who-is-behind-a-page",
-    "release_slice": "release-slice.owner-card-and-clips",
-    "code_area": [
-      "src/app/g/[handle]/page-body.tsx"
-    ]
-  },
-  {
-    "slug": "story.no-card-no-change",
-    "view": "delivery+story-map",
-    "level": "story",
-    "name": "No card, no change",
-    "text": "A Page whose owner adds nothing looks and reads exactly as it does today.",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-    "parent": "feature.page-owner-card",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T1.D4"
-    ],
-    "example": "know-your-page-owner",
-    "map_step": "step.see-who-is-behind-a-page",
-    "release_slice": "release-slice.owner-card-and-clips",
-    "code_area": [
-      "src/app/g/[handle]/page-body.tsx"
-    ]
-  },
-  {
     "slug": "story.owner-pastes-clips",
     "view": "delivery+story-map",
     "level": "story",
     "name": "Paste my clips",
-    "text": "An owner pastes up to three clip links and adds a still picture, screened before it shows; nothing loads before a tap.",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "text": "As a Page owner, I want to paste up to three of my own clip links with a still picture (screened before it shows), so my Page tells my story without new work.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": "feature.page-owner-clips",
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": "not-built",
     "was": [
       "JY-LOCAL.A2.T4.D1",
@@ -596,34 +564,14 @@
     ]
   },
   {
-    "slug": "story.clips-are-the-owners",
-    "view": "delivery+story-map",
-    "level": "story",
-    "name": "Clips are the owner's own",
-    "text": "Only an owner of a claimed Page adds clips, removable in one tap; we don't add one for them or in a seeding run.",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-    "parent": "feature.page-owner-clips",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T4.D4"
-    ],
-    "example": "know-your-page-owner",
-    "map_step": "step.bring-your-own-clips",
-    "release_slice": "release-slice.owner-card-and-clips",
-    "code_area": [
-      "src/components/media"
-    ]
-  },
-  {
     "slug": "story.vendor-email-asks-who-you-are",
     "view": "delivery+story-map",
     "level": "story",
     "name": "The vendor email asks who you are",
-    "text": "By January 6, words only: the vendor email and the About hint ask owners to say who they are and add their links.",
-    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "text": "As a Page owner invited by email, I want to be asked who I am and to add my links, so my Page shows the person behind it from day one (words only, by January 6).",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
     "parent": "feature.page-owner-card",
-    "status": "needs-pm-name",
+    "status": "approved",
     "built": "not-built",
     "was": [],
     "example": "know-your-page-owner",
