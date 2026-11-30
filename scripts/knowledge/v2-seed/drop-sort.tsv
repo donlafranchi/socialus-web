@@ -6,7 +6,7 @@ D-0007	covered	concept.tag	75	likely	Composer picking tags not categories is wha
 D-0009	covered	concept.value	65	likely	Cut is history; the surviving constraint (values self-declared, never inferred) matches concept.value and member-chooses-who-sees-their-values
 D-0010	moves-to	F056 shop editor spec	80	yes	A free-text line and its length limit are one editor's detail
 D-0011	moves-to	F058 moderation spec / code: report_decisions	75	likely	Append-only reversible decisions is moderation design; note it conflicts with D-0152's five-second Undo
-D-0013	history	concept.offer	60	likely	Contradicts the new store: free is now an Offer term (price, free, barter), not a tag
+D-0013	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0015	moves-to	code: owner panel breakpoints (F059)	90	yes	A pixel breakpoint is a UI choice for the code
 D-0025	covered	concept.business-page	85	yes	Page type sets defaults, not what it may do; any Page may offer an Item
 D-0026	moves-to	F061 Create flow spec	85	yes	One Create answer and its copy string belong in the feature
@@ -18,7 +18,7 @@ D-0033	covered	rule.transactions-visible-to-parties	75	likely	The owner is a par
 D-0035	moves-to	F064 feedback triage spec	65	likely	Triage labelling is one process's detail; the vocabulary idea is in concept.tag's dictionary
 D-0036	moves-to	code: get-member-follows.ts (F065)	90	yes	Table and reader choice is a code detail
 D-0043	history		60	likely	Speculative future step; naming who viewed a Page runs against producers-see-aggregates-only and learn-from-deliberate-acts
-D-0044	history	concept.business-page	60	unsure	Conflicts with D-0113 (type changeable in settings); many Pages per person is implied by concept.page-owner
+D-0044	history	concept.business-page	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0045	moves-to	F071 tag dictionary spec	75	likely	Job schedule and review queue are one feature's mechanics; dictionary idea covered by concept.tag
 D-0046	moves-to	F071 tag moderation spec	75	likely	Safe/unsafe/review list is one feature's mechanism; fits encourage-dont-police
 D-0050	moves-to	F072 Page posts spec	90	yes	How many posts a Page shows is a UI choice
@@ -59,9 +59,9 @@ D-0109	moves-to	code: copy module (F084)	70	likely	Where copy strings live is a 
 D-0110	moves-to	F085 /join spec	80	yes	One page's role
 D-0111	moves-to	F085 /join copy	85	yes	A copy requirement for one heading
 D-0112	moves-to	F086 /you spec	80	yes	One screen's purpose; concept.member already names You
-D-0113	history	concept.page / concept.item	55	unsure	Purpose taxonomy conflicts with the new Item model (Product, Service, Event, Project) and business-page/social-group types
+D-0113	history	concept.page / concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0114	moves-to	F087 card spec	75	likely	Card kind line is UI; collection is platform-owned per concept.tag
-D-0115	history	concept.item	55	unsure	Conflicts with the new store: a member or a Page offers an Item, so creation is not always a Page
+D-0115	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0116	moves-to	F087 create flow spec	80	yes	One flow's option list
 D-0117	needs-pm	guideline.trends-aggregate-across-markets	55	likely	Keep exact counts so trends roll up across markets is reusable data guidance; nothing covers it; touches member data
 D-0121	moves-to	F089 search demand spec	75	likely	Two mechanisms is one feature's design
@@ -103,7 +103,7 @@ D-0222	moves-to	release-slice.sacramento-beta / badges spec	75	likely	Badges bei
 D-0225	covered	concept.tag	60	likely	Owners describe themselves in their own words (tags, owner card); badges themselves are cut and belong in their spec.
 D-0226	moves-to	values / blue dot spec (concept.value)	55	unsure	Member ownership notes are a feature idea; naming who owns a business carries legal and trust exposure the PM may want to rule on.
 D-0230	history		95	yes	Records a past pruning; nothing to act on.
-D-0245	history	concept.tag	60	likely	Contradicts the new store: concept.tag says collections are platform-owned, not owner-chosen.
+D-0245	history	concept.tag	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0251	covered	guideline.producers-see-aggregates-only	55	likely	Owners see counts, not who; bulletins are now posts. Spirit covered, but the roster-vs-count line is a privacy point.
 D-0260	moves-to	notifications / get-updates spec (foundation/verbs.md)	65	likely	Push kinds, quiet hours and opt-out are one feature's design; its no-engagement-target spirit is in guideline.learn-from-deliberate-acts and analytics-in-house.
 D-0268	history	practice.copy-voice	85	yes	A log that the voice guide confirmed rules; the rules live in the copy tone guide.
@@ -118,13 +118,13 @@ D-0286	moves-to	business-jurisdiction / badges spec	65	likely	Registration data 
 D-0287	covered	concept.page	75	yes	concept.page says a Page's kind sets starting sections, not what it may do.
 D-0288	moves-to	business-jurisdiction / badges spec	70	likely	Badge display rule; the PM's later money-based local is now concept.give-back.
 D-0290	needs-pm	guideline.community-decides-its-give-back	55	unsure	Milestone ladder is contributions spec detail, but the community voting on its give-back is reusable and money-related, and not in the store.
-D-0291	history	concept.item	65	likely	Contradicts the new store: concept.item says a member or a Page offers Items, not only Pages.
+D-0291	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0293	history		90	yes	Records a badge removal; nothing to act on.
 D-0297	moves-to	code: app_settings.map_mix / discovery spec	80	yes	A tunable map setting; its revisit date has passed and concept.ask now treats the map as an answer.
 D-0301	moves-to	unclaimed Page claim spec (systems/groups.md)	80	yes	Claim flow detail for one feature.
 D-0302	moves-to	unclaimed Pages / seeding spec (systems/groups.md)	80	yes	Seeder thresholds are one feature's config.
 D-0303	moves-to	unclaimed Pages spec (systems/groups.md)	70	likely	Listing from public info with credited photos is feature detail; carries copyright and removal-on-request exposure.
-D-0306	history	concept.offer	60	likely	Contradicts the new store: concept.offer lets any Item be offered free, and free/for sale is a post use.
+D-0306	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0307	moves-to	code: item_services.rate_model	85	yes	A schema column change.
 D-0309	covered	concept.offer-model	80	yes	Offer and Demand are the connections; volunteering is an Offer or Demand of a Service.
 D-0313	moves-to	systems/location.md and its code	75	likely	Resolving a Page's place at read time is an implementation rule for location code.
