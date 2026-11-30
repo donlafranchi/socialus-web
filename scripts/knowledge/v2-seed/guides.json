@@ -1,18 +1,19 @@
 [
   {
-    "slug": "rule.owners-reach-without-holding-contacts",
-    "kind": "rule",
+    "slug": "guideline.owners-reach-without-holding-contacts",
+    "kind": "guideline",
     "name": "Owners reach people without their contacts",
     "text": "A Page owner reaches the people who get their updates without holding their contact details; support alone sends no notification.",
     "why": "The PM (2026-09-17): \"There could be a get updates button. This should be in place of emails from vendors with offers etc.\" / \"Where a support is perhaps a softer signal.\"",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0039",
       "D-0037",
       "D-0038"
     ],
-    "check": null
+    "check": null,
+    "principle": "principle.technology-works-for-people"
   },
   {
     "slug": "rule.disclose-only-to-legal-process",
@@ -21,12 +22,13 @@
     "text": "Member data is disclosed only in response to valid legal process; we don't take part in disputes between members unless a court orders it.",
     "why": "The PM said yes (2026-10-01): the law reaches further than a court order, and a promise to refuse a valid subpoena may not be one we can keep. Counsel finalises the wording.",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0092",
       "D-0319"
     ],
-    "check": null
+    "check": null,
+    "hard": true
   },
   {
     "slug": "rule.demand-is-not-a-promise",
@@ -39,21 +41,23 @@
     "was": [
       "D-0118"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "copy-tone"
   },
   {
-    "slug": "rule.member-chooses-who-sees-their-values",
-    "kind": "rule",
+    "slug": "guideline.member-chooses-who-sees-their-values",
+    "kind": "guideline",
     "name": "Values are private",
     "text": "Each member chooses whether their values are private, shared or public; values steer what they see and, shared, can encourage others.",
     "why": "The PM (2026-10-01): \"A persons values are only known to them. This will stay private.\" and \"We probably shouldn't let consumers or producers search on values.\"",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0141",
       "D-0140"
     ],
-    "check": null
+    "check": null,
+    "principle": "principle.people-organize-to-shape-their-future"
   },
   {
     "slug": "rule.illegal-content-preserved-and-reported",
@@ -62,12 +66,13 @@
     "text": "Illegal content is a legal duty, not a moderation call. Suspected child sexual abuse material is not sent to AI or restored; it is preserved and reported to NCMEC.",
     "why": "Ruled 2026-10-05/06: a US provider must report apparent CSAM to NCMEC \"as soon as reasonably possible\" and preserve it (18 U.S.C. 2258A). Images are first checked against known-CSAM hashes.",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0155",
       "D-0150"
     ],
-    "check": null
+    "check": null,
+    "hard": true
   },
   {
     "slug": "rule.no-hashtags",
@@ -81,7 +86,8 @@
       "D-0173",
       "D-0127"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "feature: tags"
   },
   {
     "slug": "rule.tags-match-not-rank",
@@ -94,7 +100,8 @@
     "was": [
       "D-0227"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "concept.tag"
   },
   {
     "slug": "rule.transactions-visible-to-parties",
@@ -109,7 +116,8 @@
       "D-0029",
       "D-0237"
     ],
-    "check": "socialus-web tests/visibility.test.ts (visibility matrix)"
+    "check": "socialus-web tests/visibility.test.ts (visibility matrix)",
+    "moves_to": "concept.visibility"
   },
   {
     "slug": "rule.visibility-is-union",
@@ -122,7 +130,8 @@
     "was": [
       "D-0241"
     ],
-    "check": "socialus-web tests/visibility.test.ts (visibility matrix)"
+    "check": "socialus-web tests/visibility.test.ts (visibility matrix)",
+    "moves_to": "concept.visibility"
   },
   {
     "slug": "rule.one-canonical-page-address",
@@ -135,7 +144,8 @@
     "was": [
       "D-0333"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "concept.page"
   },
   {
     "slug": "rule.staleness-sorts-last",
@@ -150,23 +160,25 @@
       "D-0188",
       "D-0299"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "feature: explore ranking"
   },
   {
-    "slug": "rule.owner-sets-location-precision",
-    "kind": "rule",
+    "slug": "guideline.owner-sets-location-precision",
+    "kind": "guideline",
     "name": "The owner sets location precision",
     "text": "A Page's location is the address or neighbourhood its owner chose, never a guess; the platform never snaps, rounds or coarsens it.",
     "why": "Confirmed 2026-09-12. 2026-11-27: a pin the owner did not choose is a confident wrong answer. The address field says it is public before anyone types (2026-09-09).",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0314",
       "D-0008",
       "D-0312",
       "D-0457"
     ],
-    "check": null
+    "check": null,
+    "principle": "principle.you-choose"
   },
   {
     "slug": "rule.real-person-claim",
@@ -180,95 +192,102 @@
       "D-0364",
       "D-0460"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "copy-tone"
   },
   {
-    "slug": "rule.signed-out-reads-as-stranger",
-    "kind": "rule",
+    "slug": "guideline.signed-out-reads-as-stranger",
+    "kind": "guideline",
     "name": "Signed out reads as a stranger",
     "text": "Visitors read what a signed-in stranger to the Page can; every write needs an account; no member's privacy loosens for a visitor.",
     "why": "The PM, picking A for F134 (2026-11-12). (2026-09-30): \"Signed out and signed in see a front door.\" An account buys continuity, not identity (2026-09-18).",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0373",
       "D-0239",
       "D-0348",
       "D-0374"
     ],
-    "check": "SQL policies (F134); socialus-web tests/f134-signed-out-explore.test.tsx"
+    "check": "SQL policies (F134); socialus-web tests/f134-signed-out-explore.test.tsx",
+    "principle": "principle.you-choose"
   },
   {
-    "slug": "rule.producers-see-aggregates-only",
-    "kind": "rule",
+    "slug": "guideline.producers-see-aggregates-only",
+    "kind": "guideline",
     "name": "Producers see aggregates only",
     "text": "Producers see searches and feedback only anonymized and in aggregate, never who searched or any one member's activity.",
     "why": "The PM (2026-11-15): \"We're not gonna tell producers what each individual user search, but it should say such so many people search for this thing in these areas\". (2026-10-01): \"We aren't 'rating' people.\"",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0398",
       "D-0120",
       "D-0254"
     ],
-    "check": "socialus-web tests/search-demand-db.test.ts"
+    "check": "socialus-web tests/search-demand-db.test.ts",
+    "principle": "principle.local-money-stays-local"
   },
   {
-    "slug": "rule.analytics-in-house",
-    "kind": "rule",
+    "slug": "guideline.analytics-in-house",
+    "kind": "guideline",
     "name": "Analytics stay in house",
     "text": "Product analytics are counts in our own database, with no member id and nothing sent outside; a member who opts out is never counted.",
     "why": "The PM, picking A for F133 (2026-11-12).",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0408"
     ],
-    "check": "socialus-web tests/usage-counts-db.test.ts"
+    "check": "socialus-web tests/usage-counts-db.test.ts",
+    "principle": "principle.technology-works-for-people"
   },
   {
-    "slug": "rule.learn-from-deliberate-acts",
-    "kind": "rule",
+    "slug": "guideline.learn-from-deliberate-acts",
+    "kind": "guideline",
     "name": "Learn from deliberate acts",
     "text": "Taste is learned from asks and deliberate acts (saves, 'More like this', follows); never from opens, views, time spent or scrolling.",
     "why": "The PM (2026-11-25): \"I essentially want the likes or \"show me more like this\" button to be something the user doesn't need to manage and perhaps is ephemeral and always evolving.\"",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0426",
       "D-0298",
       "D-0425"
     ],
-    "check": null
+    "check": null,
+    "principle": "principle.real-relationships-in-real-life"
   },
   {
-    "slug": "rule.recognition-only",
-    "kind": "rule",
+    "slug": "guideline.recognition-only",
+    "kind": "guideline",
     "name": "Recognition only",
     "text": "Recognition for helping a community grow (points, a rank, a Founder badge) carries no money, perks or promise of future value.",
     "why": "The PM (2026-11-28): \"We want the people who help us grow gain status and be recognized for helping shape the future.\" Any wording about future value goes to socialus-legal first.",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0463",
       "D-0180"
     ],
-    "check": null
+    "check": null,
+    "principle": "principle.real-relationships-in-real-life"
   },
   {
-    "slug": "rule.two-privacy-levels",
-    "kind": "rule",
+    "slug": "guideline.two-privacy-levels",
+    "kind": "guideline",
     "name": "Two privacy levels",
     "text": "Privacy has two levels: member to member is strict; staff see the data their role needs, gated by roles and permissions.",
     "why": "The PM (2026-10-09): small-count suppression on staff metrics is \"too far\". (2026-10-12): \"We are tracking, just not for shareholder benefit.\"",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "D-0451",
       "D-0170",
       "D-0452"
     ],
-    "check": null
+    "check": null,
+    "principle": "principle.technology-works-for-people"
   },
   {
     "slug": "rule.page-ownership-is-membership",
@@ -281,7 +300,8 @@
     "was": [
       "D-0437"
     ],
-    "check": null
+    "check": null,
+    "moves_to": "concept.page-owner"
   },
   {
     "slug": "practice.copy-voice",
@@ -680,7 +700,7 @@
     "text": "The platform records facts; it never performs legal acts or speaks legal language between members.",
     "why": "PRINCIPLES.md (2026-10-12). The PM (2026-09-30): legal-entity details are asked only at business registration, and only of members who have a legal entity.",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "PH-0022",
       "D-0274"
@@ -694,7 +714,7 @@
     "text": "The platform is the technology layer, never the bank.",
     "why": "PRINCIPLES.md (2026-10-12): a chartered partner holds member funds; the platform holds none and stores no card numbers.",
     "holds": "for-now",
-    "status": "live",
+    "status": "pm-reviewed",
     "was": [
       "PH-0019"
     ],
