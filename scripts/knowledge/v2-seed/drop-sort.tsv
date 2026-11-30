@@ -71,7 +71,7 @@ D-0128	history	concept.ask	55	unsure	Filter modal likely superseded by chat-sear
 D-0133	covered	concept.vantage	70	likely	Typing a place to look from is the vantage concept; not ranking by nearness fits search-ring
 D-0134	moves-to	F095 service areas spec	70	likely	Provider's own neighbourhood statement is one feature's rule; privacy-adjacent
 D-0135	moves-to	F095 service areas spec	75	likely	Plain-text neighbourhoods is one feature's interim choice
-D-0138	needs-pm	guideline.import-only-with-consent	60	likely	Not gathering public listings without consent is a reusable trust rule the store lacks; the two paths belong in F096
+D-0138	covered	guideline.public-facts-start-unclaimed-pages	100	yes	The PM (2026-11-30); event paths move to F096
 D-0146	moves-to	F099 Page picture spec	85	yes	Picture fields and fallbacks are one feature's detail
 D-0149	moves-to	F100 AI moderation spec	75	likely	Shadow period and lanes are one feature's rollout
 D-0151	moves-to	F100 AI moderation spec	70	likely	Detail of one feature; the AI-helps-a-person spirit is in principle.technology-works-for-people
