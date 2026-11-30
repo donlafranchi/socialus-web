@@ -4,7 +4,7 @@ D-0004	moves-to	F056 Page details spec	80	yes	Hiding hours and linking out is on
 D-0006	moves-to	F056 Page details spec	85	yes	Optional public business phone is one field's detail
 D-0007	covered	concept.tag	75	likely	Composer picking tags not categories is what concept.tag already says; the step itself lives in the composer spec
 D-0009	covered	concept.value	100	yes	Cut is history; the surviving constraint (values self-declared, never inferred) matches concept.value and member-chooses-who-sees-their-values (the PM approved as sorted, 2026-11-30)
-D-0010	moves-to	F056 shop editor spec	80	yes	A free-text line and its length limit are one editor's detail
+D-0010	moves-to	shop / Page spec: vendors without a fixed location (e.g. farmers-market sellers) say where they will be next	100	yes	The PM (2026-11-30): for sellers at farmers markets without their own location
 D-0011	moves-to	F058 moderation spec / code: report_decisions	75	likely	Append-only reversible decisions is moderation design; note it conflicts with D-0152's five-second Undo
 D-0013	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0015	moves-to	code: owner panel breakpoints (F059)	90	yes	A pixel breakpoint is a UI choice for the code
@@ -166,7 +166,7 @@ D-0419	history		90	yes	A removed banner, already built.
 D-0422	moves-to	Issue ranks / roadmap	80	yes	Build order is live queue state, not a record.
 D-0423	moves-to	F074 spec	85	yes	One feature's label rule.
 D-0424	history	concept.market	100	yes	Contradicts the new store: concept.market says a zip decides the market and nobody picks one; IP guessing is privacy-sensitive. (the PM approved as sorted, 2026-11-30)
-D-0429	covered	concept.place	70	likely	Cities and towns are reserved Places; a park is a Page like any entity. URL detail goes to code.
+D-0429	history	concept.place (parks are Pages; no reserving)	100	yes	The PM (2026-11-30)
 D-0431	moves-to	socialus-web INFRASTRUCTURE.md	85	yes	An infra fact.
 D-0442	moves-to	F078 copy	85	yes	Report-path copy edits for one feature.
 D-0444	history	D-0442	95	yes	Exact duplicate of D-0442.

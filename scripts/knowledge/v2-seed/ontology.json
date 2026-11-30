@@ -502,7 +502,7 @@
     "slug": "concept.place",
     "kind": "concept",
     "name": "Place",
-    "text": "A place SocialUs reserves (a neighborhood, town or city up to a state), not claimed by members; kept for official uses such as a place's dashboard. Its address is the place itself (/sacramento, /sacramento/midtown), owned by structure because every Page lives under a place; no names need reserving. Its dashboard shows both there and in chat when someone asks (generative UI).",
+    "text": "A place SocialUs reserves (a neighborhood, town or city up to a state), not claimed by members; kept for official uses such as a place's dashboard. Its address is the place itself (/sacramento, /sacramento/midtown), owned by structure because every Page lives under a place; no names need reserving. Its dashboard shows both there and in chat when someone asks (generative UI). A park or other gathering spot (a third place) is not a Place but a Page, owned by whoever runs it or unclaimed until someone does.",
     "why": "places.md: a place is an infrastructural scope nobody declares, kept apart from Locations. / The PM (2026-11-30): place pages as dashboards; works with generative UI (A2UI) plus stable URLs.",
     "other_names": [
       "place tree",
