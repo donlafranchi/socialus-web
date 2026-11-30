@@ -1,14 +1,5 @@
 [
   {
-    "id": "D-0179",
-    "concern": "sign-in-and-you",
-    "question": "'Sign-up is never gated' vs D-0387 zip-gated sign-up with waitlist for closed markets: is gating retired?",
-    "related": [
-      "D-0387"
-    ],
-    "current": "Sign-up is never gated or slowed: no invite is required. Every invite link and Page add is recorded in an append-only log (inviter, invitee or claimed Page, time, market, channel), first touch permanent. Someone who arrives without a link is asked \"Who told you about us?\" once, after sign-up, skippa"
-  },
-  {
     "id": "D-0243",
     "concern": "none",
     "question": "Role words (Patron, Creator, Follower…) rejected here but used in D-0432/C-0001: drop D-0243?",

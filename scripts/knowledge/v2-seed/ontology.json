@@ -739,8 +739,8 @@
     "slug": "concept.waitlist",
     "kind": "concept",
     "name": "Waitlist",
-    "text": "The list a person outside an open market joins, to be emailed once when it opens; staff-only, counted per market.",
-    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in\".",
+    "text": "Anyone can sign up, no invite needed; a person whose zip is outside an open market joins its waitlist and gets in when it opens (emailed once). Staff-only, counted per market.",
+    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in\". / The PM (2026-11-30): sign-up is open, gated only by whether the market is open. Precedents: Nextdoor, Clubhouse area-by-area launches.",
     "other_names": [
       "waiting list",
       "landing list"
