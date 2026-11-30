@@ -789,5 +789,16 @@
     "text": "Squatting and impersonation are handled by policy, not by reserving names: Page names implying official status ('official', 'city of') are held for verification, and the real owner can claim a name through a dispute process.",
     "why": "The PM (2026-11-30). Precedents: Instagram, X and Reddit impersonation and name-dispute policies.",
     "was": []
+  },
+  {
+    "slug": "practice.feedback-triaged-by-agents",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "All member feedback is triaged and, where possible, handled by agents without the PM: sort it (bug, can't find it, request, idea, safety), act on the well-worn ones (fix, or open an Issue) and close the loop with the member. A request for something that exists is a findability bug, not a dismissal. The PM sees only new territory, user-facing copy and safety's worst.",
+    "why": "The PM (2026-11-30): save the PM's time. Precedents: Linear Triage, Intercom and Zendesk auto-triage.",
+    "was": [
+      "D-0035"
+    ]
   }
 ]

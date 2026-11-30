@@ -15,7 +15,7 @@ D-0028	moves-to	F061 Create flow spec	85	yes	Create-then-fill-on-draft is one fl
 D-0031	moves-to	F063 RSVP spec	75	likely	A public response count is one feature's display choice
 D-0032	covered	concept.visibility	100	yes	The PM (2026-11-30): show who's going to signed-in members; count only for strangers
 D-0033	covered	rule.transactions-visible-to-parties	75	likely	The owner is a party to an RSVP, so seeing who responded is already covered
-D-0035	moves-to	F064 feedback triage spec	65	likely	Triage labelling is one process's detail; the vocabulary idea is in concept.tag's dictionary
+D-0035	covered	practice.feedback-triaged-by-agents	100	yes	The PM (2026-11-30)
 D-0036	moves-to	code: get-member-follows.ts (F065)	90	yes	Table and reader choice is a code detail
 D-0043	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-30): deliberate acts show who; passive acts count
 D-0044	history	concept.business-page	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
