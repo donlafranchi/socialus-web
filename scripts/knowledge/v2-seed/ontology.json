@@ -663,8 +663,8 @@
     "slug": "concept.tag",
     "kind": "concept",
     "name": "Tag",
-    "text": "An owner's own plain words for what their Page, Items or posts are; public. Search maps them to a shared dictionary behind the scenes; members never pick from a category list. Tags decide what matches, not what comes first.",
-    "why": "The PM (2026-11-30): owners write tags in their own words; search maps them to a shared dictionary. Precedent: Etsy (seller tags mapped to its taxonomy).",
+    "text": "An owner's own plain words for what their Page, Items or posts are; public. Search matches by meaning (embeddings), not a fixed list; members never pick from a category list. For counting (trends, market intelligence) and browsing, an AI sorts each Page, Item or post into a short set of buckets (the PM's list, borrowing Shopify's open taxonomy names where they fit) and flags uncertain sorts. Tags decide what matches, not what comes first.",
+    "why": "The PM (2026-11-30): owners write tags in their own words; search maps them to a shared dictionary. Precedent: Etsy (seller tags mapped to its taxonomy). / The PM (2026-11-30): search by meaning plus AI-filled buckets; temporary, to review with more data. Precedent: Shopify's AI categorization into its open taxonomy.",
     "other_names": [
       "hashtag (refused)",
       "keyword",
@@ -690,8 +690,9 @@
       }
     ],
     "status": "live",
-    "holds": "for-now",
-    "was": []
+    "holds": "until-more-data",
+    "was": [],
+    "review": "Revisit once there is real search and listing data."
   },
   {
     "slug": "concept.value",

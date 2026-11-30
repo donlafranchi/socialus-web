@@ -156,7 +156,7 @@ D-0381	moves-to	F081 copy	75	likely	Sign-up wording is a copy string; rule.real-
 D-0383	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0387	covered	concept.waitlist	75	yes	Phone-first, zip-decided market and waitlist are in concept.waitlist, concept.market and the waitlist stories.
 D-0391	moves-to	unclaimed Pages spec (systems/groups.md)	75	likely	Photo handling on unclaimed Pages is one feature's call; nothing changes now.
-D-0394	moves-to	tag dictionary seed (F092 / code)	60	likely	The PM's item list seeds the dictionary; note concept.tag says members never pick from a category list.
+D-0394	moves-to	search spec; concept.tag governs	100	yes	The PM (2026-11-30): temporary, review with more data
 D-0395	covered	concept.local	100	yes	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)
 D-0396	moves-to	F136 spec	70	likely	Search freshness is one feature's goal.
 D-0397	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
