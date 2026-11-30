@@ -33,23 +33,22 @@
     "slug": "concept.page",
     "kind": "concept",
     "name": "Page",
-    "text": "The organizing entity for its owner, like a store: everything the entity does or sells is housed there (its Items, posts and offers), and it is the online gathering place for the owner and its patrons. One mechanism: owners add sections; the kind of Page (business, group, market) only sets which sections it starts with.",
+    "text": "The home of an organization on SocialUs: any entity that brings people together around something that needs more than one of anything. It may be a business, a nonprofit or cause, a club, team or hobby group, a school or teacher, a congregation, a market and its stalls, a venue, or a public body. It houses everything the entity offers, asks for or proposes (its Items: products, services, events, projects) and its posts. It connects the people around it (owners, members, patrons). It is where they meet online to set up what they do together in real life. There is one mechanism for every kind: owners add the sections they need, and the kind only sets which sections it starts with.",
     "why": "The PM (2026-09-12): \"an organizing entity for something that needs more than one of anything.\" Principle: principle.page-is-people. / The PM (2026-11-30): \"a page is the organizing entity for the page owner. it's like a store where all the things an entity does or sells is 'housed'. it will be the online gathering place for the page and page owner and patrons.\"",
     "other_names": [
       "group (the groups table)",
       "organization",
       "listing (not used in copy, 2026-10-08)",
       "shop",
-      "store",
-      "storefront",
-      "gathering place"
+      "gathering place",
+      "store (the PM's sample)"
     ],
     "broader": [],
     "narrower": [
       "concept.business-page",
       "concept.social-group"
     ],
-    "schema_org": "schema:Organization (the agent in concept.offer-model)",
+    "schema_org": "schema:Organization (subtypes LocalBusiness, NGO, SportsOrganization, EducationalOrganization, PerformingGroup, GovernmentOrganization); the agent in concept.offer-model",
     "links": [
       {
         "rel": "has",
