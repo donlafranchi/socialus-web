@@ -964,5 +964,65 @@
     "status": "idea",
     "built": null,
     "was": []
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "outcome.local-money-comes-back",
+    "level": "outcome",
+    "name": "Money spent locally comes back to where it was made",
+    "text": "A later goal; how it is measured is open.",
+    "parent": null,
+    "status": "later"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "opportunity.my-spending-makes-my-place-better",
+    "level": "opportunity",
+    "name": "I want my spending to make my place better",
+    "text": "People want their purchases to improve their own place.",
+    "parent": "outcome.local-money-comes-back",
+    "status": "idea"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "solution.steer-purchases-to-local",
+    "level": "solution",
+    "name": "Steer local purchases toward local businesses",
+    "text": "Help people find and choose locally owned businesses, so money stays where it was made. What we build toward now.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "solution.community-dividend",
+    "level": "solution",
+    "name": "A community dividend",
+    "text": "Pages that earn money send a share back to their community, which uses it to improve the place. An idea; may not be popular.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "solution.business-chosen-give-back",
+    "level": "solution",
+    "name": "Businesses choose where their give-back goes",
+    "text": "A business sends its give-back where it chooses; SocialUs uses that to show whether money stays local. An idea.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea"
   }
 ]
