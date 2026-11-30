@@ -1067,5 +1067,19 @@
     "was": [
       "D-0225"
     ]
+  },
+  {
+    "slug": "solution.registration-check",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Check local with a business registration",
+    "text": "If self-declared 'local' is abused: an owner provides their business registration, kept private, shown only as a badge such as 'registered here'.",
+    "why": "The PM (2026-11-30). Precedents: Google owner verification, Cedar Rapids property-tax test.",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0286"
+    ]
   }
 ]
