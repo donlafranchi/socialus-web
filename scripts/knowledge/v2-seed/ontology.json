@@ -1631,8 +1631,8 @@
     "slug": "concept.local",
     "kind": "concept",
     "name": "Local",
-    "text": "Supporting locals: people, businesses and groups rooted in a community, so money, time and effort come back to it. Where something is is its location (near, nearby), not 'local'.",
-    "why": "The PM (2026-11-30): local is for the purpose of supporting locals; naming where something is isn't special. Principle: principle.local-money-stays-local.",
+    "text": "Supporting locals: people, businesses and groups rooted in a community, so money, time and effort come back to it. Where something is is its location (near, nearby), not 'local'. For now an owner is local by saying so in words: they name the town where they live and operate, members see that name, nothing is computed.",
+    "why": "The PM (2026-11-30): local is for the purpose of supporting locals; naming where something is isn't special. Principle: principle.local-money-stays-local. / The PM (2026-11-30): self-declared in words for now; save how others determine it.",
     "other_names": [
       "support local",
       "shop local",
@@ -1651,6 +1651,13 @@
     "holds": "for-now",
     "was": [
       "D-0311"
+    ],
+    "precedents": [
+      "AMIBA (American Independent Business Alliance): privately, employee, community or co-op owned; at least 50% owned by area residents; decisions made by local owners. https://en.wikipedia.org/wiki/American_Independent_Business_Alliance",
+      "Shop Local Raleigh (adapts AMIBA): adds at most 10 outlets and one home state. https://shoplocalraleigh.org/?p=53",
+      "Minnesota statute 383A.321: not an affiliate of a business dominant in its field (20%+ owned by one). https://revisor.mn.gov/statutes/cite/383A.321/pdf",
+      "Cedar Rapids Buy Local: pays local commercial property tax. https://cedar-rapids.org/local_government/departments_g_-_v/purchasing_services/buy_local.php",
+      "Google Business Profile: verifies the claimant is the owner (video, mail, phone), not local ownership."
     ]
   },
   {

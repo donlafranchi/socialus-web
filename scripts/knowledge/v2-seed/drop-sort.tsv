@@ -112,7 +112,7 @@ D-0270	moves-to	copy tone guide (voice guide)	70	likely	A locked tagline is a co
 D-0273	history	concept.page-owner	85	yes	Superseded: creator was retired 2026-11-16; person-nouns now sit as other names on page-owner and page-supporter.
 D-0282	moves-to	code: advisor allowlist in tests	90	yes	An accepted security-advisor exception belongs in the allowlist with its reason.
 D-0283	moves-to	business-jurisdiction / badges spec	75	likely	Self-attested local and certification tiers are badge feature detail, and badges are cut from beta.
-D-0284	moves-to	business-jurisdiction / badges spec	65	likely	Badge test wording is feature detail; note concept.give-back now defines local by where the give-back goes.
+D-0284	covered	concept.local	100	yes	The PM (2026-11-30): self-declared in words; precedents saved
 D-0285	moves-to	business-jurisdiction / badges spec	80	yes	A badge label copy string.
 D-0286	moves-to	business-jurisdiction / badges spec	65	likely	Registration data kept private and driving a badge is feature detail; privacy-sensitive.
 D-0287	covered	concept.page	75	yes	concept.page says a Page's kind sets starting sections, not what it may do.
