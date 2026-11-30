@@ -1,859 +1,882 @@
 [
- {
-  "slug": "outcome.members-grow-their-town",
-  "view": "opportunity-tree",
-  "level": "outcome",
-  "name": "Members grow their town",
-  "text": "Members bring their own town onto SocialUs, by their own act, until it opens.",
-  "why": "Shown to the PM as the worked example he approved (2026-11-29, \"A\"); #1558: outcome names are new words the PM approves before they go live.",
-  "parent": null,
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [],
-  "example": "waitlist-join"
- },
- {
-  "slug": "opportunity.say-what-im-after",
-  "view": "opportunity-tree",
-  "level": "opportunity",
-  "name": "Say what I'm after",
-  "text": "A newcomer wants to say what they'd do here, simply, one question at a time, and be told when their town opens.",
-  "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in a format that allows them to answer one question at a time and walk though some screens.\"",
-  "parent": "outcome.members-grow-their-town",
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [],
-  "example": "waitlist-join"
- },
- {
-  "slug": "solution.open-your-town",
-  "view": "opportunity-tree",
-  "level": "solution",
-  "name": "Open your town",
-  "text": "Communities open their own town by meeting public thresholds; until then, people wait on its list.",
-  "why": "The PM (2026-06-22, returned in F118, 2026-10-31). CO-0002 is marked deferred; its waitlist part is built.",
-  "parent": "opportunity.say-what-im-after",
-  "status": "deferred",
-  "built": "part-built",
-  "was": [
-   "CO-0002"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "assumption-test.don-walks-waitlist",
-  "view": "opportunity-tree",
-  "level": "assumption-test",
-  "name": "The PM walks the waitlist on his phone by December 4",
-  "text": "Assumption: a newcomer says what they're after in four or five phone screens. Test: the PM walks it live on his phone.",
-  "why": "Brief criterion (approved 2026-11-13): the PM walks the whole journey on his phone at a live socialus.org link before anyone else sees it.",
-  "parent": "solution.open-your-town",
-  "status": "planned",
-  "built": null,
-  "was": [],
-  "example": "waitlist-join",
-  "due": "2026-12-04"
- },
- {
-  "slug": "strategic-theme.opening-a-town",
-  "view": "delivery",
-  "level": "strategic-theme",
-  "name": "Opening a town",
-  "text": "Getting a town onto SocialUs: people hear about it, find out whether it's open, and join or wait.",
-  "why": "Name from the worked example the PM approved (2026-11-29).",
-  "parent": null,
-  "status": "ruled",
-  "built": null,
-  "was": [],
-  "example": "waitlist-join"
- },
- {
-  "slug": "epic.sacramento-opens",
-  "view": "delivery",
-  "level": "epic",
-  "name": "Sacramento opens",
-  "text": "The Sacramento area launches as one campaign: chat-search homepage, sample prompts, is-my-town-open, emails and stickers.",
-  "why": "The PM (2026-11-22): \"this is the town launch. I'm thinking the sacramento area and for January 1 or so.\"",
-  "parent": "strategic-theme.opening-a-town",
-  "status": "ruled",
-  "built": "part-built",
-  "was": [
-   "CO-0070",
-   "D-0412"
-  ],
-  "example": "waitlist-join",
-  "story_map": "story-map.sacramento-opens"
- },
- {
-  "slug": "feature.waitlist-join",
-  "view": "delivery",
-  "level": "feature",
-  "name": "Join the waitlist",
-  "text": "Someone outside an open market joins its waitlist in four or five screens; email and mobile are not checked; the invite goes by email.",
-  "why": "The PM (2026-11-12): \"I don't want to spend 7 cents until the person is ready to join.\" (2026-11-14): \"We can just ask all the business questions and the contact questions each on their own separate page.\"",
-  "parent": "epic.sacramento-opens",
-  "status": "built",
-  "built": "built",
-  "was": [
-   "F076",
-   "D-0393",
-   "D-0384",
-   "D-0386",
-   "D-0066",
-   "D-0392"
-  ],
-  "example": "waitlist-join",
-  "serves": "solution.open-your-town",
-  "code_area": [
-   "src/app/join",
-   "src/components/waitlist",
-   "src/actions/metro/waitlist-journey-join.ts",
-   "src/lib/waitlist/journey.ts",
-   "src/lib/metro/waitlist-counts.ts"
-  ],
-  "detail": "Screens: plans; a business page only for be-found picks (skippable); one contact page (name, zip, email, mobile last); the finish. No Twilio Lookup or code at join; padded counts accepted for now."
- },
- {
-  "slug": "story.waitlist-four-screens",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "Join in four or five screens",
-  "text": "Not yet open: a person gives their plans, any business, then name, zip, email and mobile, and sees the market's cached count.",
-  "why": "The PM (2026-11-14): \"We can just ask all the business questions and the contact questions each on their own separate page.\"",
-  "parent": "feature.waitlist-join",
-  "status": "built",
-  "built": "built",
-  "was": [
-   "F076-S1",
-   "JY-LAUNCH.A4.T1.D2",
-   "D-0065"
-  ],
-  "example": "waitlist-join",
-  "map_step": "step.ask-is-my-town-open",
-  "release_slice": "release-slice.sacramento-beta",
-  "code_area": [
-   "src/app/join/[step]/page.tsx",
-   "src/components/waitlist/JourneyScreen.tsx",
-   "src/lib/waitlist/journey.ts"
-  ]
- },
- {
-  "slug": "story.waitlist-invite-by-email",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "Invited by email when the market opens",
-  "text": "When a market opens, each person on its waitlist gets one email; its link opens sign-up, where the phone check runs.",
-  "why": "The PM (2026-11-12): \"I don't want to spend 7 cents until the person is ready to join.\"",
-  "parent": "feature.waitlist-join",
-  "status": "planned",
-  "built": "part-built",
-  "was": [
-   "JY-LAUNCH.A5.T1.D2",
-   "D-0064"
-  ],
-  "example": "waitlist-join",
-  "map_step": "step.sign-up-with-a-mobile-number",
-  "release_slice": "release-slice.sacramento-beta",
-  "code_area": [
-   "src/lib/market/open-market.ts"
-  ],
-  "waits_on": [
-   "CN-0006"
-  ]
- },
- {
-  "slug": "story-map.sacramento-opens",
-  "view": "story-map",
-  "level": "story-map",
-  "name": "Sacramento opens",
-  "text": "People hear about SocialUs, learn what it's for, find out their town is open, and join.",
-  "why": "The PM (2026-11-22): \"the launch campaign is going to comprise of the new chat search, oriented homepage, and it will also include some sample prompts that teach the users how they can use the site\".",
-  "parent": null,
-  "status": "live",
-  "built": "part-built",
-  "was": [
-   "JY-LAUNCH"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "activity.hear-about-it",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Hear about it",
-  "text": "Hear about it.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "story-map.sacramento-opens",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A1"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "step.get-an-email-from-socialus",
-  "view": "story-map",
-  "level": "step",
-  "name": "Get an email from SocialUs: what we're about, where to find us, why use us",
-  "text": "Get an email from SocialUs: what we're about, where to find us, why use us.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "activity.hear-about-it",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A1.T1"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "step.see-a-find-us-here-sticker",
-  "view": "story-map",
-  "level": "step",
-  "name": "See a \"Find us here\" sticker at a local business",
-  "text": "See a \"Find us here\" sticker at a local business.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "activity.hear-about-it",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A1.T2"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "activity.ask-the-front-door",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Ask the front door",
-  "text": "Ask the front door.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "story-map.sacramento-opens",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A2"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "step.type-a-question-on-the-homepage",
-  "view": "story-map",
-  "level": "step",
-  "name": "Type a question into the homepage in plain words",
-  "text": "Type a question into the homepage in plain words.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "activity.ask-the-front-door",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A2.T1"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "activity.learn-what-its-for",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Learn what it's for",
-  "text": "Learn what it's for.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "story-map.sacramento-opens",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A3"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "step.tap-a-sample-prompt",
-  "view": "story-map",
-  "level": "step",
-  "name": "Tap a sample prompt that shows what SocialUs is for and how to use it",
-  "text": "Tap a sample prompt that shows what SocialUs is for and how to use it.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "activity.learn-what-its-for",
-  "status": "live",
-  "built": "not-built",
-  "was": [
-   "JY-LAUNCH.A3.T1"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "activity.find-out-if-my-town-is-open",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Find out if my town is open",
-  "text": "Find out if my town is open.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "story-map.sacramento-opens",
-  "status": "live",
-  "built": "part-built",
-  "was": [
-   "JY-LAUNCH.A4"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "step.ask-is-my-town-open",
-  "view": "story-map",
-  "level": "step",
-  "name": "Ask \"is my town open?\" and get a straight answer",
-  "text": "Ask \"is my town open?\" and get a straight answer.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "activity.find-out-if-my-town-is-open",
-  "status": "live",
-  "built": "part-built",
-  "was": [
-   "JY-LAUNCH.A4.T1"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "activity.join",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Join",
-  "text": "Join.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "story-map.sacramento-opens",
-  "status": "live",
-  "built": "part-built",
-  "was": [
-   "JY-LAUNCH.A5"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "step.sign-up-with-a-mobile-number",
-  "view": "story-map",
-  "level": "step",
-  "name": "Sign up with a mobile number",
-  "text": "Sign up with a mobile number.",
-  "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
-  "parent": "activity.join",
-  "status": "live",
-  "built": "part-built",
-  "was": [
-   "JY-LAUNCH.A5.T1"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "release-slice.sacramento-beta",
-  "view": "story-map",
-  "level": "release-slice",
-  "name": "Sacramento beta, January 6",
-  "text": "Sacramento opens as a beta on Wednesday 2027-01-06, after a private dry run the week of 2026-12-28; must-haves only.",
-  "why": "The PM (2026-11-23): cut B, must-haves only; the beta tests one market until about April or May 2027.",
-  "parent": "story-map.sacramento-opens",
-  "status": "planned",
-  "built": null,
-  "was": [
-   "JY-LAUNCH-S1",
-   "D-0413",
-   "D-0416"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "release-slice.sacramento-january",
-  "view": "story-map",
-  "level": "release-slice",
-  "name": "Sacramento, through January",
-  "text": "In January, stickers lead people in, item tags sharpen answers, and Google or Apple sign-in arrives.",
-  "why": "JY-LAUNCH-S2 (2026-11-22).",
-  "parent": "story-map.sacramento-opens",
-  "status": "planned",
-  "built": null,
-  "was": [
-   "JY-LAUNCH-S2"
-  ],
-  "example": "waitlist-join"
- },
- {
-  "slug": "outcome.locals-find-and-support-locals",
-  "view": "opportunity-tree",
-  "level": "outcome",
-  "name": "Locals find and support locals",
-  "text": "People know who is local here and support them, so their money stays local and their community gets better.",
-  "why": "The PM (2026-11-23): \"Who can I support when my money stays local and where my community gets better\". Words from principle.locals-supporting-locals.",
-  "parent": null,
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "opportunity.know-who-im-supporting",
-  "view": "opportunity-tree",
-  "level": "opportunity",
-  "name": "Know who I'm supporting",
-  "text": "A supporter wants to know the person behind a Page, and whether spending there supports a neighbour.",
-  "why": "The PM (2026-11-24): \"for page owners: let people know who you are, or what you stand for, and conversely for supporters: know who you're supporting.\"",
-  "parent": "outcome.locals-find-and-support-locals",
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "solution.know-your-page-owner",
-  "view": "opportunity-tree",
-  "level": "solution",
-  "name": "Know your Page owner",
-  "text": "Each Page owner can tell people who they are, in their own words, as a living part of owning a Page.",
-  "why": "The PM (2026-11-23): \"It's about the person behind the business or the page that's the [know] your seller or know your page owner\".",
-  "parent": "opportunity.know-who-im-supporting",
-  "status": "idea",
-  "built": "not-built",
-  "was": [
-   "CO-0071"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "assumption-test.owners-write-cards",
-  "view": "opportunity-tree",
-  "level": "assumption-test",
-  "name": "Owners write cards and people open them",
-  "text": "Assumption: supporters read an owner's own words. Test: five to ten real owners write a card; count opens per market.",
-  "why": "Brief (awaiting the PM): five to ten real owners writing a card tells us whether people read them, before building the habit around it.",
-  "parent": "solution.know-your-page-owner",
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "strategic-theme.who-is-local-here",
-  "view": "delivery",
-  "level": "strategic-theme",
-  "name": "Who is local here?",
-  "text": "For Page owners: let people know who you are; for supporters: know who you're supporting.",
-  "why": "The PM (2026-11-24): \"This should be a theme correct?\" Working name; others: Know your neighbor, The people behind it.",
-  "parent": null,
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [
-   "TH-LOCAL"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "epic.know-your-page-owner",
-  "view": "delivery",
-  "level": "epic",
-  "name": "Know your Page owner",
-  "text": "The person behind each Page, in their own words, kept alive as part of owning a Page.",
-  "why": "The PM (2026-11-23): \"this kinda needs to be a big part of owning a page\".",
-  "parent": "strategic-theme.who-is-local-here",
-  "status": "idea",
-  "built": "not-built",
-  "was": [],
-  "example": "know-your-page-owner",
-  "story_map": "story-map.who-is-local-here"
- },
- {
-  "slug": "feature.page-owner-card",
-  "view": "delivery",
-  "level": "feature",
-  "name": "The Page owner's card",
-  "text": "Each Page owner may add a card about themself: the name they go by, a photo if they like, their town, since when, a few short answers.",
-  "why": "Brief option A (recommended, awaiting the PM's pick). The PM (2026-11-13): \"we want to be able to allow people to tell others about who they are.\"",
-  "parent": "epic.know-your-page-owner",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [],
-  "example": "know-your-page-owner",
-  "serves": "solution.know-your-page-owner",
-  "code_area": [
-   "src/app/g/[handle]",
-   "src/components/group"
-  ]
- },
- {
-  "slug": "feature.page-owner-clips",
-  "view": "delivery",
-  "level": "feature",
-  "name": "The Page owner's own clips",
-  "text": "An owner pastes up to three links to their own TikTok, YouTube or Instagram clips, with their own still picture; a tap plays it.",
-  "why": "The PM (2026-11-05), video option A: tap-to-play, at most 3 clips, nothing loading before a tap, no autoplay. Brief A adds Instagram.",
-  "parent": "epic.know-your-page-owner",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "D-0411"
-  ],
-  "example": "know-your-page-owner",
-  "serves": "solution.know-your-page-owner",
-  "code_area": [
-   "src/app/g/[handle]",
-   "src/components/media"
-  ]
- },
- {
-  "slug": "story.owner-card-basics",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "Add who I am",
-  "text": "An owner adds the name they go by, a photo if they like, the town they live or work in, and since when.",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-card",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T1.D1"
-  ],
-  "example": "know-your-page-owner",
-  "map_step": "step.see-who-is-behind-a-page",
-  "release_slice": "release-slice.owner-card-and-clips",
-  "code_area": [
-   "src/app/g/[handle]/edit"
-  ]
- },
- {
-  "slug": "story.owner-card-answers",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "Say why I do this",
-  "text": "An owner answers up to three short questions in their own words (the PM writes the questions).",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-card",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T1.D2"
-  ],
-  "example": "know-your-page-owner",
-  "map_step": "step.see-who-is-behind-a-page",
-  "release_slice": "release-slice.owner-card-and-clips",
-  "code_area": [
-   "src/app/g/[handle]/edit"
-  ]
- },
- {
-  "slug": "story.card-inside-the-page",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "The card stays inside the Page",
-  "text": "The card shows on the Page only, not on result cards, in search or in ranking.",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-card",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T1.D3"
-  ],
-  "example": "know-your-page-owner",
-  "map_step": "step.see-who-is-behind-a-page",
-  "release_slice": "release-slice.owner-card-and-clips",
-  "code_area": [
-   "src/app/g/[handle]/page-body.tsx"
-  ]
- },
- {
-  "slug": "story.no-card-no-change",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "No card, no change",
-  "text": "A Page whose owner adds nothing looks and reads exactly as it does today.",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-card",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T1.D4"
-  ],
-  "example": "know-your-page-owner",
-  "map_step": "step.see-who-is-behind-a-page",
-  "release_slice": "release-slice.owner-card-and-clips",
-  "code_area": [
-   "src/app/g/[handle]/page-body.tsx"
-  ]
- },
- {
-  "slug": "story.owner-pastes-clips",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "Paste my clips",
-  "text": "An owner pastes up to three clip links and adds a still picture, screened before it shows; nothing loads before a tap.",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-clips",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T4.D1",
-   "JY-LOCAL.A2.T4.D2"
-  ],
-  "example": "know-your-page-owner",
-  "map_step": "step.bring-your-own-clips",
-  "release_slice": "release-slice.owner-card-and-clips",
-  "code_area": [
-   "src/components/media"
-  ]
- },
- {
-  "slug": "story.clips-are-the-owners",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "Clips are the owner's own",
-  "text": "Only an owner of a claimed Page adds clips, removable in one tap; we don't add one for them or in a seeding run.",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-clips",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T4.D4"
-  ],
-  "example": "know-your-page-owner",
-  "map_step": "step.bring-your-own-clips",
-  "release_slice": "release-slice.owner-card-and-clips",
-  "code_area": [
-   "src/components/media"
-  ]
- },
- {
-  "slug": "story.vendor-email-asks-who-you-are",
-  "view": "delivery+story-map",
-  "level": "story",
-  "name": "The vendor email asks who you are",
-  "text": "By January 6, words only: the vendor email and the About hint ask owners to say who they are and add their links.",
-  "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
-  "parent": "feature.page-owner-card",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [],
-  "example": "know-your-page-owner",
-  "map_step": "step.get-an-email-from-socialus",
-  "release_slice": "release-slice.sacramento-beta",
-  "code_area": [
-   "src/app/g/[handle]/edit"
-  ]
- },
- {
-  "slug": "story-map.who-is-local-here",
-  "view": "story-map",
-  "level": "story-map",
-  "name": "Who is local here?",
-  "text": "People find out who is local here, know the person they're supporting, and see their place get better.",
-  "why": "The PM (2026-11-23): \"this kinda needs to be a big part of owning a page and that for people to communicate that a person's patronage is supporting someone nearby\".",
-  "parent": null,
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "activity.wonder-who-is-local-here",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Wonder who is local here",
-  "text": "Wonder who is local here.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "story-map.who-is-local-here",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A1"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.ask-who-i-can-support",
-  "view": "story-map",
-  "level": "step",
-  "name": "Ask who I can support, at home or where I'm visiting",
-  "text": "Ask who I can support, at home or where I'm visiting.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.wonder-who-is-local-here",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A1.T1"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "activity.meet-the-person",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Meet the person",
-  "text": "Meet the person.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "story-map.who-is-local-here",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.see-who-is-behind-a-page",
-  "view": "story-map",
-  "level": "step",
-  "name": "See who is behind a Page, in their own words",
-  "text": "See who is behind a Page, in their own words.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.meet-the-person",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T1"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.keep-telling-the-story",
-  "view": "story-map",
-  "level": "step",
-  "name": "Keep telling the story as a Page owner",
-  "text": "Keep telling the story as a Page owner.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.meet-the-person",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T2"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.find-we-share-values",
-  "view": "story-map",
-  "level": "step",
-  "name": "Find you share values",
-  "text": "Find you share values.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.meet-the-person",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T3"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.bring-your-own-clips",
-  "view": "story-map",
-  "level": "step",
-  "name": "Bring your own Instagram posts, reels and TikTok videos onto your Page",
-  "text": "Bring your own Instagram posts, reels and TikTok videos onto your Page.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.meet-the-person",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A2.T4"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "activity.know-who-youre-supporting",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Know who you're supporting",
-  "text": "Know who you're supporting.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "story-map.who-is-local-here",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A3"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.see-buying-here-supports-a-neighbor",
-  "view": "story-map",
-  "level": "step",
-  "name": "See that buying here supports a neighbor",
-  "text": "See that buying here supports a neighbor.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.know-who-youre-supporting",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A3.T1"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "activity.see-where-the-money-goes",
-  "view": "story-map",
-  "level": "activity",
-  "name": "See where the money goes",
-  "text": "See where the money goes.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "story-map.who-is-local-here",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A4"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.see-where-give-back-goes",
-  "view": "story-map",
-  "level": "step",
-  "name": "See which community a Page owner's give-back goes to",
-  "text": "See which community a Page owner's give-back goes to.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.see-where-the-money-goes",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A4.T1"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "activity.make-the-place-better",
-  "view": "story-map",
-  "level": "activity",
-  "name": "Make the place better",
-  "text": "Make the place better.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "story-map.who-is-local-here",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A5"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "step.see-a-place-improve",
-  "view": "story-map",
-  "level": "step",
-  "name": "See a place improve from what its people spend and make",
-  "text": "See a place improve from what its people spend and make.",
-  "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-  "parent": "activity.make-the-place-better",
-  "status": "needs-pm-name",
-  "built": "not-built",
-  "was": [
-   "JY-LOCAL.A5.T1"
-  ],
-  "example": "know-your-page-owner"
- },
- {
-  "slug": "release-slice.owner-card-and-clips",
-  "view": "story-map",
-  "level": "release-slice",
-  "name": "The owner's card and clips",
-  "text": "Brief option A: the owner's card with up to three pasted clips, plus the January 6 words in the vendor email.",
-  "why": "Brief (2026-11-23), recommended; the PM picks A, B or C.",
-  "parent": "story-map.who-is-local-here",
-  "status": "needs-pm-name",
-  "built": null,
-  "was": [],
-  "example": "know-your-page-owner"
- }
+  {
+    "slug": "outcome.members-grow-their-town",
+    "view": "opportunity-tree",
+    "level": "outcome",
+    "name": "Members grow their town",
+    "text": "Members bring their own town onto SocialUs, by their own act, until it opens.",
+    "why": "Shown to the PM as the worked example he approved (2026-11-29, \"A\"); #1558: outcome names are new words the PM approves before they go live.",
+    "parent": null,
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "opportunity.say-what-im-after",
+    "view": "opportunity-tree",
+    "level": "opportunity",
+    "name": "Say what I'm after",
+    "text": "A newcomer wants to say what they'd do here, simply, one question at a time, and be told when their town opens.",
+    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in a format that allows them to answer one question at a time and walk though some screens.\"",
+    "parent": "outcome.members-grow-their-town",
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "solution.open-your-town",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Open your town",
+    "text": "Communities open their own town by meeting public thresholds; until then, people wait on its list.",
+    "why": "The PM (2026-06-22, returned in F118, 2026-10-31). CO-0002 is marked deferred; its waitlist part is built.",
+    "parent": "opportunity.say-what-im-after",
+    "status": "deferred",
+    "built": "part-built",
+    "was": [
+      "CO-0002"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "assumption-test.don-walks-waitlist",
+    "view": "opportunity-tree",
+    "level": "assumption-test",
+    "name": "The PM walks the waitlist on his phone by December 4",
+    "text": "Assumption: a newcomer says what they're after in four or five phone screens. Test: the PM walks it live on his phone.",
+    "why": "Brief criterion (approved 2026-11-13): the PM walks the whole journey on his phone at a live socialus.org link before anyone else sees it.",
+    "parent": "solution.open-your-town",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join",
+    "due": "2026-12-04"
+  },
+  {
+    "slug": "strategic-theme.opening-a-town",
+    "view": "delivery",
+    "level": "strategic-theme",
+    "name": "Opening a town",
+    "text": "Getting a town onto SocialUs: people hear about it, find out whether it's open, and join or wait.",
+    "why": "Name from the worked example the PM approved (2026-11-29).",
+    "parent": null,
+    "status": "ruled",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "epic.sacramento-opens",
+    "view": "delivery",
+    "level": "epic",
+    "name": "Sacramento opens",
+    "text": "The Sacramento area launches as one campaign: chat-search homepage, sample prompts, is-my-town-open, emails and stickers.",
+    "why": "The PM (2026-11-22): \"this is the town launch. I'm thinking the sacramento area and for January 1 or so.\"",
+    "parent": "strategic-theme.opening-a-town",
+    "status": "ruled",
+    "built": "part-built",
+    "was": [
+      "CO-0070",
+      "D-0412"
+    ],
+    "example": "waitlist-join",
+    "story_map": "story-map.sacramento-opens"
+  },
+  {
+    "slug": "feature.waitlist-join",
+    "view": "delivery",
+    "level": "feature",
+    "name": "Join the waitlist",
+    "text": "Someone outside an open market joins its waitlist in four or five screens; email and mobile are not checked; the invite goes by email.",
+    "why": "The PM (2026-11-12): \"I don't want to spend 7 cents until the person is ready to join.\" (2026-11-14): \"We can just ask all the business questions and the contact questions each on their own separate page.\"",
+    "parent": "epic.sacramento-opens",
+    "status": "built",
+    "built": "built",
+    "was": [
+      "F076",
+      "D-0393",
+      "D-0384",
+      "D-0386",
+      "D-0066",
+      "D-0392"
+    ],
+    "example": "waitlist-join",
+    "serves": "solution.open-your-town",
+    "code_area": [
+      "src/app/join",
+      "src/components/waitlist",
+      "src/actions/metro/waitlist-journey-join.ts",
+      "src/lib/waitlist/journey.ts",
+      "src/lib/metro/waitlist-counts.ts"
+    ],
+    "detail": "Screens: plans; a business page only for be-found picks (skippable); one contact page (name, zip, email, mobile last); the finish. No Twilio Lookup or code at join; padded counts accepted for now."
+  },
+  {
+    "slug": "story.waitlist-four-screens",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Join in four or five screens",
+    "text": "Not yet open: a person gives their plans, any business, then name, zip, email and mobile, and sees the market's cached count.",
+    "why": "The PM (2026-11-14): \"We can just ask all the business questions and the contact questions each on their own separate page.\"",
+    "parent": "feature.waitlist-join",
+    "status": "built",
+    "built": "built",
+    "was": [
+      "F076-S1",
+      "JY-LAUNCH.A4.T1.D2",
+      "D-0065"
+    ],
+    "example": "waitlist-join",
+    "map_step": "step.ask-is-my-town-open",
+    "release_slice": "release-slice.sacramento-beta",
+    "code_area": [
+      "src/app/join/[step]/page.tsx",
+      "src/components/waitlist/JourneyScreen.tsx",
+      "src/lib/waitlist/journey.ts"
+    ]
+  },
+  {
+    "slug": "story.waitlist-invite-by-email",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Invited by email when the market opens",
+    "text": "When a market opens, each person on its waitlist gets one email; its link opens sign-up, where the phone check runs.",
+    "why": "The PM (2026-11-12): \"I don't want to spend 7 cents until the person is ready to join.\"",
+    "parent": "feature.waitlist-join",
+    "status": "planned",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A5.T1.D2",
+      "D-0064"
+    ],
+    "example": "waitlist-join",
+    "map_step": "step.sign-up-with-a-mobile-number",
+    "release_slice": "release-slice.sacramento-beta",
+    "code_area": [
+      "src/lib/market/open-market.ts"
+    ],
+    "waits_on": [
+      "CN-0006"
+    ]
+  },
+  {
+    "slug": "story-map.sacramento-opens",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Sacramento opens",
+    "text": "People hear about SocialUs, learn what it's for, find out their town is open, and join.",
+    "why": "The PM (2026-11-22): \"the launch campaign is going to comprise of the new chat search, oriented homepage, and it will also include some sample prompts that teach the users how they can use the site\".",
+    "parent": null,
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.hear-about-it",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Hear about it",
+    "text": "Hear about it.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.get-an-email-from-socialus",
+    "view": "story-map",
+    "level": "step",
+    "name": "Get an email from SocialUs: what we're about, where to find us, why use us",
+    "text": "Get an email from SocialUs: what we're about, where to find us, why use us.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.hear-about-it",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A1.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.see-a-find-us-here-sticker",
+    "view": "story-map",
+    "level": "step",
+    "name": "See a \"Find us here\" sticker at a local business",
+    "text": "See a \"Find us here\" sticker at a local business.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.hear-about-it",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A1.T2"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.ask-the-front-door",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Ask the front door",
+    "text": "Ask the front door.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A2"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.type-a-question-on-the-homepage",
+    "view": "story-map",
+    "level": "step",
+    "name": "Type a question into the homepage in plain words",
+    "text": "Type a question into the homepage in plain words.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.ask-the-front-door",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A2.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.learn-what-its-for",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Learn what it's for",
+    "text": "Learn what it's for.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A3"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.tap-a-sample-prompt",
+    "view": "story-map",
+    "level": "step",
+    "name": "Tap a sample prompt that shows what SocialUs is for and how to use it",
+    "text": "Tap a sample prompt that shows what SocialUs is for and how to use it.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.learn-what-its-for",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A3.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.find-out-if-my-town-is-open",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Find out if my town is open",
+    "text": "Find out if my town is open.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A4"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.ask-is-my-town-open",
+    "view": "story-map",
+    "level": "step",
+    "name": "Ask \"is my town open?\" and get a straight answer",
+    "text": "Ask \"is my town open?\" and get a straight answer.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.find-out-if-my-town-is-open",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A4.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.join",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Join",
+    "text": "Join.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A5"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.sign-up-with-a-mobile-number",
+    "view": "story-map",
+    "level": "step",
+    "name": "Sign up with a mobile number",
+    "text": "Sign up with a mobile number.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.join",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A5.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "release-slice.sacramento-beta",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "Sacramento beta, January 6",
+    "text": "Sacramento opens as a beta on Wednesday 2027-01-06, after a private dry run the week of 2026-12-28; must-haves only.",
+    "why": "The PM (2026-11-23): cut B, must-haves only; the beta tests one market until about April or May 2027.",
+    "parent": "story-map.sacramento-opens",
+    "status": "planned",
+    "built": null,
+    "was": [
+      "JY-LAUNCH-S1",
+      "D-0413",
+      "D-0416"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "release-slice.sacramento-january",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "Sacramento, through January",
+    "text": "In January, stickers lead people in, item tags sharpen answers, and Google or Apple sign-in arrives.",
+    "why": "JY-LAUNCH-S2 (2026-11-22).",
+    "parent": "story-map.sacramento-opens",
+    "status": "planned",
+    "built": null,
+    "was": [
+      "JY-LAUNCH-S2"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "outcome.locals-find-and-support-locals",
+    "view": "opportunity-tree",
+    "level": "outcome",
+    "name": "Locals find and support locals",
+    "text": "People know who is local here and support them, so their money stays local and their community gets better.",
+    "why": "The PM (2026-11-23): \"Who can I support when my money stays local and where my community gets better\". Words from principle.locals-supporting-locals.",
+    "parent": null,
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "opportunity.know-who-im-supporting",
+    "view": "opportunity-tree",
+    "level": "opportunity",
+    "name": "Know who I'm supporting",
+    "text": "A supporter wants to know the person behind a Page, and whether spending there supports a neighbour.",
+    "why": "The PM (2026-11-24): \"for page owners: let people know who you are, or what you stand for, and conversely for supporters: know who you're supporting.\"",
+    "parent": "outcome.locals-find-and-support-locals",
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "solution.know-your-page-owner",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Know your Page owner",
+    "text": "Each Page owner can tell people who they are, in their own words, as a living part of owning a Page.",
+    "why": "The PM (2026-11-23): \"It's about the person behind the business or the page that's the [know] your seller or know your page owner\".",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": "not-built",
+    "was": [
+      "CO-0071"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "assumption-test.owners-write-cards",
+    "view": "opportunity-tree",
+    "level": "assumption-test",
+    "name": "Owners write cards and people open them",
+    "text": "Assumption: supporters read an owner's own words. Test: five to ten real owners write a card; count opens per market.",
+    "why": "Brief (awaiting the PM): five to ten real owners writing a card tells us whether people read them, before building the habit around it.",
+    "parent": "solution.know-your-page-owner",
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "strategic-theme.who-is-local-here",
+    "view": "delivery",
+    "level": "strategic-theme",
+    "name": "Who is local here?",
+    "text": "For Page owners: let people know who you are; for supporters: know who you're supporting.",
+    "why": "The PM (2026-11-24): \"This should be a theme correct?\" Working name; others: Know your neighbor, The people behind it.",
+    "parent": null,
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [
+      "TH-LOCAL"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "epic.know-your-page-owner",
+    "view": "delivery",
+    "level": "epic",
+    "name": "Know your Page owner",
+    "text": "The person behind each Page, in their own words, kept alive as part of owning a Page.",
+    "why": "The PM (2026-11-23): \"this kinda needs to be a big part of owning a page\".",
+    "parent": "strategic-theme.who-is-local-here",
+    "status": "idea",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "story_map": "story-map.who-is-local-here"
+  },
+  {
+    "slug": "feature.page-owner-card",
+    "view": "delivery",
+    "level": "feature",
+    "name": "The Page owner's card",
+    "text": "Each Page owner may add a card about themself: the name they go by, a photo if they like, their town, since when, a few short answers.",
+    "why": "Brief option A (recommended, awaiting the PM's pick). The PM (2026-11-13): \"we want to be able to allow people to tell others about who they are.\"",
+    "parent": "epic.know-your-page-owner",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "serves": "solution.know-your-page-owner",
+    "code_area": [
+      "src/app/g/[handle]",
+      "src/components/group"
+    ]
+  },
+  {
+    "slug": "feature.page-owner-clips",
+    "view": "delivery",
+    "level": "feature",
+    "name": "The Page owner's own clips",
+    "text": "An owner pastes up to three links to their own TikTok, YouTube or Instagram clips, with their own still picture; a tap plays it.",
+    "why": "The PM (2026-11-05), video option A: tap-to-play, at most 3 clips, nothing loading before a tap, no autoplay. Brief A adds Instagram.",
+    "parent": "epic.know-your-page-owner",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "D-0411"
+    ],
+    "example": "know-your-page-owner",
+    "serves": "solution.know-your-page-owner",
+    "code_area": [
+      "src/app/g/[handle]",
+      "src/components/media"
+    ]
+  },
+  {
+    "slug": "story.owner-card-basics",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Add who I am",
+    "text": "An owner adds the name they go by, a photo if they like, the town they live or work in, and since when.",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-card",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1.D1"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.see-who-is-behind-a-page",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/app/g/[handle]/edit"
+    ]
+  },
+  {
+    "slug": "story.owner-card-answers",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Say why I do this",
+    "text": "An owner answers up to three short questions in their own words (the PM writes the questions).",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-card",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1.D2"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.see-who-is-behind-a-page",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/app/g/[handle]/edit"
+    ]
+  },
+  {
+    "slug": "story.card-inside-the-page",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "The card stays inside the Page",
+    "text": "The card shows on the Page only, not on result cards, in search or in ranking.",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-card",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1.D3"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.see-who-is-behind-a-page",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/app/g/[handle]/page-body.tsx"
+    ]
+  },
+  {
+    "slug": "story.no-card-no-change",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "No card, no change",
+    "text": "A Page whose owner adds nothing looks and reads exactly as it does today.",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-card",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1.D4"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.see-who-is-behind-a-page",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/app/g/[handle]/page-body.tsx"
+    ]
+  },
+  {
+    "slug": "story.owner-pastes-clips",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Paste my clips",
+    "text": "An owner pastes up to three clip links and adds a still picture, screened before it shows; nothing loads before a tap.",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-clips",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T4.D1",
+      "JY-LOCAL.A2.T4.D2"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.bring-your-own-clips",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/components/media"
+    ]
+  },
+  {
+    "slug": "story.clips-are-the-owners",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Clips are the owner's own",
+    "text": "Only an owner of a claimed Page adds clips, removable in one tap; we don't add one for them or in a seeding run.",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-clips",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T4.D4"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.bring-your-own-clips",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/components/media"
+    ]
+  },
+  {
+    "slug": "story.vendor-email-asks-who-you-are",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "The vendor email asks who you are",
+    "text": "By January 6, words only: the vendor email and the About hint ask owners to say who they are and add their links.",
+    "why": "Brief option A first stories (2026-11-23, awaiting the PM's pick).",
+    "parent": "feature.page-owner-card",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "map_step": "step.get-an-email-from-socialus",
+    "release_slice": "release-slice.sacramento-beta",
+    "code_area": [
+      "src/app/g/[handle]/edit"
+    ]
+  },
+  {
+    "slug": "story-map.who-is-local-here",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Who is local here?",
+    "text": "People find out who is local here, know the person they're supporting, and see their place get better.",
+    "why": "The PM (2026-11-23): \"this kinda needs to be a big part of owning a page and that for people to communicate that a person's patronage is supporting someone nearby\".",
+    "parent": null,
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.wonder-who-is-local-here",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Wonder who is local here",
+    "text": "Wonder who is local here.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "story-map.who-is-local-here",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.ask-who-i-can-support",
+    "view": "story-map",
+    "level": "step",
+    "name": "Ask who I can support, at home or where I'm visiting",
+    "text": "Ask who I can support, at home or where I'm visiting.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.wonder-who-is-local-here",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A1.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.meet-the-person",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Meet the person",
+    "text": "Meet the person.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "story-map.who-is-local-here",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-who-is-behind-a-page",
+    "view": "story-map",
+    "level": "step",
+    "name": "See who is behind a Page, in their own words",
+    "text": "See who is behind a Page, in their own words.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.meet-the-person",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.keep-telling-the-story",
+    "view": "story-map",
+    "level": "step",
+    "name": "Keep telling the story as a Page owner",
+    "text": "Keep telling the story as a Page owner.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.meet-the-person",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T2"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.find-we-share-values",
+    "view": "story-map",
+    "level": "step",
+    "name": "Find you share values",
+    "text": "Find you share values.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.meet-the-person",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T3"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.bring-your-own-clips",
+    "view": "story-map",
+    "level": "step",
+    "name": "Bring your own Instagram posts, reels and TikTok videos onto your Page",
+    "text": "Bring your own Instagram posts, reels and TikTok videos onto your Page.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.meet-the-person",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T4"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.know-who-youre-supporting",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Know who you're supporting",
+    "text": "Know who you're supporting.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "story-map.who-is-local-here",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A3"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-buying-here-supports-a-neighbor",
+    "view": "story-map",
+    "level": "step",
+    "name": "See that buying here supports a neighbor",
+    "text": "See that buying here supports a neighbor.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.know-who-youre-supporting",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A3.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.see-where-the-money-goes",
+    "view": "story-map",
+    "level": "activity",
+    "name": "See where the money goes",
+    "text": "See where the money goes.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "story-map.who-is-local-here",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A4"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-where-give-back-goes",
+    "view": "story-map",
+    "level": "step",
+    "name": "See which community a Page owner's give-back goes to",
+    "text": "See which community a Page owner's give-back goes to.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.see-where-the-money-goes",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A4.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.make-the-place-better",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Make the place better",
+    "text": "Make the place better.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "story-map.who-is-local-here",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A5"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-a-place-improve",
+    "view": "story-map",
+    "level": "step",
+    "name": "See a place improve from what its people spend and make",
+    "text": "See a place improve from what its people spend and make.",
+    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
+    "parent": "activity.make-the-place-better",
+    "status": "needs-pm-name",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A5.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "release-slice.owner-card-and-clips",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "The owner's card and clips",
+    "text": "Brief option A: the owner's card with up to three pasted clips, plus the January 6 words in the vendor email.",
+    "why": "Brief (2026-11-23), recommended; the PM picks A, B or C.",
+    "parent": "story-map.who-is-local-here",
+    "status": "needs-pm-name",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "outcome.people-organize-to-improve-their-lives",
+    "level": "outcome",
+    "status": "needs-pm-name",
+    "name": "People organize to improve their lives and the future",
+    "why": "The PM, 2026-11-30: one of the app's pillars is \"to create a platform that allows people to organize to improve their lives and the future. Where these tools aren't used against them, to track, and mine and sell their data. Or to make robots to replace them\"."
+  },
+  {
+    "slug": "opportunity.people-feel-expendable-to-technology",
+    "level": "opportunity",
+    "parent": "outcome.people-organize-to-improve-their-lives",
+    "status": "needs-pm-name",
+    "name": "People feel expendable, especially to technology",
+    "why": "The PM, 2026-11-30: modern technology looks for ways to remove employees while extracting as much income from them as possible (e.g. algorithmic pricing)."
+  },
+  {
+    "slug": "solution.what-if-campaign",
+    "level": "solution",
+    "parent": "opportunity.people-feel-expendable-to-technology",
+    "status": "idea",
+    "name": "The \"What if...\" campaign",
+    "why": "The PM, 2026-11-30: ask \"What if a platform put people above profits, didn't consider workers a liability, wasn't proposing that AI and robots replace humans\". Next: an agent pulls the relevant store material for the copywriter. Concept needs work."
+  }
 ]

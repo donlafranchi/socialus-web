@@ -247,10 +247,10 @@
     "check": null
   },
   {
-    "slug": "rule.follow-graph-private",
+    "slug": "rule.connections-protected-from-strangers",
     "kind": "rule",
     "name": "The follow graph is private",
-    "text": "Nobody sees who follows whom, and a stranger does not see a Page's roster; a Page's owner sees their own followers by name.",
+    "text": "Strangers can't see who a member follows or who follows a Page; an owner sees their own followers. This keeps anyone from mapping or stalking a person.",
     "why": "The PM, on socialus-web #246 and #248 (2026-09-30).",
     "holds": "for-now",
     "status": "live",
@@ -288,10 +288,10 @@
     "check": null
   },
   {
-    "slug": "rule.values-are-private",
+    "slug": "rule.member-chooses-who-sees-their-values",
     "kind": "rule",
     "name": "Values are private",
-    "text": "A member's values are known only to them and kept apart from tags; they feed recommendations and are never searchable.",
+    "text": "Each member chooses whether their values are private, shared or public; values steer what they see and, shared, can encourage others.",
     "why": "The PM (2026-10-01): \"A persons values are only known to them. This will stay private.\" and \"We probably shouldn't let consumers or producers search on values.\"",
     "holds": "for-now",
     "status": "live",
@@ -302,10 +302,10 @@
     "check": null
   },
   {
-    "slug": "rule.child-safety-is-legal-duty",
+    "slug": "rule.illegal-content-preserved-and-reported",
     "kind": "rule",
     "name": "Child safety is a legal duty",
-    "text": "Apparent CSAM is a legal duty, not a moderation call: no AI, no auto-restore, not returned to the poster; preserved and reported to NCMEC.",
+    "text": "Illegal content is a legal duty, not a moderation call. Suspected child sexual abuse material is not sent to AI or restored; it is preserved and reported to NCMEC.",
     "why": "Ruled 2026-10-05/06: a US provider must report apparent CSAM to NCMEC \"as soon as reasonably possible\" and preserve it (18 U.S.C. 2258A). Images are first checked against known-CSAM hashes.",
     "holds": "for-now",
     "status": "live",
@@ -369,22 +369,6 @@
       "D-0241"
     ],
     "check": "socialus-web tests/visibility.test.ts (visibility matrix)"
-  },
-  {
-    "slug": "rule.no-public-member-profile",
-    "kind": "rule",
-    "name": "No public member profile",
-    "text": "Members have no public profile or link; a signed-in stranger reads no member field; anyone who wants to be found makes a Page.",
-    "why": "The PM (2026-10-01): You is private; someone who wants to be followed, such as an artist, creates a Page. URL decision 5 (2026-10-06): a guessable handle would reveal who is on SocialUs.",
-    "holds": "for-now",
-    "status": "live",
-    "was": [
-      "D-0318",
-      "D-0316",
-      "D-0321",
-      "D-0322"
-    ],
-    "check": "socialus-web tests/member-reads-db.test.ts; tests/members-anon-rest.test.ts"
   },
   {
     "slug": "rule.one-canonical-page-address",
