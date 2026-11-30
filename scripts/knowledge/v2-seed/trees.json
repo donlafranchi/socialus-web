@@ -582,24 +582,25 @@
     ]
   },
   {
-    "slug": "outcome.people-organize-to-improve-their-lives",
+    "slug": "outcome.more-people-join-for-what-we-stand-for",
     "level": "outcome",
-    "status": "needs-pm-name",
-    "name": "People organize to improve their lives and the future",
-    "why": "The PM, 2026-11-30: one of the app's pillars is \"to create a platform that allows people to organize to improve their lives and the future. Where these tools aren't used against them, to track, and mine and sell their data. Or to make robots to replace them\"."
+    "status": "approved",
+    "name": "More people join because of what SocialUs stands for",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "text": "Measured by the 'who told you about us?' answer and sign-ups from the campaign."
   },
   {
-    "slug": "opportunity.people-feel-expendable-to-technology",
+    "slug": "opportunity.technology-that-works-for-me",
     "level": "opportunity",
-    "parent": "outcome.people-organize-to-improve-their-lives",
-    "status": "needs-pm-name",
-    "name": "People feel expendable, especially to technology",
-    "why": "The PM, 2026-11-30: modern technology looks for ways to remove employees while extracting as much income from them as possible (e.g. algorithmic pricing)."
+    "parent": "outcome.more-people-join-for-what-we-stand-for",
+    "status": "approved",
+    "name": "I want technology that works for me, not one that replaces me",
+    "why": "The PM, 2026-11-30: modern technology looks for ways to remove employees while extracting as much income from them as possible (e.g. algorithmic pricing). / The PM (2026-11-30): approved against the Torres sample and checks."
   },
   {
     "slug": "solution.what-if-campaign",
     "level": "solution",
-    "parent": "opportunity.people-feel-expendable-to-technology",
+    "parent": "opportunity.technology-that-works-for-me",
     "status": "idea",
     "name": "The \"What if...\" campaign",
     "why": "The PM, 2026-11-30: ask \"What if a platform put people above profits, didn't consider workers a liability, wasn't proposing that AI and robots replace humans\". Next: an agent pulls the relevant store material for the copywriter. Concept needs work."
