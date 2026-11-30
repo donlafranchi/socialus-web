@@ -544,8 +544,9 @@
     "holds": "guideline",
     "status": "needs-copywriter",
     "text": "Before you post or reply, ask: Is it true? Is it kind? Does it build better relationships?",
-    "why": "The PM, 2026-11-30, chose option B (Buddhist Right Speech and Rotary's Four-Way Test). The 'spirit, not just the letter' line belongs in the Terms. Copywriter gives final wording.",
-    "order": 8
+    "why": "The PM, 2026-11-30, chose option B (Buddhist Right Speech and Rotary's Four-Way Test). The spirit line is a footnote shown as a gentle warning, not in the Terms; specifics live in the guidelines under each principle. Copywriter gives final wording.",
+    "order": 8,
+    "footnote": "We go by the spirit of these, not just the wording."
   },
   {
     "slug": "principle.people-organize-to-shape-their-future",
