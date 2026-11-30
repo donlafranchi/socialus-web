@@ -516,7 +516,7 @@
       "JY-LOCAL.A2.T1.D1"
     ],
     "example": "know-your-page-owner",
-    "map_step": "step.see-who-is-behind-a-page",
+    "map_step": "step.write-my-card",
     "release_slice": "release-slice.owner-card-and-clips",
     "code_area": [
       "src/app/g/[handle]/edit"
@@ -536,7 +536,7 @@
       "JY-LOCAL.A2.T1.D2"
     ],
     "example": "know-your-page-owner",
-    "map_step": "step.see-who-is-behind-a-page",
+    "map_step": "step.write-my-card",
     "release_slice": "release-slice.owner-card-and-clips",
     "code_area": [
       "src/app/g/[handle]/edit"
@@ -575,234 +575,11 @@
     "built": "not-built",
     "was": [],
     "example": "know-your-page-owner",
-    "map_step": "step.get-an-email-from-socialus",
+    "map_step": "step.get-asked-who-i-am",
     "release_slice": "release-slice.sacramento-beta",
     "code_area": [
       "src/app/g/[handle]/edit"
     ]
-  },
-  {
-    "slug": "story-map.who-is-local-here",
-    "view": "story-map",
-    "level": "story-map",
-    "name": "Who is local here?",
-    "text": "People find out who is local here, know the person they're supporting, and see their place get better.",
-    "why": "The PM (2026-11-23): \"this kinda needs to be a big part of owning a page and that for people to communicate that a person's patronage is supporting someone nearby\".",
-    "parent": null,
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "activity.wonder-who-is-local-here",
-    "view": "story-map",
-    "level": "activity",
-    "name": "Wonder who is local here",
-    "text": "Wonder who is local here.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "story-map.who-is-local-here",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A1"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.ask-who-i-can-support",
-    "view": "story-map",
-    "level": "step",
-    "name": "Ask who I can support, at home or where I'm visiting",
-    "text": "Ask who I can support, at home or where I'm visiting.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.wonder-who-is-local-here",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A1.T1"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "activity.meet-the-person",
-    "view": "story-map",
-    "level": "activity",
-    "name": "Meet the person",
-    "text": "Meet the person.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "story-map.who-is-local-here",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.see-who-is-behind-a-page",
-    "view": "story-map",
-    "level": "step",
-    "name": "See who is behind a Page, in their own words",
-    "text": "See who is behind a Page, in their own words.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.meet-the-person",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T1"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.keep-telling-the-story",
-    "view": "story-map",
-    "level": "step",
-    "name": "Keep telling the story as a Page owner",
-    "text": "Keep telling the story as a Page owner.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.meet-the-person",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T2"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.find-we-share-values",
-    "view": "story-map",
-    "level": "step",
-    "name": "Find you share values",
-    "text": "Find you share values.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.meet-the-person",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T3"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.bring-your-own-clips",
-    "view": "story-map",
-    "level": "step",
-    "name": "Bring your own Instagram posts, reels and TikTok videos onto your Page",
-    "text": "Bring your own Instagram posts, reels and TikTok videos onto your Page.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.meet-the-person",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A2.T4"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "activity.know-who-youre-supporting",
-    "view": "story-map",
-    "level": "activity",
-    "name": "Know who you're supporting",
-    "text": "Know who you're supporting.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "story-map.who-is-local-here",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A3"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.see-buying-here-supports-a-neighbor",
-    "view": "story-map",
-    "level": "step",
-    "name": "See that buying here supports a neighbor",
-    "text": "See that buying here supports a neighbor.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.know-who-youre-supporting",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A3.T1"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "activity.see-where-the-money-goes",
-    "view": "story-map",
-    "level": "activity",
-    "name": "See where the money goes",
-    "text": "See where the money goes.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "story-map.who-is-local-here",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A4"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.see-where-give-back-goes",
-    "view": "story-map",
-    "level": "step",
-    "name": "See which community a Page owner's give-back goes to",
-    "text": "See which community a Page owner's give-back goes to.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.see-where-the-money-goes",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A4.T1"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "activity.make-the-place-better",
-    "view": "story-map",
-    "level": "activity",
-    "name": "Make the place better",
-    "text": "Make the place better.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "story-map.who-is-local-here",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A5"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "step.see-a-place-improve",
-    "view": "story-map",
-    "level": "step",
-    "name": "See a place improve from what its people spend and make",
-    "text": "See a place improve from what its people spend and make.",
-    "why": "Agent-written from the PM's 2026-11-23 words (JY-LOCAL); brief awaiting approval.",
-    "parent": "activity.make-the-place-better",
-    "status": "needs-pm-name",
-    "built": "not-built",
-    "was": [
-      "JY-LOCAL.A5.T1"
-    ],
-    "example": "know-your-page-owner"
-  },
-  {
-    "slug": "release-slice.owner-card-and-clips",
-    "view": "story-map",
-    "level": "release-slice",
-    "name": "The owner's card and clips",
-    "text": "Brief option A: the owner's card with up to three pasted clips, plus the January 6 words in the vendor email.",
-    "why": "Brief (2026-11-23), recommended; the PM picks A, B or C.",
-    "parent": "story-map.who-is-local-here",
-    "status": "needs-pm-name",
-    "built": null,
-    "was": [],
-    "example": "know-your-page-owner"
   },
   {
     "slug": "outcome.people-organize-to-improve-their-lives",
@@ -865,5 +642,296 @@
     "status": "planned",
     "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
     "text": "An early, weaker read of the want: survey-takers say knowing who's behind a business matters to them. What people say, not what they do."
+  },
+  {
+    "slug": "story-map.back-someone-local",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Back someone local",
+    "text": "A member finds who is local, meets the person behind a Page, chooses and supports them, and sees it come back to their place.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": null,
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.wonder-whos-local",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Wonder who's local",
+    "text": "Wonder who's local.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.ask-who-i-can-support",
+    "view": "story-map",
+    "level": "step",
+    "name": "Ask who I can support, at home or where I'm visiting",
+    "text": "Ask who I can support, at home or where I'm visiting.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.wonder-whos-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A1.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.meet-the-person",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Meet the person",
+    "text": "Meet the person.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-who-is-behind-a-page",
+    "view": "story-map",
+    "level": "step",
+    "name": "See who's behind a Page, in their own words",
+    "text": "See who's behind a Page, in their own words.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.meet-the-person",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.find-we-share-values",
+    "view": "story-map",
+    "level": "step",
+    "name": "See we share values (the blue dot)",
+    "text": "See we share values (the blue dot).",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.meet-the-person",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T3"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.choose-and-support",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Choose and support",
+    "text": "Choose and support.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.pick-a-page",
+    "view": "story-map",
+    "level": "step",
+    "name": "Pick a Page over similar ones",
+    "text": "Pick a Page over similar ones.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.choose-and-support",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.buy-join-or-attend",
+    "view": "story-map",
+    "level": "step",
+    "name": "Buy, join or attend",
+    "text": "Buy, join or attend.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.choose-and-support",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.see-it-come-back",
+    "view": "story-map",
+    "level": "activity",
+    "name": "See it come back",
+    "text": "See it come back.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-where-give-back-goes",
+    "view": "story-map",
+    "level": "step",
+    "name": "See which community the give-back goes to",
+    "text": "See which community the give-back goes to.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.see-it-come-back",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A4.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-a-place-improve",
+    "view": "story-map",
+    "level": "step",
+    "name": "See the place improve",
+    "text": "See the place improve.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.see-it-come-back",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A5.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "release-slice.back-someone-local-first",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "First slice, January 6",
+    "text": "Ask who I can support → see the owner's card → pick a Page.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "story-map.tell-my-story-as-a-page-owner",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Tell my story as a Page owner",
+    "text": "A Page owner is asked who they are, writes their card, adds their clips and keeps the story fresh.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": null,
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.get-started",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Get started",
+    "text": "Get started.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.tell-my-story-as-a-page-owner",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.get-asked-who-i-am",
+    "view": "story-map",
+    "level": "step",
+    "name": "Get asked who I am",
+    "text": "Get asked who I am.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.get-started",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.tell-my-story",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Tell my story",
+    "text": "Tell my story.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.tell-my-story-as-a-page-owner",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.write-my-card",
+    "view": "story-map",
+    "level": "step",
+    "name": "Write my card",
+    "text": "Write my card.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.tell-my-story",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.bring-your-own-clips",
+    "view": "story-map",
+    "level": "step",
+    "name": "Bring my own Instagram, TikTok or YouTube clips onto my Page",
+    "text": "Bring my own Instagram, TikTok or YouTube clips onto my Page.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.tell-my-story",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T4"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.keep-telling-the-story",
+    "view": "story-map",
+    "level": "step",
+    "name": "Keep telling the story",
+    "text": "Keep telling the story.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.tell-my-story",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T2"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "release-slice.owner-card-and-clips",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "The owner's card and clips",
+    "text": "The owner's card with up to three pasted clips, plus the January 6 words in the vendor email.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.tell-my-story-as-a-page-owner",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
   }
 ]
