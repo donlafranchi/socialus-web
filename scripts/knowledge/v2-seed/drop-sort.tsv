@@ -13,7 +13,7 @@ D-0026	moves-to	F061 Create flow spec	85	yes	One Create answer and its copy stri
 D-0027	moves-to	F061 Create flow spec	85	yes	Create question wording is copy for one feature
 D-0028	moves-to	F061 Create flow spec	85	yes	Create-then-fill-on-draft is one flow's design
 D-0031	moves-to	F063 RSVP spec	75	likely	A public response count is one feature's display choice
-D-0032	history	rule.transactions-visible-to-parties	55	unsure	Showing responders' names and photos to all conflicts with RSVP visible to its parties; privacy call
+D-0032	covered	concept.visibility	100	yes	The PM (2026-11-30): show who's going to signed-in members; count only for strangers
 D-0033	covered	rule.transactions-visible-to-parties	75	likely	The owner is a party to an RSVP, so seeing who responded is already covered
 D-0035	moves-to	F064 feedback triage spec	65	likely	Triage labelling is one process's detail; the vocabulary idea is in concept.tag's dictionary
 D-0036	moves-to	code: get-member-follows.ts (F065)	90	yes	Table and reader choice is a code detail

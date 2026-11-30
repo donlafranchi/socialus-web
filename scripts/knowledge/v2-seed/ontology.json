@@ -1679,5 +1679,25 @@
     "was": [
       "D-0458"
     ]
+  },
+  {
+    "slug": "concept.visibility",
+    "kind": "concept",
+    "name": "Visibility",
+    "text": "A member with several relationships to a Page sees the union of what each allows, and nothing extra. A transaction, RSVP or one-on-one is visible to its parties, as far as it needs; without a transaction, it can be visible. Who's going to an event shows names and small photos to signed-in members who can see the event; strangers and signed-out visitors see only the count.",
+    "why": "Folded from rule.visibility-is-union and rule.transactions-visible-to-parties (moves_to, approved 2026-11-29). The PM (2026-11-30): show who's going (Meetup, Facebook events).",
+    "other_names": [
+      "who can see",
+      "privacy level"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0032"
+    ]
   }
 ]
