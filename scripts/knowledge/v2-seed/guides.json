@@ -767,5 +767,17 @@
     "was": [
       "D-0138"
     ]
+  },
+  {
+    "slug": "guideline.no-pull-back",
+    "kind": "guideline",
+    "principle": "principle.technology-works-for-people",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "We notify members about what they asked for, not to pull them back in; how much people use SocialUs is not a target to raise.",
+    "why": "The PM (2026-11-30). Precedent: Center for Humane Technology.",
+    "was": [
+      "D-0260"
+    ]
   }
 ]

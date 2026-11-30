@@ -105,7 +105,7 @@ D-0226	covered	solution.ownership-tips	100	yes	The PM (2026-11-30): a tip, with 
 D-0230	history		95	yes	Records a past pruning; nothing to act on.
 D-0245	history	concept.tag	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0251	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-30): deliberate acts show who; passive acts count
-D-0260	moves-to	notifications / get-updates spec (foundation/verbs.md)	65	likely	Push kinds, quiet hours and opt-out are one feature's design; its no-engagement-target spirit is in guideline.learn-from-deliberate-acts and analytics-in-house.
+D-0260	moves-to	notifications spec; spirit in guideline.no-pull-back	100	yes	The PM (2026-11-30)
 D-0268	history	practice.copy-voice	85	yes	A log that the voice guide confirmed rules; the rules live in the copy tone guide.
 D-0269	history	practice.copy-voice	85	yes	A log that rules were added to the voice guide; they live there.
 D-0270	moves-to	copy tone guide (voice guide)	70	likely	A locked tagline is a copy string, owned by the voice guide and the PM's copy approval.
