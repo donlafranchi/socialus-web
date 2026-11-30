@@ -247,12 +247,12 @@
     "check": null
   },
   {
-    "slug": "rule.connections-protected-from-strangers",
-    "kind": "rule",
+    "slug": "principle.relationships-go-both-ways",
+    "kind": "principle",
     "name": "The follow graph is private",
-    "text": "Strangers can't see who a member follows or who follows a Page; an owner sees their own followers. This keeps anyone from mapping or stalking a person.",
+    "text": "A relationship goes both ways. One-way attention isn't a relationship and can be unhealthy or unsafe (stalking, for one); the design favours connections both people choose.",
     "why": "The PM, on socialus-web #246 and #248 (2026-09-30).",
-    "holds": "for-now",
+    "holds": "guideline",
     "status": "live",
     "was": [
       "D-0040",
@@ -975,5 +975,21 @@
     "was": [
       "practice.previews-off"
     ]
+  },
+  {
+    "slug": "principle.community-guidelines",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "needs-copywriter",
+    "text": "Be kind to one another. Apologize when it's needed. Treat others as they wish to be treated. Don't push your beliefs on others. Members hold each other accountable, helped by the design; working around the spirit of these isn't welcome here.",
+    "why": "The PM, 2026-11-30: keep them very plain; \"I don't want to have to be policing people.\""
+  },
+  {
+    "slug": "principle.guidelines-over-brittle-rules",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "text": "Prefer guidelines to hard rules: state the intent and design to encourage it. Hard rules are brittle and break on cases nobody foresaw; keep them for legal duties.",
+    "why": "The PM, 2026-11-30: \"Hard rules are brittle and that causes issues... We continually get caught by those.\""
   }
 ]
