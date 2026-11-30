@@ -1081,5 +1081,19 @@
     "was": [
       "D-0286"
     ]
+  },
+  {
+    "slug": "solution.place-dashboard",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "A place's page and dashboard",
+    "text": "A place's page lists what's there now (Pages, upcoming posts); later it carries the local-money measures. Shown at the place's address and in chat on request.",
+    "why": "The PM (2026-11-30). Precedents: Nextdoor, Meetup, Yelp city pages.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0332"
+    ]
   }
 ]

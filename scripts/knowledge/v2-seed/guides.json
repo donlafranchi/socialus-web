@@ -779,5 +779,15 @@
     "was": [
       "D-0260"
     ]
+  },
+  {
+    "slug": "guideline.names-by-dispute-not-reservation",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "Squatting and impersonation are handled by policy, not by reserving names: Page names implying official status ('official', 'city of') are held for verification, and the real owner can claim a name through a dispute process.",
+    "why": "The PM (2026-11-30). Precedents: Instagram, X and Reddit impersonation and name-dispute policies.",
+    "was": []
   }
 ]

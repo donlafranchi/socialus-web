@@ -130,7 +130,7 @@ D-0309	covered	concept.offer-model	80	yes	Offer and Demand are the connections; 
 D-0313	moves-to	systems/location.md and its code	75	likely	Resolving a Page's place at read time is an implementation rule for location code.
 D-0315	history	concept.page	75	likely	Contradicts the new store: one Page per entity with its locations, plus concept.appearance.
 D-0327	moves-to	moderation spec (systems/moderation.md)	70	likely	Review rollout is one feature's plan; spirit is principle.encourage-dont-police; still says metro.
-D-0332	moves-to	places spec (systems/places.md)	65	likely	Place landing pages are a feature plan; concept.place keeps places for official uses such as a dashboard.
+D-0332	covered	solution.place-dashboard / concept.place	100	yes	The PM (2026-11-30)
 D-0337	moves-to	design language / map code	80	yes	Pin vs area marker is a UI choice; its precision spirit is in guideline.owner-sets-location-precision.
 D-0338	moves-to	design language doc	85	yes	A layout breakpoint is a UI choice.
 D-0339	moves-to	code: design tokens	75	likely	Palette values belong in the tokens; may already be changed by later sign-up styling (D-0366).
