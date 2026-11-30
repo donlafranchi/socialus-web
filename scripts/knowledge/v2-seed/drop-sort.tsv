@@ -33,7 +33,7 @@ D-0058	moves-to	F072 posts spec	80	yes	A post's own address is a field detail; l
 D-0060	history		90	yes	Table rename event, now just the schema
 D-0061	moves-to	F074 recurrence spec	85	yes	Weekly repeat rules are one feature's design
 D-0062	moves-to	F074 recurrence spec	85	yes	Rolling horizon and cancel-as-state are one feature's mechanics
-D-0063	needs-pm	practice.logic-in-code-constraints-in-database	100	yes	The job choice is one-off, but its why is a reusable build rule: logic where it's tested, constraints where they can't be bypassed (the PM approved as sorted, 2026-11-30)
+D-0063	moves-to	socialus-ops build rules	100	yes	The job choice is one-off, but its why is a reusable build rule: logic where it's tested, constraints where they can't be bypassed (the PM approved as sorted, 2026-11-30)
 D-0073	moves-to	F078 reporting spec	70	likely	Courtesy-first flow for Page words is moderation design; touches member trust
 D-0074	moves-to	F078 reporting spec	80	yes	Different-reporter requirement is one feature's rule
 D-0076	moves-to	F078 reporting spec	70	likely	Report flow detail; its spirit is in practice.members-self-correct-first and rule.illegal-content-preserved-and-reported
