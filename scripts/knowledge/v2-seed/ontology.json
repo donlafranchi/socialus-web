@@ -134,7 +134,7 @@
     "slug": "concept.post",
     "kind": "concept",
     "name": "Post",
-    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way; an event is a post with a time.",
+    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way. A post can point to an Item (an event, a proposal).",
     "why": "The PM (2026-10-01): \"Posts will replace announcements as the noun but an announcement is a post so could remain in the ontology as pointing to the post.\"",
     "other_names": [
       "announcement",
@@ -145,14 +145,14 @@
       "update"
     ],
     "broader": [],
-    "narrower": [
-      "concept.post",
-      "concept.event",
-      "concept.post",
-      "concept.proposal"
-    ],
+    "narrower": [],
     "schema_org": "schema:SocialMediaPosting",
-    "links": [],
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.item"
+      }
+    ],
     "status": "live",
     "holds": "for-now",
     "was": [
@@ -168,24 +168,26 @@
     "slug": "concept.event",
     "kind": "concept",
     "name": "Event",
-    "text": "A post with a start and end time.",
-    "why": "The PM (2026-10-01): \"there is no page for an event unless it's something like a once a year event that's recurring kind of like BottleRock but even still BottleRock is an organization\".",
+    "text": "An Item that happens at a time and place. A class is an Event (one run of a course); a post announces it.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
     "other_names": [
-      "gathering (internal)",
-      "meetup (everyday word)",
+      "gathering",
+      "meetup",
+      "class",
+      "course session",
+      "happening",
       "occasion (withdrawn)",
-      "one-time event Page (retired)",
-      "happening"
+      "one-time event Page (retired)"
     ],
     "broader": [
-      "concept.post"
+      "concept.item"
     ],
     "narrower": [],
     "schema_org": "schema:Event",
     "links": [
       {
         "rel": "kind-of",
-        "to": "concept.post"
+        "to": "concept.item"
       }
     ],
     "status": "live",
@@ -196,25 +198,23 @@
     "slug": "concept.proposal",
     "kind": "concept",
     "name": "Proposal",
-    "text": "A person proposes a venture (an event, group, service, something to make) and others say they're in or would help: a market test.",
-    "why": "The PM (2026-11-01): \"the name is proposal in the ontology and in the app until or unless we find something better.\" / \"It's really a way to test a market to see if anyone would be interested.\"",
+    "text": "An adapted connection: an Offer or Demand with a goal; people say they're in or would help. When it reaches its goal the Item becomes real (an Event, Project, Product or Service). A market test.",
+    "why": "The PM (2026-11-01): \"the name is proposal in the ontology and in the app until or unless we find something better.\" / \"It's really a way to test a market to see if anyone would be interested.\" / The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
     "other_names": [
-      "wonder (schema and code)",
+      "wonder",
+      "initiative (before it is real)",
       "Idea (retired)",
-      "Wonder (retired)",
       "Rally (retired)",
       "Wish it existed",
       "Propose something (the button)"
     ],
-    "broader": [
-      "concept.post"
-    ],
+    "broader": [],
     "narrower": [],
-    "schema_org": "schema:Project",
+    "schema_org": "schema:Demand (adapted: goal and \"I'm in\")",
     "links": [
       {
-        "rel": "kind-of",
-        "to": "concept.post"
+        "rel": "part-of",
+        "to": "concept.item"
       }
     ],
     "status": "live",
@@ -1323,6 +1323,162 @@
       {
         "rel": "has",
         "to": "concept.strategic-theme"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.item",
+    "kind": "concept",
+    "name": "Item",
+    "text": "Something people can do together in real life: a Product, Service, Event or Project. A member or a Page offers it, asks for it or proposes it; posts point to it.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "thing",
+      "listing"
+    ],
+    "broader": [],
+    "narrower": [
+      "concept.product",
+      "concept.service",
+      "concept.event",
+      "concept.project"
+    ],
+    "schema_org": "schema:Thing",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.offer"
+      },
+      {
+        "rel": "has",
+        "to": "concept.demand"
+      },
+      {
+        "rel": "has",
+        "to": "concept.proposal"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.product",
+    "kind": "concept",
+    "name": "Product",
+    "text": "A thing made or sold.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "goods"
+    ],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Product",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.service",
+    "kind": "concept",
+    "name": "Service",
+    "text": "Something a person or business does for others.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Service",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.project",
+    "kind": "concept",
+    "name": "Project",
+    "text": "An ongoing effort people organize together.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "initiative (when it is real)",
+      "cause",
+      "effort"
+    ],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Project",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.offer",
+    "kind": "concept",
+    "name": "Offer",
+    "text": "A connection: a member or Page provides an Item, with its terms (price, free, barter, availability).",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "offering",
+      "trade",
+      "barter"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Offer",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.demand",
+    "kind": "concept",
+    "name": "Demand",
+    "text": "A connection: a member or Page is looking for an Item.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "ask (as in \"I'm looking for\")",
+      "request",
+      "wanted"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Demand",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.item"
       }
     ],
     "status": "live",
