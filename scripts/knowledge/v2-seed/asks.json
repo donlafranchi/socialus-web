@@ -1,14 +1,5 @@
 [
   {
-    "id": "D-0311",
-    "concern": "pages",
-    "question": "'Local' = where a thing is (D-0311) vs money comes back (PH-0044): keep both senses or one?",
-    "related": [
-      "PH-0044"
-    ],
-    "current": "\"Local\" means where a thing is, not who may see it. A Page's own settings decide whether it is open to the public."
-  },
-  {
     "id": "D-0458",
     "concern": "pages",
     "question": "Community Pages dissolve after 90 days dormant, but PH-0048 says a quiet Page is never ended: which holds?",

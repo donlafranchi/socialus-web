@@ -1535,5 +1535,31 @@
     "status": "live",
     "holds": "for-now",
     "was": []
+  },
+  {
+    "slug": "concept.local",
+    "kind": "concept",
+    "name": "Local",
+    "text": "Supporting locals: people, businesses and groups rooted in a community, so money, time and effort come back to it. Where something is is its location (near, nearby), not 'local'.",
+    "why": "The PM (2026-11-30): local is for the purpose of supporting locals; naming where something is isn't special. Principle: principle.local-money-stays-local.",
+    "other_names": [
+      "support local",
+      "shop local",
+      "locals"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.town"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0311"
+    ]
   }
 ]

@@ -269,3 +269,4 @@ D-0324	moves-to-code		web issue: security views
 D-0325	moves-to-code		web issue: security views
 D-0355	drop		no history: renames kept as other names / replaces_note
 D-0376	drop		no history: run logs live in their Issue or run output, not the store
+D-0311	concept.local		resolved 2026-11-30: local = supporting locals
