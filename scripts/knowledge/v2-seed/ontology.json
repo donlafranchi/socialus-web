@@ -1006,7 +1006,20 @@
     "was": [],
     "replaces_note": [
       "concept (CO- records)"
-    ]
+    ],
+    "filter": {
+      "name": "Worth building now",
+      "holds": "early-versions",
+      "example": "Business hours: easy to find elsewhere, so we don't post them.",
+      "questions": [
+        "Done well elsewhere? If someone else already does it well, link to them; don't build it.",
+        "Only locals know? What nobody else lists is our edge.",
+        "Brings people together? In person; counts double.",
+        "Better as more join? Grows with the network.",
+        "Fresh on its own? Doesn't go stale or need constant updating.",
+        "Low upkeep? Doesn't need the PM or an owner to keep it current."
+      ]
+    }
   },
   {
     "slug": "concept.assumption-test",
