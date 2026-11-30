@@ -719,5 +719,14 @@
       "PH-0019"
     ],
     "hard": true
+  },
+  {
+    "slug": "practice.map-is-the-intent",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "The story map and its stories are the intent; each story carries its built status and code area. Map has it, code doesn't: backlog. Code has it, map doesn't: an agent adds it to the map, and brings user-facing ones to the PM. Code does it differently: drift, an Issue; the PM decides which side is right. Checked when a PR names its story and in a weekly sweep.",
+    "why": "The PM (2026-11-30). Precedents: specs as source of truth (HumanLayer), Living Documentation (Martraire).",
+    "was": []
   }
 ]

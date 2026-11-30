@@ -819,13 +819,16 @@
     "view": "story-map",
     "level": "release-slice",
     "name": "First slice, January 6",
-    "text": "Ask who I can support → see the owner's card → pick a Page.",
-    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "text": "Ask who I can support → see the owner's card → pick a Page, with picks recorded. Ships with or after the owner's slice (cards must exist).",
+    "why": "The PM (2026-11-30): slice completed against Patton's check (walks to the goal).",
     "parent": "story-map.back-someone-local",
     "status": "planned",
     "built": null,
     "was": [],
-    "example": "know-your-page-owner"
+    "example": "know-your-page-owner",
+    "depends_on": [
+      "release-slice.owner-card-and-clips"
+    ]
   },
   {
     "slug": "story-map.tell-my-story-as-a-page-owner",
@@ -934,5 +937,20 @@
     "built": null,
     "was": [],
     "example": "know-your-page-owner"
+  },
+  {
+    "slug": "story.record-picks",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Record which Page was picked",
+    "text": "As the PM, I want to see which Page a member picked from similar ones and whether it had a card (or a blue dot), so we know if the card works.",
+    "why": "The PM (2026-11-30): slice completed against Patton's check (walks to the goal).",
+    "parent": "feature.page-owner-card",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "map_step": "step.pick-a-page",
+    "release_slice": "release-slice.back-someone-local-first"
   }
 ]
