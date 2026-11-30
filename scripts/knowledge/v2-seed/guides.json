@@ -741,5 +741,19 @@
       "D-0151",
       "D-0156"
     ]
+  },
+  {
+    "slug": "guideline.keep-only-what-acts-on-bad-faith",
+    "kind": "guideline",
+    "principle": "principle.you-choose",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "SocialUs keeps only what it needs to act on bad faith: the phone number, and the IP address and time on each upload and post. Seen only by SocialUs, used only for abuse and legal requests, disclosed in the privacy policy. How long it's kept is parked for an expert (one year for now).",
+    "why": "The PM (2026-11-30).",
+    "was": [
+      "D-0157",
+      "D-0383",
+      "D-0367"
+    ]
   }
 ]
