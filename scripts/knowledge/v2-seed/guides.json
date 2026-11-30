@@ -728,5 +728,18 @@
     "text": "The story map and its stories are the intent; each story carries its built status and code area. Map has it, code doesn't: backlog. Code has it, map doesn't: an agent adds it to the map, and brings user-facing ones to the PM. Code does it differently: drift, an Issue; the PM decides which side is right. Checked when a PR names its story and in a weekly sweep.",
     "why": "The PM (2026-11-30). Precedents: specs as source of truth (HumanLayer), Living Documentation (Martraire).",
     "was": []
+  },
+  {
+    "slug": "guideline.moderation-grows-with-the-community",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "Moderation grows with the community. Few members (now): agents read, sort and act on routine reports, logged and undoable; the PM sees only the worst and what an agent isn't sure of, at the least cost of his time and money. Many members (later): members moderate their own Pages and towns, SocialUs handles only the worst, agents assist both. The switch point is set when member numbers make it real.",
+    "why": "The PM (2026-11-30): protect his time and expenses; members as moderators later. Precedents: Reddit, Discord, Nextdoor.",
+    "was": [
+      "D-0151",
+      "D-0156"
+    ]
   }
 ]
