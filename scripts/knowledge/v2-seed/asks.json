@@ -1,14 +1,5 @@
 [
   {
-    "id": "D-0243",
-    "concern": "none",
-    "question": "Role words (Patron, Creator, Follower…) rejected here but used in D-0432/C-0001: drop D-0243?",
-    "related": [
-      "D-0432"
-    ],
-    "current": "Person is rejected as a noun, and the role words go with it: Creator, Organizer, Follower, Patron, Vendor."
-  },
-  {
     "id": "D-0311",
     "concern": "pages",
     "question": "'Local' = where a thing is (D-0311) vs money comes back (PH-0044): keep both senses or one?",
@@ -16,38 +7,6 @@
       "PH-0044"
     ],
     "current": "\"Local\" means where a thing is, not who may see it. A Page's own settings decide whether it is open to the public."
-  },
-  {
-    "id": "D-0324",
-    "concern": "security",
-    "question": "member_public_group_memberships a defect (D-0324) vs three member_public_* views accepted risk (D-0325): same view?",
-    "related": [
-      "D-0325"
-    ],
-    "current": "`member_public_group_memberships` is a defect, not accepted risk: a stranger may not read it."
-  },
-  {
-    "id": "D-0325",
-    "concern": "none",
-    "question": "Accepted-risk views: belongs in the advisor allowlist in code, but is it one of the views D-0324 calls a defect?",
-    "related": [
-      "D-0324"
-    ],
-    "current": "Three `member_public_*` SECURITY DEFINER views are accepted risk, not a defect: the advisor ERROR stands and the views stay."
-  },
-  {
-    "id": "D-0355",
-    "concern": "ontology",
-    "question": "Concept records keep dated rename/split events: does that survive 'records hold what is true now, no history'?",
-    "related": [],
-    "current": "A concept keeps one identity from first idea to what got built; renames, splits, cuts and returns are dated events on it, each with its evidence and the PM's words."
-  },
-  {
-    "id": "D-0376",
-    "concern": "ontology",
-    "question": "Routine runs saving dated records is history by design: keep as practice, or move run logs out of the store?",
-    "related": [],
-    "current": "Each run of a repeated routine saves a dated record in the knowledge store, linked to its practice, with the numbers, what broke first, what changed after and ideas for next time; runs record themselves, load simulation first."
   },
   {
     "id": "D-0458",
