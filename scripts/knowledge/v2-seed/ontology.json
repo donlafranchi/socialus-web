@@ -663,8 +663,8 @@
     "slug": "concept.tag",
     "kind": "concept",
     "name": "Tag",
-    "text": "An owner's own plain word for what their Page or post is; public; it decides what matches, not what comes first.",
-    "why": "2026-09-12: created, not picked from a fixed list. Rules: rule.no-hashtags, rule.tags-match-not-rank.",
+    "text": "An owner's own plain words for what their Page, Items or posts are; public. Search maps them to a shared dictionary behind the scenes; members never pick from a category list. Tags decide what matches, not what comes first.",
+    "why": "The PM (2026-11-30): owners write tags in their own words; search maps them to a shared dictionary. Precedent: Etsy (seller tags mapped to its taxonomy).",
     "other_names": [
       "hashtag (refused)",
       "keyword",
@@ -679,12 +679,19 @@
       {
         "rel": "part-of",
         "to": "concept.page"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.item"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.post"
       }
     ],
     "status": "live",
     "holds": "for-now",
-    "was": [],
-    "note": "Open (asks.json D-0229, D-0443, D-0047): whether owners still author tags, given internal categories and labels."
+    "was": []
   },
   {
     "slug": "concept.value",

@@ -1,16 +1,5 @@
 [
   {
-    "id": "D-0047",
-    "concern": "none",
-    "question": "Categories retired (tags only) vs interest categories (D-0173), granular categories (D-0145), collections (D-0245): which is the concept?",
-    "related": [
-      "D-0145",
-      "D-0173",
-      "D-0245"
-    ],
-    "current": "One vocabulary: tags only. Categories are retired, not reduced."
-  },
-  {
     "id": "D-0068",
     "concern": "words-and-voice",
     "question": "Real names out of scope (D-0068) vs legal name shown to counterparties (D-0070/D-0071): are D-0070/71 still live?",
@@ -47,16 +36,6 @@
       "D-0387"
     ],
     "current": "Sign-up is never gated or slowed: no invite is required. Every invite link and Page add is recorded in an append-only log (inviter, invitee or claimed Page, time, market, channel), first touch permanent. Someone who arrives without a link is asked \"Who told you about us?\" once, after sign-up, skippa"
-  },
-  {
-    "id": "D-0229",
-    "concern": "posts",
-    "question": "Creators edit tags on Pages/posts (D-0229, D-0443) vs members never type tags (D-0173): do creators still tag?",
-    "related": [
-      "D-0173",
-      "D-0443"
-    ],
-    "current": "Tags go on Pages and on posts, and can be edited at any time, forever."
   },
   {
     "id": "D-0243",
@@ -107,15 +86,6 @@
     "question": "Routine runs saving dated records is history by design: keep as practice, or move run logs out of the store?",
     "related": [],
     "current": "Each run of a repeated routine saves a dated record in the knowledge store, linked to its practice, with the numbers, what broke first, what changed after and ideas for next time; runs record themselves, load simulation first."
-  },
-  {
-    "id": "D-0443",
-    "concern": "none",
-    "question": "PM-authored search dictionary with creator-submitted tags: still current after D-0173 internal categories?",
-    "related": [
-      "D-0173"
-    ],
-    "current": "the PM authors the search dictionary, seeded with farmers market items. Creators pick or submit tags, and submissions grow the reference list."
   },
   {
     "id": "D-0458",

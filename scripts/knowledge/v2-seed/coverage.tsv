@@ -257,3 +257,6 @@ D-0462	uncovered	socialus-plan planning/scenario-F111.md and its code	one featur
 D-0208	concept.item		resolved 2026-11-30: items exist (schema.org things); Page houses them
 D-0454	concept.page		resolved 2026-11-30: Page is the store that houses Items; sections owners add
 D-0231	concept.page		resolved 2026-11-30: sections any owner adds; kind sets the starting sections
+D-0047	concept.tag		resolved 2026-11-30: owner tags, mapped to a dictionary in search
+D-0229	concept.tag		resolved 2026-11-30
+D-0443	concept.tag		resolved 2026-11-30
