@@ -33,7 +33,7 @@
     "slug": "concept.page",
     "kind": "concept",
     "name": "Page",
-    "text": "An entity people organize around, of any kind and size: a sole trader, shop, farm or restaurant; a club, team or meetup group; a market, venue, school, congregation, nonprofit or cause. A Page is that entity's home on SocialUs. It holds everything the entity offers, asks for or proposes (its Items), its posts and its locations, and it is where the people around it (owners, members, supporters, customers) gather online and arrange to meet in real life. One Page per entity and one mechanism for every kind: owners add the sections they need, and the kind of Page only sets which sections it starts with, not what it may do.",
+    "text": "An entity people organize around, of any kind and size: a sole trader, shop, farm or restaurant; a club, team or meetup group; a market, venue, school, congregation, nonprofit or cause. A Page is that entity's home on SocialUs. It holds everything the entity offers, asks for or proposes (its Items), its posts and its locations, and it is where the people around it (owners, members, supporters, customers) gather online and arrange to meet in real life. One Page per entity and one mechanism for every kind: owners add the sections they need (a products section, a services section, a calendar for recurring meetups or classes, and so on), and the kind of Page only sets which sections it starts with, not what it may do.",
     "why": "The PM (2026-09-12): an organizing entity for something that needs more than one of anything. The PM (2026-11-30): Pages serve every kind of entity; a Page houses what its entity does and offers and is the gathering place for it and its people. Precedents: Facebook Pages, Google Business Profile, schema.org Organization and its subtypes.",
     "other_names": [
       "group (the groups table)",
@@ -138,7 +138,7 @@
     "slug": "concept.post",
     "kind": "concept",
     "name": "Post",
-    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way. A post can point to an Item (an event, a proposal).",
+    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way. A post can point to an Item (an event, a proposal). A member who doesn't need a Page can post a one-time thing (an event, something for sale or free) on their own.",
     "why": "The PM (2026-10-01): \"Posts will replace announcements as the noun but an announcement is a post so could remain in the ontology as pointing to the post.\"",
     "other_names": [
       "announcement",
@@ -1698,6 +1698,33 @@
     "holds": "for-now",
     "was": [
       "D-0032"
+    ]
+  },
+  {
+    "slug": "concept.section",
+    "kind": "concept",
+    "name": "Section",
+    "text": "A building block a Page owner adds to their Page for what they need: products, services, a calendar for recurring meetups or classes, posts, members. Each holds that Page's Items of its kind.",
+    "why": "The PM (2026-11-30): the Page creator adds widgets based on what they need. Precedents: Shopify sections, Squarespace blocks, Facebook Page tabs.",
+    "other_names": [
+      "widget",
+      "block",
+      "tab",
+      "component"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0231"
     ]
   }
 ]
