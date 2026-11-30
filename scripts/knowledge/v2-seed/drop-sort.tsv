@@ -3,7 +3,7 @@ D-0003	moves-to	F056 Pages contact settings spec	80	likely	Per-field everyone/me
 D-0004	moves-to	F056 Page details spec	80	yes	Hiding hours and linking out is one feature's call; link-out echoes principle.local-money-stays-local
 D-0006	moves-to	F056 Page details spec	85	yes	Optional public business phone is one field's detail
 D-0007	covered	concept.tag	75	likely	Composer picking tags not categories is what concept.tag already says; the step itself lives in the composer spec
-D-0009	covered	concept.value	65	likely	Cut is history; the surviving constraint (values self-declared, never inferred) matches concept.value and member-chooses-who-sees-their-values
+D-0009	covered	concept.value	100	yes	Cut is history; the surviving constraint (values self-declared, never inferred) matches concept.value and member-chooses-who-sees-their-values (the PM approved as sorted, 2026-11-30)
 D-0010	moves-to	F056 shop editor spec	80	yes	A free-text line and its length limit are one editor's detail
 D-0011	moves-to	F058 moderation spec / code: report_decisions	75	likely	Append-only reversible decisions is moderation design; note it conflicts with D-0152's five-second Undo
 D-0013	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
@@ -33,7 +33,7 @@ D-0058	moves-to	F072 posts spec	80	yes	A post's own address is a field detail; l
 D-0060	history		90	yes	Table rename event, now just the schema
 D-0061	moves-to	F074 recurrence spec	85	yes	Weekly repeat rules are one feature's design
 D-0062	moves-to	F074 recurrence spec	85	yes	Rolling horizon and cancel-as-state are one feature's mechanics
-D-0063	needs-pm	practice.logic-in-code-constraints-in-database	65	likely	The job choice is one-off, but its why is a reusable build rule: logic where it's tested, constraints where they can't be bypassed
+D-0063	needs-pm	practice.logic-in-code-constraints-in-database	100	yes	The job choice is one-off, but its why is a reusable build rule: logic where it's tested, constraints where they can't be bypassed (the PM approved as sorted, 2026-11-30)
 D-0073	moves-to	F078 reporting spec	70	likely	Courtesy-first flow for Page words is moderation design; touches member trust
 D-0074	moves-to	F078 reporting spec	80	yes	Different-reporter requirement is one feature's rule
 D-0076	moves-to	F078 reporting spec	70	likely	Report flow detail; its spirit is in practice.members-self-correct-first and rule.illegal-content-preserved-and-reported
@@ -67,7 +67,7 @@ D-0117	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): s
 D-0121	moves-to	F089 search demand spec	75	likely	Two mechanisms is one feature's design
 D-0123	moves-to	F090 links spec	75	likely	Consented imports count as typed links is one feature's rule
 D-0126	moves-to	F091 copy	85	yes	A heading string
-D-0128	history	concept.ask	55	unsure	Filter modal likely superseded by chat-search answers (concept.ask); if kept, it belongs in F092
+D-0128	history	concept.ask	100	yes	Filter modal likely superseded by chat-search answers (concept.ask); if kept, it belongs in F092 (the PM approved as sorted, 2026-11-30)
 D-0133	covered	concept.vantage	70	likely	Typing a place to look from is the vantage concept; not ranking by nearness fits search-ring
 D-0134	moves-to	F095 service areas spec	70	likely	Provider's own neighbourhood statement is one feature's rule; privacy-adjacent
 D-0135	moves-to	F095 service areas spec	75	likely	Plain-text neighbourhoods is one feature's interim choice
@@ -79,9 +79,9 @@ D-0152	moves-to	F101 review queue spec	80	yes	Queue UI; note it conflicts with D
 D-0153	history		80	likely	Records a rule's removal
 D-0156	moves-to	F102 moderation spec (parked options)	100	yes	The PM (2026-11-30): premature; guideline.moderation-grows-with-the-community governs
 D-0157	covered	guideline.keep-only-what-acts-on-bad-faith	100	yes	The PM (2026-11-30)
-D-0166	covered	concept.search-ring	65	likely	Home rings vs a typed place's own area is search-ring plus vantage; uses old area-type wording
+D-0166	covered	concept.search-ring	100	yes	Home rings vs a typed place's own area is search-ring plus vantage; uses old area-type wording (the PM approved as sorted, 2026-11-30)
 D-0167	moves-to	F108 kindness pause spec	75	likely	One feature's rollout plan
-D-0169	history	concept.ask	60	likely	Explore shelves retired (concept.ask); no-miles part is covered by guideline.owner-sets-location-precision
+D-0169	history	concept.ask	100	yes	Explore shelves retired (concept.ask); no-miles part is covered by guideline.owner-sets-location-precision (the PM approved as sorted, 2026-11-30)
 D-0177	covered	concept.proposal	75	likely	Wonder with I'm in, helpers and a threshold is concept.proposal; v1 detail goes to its feature
 D-0181	moves-to	solution.waitlist	70	likely	Thresholds are the public thresholds in solution.waitlist; numbers belong with the feature
 D-0182	history	solution.waitlist	70	likely	Open your town timing replaced by the waitlist solution
@@ -96,7 +96,7 @@ D-0199	moves-to	F126 spec	75	likely	How store conditions unlock is one feature's
 D-0202	moves-to	F128 spec	80	yes	What the chat-project pack carries is one feature's call.
 D-0203	moves-to	messaging spec (foundation/messaging-problem.md)	65	likely	Direct messaging is an undesigned feature; its required safeguards belong in its spec, but it touches member trust.
 D-0204	moves-to	foundation/metrics.md	70	likely	Illustrative thresholds belong in the metrics doc; measure-before-target is that doc's own rule.
-D-0205	history	principle.real-relationships-in-real-life	60	likely	The charter and its generator belong to the old store; its three flips now live in the principles.
+D-0205	history	principle.real-relationships-in-real-life	100	yes	The charter and its generator belong to the old store; its three flips now live in the principles. (the PM approved as sorted, 2026-11-30)
 D-0219	moves-to	unclaimed Pages / venue events spec (web #997)	70	likely	Posting a venue's public shows is one feature's sourcing rule; touches crediting and source legality.
 D-0220	moves-to	Pages products and services section spec	75	likely	The 12-item cap is a feature detail; the aggregate-search part is covered by guideline.producers-see-aggregates-only.
 D-0222	moves-to	release-slice.sacramento-beta / badges spec	75	likely	Badges being cut from beta is a release scope call, not a reusable rule.
@@ -135,7 +135,7 @@ D-0337	moves-to	design language / map code	80	yes	Pin vs area marker is a UI cho
 D-0338	moves-to	design language doc	85	yes	A layout breakpoint is a UI choice.
 D-0339	moves-to	code: design tokens	75	likely	Palette values belong in the tokens; may already be changed by later sign-up styling (D-0366).
 D-0340	moves-to	design language doc / code tokens	75	likely	Where tokens live is a design-system house rule, not a store record.
-D-0341	moves-to	design language doc	65	likely	One-hand reach is a UI design aim; lives with the design principles, not the store.
+D-0341	moves-to	design language doc	100	yes	One-hand reach is a UI design aim; lives with the design principles, not the store. (the PM approved as sorted, 2026-11-30)
 D-0343	moves-to	solution.waitlist / F118 spec	75	likely	The opening thresholds are the waitlist solution's numbers; the store holds the idea of public thresholds.
 D-0344	moves-to	surfaces spec / roadmap	75	likely	How store apps get built is one later feature's plan.
 D-0346	moves-to	code: routes / surfaces spec	70	likely	URL shape is code; keep consistent with rule.one-canonical-page-address (place in URL is not identity).
@@ -150,14 +150,14 @@ D-0366	moves-to	F081 spec / code	80	yes	A styling choice for one screen.
 D-0367	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0370	moves-to	F129 spec	80	yes	One feature's wording rule.
 D-0371	moves-to	F131 spec	70	likely	How the PM's planning questions are answered is one feature; may overlap the PM-reporting practice.
-D-0375	covered	guideline.signed-out-reads-as-stranger	60	likely	Visitor scope is set there; note its every-write-needs-an-account line limits letting visitors support owners.
+D-0375	covered	guideline.signed-out-reads-as-stranger	100	yes	Visitor scope is set there; note its every-write-needs-an-account line limits letting visitors support owners. (the PM approved as sorted, 2026-11-30)
 D-0379	moves-to	F080 spec / code	70	likely	Hash check and pre-publish screening are one feature's build; the legal duty part is rule.illegal-content-preserved-and-reported.
 D-0381	moves-to	F081 copy	75	likely	Sign-up wording is a copy string; rule.real-person-claim covers the Terms line.
 D-0383	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0387	covered	concept.waitlist	75	yes	Phone-first, zip-decided market and waitlist are in concept.waitlist, concept.market and the waitlist stories.
 D-0391	moves-to	unclaimed Pages spec (systems/groups.md)	75	likely	Photo handling on unclaimed Pages is one feature's call; nothing changes now.
 D-0394	moves-to	tag dictionary seed (F092 / code)	60	likely	The PM's item list seeds the dictionary; note concept.tag says members never pick from a category list.
-D-0395	covered	concept.local	65	likely	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks.
+D-0395	covered	concept.local	100	yes	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)
 D-0396	moves-to	F136 spec	70	likely	Search freshness is one feature's goal.
 D-0397	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0403	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
@@ -165,7 +165,7 @@ D-0405	moves-to	F132 spec	70	likely	Who reads story maps is one feature's access
 D-0419	history		90	yes	A removed banner, already built.
 D-0422	moves-to	Issue ranks / roadmap	80	yes	Build order is live queue state, not a record.
 D-0423	moves-to	F074 spec	85	yes	One feature's label rule.
-D-0424	history	concept.market	60	likely	Contradicts the new store: concept.market says a zip decides the market and nobody picks one; IP guessing is privacy-sensitive.
+D-0424	history	concept.market	100	yes	Contradicts the new store: concept.market says a zip decides the market and nobody picks one; IP guessing is privacy-sensitive. (the PM approved as sorted, 2026-11-30)
 D-0429	covered	concept.place	70	likely	Cities and towns are reserved Places; a park is a Page like any entity. URL detail goes to code.
 D-0431	moves-to	socialus-web INFRASTRUCTURE.md	85	yes	An infra fact.
 D-0442	moves-to	F078 copy	85	yes	Report-path copy edits for one feature.
