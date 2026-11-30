@@ -582,7 +582,7 @@
     "slug": "practice.direction-then-options",
     "kind": "practice",
     "name": "Direction, then options",
-    "text": "The PM gives direction; agents research options with precedents and a recommendation; the PM decides. For how-we-work questions, research checks DORA and 12-Factor Agents first.",
+    "text": "The PM gives direction; for a feature, agents find who has done it before and bring options with a recommendation; the PM decides.",
     "why": "Don's model for building the app (2026-11-01). The cloud key reaches every department but not the PM's right to decide, until a second person shares deciding (2026-11-10).",
     "holds": "lasting",
     "status": "pm-reviewed",
@@ -876,6 +876,14 @@
     "holds": "lasting",
     "status": "pm-reviewed",
     "text": "Record only what another agent on different work needs; a one-off call goes into the thing it shapes. Records hold what is true now.",
+    "was": []
+  },
+  {
+    "slug": "practice.adapt-dont-adopt",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "Before adding or changing a practice, check DORA (how code ships) and 12-Factor Agents (how agents work); adapt what fits a one-person team with agents.",
     "was": []
   }
 ]
