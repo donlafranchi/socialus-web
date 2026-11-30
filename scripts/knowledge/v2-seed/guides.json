@@ -216,8 +216,8 @@
     "slug": "guideline.producers-see-aggregates-only",
     "kind": "guideline",
     "name": "Producers see aggregates only",
-    "text": "Producers see searches and feedback only anonymized and in aggregate, never who searched or any one member's activity.",
-    "why": "The PM (2026-11-15): \"We're not gonna tell producers what each individual user search, but it should say such so many people search for this thing in these areas\". (2026-10-01): \"We aren't 'rating' people.\"",
+    "text": "Page owners see who did a deliberate, visible act (reacted, RSVP'd, followed, joined); passive acts (viewing, searching) they see only as counts and trends, never who. Search is global, not per Page: owners get it as market intelligence where relevant (trends, timely searches), anonymized and in aggregate. Outliers may come; the PM decides them.",
+    "why": "The PM (2026-11-15): \"We're not gonna tell producers what each individual user search, but it should say such so many people search for this thing in these areas\". (2026-10-01): \"We aren't 'rating' people.\" / The PM (2026-11-30): deliberate vs passive acts; search is business/market intelligence for Page owners.",
     "holds": "for-now",
     "status": "pm-reviewed",
     "was": [
