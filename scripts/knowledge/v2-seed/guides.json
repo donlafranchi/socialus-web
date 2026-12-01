@@ -900,5 +900,24 @@
     "was": [
       "D-0035"
     ]
+  },
+  {
+    "slug": "guideline.maps-when-where-decides",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "A map appears when where decides",
+    "text": "Chat brings up a map when location is what decides the answer. Primary cases: what's on near me now or soon; where someone will be next (a market seller's stops); comparing by part of town; how active a town is. There may be others. Services that come to you, and online-only businesses, don't need one. An exact address shows as a pin and an area as a soft circle, never a guessed point. Activity maps show only groups past the floor of 10 people, so no individual can be singled out.",
+    "why": "The PM (2026-12-01): \"We need use case data or we need more specific instances for when a map is useful\"; the primary ways, not the only ones. Precedents: Google Maps, Airbnb and Yelp (map when place decides, list when it doesn't); Strava's 2018 heatmap exposed military bases because it had no floor. Neighborhood search and vouching wait until members ask.",
+    "was": [
+      "D-0297",
+      "D-0337",
+      "D-0133",
+      "D-0134",
+      "D-0135",
+      "D-0396"
+    ],
+    "check": null
   }
 ]

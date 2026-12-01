@@ -68,9 +68,9 @@ D-0121	moves-to	market intelligence spec (search demand); unknown words get thei
 D-0123	moves-to	F090 links spec	75	likely	Consented imports count as typed links is one feature's rule
 D-0126	moves-to	F091 copy	85	yes	A heading string
 D-0128	history	concept.ask	100	yes	Filter modal likely superseded by chat-search answers (concept.ask); if kept, it belongs in F092 (the PM approved as sorted, 2026-11-30)
-D-0133	covered	concept.vantage	70	likely	Typing a place to look from is the vantage concept; not ranking by nearness fits search-ring
-D-0134	moves-to	F095 service areas spec	70	likely	Provider's own neighbourhood statement is one feature's rule; privacy-adjacent
-D-0135	moves-to	F095 service areas spec	75	likely	Plain-text neighbourhoods is one feature's interim choice
+D-0133	later	neighbourhood search	100	yes	Typed neighbourhood search waits until members ask; maps plan (the PM, 2026-12-01)
+D-0134	later	neighbourhood search	100	yes	Providers naming neighbourhoods and vouching wait until members ask; maps plan
+D-0135	history		100	yes	Interim plain-text neighbourhoods; superseded by the maps plan
 D-0138	covered	guideline.public-facts-start-unclaimed-pages	100	yes	The PM (2026-11-30); event paths move to F096
 D-0146	moves-to	F099 Page picture spec	85	yes	Picture fields and fallbacks are one feature's detail
 D-0149	covered	guideline.moderation-grows-with-the-community	100	yes	AI runs in the background, then goes live after a passing test and the PM sign-off (moderation plan, the PM, 2026-12-01)
@@ -120,7 +120,7 @@ D-0288	covered	concept.local / outcome.local-money-comes-back	100	yes	Local self
 D-0290	moves-to	contributions spec (ideas) / outcome.local-money-comes-back	100	yes	The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.
 D-0291	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0293	history		90	yes	Records a badge removal; nothing to act on.
-D-0297	held	plan: maps	100	yes	Needs map use cases first; all map records decided together (the PM, 2026-12-01)
+D-0297	covered	guideline.maps-when-where-decides	100	yes	Maps plan, approved (the PM, 2026-12-01)
 D-0301	moves-to	unclaimed Page claim spec (systems/groups.md)	80	yes	Claim flow detail for one feature.
 D-0302	moves-to	unclaimed Pages / seeding spec (systems/groups.md)	80	yes	Seeder thresholds are one feature's config.
 D-0303	covered	guideline.public-facts-start-unclaimed-pages	100	yes	Public facts start unclaimed Pages now holds this; label wording and source log go to the spec; copyright risk (the PM approved after re-check, 2026-11-30)
@@ -131,7 +131,7 @@ D-0313	moves-to	Pages and places spec; concept.place holds the rule	100	yes	Whic
 D-0315	held	plan: business size	100	yes	Friction for big businesses is intended; which size we serve needs a plan (the PM, 2026-12-01)
 D-0327	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community supersedes it: agents now, member moderators when numbers are real (the PM approved after re-check, 2026-11-30)
 D-0332	covered	solution.place-dashboard / concept.place	100	yes	The PM (2026-11-30)
-D-0337	held	plan: maps	100	yes	Fine, but belongs inside the maps plan (the PM, 2026-12-01)
+D-0337	covered	guideline.maps-when-where-decides	100	yes	Maps plan, approved (the PM, 2026-12-01)
 D-0338	moves-to	design language doc	85	yes	A layout breakpoint is a UI choice.
 D-0339	moves-to	code: design tokens	75	likely	Palette values belong in the tokens; may already be changed by later sign-up styling (D-0366).
 D-0340	moves-to	design language doc / code tokens	75	likely	Where tokens live is a design-system house rule, not a store record.
@@ -139,7 +139,7 @@ D-0341	moves-to	design language doc	100	yes	One-hand reach is a UI design aim; l
 D-0343	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	Duplicate of the thresholds record: 100/1,000 is a placeholder; a good mix of maker categories matters, numbers set with data (the PM approved after re-check, 2026-11-30)
 D-0344	moves-to	surfaces spec / roadmap	75	likely	How store apps get built is one later feature's plan.
 D-0346	covered	concept.place	100	yes	Address /<town>-<st>/<page> fixed at first publish, built in the app; old links forward (the PM, 2026-11-30)
-D-0347	history		80	yes	A one-time cleanup of old URL shapes.
+D-0347	history		100	yes	One-time cleanup of old URL shapes (maps plan)
 D-0349	moves-to	samples / unclaimed Pages spec	75	likely	How sample cards are marked is one feature's UI.
 D-0351	moves-to	F128 spec	80	yes	Pack refresh cadence is one feature's call.
 D-0354	moves-to	F129 spec	80	yes	One feature's answer format.
@@ -158,7 +158,7 @@ D-0387	covered	concept.waitlist	75	yes	Phone-first, zip-decided market and waitl
 D-0391	moves-to	unclaimed Pages spec (systems/groups.md)	75	likely	Photo handling on unclaimed Pages is one feature's call; nothing changes now.
 D-0394	moves-to	search spec; concept.tag governs	100	yes	The PM (2026-11-30): temporary, review with more data
 D-0395	covered	concept.local	100	yes	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)
-D-0396	moves-to	F136 spec	70	likely	Search freshness is one feature's goal.
+D-0396	covered	guideline.maps-when-where-decides	100	yes	Search shows what is on now and near is the first map case
 D-0397	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0403	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0405	moves-to	F132 spec	70	likely	Who reads story maps is one feature's access call.
