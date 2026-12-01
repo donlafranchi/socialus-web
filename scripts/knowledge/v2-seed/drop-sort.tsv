@@ -2,34 +2,34 @@ id	verdict	target	confidence	pm_agrees	reason
 D-0003	moves-to	F056 Pages contact settings spec	80	likely	Per-field everyone/members switch is one feature's design; privacy spirit sits in principle.you-choose
 D-0004	moves-to	F056 Page details spec	80	yes	Hiding hours and linking out is one feature's call; link-out echoes principle.local-money-stays-local
 D-0006	moves-to	F056 Page details spec	85	yes	Optional public business phone is one field's detail
-D-0007	covered	concept.tag	75	likely	Composer picking tags not categories is what concept.tag already says; the step itself lives in the composer spec
+D-0007	history	concept.tag	100	yes	Search by meaning plus AI buckets replaced picking from a tag list; untagged Pages are still findable by meaning (the PM approved after re-check, 2026-11-30)
 D-0009	covered	concept.value	100	yes	Cut is history; the surviving constraint (values self-declared, never inferred) matches concept.value and member-chooses-who-sees-their-values (the PM approved as sorted, 2026-11-30)
 D-0010	moves-to	shop / Page spec: vendors without a fixed location (e.g. farmers-market sellers) say where they will be next	100	yes	The PM (2026-11-30): for sellers at farmers markets without their own location
-D-0011	moves-to	F058 moderation spec / code: report_decisions	75	likely	Append-only reversible decisions is moderation design; note it conflicts with D-0152's five-second Undo
+D-0011	covered	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community now says agents act logged and undoable; button detail goes to the moderation spec (the PM approved after re-check, 2026-11-30)
 D-0013	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0015	moves-to	code: owner panel breakpoints (F059)	90	yes	A pixel breakpoint is a UI choice for the code
 D-0025	covered	concept.business-page	85	yes	Page type sets defaults, not what it may do; any Page may offer an Item
 D-0026	moves-to	F061 Create flow spec	85	yes	One Create answer and its copy string belong in the feature
 D-0027	moves-to	F061 Create flow spec	85	yes	Create question wording is copy for one feature
 D-0028	moves-to	F061 Create flow spec	85	yes	Create-then-fill-on-draft is one flow's design
-D-0031	moves-to	F063 RSVP spec	75	likely	A public response count is one feature's display choice
+D-0031	covered	concept.visibility	100	yes	Visibility decision today: strangers and signed-out visitors see the count, so the store covers it (the PM approved after re-check, 2026-11-30)
 D-0032	covered	concept.visibility	100	yes	The PM (2026-11-30): show who's going to signed-in members; count only for strangers
-D-0033	covered	rule.transactions-visible-to-parties	75	likely	The owner is a party to an RSVP, so seeing who responded is already covered
+D-0033	covered	guideline.producers-see-aggregates-only	100	yes	Deliberate acts show who, passive acts only count says exactly this; better home than transactions-visible (the PM approved after re-check, 2026-11-30)
 D-0035	covered	practice.feedback-triaged-by-agents	100	yes	The PM (2026-11-30)
 D-0036	moves-to	code: get-member-follows.ts (F065)	90	yes	Table and reader choice is a code detail
 D-0043	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-30): deliberate acts show who; passive acts count
 D-0044	history	concept.business-page	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
-D-0045	moves-to	F071 tag dictionary spec	75	likely	Job schedule and review queue are one feature's mechanics; dictionary idea covered by concept.tag
+D-0045	moves-to	search spec; concept.tag governs	100	yes	Tags decision today: search by meaning plus AI buckets replaces growing a tag dictionary (the PM approved after re-check, 2026-11-30)
 D-0046	moves-to	F071 tag moderation spec	75	likely	Safe/unsafe/review list is one feature's mechanism; fits encourage-dont-police
-D-0050	moves-to	F072 Page posts spec	90	yes	How many posts a Page shows is a UI choice
+D-0050	moves-to	Page posts section spec (F072)	100	yes	Page sections decision: posts are now a section owners add, so the target is the posts section (the PM approved after re-check, 2026-11-30)
 D-0051	moves-to	F072 posts spec	80	yes	Post shelf life is the separate thing rule.staleness-sorts-last points to; numbers live in the feature
-D-0052	moves-to	F072 posts spec	85	yes	End time and add-to-calendar are one feature's scope
+D-0052	moves-to	Event item spec (was F072 posts)	100	yes	Items decision: an Event is an Item a post points to, so end time belongs to the Event (the PM approved after re-check, 2026-11-30)
 D-0053	history		85	yes	Parked on Later, speculative and not ruled
 D-0054	moves-to	F072 posts spec	75	likely	Audience of a group's public announcement is one feature's rule
 D-0055	moves-to	F072 posts spec	75	likely	Audience options for announcements are one feature's detail
 D-0056	history		90	yes	Records a past launch-list cut
 D-0057	moves-to	F072 posts spec	80	yes	Editable posts is one feature's behaviour
-D-0058	moves-to	F072 posts spec	80	yes	A post's own address is a field detail; location meaning covered by concept.location
+D-0058	moves-to	shop / Page spec: sellers without a fixed location say where they will be next; Event item location	100	yes	Where-they'll-be-next decision for sellers without a fixed location, and Events as Items, now carry this (the PM approved after re-check, 2026-11-30)
 D-0060	history		90	yes	Table rename event, now just the schema
 D-0061	moves-to	F074 recurrence spec	85	yes	Weekly repeat rules are one feature's design
 D-0062	moves-to	F074 recurrence spec	85	yes	Rolling horizon and cancel-as-state are one feature's mechanics
@@ -62,7 +62,7 @@ D-0112	moves-to	F086 /you spec	80	yes	One screen's purpose; concept.member alrea
 D-0113	history	concept.page / concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0114	moves-to	F087 card spec	75	likely	Card kind line is UI; collection is platform-owned per concept.tag
 D-0115	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
-D-0116	moves-to	F087 create flow spec	80	yes	One flow's option list
+D-0116	history	concept.page / concept.section	100	yes	Page sections decision: one Page per entity can sell and host by adding sections, so the premise is gone (the PM approved after re-check, 2026-11-30)
 D-0117	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0121	moves-to	F089 search demand spec	75	likely	Two mechanisms is one feature's design
 D-0123	moves-to	F090 links spec	75	likely	Consented imports count as typed links is one feature's rule
