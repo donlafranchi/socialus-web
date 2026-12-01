@@ -41,6 +41,54 @@
     "example": "waitlist-join"
   },
   {
+    "slug": "opportunity.help-my-town-open-first",
+    "view": "opportunity-tree",
+    "level": "opportunity",
+    "name": "Help my town open first",
+    "text": "Members want to see their town's progress and help it open sooner by bringing others in, in a friendly race with nearby towns.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous.",
+    "parent": "outcome.more-towns-open-with-active-members",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "solution.search-open-everywhere",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Search open in every town",
+    "text": "Anyone can search in any town, open or not; in a town not yet open, searches become anonymous counts of what it wants, shown to Page creators there and used to pick where to open next.",
+    "why": "The PM (2026-11-30). Precedents: Uber and DoorDash collect demand in cities they don't serve yet; Google Trends shows only terms with enough volume.",
+    "parent": "opportunity.help-my-town-open-first",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "solution.friendly-town-race",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Friendly town race",
+    "text": "Towns' progress toward opening, shown side by side as anonymous counts; nobody loses, a town just waits until it opens.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous. Precedents: Google Fiber's 2010 city contest (mobilized ~1,100 cities); Amazon HQ2 (backlash when towns bid giveaways, so compete on what members do); Duolingo leagues and Strava clubs (small, friendly).",
+    "parent": "opportunity.help-my-town-open-first",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "solution.growth-leaderboard",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Who helped us grow",
+    "text": "Members who choose to can appear on a leaderboard of how much they helped SocialUs grow (people brought in, Pages started); off unless they opt in.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous. Builds on Founders and Movers & Shakers (the PM, 2026-10-31).",
+    "parent": "opportunity.help-my-town-open-first",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
     "slug": "assumption-test.don-walks-waitlist",
     "view": "opportunity-tree",
     "level": "assumption-test",
