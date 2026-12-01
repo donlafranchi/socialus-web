@@ -1143,5 +1143,19 @@
     "was": [
       "D-0332"
     ]
+  },
+  {
+    "slug": "solution.fresh-or-stale",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Fresh or stale",
+    "text": "Results show how recently a Page or post was active, so members can judge for themselves. Nothing is hidden for being quiet: if the only kombucha maker in town hasn't posted in 30 days, it still shows, marked as quiet.",
+    "why": "The PM (2026-12-01): replace the 14-day hide rule with a fresh/stale indicator; the only one of its kind still belongs in results.",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0051"
+    ]
   }
 ]
