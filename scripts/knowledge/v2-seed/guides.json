@@ -761,8 +761,8 @@
     "principle": "principle.encourage-dont-police",
     "holds": "for-now",
     "status": "pm-reviewed",
-    "text": "Moderation grows with the community. Few members (now): agents read, sort and act on routine reports, logged and undoable; the PM sees only the worst and what an agent isn't sure of, at the least cost of his time and money. Many members (later): members moderate their own Pages and towns, SocialUs handles only the worst, agents assist both. The switch point is set when member numbers make it real.",
-    "why": "The PM (2026-11-30): protect his time and expenses; members as moderators later. Precedents: Reddit, Discord, Nextdoor.",
+    "text": "Moderation grows with the community. Few members (now): agents read, sort and act on routine reports, logged and undoable; the PM sees only the worst and what an agent isn't sure of, at the least cost of his time and money. Many members (later): members moderate their own Pages and towns, SocialUs handles only the worst, agents assist both. The switch point is set when member numbers make it real. With one person, three layers: (1) automatic tools screen first (known child-abuse image matching, a text screen for clear threats); (2) members' reports and agents handle the rest: a first report sends the poster a courtesy notice, a second hides it automatically and goes to agents; new accounts are rate-limited; (3) the PM is alerted at once only for child content (the legal report) and credible threats of harm, and gets one daily digest of everything else.",
+    "why": "The PM (2026-11-30): protect his time and expenses; members as moderators later. Precedents: Reddit, Discord, Nextdoor. / The PM (2026-11-30) chose A: designed around one person's limited availability. Precedents: Cloudflare CSAM Scanning Tool, Thorn Safer, Hacker News and Reddit flag thresholds, Discord verification levels.",
     "was": [
       "D-0151",
       "D-0156"
