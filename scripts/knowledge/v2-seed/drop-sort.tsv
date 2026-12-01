@@ -143,7 +143,7 @@ D-0347	history		80	yes	A one-time cleanup of old URL shapes.
 D-0349	moves-to	samples / unclaimed Pages spec	75	likely	How sample cards are marked is one feature's UI.
 D-0351	moves-to	F128 spec	80	yes	Pack refresh cadence is one feature's call.
 D-0354	moves-to	F129 spec	80	yes	One feature's answer format.
-D-0359	moves-to	F078 spec / code	80	yes	Alert channel for one feature.
+D-0359	moves-to	moderation spec (F078)	100	yes	Urgent alerts reach the PM by email for now, by text once SocialUs has its own number (the PM, 2026-11-30)
 D-0362	moves-to	F081 spec / code	85	yes	SMS provider setup is code and infra.
 D-0363	moves-to	F081 spec / code	80	yes	Sign-up guard list is implementation; security, but the PM already said yes.
 D-0366	moves-to	F081 spec / code	80	yes	A styling choice for one screen.
@@ -170,7 +170,7 @@ D-0429	history	concept.place (parks are Pages; no reserving)	100	yes	The PM (202
 D-0431	moves-to	socialus-web INFRASTRUCTURE.md	85	yes	An infra fact.
 D-0442	moves-to	F078 copy	85	yes	Report-path copy edits for one feature.
 D-0444	history	D-0442	95	yes	Exact duplicate of D-0442.
-D-0445	moves-to	F078 spec	70	likely	A report category is one feature's design; safety-related.
+D-0445	moves-to	moderation spec (F078)	100	yes	Threat of harm is its own report type, hides at once and alerts the PM: email now, text once SocialUs has a number (the PM, 2026-11-30)
 D-0446	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community: agents do routine review, so the PM's review time is no longer the trigger (the PM approved after re-check, 2026-11-30)
 D-0447	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0449	moves-to	F100 spec	80	yes	One feature's go-live gate.
