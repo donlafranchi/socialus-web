@@ -64,7 +64,7 @@ D-0114	moves-to	F087 card spec	75	likely	Card kind line is UI; collection is pla
 D-0115	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0116	history	concept.page / concept.section	100	yes	Page sections decision: one Page per entity can sell and host by adding sections, so the premise is gone (the PM approved after re-check, 2026-11-30)
 D-0117	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
-D-0121	moves-to	F089 search demand spec	75	likely	Two mechanisms is one feature's design
+D-0121	moves-to	market intelligence spec (search demand); unknown words get their own record	100	yes	Search demand is market intelligence; the unknown-word list is a separate safety question about slang and code words (the PM, 2026-11-30)
 D-0123	moves-to	F090 links spec	75	likely	Consented imports count as typed links is one feature's rule
 D-0126	moves-to	F091 copy	85	yes	A heading string
 D-0128	history	concept.ask	100	yes	Filter modal likely superseded by chat-search answers (concept.ask); if kept, it belongs in F092 (the PM approved as sorted, 2026-11-30)
