@@ -74,7 +74,7 @@ D-0135	moves-to	F095 service areas spec	75	likely	Plain-text neighbourhoods is o
 D-0138	covered	guideline.public-facts-start-unclaimed-pages	100	yes	The PM (2026-11-30); event paths move to F096
 D-0146	moves-to	F099 Page picture spec	85	yes	Picture fields and fallbacks are one feature's detail
 D-0149	moves-to	F100 AI moderation spec	75	likely	Shadow period and lanes are one feature's rollout
-D-0151	moves-to	F100 AI moderation spec	70	likely	Detail of one feature; the AI-helps-a-person spirit is in principle.technology-works-for-people
+D-0151	moves-to	F100 AI moderation spec; guideline.moderation-grows-with-the-community governs	100	yes	Moderation decision today: agents act on routine reports, so person-makes-every-call is superseded; keep the no-names detail (the PM approved after re-check, 2026-11-30)
 D-0152	moves-to	F101 review queue spec	80	yes	Queue UI; note it conflicts with D-0011 (no undo window)
 D-0153	history		80	likely	Records a rule's removal
 D-0156	moves-to	F102 moderation spec (parked options)	100	yes	The PM (2026-11-30): premature; guideline.moderation-grows-with-the-community governs
@@ -97,9 +97,9 @@ D-0202	moves-to	F128 spec	80	yes	What the chat-project pack carries is one featu
 D-0203	covered	solution.direct-messaging	100	yes	The PM (2026-11-30): idea with direction
 D-0204	moves-to	foundation/metrics.md	70	likely	Illustrative thresholds belong in the metrics doc; measure-before-target is that doc's own rule.
 D-0205	history	principle.real-relationships-in-real-life	100	yes	The charter and its generator belong to the old store; its three flips now live in the principles. (the PM approved as sorted, 2026-11-30)
-D-0219	moves-to	unclaimed Pages / venue events spec (web #997)	70	likely	Posting a venue's public shows is one feature's sourcing rule; touches crediting and source legality.
+D-0219	covered	guideline.public-facts-start-unclaimed-pages	100	yes	The Page is labeled unclaimed; its dated shows from the venue's own schedule are real events, credited (the PM approved after re-check, 2026-11-30)
 D-0220	moves-to	Pages products and services section spec	75	likely	The 12-item cap is a feature detail; the aggregate-search part is covered by guideline.producers-see-aggregates-only.
-D-0222	moves-to	release-slice.sacramento-beta / badges spec	75	likely	Badges being cut from beta is a release scope call, not a reusable rule.
+D-0222	history	solution.identity-badges / concept.local	100	yes	Badges are now an idea, and local is the owner naming their town in words, not a badge (the PM approved after re-check, 2026-11-30)
 D-0225	covered	solution.identity-badges	100	yes	The PM (2026-11-30)
 D-0226	covered	solution.ownership-tips	100	yes	The PM (2026-11-30): a tip, with per-member warnings; needs careful design
 D-0230	history		95	yes	Records a past pruning; nothing to act on.
@@ -111,19 +111,19 @@ D-0269	history	practice.copy-voice	85	yes	A log that rules were added to the voi
 D-0270	moves-to	copy tone guide (voice guide)	70	likely	A locked tagline is a copy string, owned by the voice guide and the PM's copy approval.
 D-0273	history	concept.page-owner	85	yes	Superseded: creator was retired 2026-11-16; person-nouns now sit as other names on page-owner and page-supporter.
 D-0282	moves-to	code: advisor allowlist in tests	90	yes	An accepted security-advisor exception belongs in the allowlist with its reason.
-D-0283	moves-to	business-jurisdiction / badges spec	75	likely	Self-attested local and certification tiers are badge feature detail, and badges are cut from beta.
+D-0283	covered	concept.local / solution.registration-check / solution.identity-badges	100	yes	Local self-declared, registration check idea and identity badges idea now hold all of this (the PM approved after re-check, 2026-11-30)
 D-0284	covered	concept.local	100	yes	The PM (2026-11-30): self-declared in words; precedents saved
-D-0285	moves-to	business-jurisdiction / badges spec	80	yes	A badge label copy string.
+D-0285	history	concept.local	100	yes	Local is self-declared by naming the town in words, no badge; badges are an idea (the PM approved after re-check, 2026-11-30)
 D-0286	covered	solution.registration-check	100	yes	The PM (2026-11-30)
-D-0287	covered	concept.page	75	yes	concept.page says a Page's kind sets starting sections, not what it may do.
-D-0288	moves-to	business-jurisdiction / badges spec	70	likely	Badge display rule; the PM's later money-based local is now concept.give-back.
+D-0287	covered	concept.page / concept.local	100	yes	Kind-not-a-gate is in concept.page; local is now self-declared with nothing checked, so verification part is gone (the PM approved after re-check, 2026-11-30)
+D-0288	covered	concept.local / outcome.local-money-comes-back	100	yes	Local self-declared, nothing computed says this; money-based local is the later goal (the PM approved after re-check, 2026-11-30)
 D-0290	moves-to	contributions spec (ideas) / outcome.local-money-comes-back	100	yes	The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.
 D-0291	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0293	history		90	yes	Records a badge removal; nothing to act on.
 D-0297	moves-to	code: app_settings.map_mix / discovery spec	80	yes	A tunable map setting; its revisit date has passed and concept.ask now treats the map as an answer.
 D-0301	moves-to	unclaimed Page claim spec (systems/groups.md)	80	yes	Claim flow detail for one feature.
 D-0302	moves-to	unclaimed Pages / seeding spec (systems/groups.md)	80	yes	Seeder thresholds are one feature's config.
-D-0303	moves-to	unclaimed Pages spec (systems/groups.md)	70	likely	Listing from public info with credited photos is feature detail; carries copyright and removal-on-request exposure.
+D-0303	covered	guideline.public-facts-start-unclaimed-pages	100	yes	Public facts start unclaimed Pages now holds this; label wording and source log go to the spec; copyright risk (the PM approved after re-check, 2026-11-30)
 D-0306	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0307	moves-to	code: item_services.rate_model	85	yes	A schema column change.
 D-0309	covered	concept.offer-model	80	yes	Offer and Demand are the connections; volunteering is an Offer or Demand of a Service.
