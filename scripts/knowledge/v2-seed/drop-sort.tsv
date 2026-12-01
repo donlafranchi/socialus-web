@@ -42,22 +42,22 @@ D-0078	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (mode
 D-0081	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
 D-0082	later	moderation spec (F078)	100	yes	Later in the moderation plan (moderation plan, the PM, 2026-12-01)
 D-0084	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
-D-0085	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
+D-0085	history		100	yes	Joining plan: ask already removed from composers
 D-0086	history	web issue: remove child-photo block	100	yes	The PM (2026-11-30): block removed; phone numbers are the safeguard; illegal content still reported
 D-0087	history	web issue: remove child-photo block	100	yes	The PM (2026-11-30): block removed; phone numbers are the safeguard; illegal content still reported
 D-0091	moves-to	F081 footer spec	85	yes	Footer links are one feature's scope
 D-0093	moves-to	socialus-legal launch plan; practice.park-what-needs-an-expert	100	yes	The PM (2026-11-30)
-D-0097	moves-to	F081 spec / code: zip crosswalk	85	yes	Zip data and its error copy are one feature's detail
-D-0098	moves-to	F081 signup copy	75	likely	A copy choice; does not contradict principle.technology-works-for-people, just not said at signup
+D-0097	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
+D-0098	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0102	covered	guideline.a-page-helps-visitors-decide	100	yes	Page plan, approved with changes (the PM, 2026-12-01)
-D-0103	moves-to	F082 rules agreement spec	75	likely	Form of the rules step is one feature's design
+D-0103	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0104	history		100	yes	Replaced: owners agree once, not per Page (the PM chose B, 2026-11-30; web #1563)
 D-0105	moves-to	F082 spec; code change web #1563	100	yes	Agree once, before the first Page goes live (not drafts), and again when the rules change (the PM chose B, 2026-11-30)
-D-0107	moves-to	F082 rules agreement spec	70	likely	Scope of the step is feature detail; uses retired term creator
+D-0107	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0108	covered	concept.page-owner / concept.post (local tip)	100	yes	The PM (2026-11-30)
 D-0109	moves-to	code: copy module (F084)	70	likely	Where copy strings live is a code structure choice; approval is practice.copy-voice
-D-0110	moves-to	F085 /join spec	80	yes	One page's role
-D-0111	moves-to	F085 /join copy	85	yes	A copy requirement for one heading
+D-0110	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
+D-0111	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0112	moves-to	F086 /you spec	80	yes	One screen's purpose; concept.member already names You
 D-0113	history	concept.page / concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0114	history		100	yes	Page plan: Page kinds are gone
@@ -85,7 +85,7 @@ D-0169	history	concept.ask	100	yes	Explore shelves retired (concept.ask); no-mil
 D-0177	covered	concept.proposal	75	likely	Wonder with I'm in, helpers and a threshold is concept.proposal; v1 detail goes to its feature
 D-0181	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	100 makers and 1,000 supporters is a placeholder; a town opens on a good mix of maker categories, numbers set with more data (the PM, 2026-11-30)
 D-0182	moves-to	waitlist spec (solution.waitlist)	100	yes	Open-your-town after soft launch still holds (the PM approved after re-check, 2026-11-30)
-D-0183	history	feature.waitlist-join	70	likely	Superseded by the four-screen waitlist join
+D-0183	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0185	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
 D-0186	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
 D-0192	moves-to	F125 knowledge store spec	75	likely	Serving outside agents from a snapshot is one feature's design
@@ -144,17 +144,17 @@ D-0349	moves-to	samples / unclaimed Pages spec	75	likely	How sample cards are ma
 D-0351	moves-to	F128 spec	80	yes	Pack refresh cadence is one feature's call.
 D-0354	moves-to	F129 spec	80	yes	One feature's answer format.
 D-0359	moves-to	moderation spec (F078)	100	yes	Urgent alerts reach the PM by email for now, by text once SocialUs has its own number (the PM, 2026-11-30)
-D-0362	moves-to	F081 spec / code	85	yes	SMS provider setup is code and infra.
-D-0363	moves-to	F081 spec / code	80	yes	Sign-up guard list is implementation; security, but the PM already said yes.
-D-0366	moves-to	F081 spec / code	80	yes	A styling choice for one screen.
+D-0362	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
+D-0363	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
+D-0366	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0367	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0370	moves-to	F129 spec	80	yes	One feature's wording rule.
 D-0371	moves-to	F131 spec	70	likely	How the PM's planning questions are answered is one feature; may overlap the PM-reporting practice.
 D-0375	covered	guideline.signed-out-reads-as-stranger	100	yes	Visitor scope is set there; note its every-write-needs-an-account line limits letting visitors support owners. (the PM approved as sorted, 2026-11-30)
 D-0379	moves-to	F080 spec / code: hash check and screening; drop the no-children confirmation	100	yes	Child-photo block retired today: the uploader's no-children confirmation goes; the hash check stays (the PM approved after re-check, 2026-11-30)
-D-0381	moves-to	F081 copy	75	likely	Sign-up wording is a copy string; rule.real-person-claim covers the Terms line.
+D-0381	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0383	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
-D-0387	covered	concept.waitlist	75	yes	Phone-first, zip-decided market and waitlist are in concept.waitlist, concept.market and the waitlist stories.
+D-0387	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0391	moves-to	unclaimed Pages spec (systems/groups.md)	75	likely	Photo handling on unclaimed Pages is one feature's call; nothing changes now.
 D-0394	moves-to	search spec; concept.tag governs	100	yes	The PM (2026-11-30): temporary, review with more data
 D-0395	covered	concept.local	100	yes	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)

@@ -954,5 +954,31 @@
       "D-0315"
     ],
     "check": null
+  },
+  {
+    "slug": "guideline.one-door-in",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "One honest door in",
+    "text": "There is one way in: the join page pitches and leads to sign-up, and its wording doesn't narrow us to one kind of maker. Sign-up is phone first, needs an open town, and has guards against fraud and abuse. It says plainly what the app is for. Creators agree to the rules once before their first Page goes live, and again when the rules change. Visitors from a closed town join its waitlist; their answers stay staff-only.",
+    "why": "The PM (2026-12-01) approved the joining plan. Precedents: Nextdoor (verified, one front door), Meetup, Strava (ask the least that keeps people safe).",
+    "was": [
+      "D-0097",
+      "D-0098",
+      "D-0103",
+      "D-0107",
+      "D-0110",
+      "D-0111",
+      "D-0183",
+      "D-0362",
+      "D-0363",
+      "D-0366",
+      "D-0381",
+      "D-0387",
+      "D-0085"
+    ],
+    "check": null
   }
 ]
