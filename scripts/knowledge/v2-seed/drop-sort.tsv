@@ -20,7 +20,7 @@ D-0036	moves-to	code: get-member-follows.ts (F065)	90	yes	Table and reader choic
 D-0043	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-30): deliberate acts show who; passive acts count
 D-0044	history	concept.business-page	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0045	moves-to	search spec; concept.tag governs	100	yes	Tags decision today: search by meaning plus AI buckets replaces growing a tag dictionary (the PM approved after re-check, 2026-11-30)
-D-0046	moves-to	F071 tag moderation spec	75	likely	Safe/unsafe/review list is one feature's mechanism; fits encourage-dont-police
+D-0046	history	concept.algospeak	100	yes	Algospeak replaces safe/unsafe tag lists (moderation plan, the PM, 2026-12-01)
 D-0050	moves-to	Page posts section spec (F072)	100	yes	Page sections decision: posts are now a section owners add, so the target is the posts section (the PM approved after re-check, 2026-11-30)
 D-0051	history	solution.fresh-or-stale	100	yes	Replaced by a fresh/stale indicator; the only one of its kind still shows (the PM, 2026-12-01)
 D-0052	moves-to	Event item spec (was F072 posts)	100	yes	Items decision: an Event is an Item a post points to, so end time belongs to the Event (the PM approved after re-check, 2026-11-30)
@@ -34,15 +34,15 @@ D-0060	history		90	yes	Table rename event, now just the schema
 D-0061	moves-to	F074 recurrence spec	85	yes	Weekly repeat rules are one feature's design
 D-0062	moves-to	F074 recurrence spec	85	yes	Rolling horizon and cancel-as-state are one feature's mechanics
 D-0063	moves-to	socialus-ops build rules	100	yes	The job choice is one-off, but its why is a reusable build rule: logic where it's tested, constraints where they can't be bypassed (the PM approved as sorted, 2026-11-30)
-D-0073	moves-to	F078 reporting spec	70	likely	Courtesy-first flow for Page words is moderation design; touches member trust
-D-0074	moves-to	F078 reporting spec	80	yes	Different-reporter requirement is one feature's rule
+D-0073	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0074	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
 D-0076	moves-to	F078 reporting spec; guideline.moderation-grows-with-the-community governs	100	yes	Courtesy notice first, second report hides and goes to agents; sensitive content hides at once; child content goes to the PM and the CyberTipline (the PM, 2026-11-30)
-D-0077	moves-to	F078 reporting spec	75	likely	Strike count for report misuse is one feature's rule
-D-0078	moves-to	F078 reporting spec	80	yes	What is reportable at launch is feature scope
-D-0081	moves-to	F078 spec / code: hide-bar config	80	yes	Configurable hide bar is a code/config detail; uses retired term metro
-D-0082	moves-to	F079 bulk actions Issue	85	yes	A Later item for one feature
-D-0084	history		85	yes	Superseded by D-0459 (posting reminder removed)
-D-0085	history		85	yes	Superseded by D-0459 (posting reminder removed)
+D-0077	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0078	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0081	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
+D-0082	later	moderation spec (F078)	100	yes	Later in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0084	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
+D-0085	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
 D-0086	history	web issue: remove child-photo block	100	yes	The PM (2026-11-30): block removed; phone numbers are the safeguard; illegal content still reported
 D-0087	history	web issue: remove child-photo block	100	yes	The PM (2026-11-30): block removed; phone numbers are the safeguard; illegal content still reported
 D-0091	moves-to	F081 footer spec	85	yes	Footer links are one feature's scope
@@ -73,14 +73,14 @@ D-0134	moves-to	F095 service areas spec	70	likely	Provider's own neighbourhood s
 D-0135	moves-to	F095 service areas spec	75	likely	Plain-text neighbourhoods is one feature's interim choice
 D-0138	covered	guideline.public-facts-start-unclaimed-pages	100	yes	The PM (2026-11-30); event paths move to F096
 D-0146	moves-to	F099 Page picture spec	85	yes	Picture fields and fallbacks are one feature's detail
-D-0149	moves-to	F100 AI moderation spec	75	likely	Shadow period and lanes are one feature's rollout
+D-0149	covered	guideline.moderation-grows-with-the-community	100	yes	AI runs in the background, then goes live after a passing test and the PM sign-off (moderation plan, the PM, 2026-12-01)
 D-0151	moves-to	F100 AI moderation spec; guideline.moderation-grows-with-the-community governs	100	yes	Moderation decision today: agents act on routine reports, so person-makes-every-call is superseded; keep the no-names detail (the PM approved after re-check, 2026-11-30)
-D-0152	held	plan: moderation	100	yes	How the PM reviews reports (tools, phone) needs a larger plan (the PM, 2026-12-01)
-D-0153	history		80	likely	Records a rule's removal
+D-0152	covered	guideline.moderation-grows-with-the-community	100	yes	PM reviews in a phone queue outside the app; tool picked with real volume (moderation plan, the PM, 2026-12-01)
+D-0153	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
 D-0156	moves-to	F102 moderation spec (parked options)	100	yes	The PM (2026-11-30): premature; guideline.moderation-grows-with-the-community governs
 D-0157	covered	guideline.keep-only-what-acts-on-bad-faith	100	yes	The PM (2026-11-30)
 D-0166	covered	concept.search-ring	100	yes	Home rings vs a typed place's own area is search-ring plus vantage; uses old area-type wording (the PM approved as sorted, 2026-11-30)
-D-0167	moves-to	F108 kindness pause spec	75	likely	One feature's rollout plan
+D-0167	later	moderation spec (F078)	100	yes	Later in the moderation plan (moderation plan, the PM, 2026-12-01)
 D-0169	history	concept.ask	100	yes	Explore shelves retired (concept.ask); no-miles part is covered by guideline.owner-sets-location-precision (the PM approved as sorted, 2026-11-30)
 D-0177	covered	concept.proposal	75	likely	Wonder with I'm in, helpers and a threshold is concept.proposal; v1 detail goes to its feature
 D-0181	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	100 makers and 1,000 supporters is a placeholder; a town opens on a good mix of maker categories, numbers set with more data (the PM, 2026-11-30)
@@ -168,16 +168,16 @@ D-0423	moves-to	F074 spec	85	yes	One feature's label rule.
 D-0424	history	concept.market	100	yes	Contradicts the new store: concept.market says a zip decides the market and nobody picks one; IP guessing is privacy-sensitive. (the PM approved as sorted, 2026-11-30)
 D-0429	history	concept.place (parks are Pages; no reserving)	100	yes	The PM (2026-11-30)
 D-0431	moves-to	socialus-web INFRASTRUCTURE.md	85	yes	An infra fact.
-D-0442	moves-to	F078 copy	85	yes	Report-path copy edits for one feature.
-D-0444	history	D-0442	95	yes	Exact duplicate of D-0442.
+D-0442	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0444	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
 D-0445	moves-to	moderation spec (F078)	100	yes	Threat of harm is its own report type, hides at once and alerts the PM: email now, text once SocialUs has a number (the PM, 2026-11-30)
 D-0446	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community: agents do routine review, so the PM's review time is no longer the trigger (the PM approved after re-check, 2026-11-30)
 D-0447	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
-D-0449	held	plan: moderation	100	yes	Fine, but belongs inside the moderation plan (the PM, 2026-12-01)
+D-0449	covered	guideline.moderation-grows-with-the-community	100	yes	AI runs in the background, then goes live after a passing test and the PM sign-off (moderation plan, the PM, 2026-12-01)
 D-0450	covered	concept.visibility	100	yes	Visibility decision: names show to signed-in members who can see it, count only for signed-out, narrower than anyone (the PM approved after re-check, 2026-11-30)
 D-0453	history	principle.technology-works-for-people	80	yes	A copy line removed; the data-sale stance now lives in the principle.
 D-0455	covered	concept.event	85	yes	concept.event names a class as an Event; tutoring is a concept.service.
 D-0456	moves-to	Issue ranks / roadmap	80	yes	Build order between two features is queue state.
-D-0459	moves-to	F080 composer copy	75	likely	A composer line is a copy string.
+D-0459	moves-to	moderation spec (F078); guideline.kind-on-top-explicit-underneath	100	yes	Composer copy stays positive; the explicit warning lives in the (i) explainer and Terms (moderation plan, the PM, 2026-12-01)
 D-0461	moves-to	F110 Issue	80	yes	Release timing for one feature.
 D-0462	moves-to	F111 Issue	80	yes	Release timing for one feature.

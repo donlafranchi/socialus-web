@@ -761,7 +761,7 @@
     "principle": "principle.encourage-dont-police",
     "holds": "for-now",
     "status": "pm-reviewed",
-    "text": "Moderation grows with the community. Few members (now): agents read, sort and act on routine reports, logged and undoable; the PM sees only the worst and what an agent isn't sure of, at the least cost of his time and money. Many members (later): members moderate their own Pages and towns, SocialUs handles only the worst, agents assist both. The switch point is set when member numbers make it real. With one person, three layers: (1) automatic tools screen first (known child-abuse image matching, a text screen for clear threats); (2) members' reports and agents handle the rest: a first report sends the poster a courtesy notice, a second hides it automatically and goes to agents; new accounts are rate-limited; (3) the PM is alerted at once only for child content (the legal report) and credible threats of harm, and gets one daily digest of everything else.",
+    "text": "Moderation grows with the community. Few members (now): agents read, sort and act on routine reports, logged and undoable; the PM sees only the worst and what an agent isn't sure of, at the least cost of his time and money. Many members (later): members moderate their own Pages and towns, SocialUs handles only the worst, agents assist both. The switch point is set when member numbers make it real. With one person, three layers: (1) automatic tools screen first (known child-abuse image matching, a text screen for clear threats); (2) members' reports and agents handle the rest: a first report sends the poster a courtesy notice, a second hides it automatically and goes to agents; new accounts are rate-limited; (3) the PM is alerted at once only for child content (the legal report) and credible threats of harm, and gets one daily digest of everything else. AI moderation runs in the background first and goes live only after a passing test and the PM's sign-off. The PM's review happens in a phone-friendly queue outside the app; the tool is picked when report volume is real.",
     "why": "The PM (2026-11-30): protect his time and expenses; members as moderators later. Precedents: Reddit, Discord, Nextdoor. / The PM (2026-11-30) chose A: designed around one person's limited availability. Precedents: Cloudflare CSAM Scanning Tool, Thorn Safer, Hacker News and Reddit flag thresholds, Discord verification levels.",
     "was": [
       "D-0151",
@@ -875,6 +875,18 @@
     "name": "Less is more",
     "text": "Build the least that helps people discover and support locals, then add what members ask for. The minimum: a Page (name, town, short story, links out), posts that point to an offer or event, chat and search, back and follow.",
     "why": "The PM (2026-11-30): \"we are trying to not reproduce information easily found elsewhere … simplify what we create so one kind of thing can accommodate many uses … a less is more mentality.\" Precedents: Basecamp's Getting Real (build less), the lean MVP. Requests surface through feedback triage and search demand.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.kind-on-top-explicit-underneath",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Kind on top, explicit underneath",
+    "text": "Three layers of saying what we expect: the app's design and copy are positive and encourage decent behavior; the (i) explainer says plainly what we will and won't tolerate; the Terms of Service spell it out in full.",
+    "why": "The PM (2026-12-01): copy is positive, the rest is more explicit. Precedents: layered privacy notices (UK ICO); Nextdoor's Kindness Reminder over its Community Guidelines and Member Agreement; Airbnb's Community Standards under its Terms.",
     "was": [],
     "check": null
   },
