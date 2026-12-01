@@ -129,14 +129,14 @@ D-0307	moves-to	code: item_services.rate_model	85	yes	A schema column change.
 D-0309	covered	concept.offer-model	80	yes	Offer and Demand are the connections; volunteering is an Offer or Demand of a Service.
 D-0313	moves-to	systems/location.md and its code	75	likely	Resolving a Page's place at read time is an implementation rule for location code.
 D-0315	history	concept.page	75	likely	Contradicts the new store: one Page per entity with its locations, plus concept.appearance.
-D-0327	moves-to	moderation spec (systems/moderation.md)	70	likely	Review rollout is one feature's plan; spirit is principle.encourage-dont-police; still says metro.
+D-0327	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community supersedes it: agents now, member moderators when numbers are real (the PM approved after re-check, 2026-11-30)
 D-0332	covered	solution.place-dashboard / concept.place	100	yes	The PM (2026-11-30)
 D-0337	moves-to	design language / map code	80	yes	Pin vs area marker is a UI choice; its precision spirit is in guideline.owner-sets-location-precision.
 D-0338	moves-to	design language doc	85	yes	A layout breakpoint is a UI choice.
 D-0339	moves-to	code: design tokens	75	likely	Palette values belong in the tokens; may already be changed by later sign-up styling (D-0366).
 D-0340	moves-to	design language doc / code tokens	75	likely	Where tokens live is a design-system house rule, not a store record.
 D-0341	moves-to	design language doc	100	yes	One-hand reach is a UI design aim; lives with the design principles, not the store. (the PM approved as sorted, 2026-11-30)
-D-0343	moves-to	solution.waitlist / F118 spec	75	likely	The opening thresholds are the waitlist solution's numbers; the store holds the idea of public thresholds.
+D-0343	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	Duplicate of the thresholds record: 100/1,000 is a placeholder; a good mix of maker categories matters, numbers set with data (the PM approved after re-check, 2026-11-30)
 D-0344	moves-to	surfaces spec / roadmap	75	likely	How store apps get built is one later feature's plan.
 D-0346	moves-to	code: routes / surfaces spec	70	likely	URL shape is code; keep consistent with rule.one-canonical-page-address (place in URL is not identity).
 D-0347	history		80	yes	A one-time cleanup of old URL shapes.
@@ -151,7 +151,7 @@ D-0367	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to th
 D-0370	moves-to	F129 spec	80	yes	One feature's wording rule.
 D-0371	moves-to	F131 spec	70	likely	How the PM's planning questions are answered is one feature; may overlap the PM-reporting practice.
 D-0375	covered	guideline.signed-out-reads-as-stranger	100	yes	Visitor scope is set there; note its every-write-needs-an-account line limits letting visitors support owners. (the PM approved as sorted, 2026-11-30)
-D-0379	moves-to	F080 spec / code	70	likely	Hash check and pre-publish screening are one feature's build; the legal duty part is rule.illegal-content-preserved-and-reported.
+D-0379	moves-to	F080 spec / code: hash check and screening; drop the no-children confirmation	100	yes	Child-photo block retired today: the uploader's no-children confirmation goes; the hash check stays (the PM approved after re-check, 2026-11-30)
 D-0381	moves-to	F081 copy	75	likely	Sign-up wording is a copy string; rule.real-person-claim covers the Terms line.
 D-0383	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0387	covered	concept.waitlist	75	yes	Phone-first, zip-decided market and waitlist are in concept.waitlist, concept.market and the waitlist stories.
@@ -171,10 +171,10 @@ D-0431	moves-to	socialus-web INFRASTRUCTURE.md	85	yes	An infra fact.
 D-0442	moves-to	F078 copy	85	yes	Report-path copy edits for one feature.
 D-0444	history	D-0442	95	yes	Exact duplicate of D-0442.
 D-0445	moves-to	F078 spec	70	likely	A report category is one feature's design; safety-related.
-D-0446	moves-to	F078 / moderation spec	70	likely	The hide-bar trigger is one feature's operating rule; still says metro.
+D-0446	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community: agents do routine review, so the PM's review time is no longer the trigger (the PM approved after re-check, 2026-11-30)
 D-0447	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0449	moves-to	F100 spec	80	yes	One feature's go-live gate.
-D-0450	moves-to	Proposal feature spec (F117)	70	likely	Who sees names on a Proposal is one feature's call; touches member visibility.
+D-0450	covered	concept.visibility	100	yes	Visibility decision: names show to signed-in members who can see it, count only for signed-out, narrower than anyone (the PM approved after re-check, 2026-11-30)
 D-0453	history	principle.technology-works-for-people	80	yes	A copy line removed; the data-sale stance now lives in the principle.
 D-0455	covered	concept.event	85	yes	concept.event names a class as an Event; tutoring is a concept.service.
 D-0456	moves-to	Issue ranks / roadmap	80	yes	Build order between two features is queue state.
