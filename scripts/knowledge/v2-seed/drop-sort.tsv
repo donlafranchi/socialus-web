@@ -128,7 +128,7 @@ D-0306	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradict
 D-0307	moves-to	code: item_services.rate_model	85	yes	A schema column change.
 D-0309	covered	concept.offer-model	80	yes	Offer and Demand are the connections; volunteering is an Offer or Demand of a Service.
 D-0313	moves-to	Pages and places spec; concept.place holds the rule	100	yes	Which town a Page shows in follows its location now (the PM, 2026-11-30)
-D-0315	held	plan: business size	100	yes	Friction for big businesses is intended; which size we serve needs a plan (the PM, 2026-12-01)
+D-0315	covered	guideline.local-independents-lead	100	yes	Local-independents plan, approved (the PM, 2026-12-01)
 D-0327	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community supersedes it: agents now, member moderators when numbers are real (the PM approved after re-check, 2026-11-30)
 D-0332	covered	solution.place-dashboard / concept.place	100	yes	The PM (2026-11-30)
 D-0337	covered	guideline.maps-when-where-decides	100	yes	Maps plan, approved (the PM, 2026-12-01)
