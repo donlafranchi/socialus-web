@@ -83,8 +83,8 @@ D-0166	covered	concept.search-ring	100	yes	Home rings vs a typed place's own are
 D-0167	moves-to	F108 kindness pause spec	75	likely	One feature's rollout plan
 D-0169	history	concept.ask	100	yes	Explore shelves retired (concept.ask); no-miles part is covered by guideline.owner-sets-location-precision (the PM approved as sorted, 2026-11-30)
 D-0177	covered	concept.proposal	75	likely	Wonder with I'm in, helpers and a threshold is concept.proposal; v1 detail goes to its feature
-D-0181	moves-to	solution.waitlist	70	likely	Thresholds are the public thresholds in solution.waitlist; numbers belong with the feature
-D-0182	history	solution.waitlist	70	likely	Open your town timing replaced by the waitlist solution
+D-0181	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	100 makers and 1,000 supporters is a placeholder; a town opens on a good mix of maker categories, numbers set with more data (the PM, 2026-11-30)
+D-0182	moves-to	waitlist spec (solution.waitlist)	100	yes	Open-your-town after soft launch still holds (the PM approved after re-check, 2026-11-30)
 D-0183	history	feature.waitlist-join	70	likely	Superseded by the four-screen waitlist join
 D-0185	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
 D-0186	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
