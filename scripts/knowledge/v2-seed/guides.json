@@ -817,6 +817,20 @@
     "was": []
   },
   {
+    "slug": "guideline.agents-sort-algospeak",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Agents sort algospeak",
+    "text": "When members use words the app doesn't know, agents read them in context and sort each one: a new trend feeds tags and market intelligence; a way around the rules goes to moderation. Nothing is blocked for a word alone.",
+    "why": "The PM (2026-11-30) chose A: unknown words are their own item, judged good or bad by context. Fits guideline.moderation-grows-with-the-community.",
+    "was": [
+      "D-0121"
+    ],
+    "check": null
+  },
+  {
     "slug": "practice.feedback-triaged-by-agents",
     "kind": "practice",
     "holds": "lasting",

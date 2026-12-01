@@ -1734,5 +1734,40 @@
     "was": [
       "D-0231"
     ]
+  },
+  {
+    "slug": "concept.algospeak",
+    "kind": "concept",
+    "name": "Algospeak",
+    "text": "Slang or coded words people use in place of plain ones. Many are harmless new trends worth learning from; some are a way to slip past the rules (drugs, weapons, scams). The same word can be either, so context decides.",
+    "why": "The PM (2026-11-30): unknown words can be used for good things and bad things; figure out which and whether to be concerned; its own item.",
+    "other_names": [
+      "unknown words",
+      "coded language",
+      "slang"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "related",
+        "to": "concept.tag"
+      },
+      {
+        "rel": "related",
+        "to": "guideline.agents-sort-algospeak"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0121"
+    ],
+    "precedents": [
+      "Algospeak (term and practice): https://en.wikipedia.org/wiki/Algospeak",
+      "Discord AutoMod: owner-set keyword lists that evolve, flag for review: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ",
+      "Reddit AutoModerator: community-run word rules, report or hold for moderators: https://www.reddit.com/wiki/automoderator/full-documentation"
+    ]
   }
 ]
