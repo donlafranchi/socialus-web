@@ -919,5 +919,26 @@
       "D-0396"
     ],
     "check": null
+  },
+  {
+    "slug": "guideline.a-page-helps-visitors-decide",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "A Page helps a visitor decide it's worth visiting",
+    "text": "Publishing needs a name, a town, a short story and a way to reach the owner. Everything else is a section the owner can add, and the app encourages the ones that win people over: pictures, video and GIFs first. Other sections include who is behind the Page, a locals' tip summary, a patron score, a like score and a follower count. Any section that helps a visitor judge a Page is welcome. Facts that live elsewhere (hours, menu, booking) are linked, not retyped.",
+    "why": "The PM (2026-12-01): media may be the most important thing for converting someone, so encourage it; allow many kinds of sections; require a contact method. Precedents: Google Business Profile (photos drive engagement; name, place, category as the core), Airbnb (photos lead the listing), Linktree (links out), Apple Business Connect. Scores must come from real activity, as Yelp's filtered reviews show.",
+    "was": [
+      "D-0004",
+      "D-0006",
+      "D-0025",
+      "D-0028",
+      "D-0102",
+      "D-0114",
+      "D-0146",
+      "D-0220"
+    ],
+    "check": null
   }
 ]
