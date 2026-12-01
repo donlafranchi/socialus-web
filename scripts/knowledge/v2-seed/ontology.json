@@ -740,8 +740,8 @@
     "slug": "concept.waitlist",
     "kind": "concept",
     "name": "Waitlist",
-    "text": "Anyone can sign up, no invite needed; a person whose zip is outside an open market joins its waitlist and gets in when it opens (emailed once). Staff-only, counted per market. A market opens when it has enough makers across a good mix of categories, not just a count (100 nail salons isn't a market), plus enough supporters; the numbers are placeholders until there's data.",
-    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in\". / The PM (2026-11-30): sign-up is open, gated only by whether the market is open. Precedents: Nextdoor, Clubhouse area-by-area launches. / The PM (2026-11-30): the 100 makers and 1,000 supporters threshold needs adjusting with more data; a good mix of categories matters more than a count.",
+    "text": "Anyone can sign up, no invite needed; a person whose zip is outside an open market joins its waitlist and gets in when it opens (emailed once). Staff-only, counted per market. A market opens when it has enough makers across a good mix of categories, not just a count (100 nail salons isn't a market), plus enough supporters; the numbers are placeholders until there's data. Towns wait so SocialUs can pay for its own growth rather than borrow or take investors; revenue that pays for a town can shorten its wait.",
+    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in\". / The PM (2026-11-30): sign-up is open, gated only by whether the market is open. Precedents: Nextdoor, Clubhouse area-by-area launches. / The PM (2026-11-30): the 100 makers and 1,000 supporters threshold needs adjusting with more data; a good mix of categories matters more than a count. / The PM (2026-11-30): waiting is so the app pays for itself and doesn't grow so fast it needs investors (principle.grow-without-selling-out).",
     "other_names": [
       "waiting list",
       "landing list"
