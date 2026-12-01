@@ -1,5 +1,5 @@
 {
- "at": "2026-11-24T02:22:15.193Z",
+ "at": "2026-12-01T05:55:14.077Z",
  "state": "green",
  "kinds": [
   {
@@ -83,6 +83,18 @@
     },
     {
      "week": "2026-11-23",
+     "kind": "follow_posts",
+     "sends": 0,
+     "opens": 0,
+     "opt_ins": 0,
+     "unsubscribes": 0,
+     "mutes": 0,
+     "emails": 0,
+     "opted_in_members": 1,
+     "members": 14
+    },
+    {
+     "week": "2026-11-30",
      "kind": "follow_posts",
      "sends": 0,
      "opens": 0,
@@ -185,14 +197,26 @@
      "emails": 0,
      "opted_in_members": 1,
      "members": 14
+    },
+    {
+     "week": "2026-11-30",
+     "kind": "weekend",
+     "sends": 0,
+     "opens": 0,
+     "opt_ins": 0,
+     "unsubscribes": 0,
+     "mutes": 0,
+     "emails": 0,
+     "opted_in_members": 1,
+     "members": 14
     }
    ]
   },
   {
    "kind": "reminder",
-   "state": "green",
+   "state": "quiet",
    "why": null,
-   "optInRate": 0.07142857142857142,
+   "optInRate": 0,
    "openRate": null,
    "weeks": [
     {
@@ -265,6 +289,18 @@
      "mutes": 0,
      "emails": 0,
      "opted_in_members": 1,
+     "members": 14
+    },
+    {
+     "week": "2026-11-30",
+     "kind": "reminder",
+     "sends": 0,
+     "opens": 0,
+     "opt_ins": 0,
+     "unsubscribes": 0,
+     "mutes": 0,
+     "emails": 0,
+     "opted_in_members": 0,
      "members": 14
     }
    ]
