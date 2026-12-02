@@ -1772,5 +1772,33 @@
       "Discord AutoMod: owner-set keyword lists that evolve, flag for review: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ",
       "Reddit AutoModerator: community-run word rules, report or hold for moderators: https://www.reddit.com/wiki/automoderator/full-documentation"
     ]
+  },
+  {
+    "slug": "concept.generative-ui",
+    "kind": "concept",
+    "name": "Generated interface",
+    "text": "The interface SocialUs builds for each request: the agent picks from our own set of components (widgets) and fills them with the answer. We design the components ourselves, so the look stays ours, and our own agents draw on our components and resources. Inside our app no sandbox is needed, since the components are our code; what members write is shown as data, never run as code. Letting other apps show our components is a later option, allowed when it benefits our members, and that is where a sandbox (MCP Apps) matters.",
+    "why": "The PM (2026-12-01): render our own components, design them ourselves rather than have a host draw its own style; others may render them if it benefits members; our app is self-contained, so no sandbox. Builds on the 2026-11-26 ruling (chat and search with a generated interface). Options considered: Google A2UI (host draws), MCP Apps (sandboxed HTML), Vercel AI SDK pattern (tool call rendered as our component; the closest fit).",
+    "other_names": [
+      "generative UI",
+      "generated interface",
+      "widgets",
+      "A2UI (one example)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      "concept.ask",
+      "guideline.design-widgets-not-screens"
+    ],
+    "status": "provisional",
+    "holds": "for-now",
+    "was": [],
+    "precedents": [
+      "Vercel AI SDK",
+      "Google A2UI",
+      "MCP Apps"
+    ]
   }
 ]
