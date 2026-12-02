@@ -1002,5 +1002,17 @@
       "D-0455"
     ],
     "check": null
+  },
+  {
+    "slug": "guideline.one-store-many-areas",
+    "kind": "guideline",
+    "principle": "principle.you-choose",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "One store, many areas",
+    "text": "Product, design and marketing decisions live in the same knowledge store, each record marked with its area, so there are no separate documents to maintain. Agents write and read the records; the PM decides. The same shapes serve every area: principles and guidelines for direction, trees for campaigns and experiments, concepts for the words. Values that must run (colors, sizes) stay in code, and the store holds the choice and its reason. Legal stays private and outside it.",
+    "why": "The PM (2026-12-01): the store exists because tracking decisions got unwieldy and the same will be true of design and marketing; one person, and no more documents to manage with agents. Precedents: Notion and Confluence spaces, Backstage catalog owners.",
+    "was": [],
+    "check": null
   }
 ]
