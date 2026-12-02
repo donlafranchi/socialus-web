@@ -9,16 +9,16 @@ D-0007	uncovered	socialus-plan planning/scenario-F056.md and its code	one featur
 D-0009	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
 D-0010	uncovered	socialus-plan planning/scenario-F056.md and its code	one feature's call; lives in scenario F056 / its code
 D-0011	uncovered	socialus-plan planning/scenario-F058.md and its code	one feature's call; lives in scenario F058 / its code
-D-0012	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0012	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0013	uncovered	socialus-plan planning/scenario-F059.md and its code	one feature's call; lives in scenario F059 / its code
 D-0015	uncovered	socialus-plan planning/scenario-F059.md and its code	one feature's call; lives in scenario F059 / its code
-D-0017	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0018	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0019	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0021	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0022	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0023	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0024	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0017	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0018	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0019	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0021	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0022	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0023	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0024	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0025	uncovered	socialus-plan planning/scenario-F060.md and its code	one feature's call; lives in scenario F060 / its code
 D-0026	uncovered	socialus-plan planning/scenario-F061.md and its code	one feature's call; lives in scenario F061 / its code
 D-0027	uncovered	socialus-plan planning/scenario-F061.md and its code	one feature's call; lives in scenario F061 / its code
@@ -85,7 +85,7 @@ D-0117	uncovered	socialus-plan planning/scenario-F089.md and its code	one featur
 D-0121	uncovered	socialus-plan planning/scenario-F089.md and its code	one feature's call; lives in scenario F089 / its code
 D-0122	guideline.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
 D-0123	uncovered	socialus-plan planning/scenario-F090.md and its code	one feature's call; lives in scenario F090 / its code
-D-0124	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0124	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0126	uncovered	socialus-plan planning/scenario-F091.md and its code	one feature's call; lives in scenario F091 / its code
 D-0128	uncovered	socialus-plan planning/scenario-F092.md and its code	one feature's call; lives in scenario F092 / its code
 D-0133	uncovered	socialus-plan planning/scenario-F095.md and its code	one feature's call; lives in scenario F095 / its code
@@ -95,8 +95,8 @@ D-0136	drop		card opens the venue's own event page
 D-0138	uncovered	socialus-plan planning/scenario-F096.md and its code	one feature's call; lives in scenario F096 / its code
 D-0139	drop		
 D-0142	concept.value		
-D-0143	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0145	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0143	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0145	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0146	uncovered	socialus-plan planning/scenario-F099.md and its code	one feature's call; lives in scenario F099 / its code
 D-0149	uncovered	socialus-plan planning/scenario-F100.md and its code	one feature's call; lives in scenario F100 / its code
 D-0151	uncovered	socialus-plan planning/scenario-F100.md and its code	one feature's call; lives in scenario F100 / its code
@@ -118,8 +118,8 @@ D-0182	uncovered	socialus-plan planning/scenario-F118.md and its code	one featur
 D-0183	uncovered	socialus-plan planning/scenario-F118.md and its code	one feature's call; lives in scenario F118 / its code
 D-0185	uncovered	socialus-plan planning/scenario-F118.md and its code	one feature's call; lives in scenario F118 / its code
 D-0186	uncovered	socialus-plan planning/scenario-F118.md and its code	one feature's call; lives in scenario F118 / its code
-D-0187	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0189	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0187	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0189	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0192	uncovered	socialus-plan planning/scenario-F125.md and its code	one feature's call; lives in scenario F125 / its code
 D-0193	uncovered	socialus-plan planning/scenario-F125.md and its code	one feature's call; lives in scenario F125 / its code
 D-0194	uncovered	socialus-plan planning/scenario-F125.md and its code	one feature's call; lives in scenario F125 / its code
@@ -187,7 +187,7 @@ D-0338	uncovered	socialus-plan product/ui/design-language.md	spec detail; lives 
 D-0339	uncovered	socialus-plan product/ui/design-language.md	spec detail; lives in ui/design-language.md
 D-0340	uncovered	socialus-plan product/ui/design-language.md	spec detail; lives in ui/design-language.md
 D-0341	uncovered	socialus-plan product/ui/design-language.md	spec detail; lives in ui/design-language.md
-D-0342	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0342	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0343	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
 D-0344	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
 D-0345	guideline.learn-from-deliberate-acts		views superseded by D-0426
@@ -196,7 +196,7 @@ D-0347	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/s
 D-0349	uncovered	socialus-plan product/ui/surfaces.md	spec detail; lives in ui/surfaces.md
 D-0351	uncovered	socialus-plan planning/scenario-F128.md and its code	one feature's call; lives in scenario F128 / its code
 D-0354	uncovered	socialus-plan planning/scenario-F129.md and its code	one feature's call; lives in scenario F129 / its code
-D-0356	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0356	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0359	uncovered	socialus-plan planning/scenario-F078.md and its code	one feature's call; lives in scenario F078 / its code
 D-0362	uncovered	socialus-plan planning/scenario-F081.md and its code	one feature's call; lives in scenario F081 / its code
 D-0363	uncovered	socialus-plan planning/scenario-F081.md and its code	one feature's call; lives in scenario F081 / its code
@@ -219,9 +219,9 @@ D-0394	uncovered	socialus-plan planning/scenario-F092.md and its code	one featur
 D-0395	uncovered	socialus-plan planning/scenario-F136.md and its code	one feature's call; lives in scenario F136 / its code
 D-0396	uncovered	socialus-plan planning/scenario-F136.md and its code	one feature's call; lives in scenario F136 / its code
 D-0397	uncovered	socialus-plan planning/scenario-F136.md and its code	one feature's call; lives in scenario F136 / its code
-D-0399	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0400	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0401	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0399	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0400	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0401	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0402	guideline.producers-see-aggregates-only		ten-member floor detail stays in F136/F089
 D-0403	uncovered	socialus-plan planning/scenario-F136.md and its code	one feature's call; lives in scenario F136 / its code
 D-0405	uncovered	socialus-plan planning/scenario-F132.md and its code	one feature's call; lives in scenario F132 / its code
@@ -231,8 +231,8 @@ D-0413	release-slice.sacramento-beta		January 6 beta, cut B
 D-0414	practice.knowledge-in-store-code-by-pr		store mechanics; the store keeps history and why
 D-0416	release-slice.sacramento-beta		January 6 beta, cut B
 D-0419	uncovered	socialus-plan planning/scenario-F030.md and its code	one feature's call; lives in scenario F030 / its code
-D-0420	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
-D-0421	concept.ask		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0420	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
+D-0421	concept.request		Explore/Home/nav layout superseded by ask-first (D-0430)
 D-0422	uncovered	socialus-plan planning/scenario-F074.md and its code	one feature's call; lives in scenario F074 / its code
 D-0423	uncovered	socialus-plan planning/scenario-F074.md and its code	one feature's call; lives in scenario F074 / its code
 D-0424	uncovered	socialus-plan planning/scenario-F081.md and its code	one feature's call; lives in scenario F081 / its code

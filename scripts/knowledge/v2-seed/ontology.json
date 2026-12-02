@@ -628,7 +628,7 @@
     "links": [
       {
         "rel": "part-of",
-        "to": "concept.ask"
+        "to": "concept.request"
       }
     ],
     "status": "live",
@@ -652,7 +652,7 @@
     "links": [
       {
         "rel": "part-of",
-        "to": "concept.ask"
+        "to": "concept.request"
       }
     ],
     "status": "live",
@@ -713,17 +713,19 @@
     "was": []
   },
   {
-    "slug": "concept.ask",
+    "slug": "concept.request",
     "kind": "concept",
-    "name": "Ask",
-    "text": "A member's request in chat or search; the answer is built for it; Explore and the map are things an answer returns.",
-    "why": "The PM (2026-11-26): \"/explore is now a request from chat. so a new member should land in the chat interface and then the interface is based on user request like from generative ui\".",
+    "name": "Request",
+    "text": "What a member says to the agent in chat or search, by typing or voice; the answer is built for it. Behind the scenes: members just chat. Not to be confused with an Ask (the verb for looking for something, which creates an Item). Explore and the map are things a request returns.",
+    "why": "The PM (2026-11-26): \"/explore is now a request from chat. so a new member should land in the chat interface and then the interface is based on user request like from generative ui\". The PM (2026-12-01): chatting with an agent is requesting, kept behind the scenes, so the capital-A Ask can be the verb.",
     "other_names": [
       "chat-search",
       "generated interface",
       "front door",
       "Explore (a result, not a destination)",
-      "shelves (retired 2026-11-24)"
+      "shelves (retired 2026-11-24)",
+      "ask (lowercase, everyday talk with the agent)",
+      "Ask (old name, renamed 2026-12-01)"
     ],
     "broader": [],
     "narrower": [],
@@ -1568,13 +1570,13 @@
   {
     "slug": "concept.demand",
     "kind": "concept",
-    "name": "Demand",
-    "text": "A verb: a member or Page is looking for an Item. The other side of an Offer, for example someone asking for help painting a fence. Hiring is an Ask for work, with the job as a Service.",
-    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "name": "Ask",
+    "text": "The verb for looking for something (schema term: Demand): a member or Page is looking for an Item, the other side of an Offer, e.g. help painting a fence. Making an Ask is a separate process that creates the Item so the Ask can happen. Capital-A Ask is this verb; lowercase ask is everyday speech. Hiring is an Ask for work, with the job as a Service.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): Ask is the verb; chat is a Request.",
     "other_names": [
-      "ask (as in \"I'm looking for\")",
-      "request",
-      "wanted"
+      "Demand (schema term)",
+      "wanted",
+      "looking for"
     ],
     "broader": [],
     "narrower": [],
@@ -1789,7 +1791,7 @@
     "narrower": [],
     "schema_org": null,
     "links": [
-      "concept.ask",
+      "concept.request",
       "guideline.design-widgets-not-screens"
     ],
     "status": "provisional",

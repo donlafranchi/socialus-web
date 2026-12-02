@@ -67,7 +67,7 @@ D-0117	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): s
 D-0121	moves-to	market intelligence spec (search demand); unknown words get their own record	100	yes	Search demand is market intelligence; the unknown-word list is a separate safety question about slang and code words (the PM, 2026-11-30)
 D-0123	moves-to	F090 links spec	75	likely	Consented imports count as typed links is one feature's rule
 D-0126	moves-to	F091 copy	85	yes	A heading string
-D-0128	history	concept.ask	100	yes	Filter modal likely superseded by chat-search answers (concept.ask); if kept, it belongs in F092 (the PM approved as sorted, 2026-11-30)
+D-0128	history	concept.request	100	yes	Filter modal likely superseded by chat-search answers (concept.request); if kept, it belongs in F092 (the PM approved as sorted, 2026-11-30)
 D-0133	later	neighbourhood search	100	yes	Typed neighbourhood search waits until members ask; maps plan (the PM, 2026-12-01)
 D-0134	later	neighbourhood search	100	yes	Providers naming neighbourhoods and vouching wait until members ask; maps plan
 D-0135	history		100	yes	Interim plain-text neighbourhoods; superseded by the maps plan
@@ -81,7 +81,7 @@ D-0156	moves-to	F102 moderation spec (parked options)	100	yes	The PM (2026-11-30
 D-0157	covered	guideline.keep-only-what-acts-on-bad-faith	100	yes	The PM (2026-11-30)
 D-0166	covered	concept.search-ring	100	yes	Home rings vs a typed place's own area is search-ring plus vantage; uses old area-type wording (the PM approved as sorted, 2026-11-30)
 D-0167	later	kind pause before harsh words	100	yes	Posts plan: waits until members ask
-D-0169	history	concept.ask	100	yes	Explore shelves retired (concept.ask); no-miles part is covered by guideline.owner-sets-location-precision (the PM approved as sorted, 2026-11-30)
+D-0169	history	concept.request	100	yes	Explore shelves retired (concept.request); no-miles part is covered by guideline.owner-sets-location-precision (the PM approved as sorted, 2026-11-30)
 D-0177	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0181	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	100 makers and 1,000 supporters is a placeholder; a town opens on a good mix of maker categories, numbers set with more data (the PM, 2026-11-30)
 D-0182	moves-to	waitlist spec (solution.waitlist)	100	yes	Open-your-town after soft launch still holds (the PM approved after re-check, 2026-11-30)
@@ -157,7 +157,7 @@ D-0383	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to th
 D-0387	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0391	later	photo means an owner posted it	100	yes	Posts plan: waits until members ask
 D-0394	moves-to	search spec; concept.tag governs	100	yes	The PM (2026-11-30): temporary, review with more data
-D-0395	covered	concept.local	100	yes	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)
+D-0395	covered	concept.local	100	yes	concept.local and concept.request already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)
 D-0396	covered	guideline.maps-when-where-decides	100	yes	Search shows what is on now and near is the first map case
 D-0397	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0403	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
