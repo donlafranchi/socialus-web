@@ -974,7 +974,6 @@
       "D-0183",
       "D-0362",
       "D-0363",
-      "D-0366",
       "D-0381",
       "D-0387",
       "D-0085"
@@ -1013,6 +1012,130 @@
     "text": "Product, design and marketing decisions live in the same knowledge store, each record marked with its area, so there are no separate documents to maintain. Agents write and read the records; the PM decides. The same shapes serve every area: principles and guidelines for direction, trees for campaigns and experiments, concepts for the words. Values that must run (colors, sizes) stay in code, and the store holds the choice and its reason. Legal stays private and outside it.",
     "why": "The PM (2026-12-01): the store exists because tracking decisions got unwieldy and the same will be true of design and marketing; one person, and no more documents to manage with agents. Precedents: Notion and Confluence spaces, Backstage catalog owners.",
     "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-content-leads",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "The chrome steps back so content leads",
+    "text": "A white-dominant canvas with photography first. No tinted backgrounds, color-block cards, or overlays and badges on photos; metadata sits below the image. Separation is a hairline, not a shadow. Text stays dark and neutral, never brand-colored. An overlay holds a state, never decoration.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Precedents: Airbnb and AllTrails (photo-led), Apple HIG (deference to content).",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-one-accent-for-action",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "One accent marks what you can press",
+    "text": "The accent color appears only on interactive surfaces and small highlights, with one primary action per screen. Current direction: terracotta and the Aime typeface (the PM, 2026-12-01). The earlier palette (white, navy for actions, gold under 5% of the screen) and Inter are superseded, pending the full design system. Semantic colors mean system feedback only.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Two competing primaries means the page hasn't decided what it wants the visitor to do.",
+    "was": [
+      "D-0339",
+      "D-0366"
+    ],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-controls-where-the-hand-is",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Controls sit where the hand already is",
+    "text": "On a small phone, controls sit near the bottom for one-handed reach; on larger screens, near the left and right edges. It is an aim, not a prohibition: a layout that puts a control elsewhere needs a reason, not an exemption.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). The PM named AllTrails and Airbnb as good layouts that break it.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-filter-by-search",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Filtering lives in search, not on the results",
+    "text": "No pill rows, chip rows or control strips sit beside results; a results surface shows results. Categories are not a visible control; search is the filter.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-never-show-zero",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Never show someone a zero on their own work",
+    "text": "A thing nobody has joined reads \"No one's in yet. Be first.\", not \"0 RSVPs\". A zero counter on your own work is a small daily failure notice.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Confirmed independently in the voice and tone rulings (2026-09-15).",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-honest-placeholders",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Placeholders are honest",
+    "text": "A card's media block always renders so grids stay even. With no photo it shows a neutral field with a glyph, never a color, emoji or stock photograph. Placeholder art never passes for a real photo.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Stock photography depicts somewhere that isn't there. Real pictures, video and GIFs are still highly encouraged (guideline.a-page-helps-visitors-decide).",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-owner-sees-the-real-page",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Owners see the real page with controls on top",
+    "text": "Owner controls render inline on the public page, never a separate manage view. Multi-step composers save progress on each step, so \"your work is saved\" is true. Trust text beside a main button states what is true now, never a future promise.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-widths",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Design up to about 1440 pixels",
+    "text": "Laptops of 13 to 16 inches are the large screens that matter. Above that, a content cap and centering are enough; a 27-inch screen is treated as two windows of about 1280. Below 1280 an owner gets the phone owner bar and sheets; the nav moves to the top at 744.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
+    "was": [
+      "D-0338"
+    ],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-tokens-in-code",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Design values live in code; the store holds the why",
+    "text": "Colors, type, radius, shadow and motion are written once, as design tokens in the app code. The store keeps the choice and its reason, never a second copy of the values.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
+    "was": [
+      "D-0340"
+    ],
     "check": null
   }
 ]

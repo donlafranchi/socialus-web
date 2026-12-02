@@ -132,9 +132,9 @@ D-0315	covered	guideline.local-independents-lead	100	yes	Local-independents plan
 D-0327	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community supersedes it: agents now, member moderators when numbers are real (the PM approved after re-check, 2026-11-30)
 D-0332	covered	solution.place-dashboard / concept.place	100	yes	The PM (2026-11-30)
 D-0337	covered	guideline.maps-when-where-decides	100	yes	Maps plan, approved (the PM, 2026-12-01)
-D-0338	held	plan: design and marketing in the store	100	yes	Not decided (the PM, 2026-12-01): design and marketing decisions may live in the store, not separate docs
-D-0339	held	plan: design and marketing in the store	100	yes	Not decided (the PM, 2026-12-01): design and marketing decisions may live in the store, not separate docs
-D-0340	held	plan: design and marketing in the store	100	yes	Not decided (the PM, 2026-12-01): design and marketing decisions may live in the store, not separate docs
+D-0338	covered	guideline.design-widths	100	yes	Design joins the store as provisional records (the PM, 2026-12-01); terracotta and Aime are the current direction
+D-0339	covered	guideline.design-one-accent-for-action	100	yes	Design joins the store as provisional records (the PM, 2026-12-01); terracotta and Aime are the current direction
+D-0340	covered	guideline.design-tokens-in-code	100	yes	Design joins the store as provisional records (the PM, 2026-12-01); terracotta and Aime are the current direction
 D-0341	moves-to	design language doc	100	yes	One-hand reach is a UI design aim; lives with the design principles, not the store. (the PM approved as sorted, 2026-11-30)
 D-0343	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	Duplicate of the thresholds record: 100/1,000 is a placeholder; a good mix of maker categories matters, numbers set with data (the PM approved after re-check, 2026-11-30)
 D-0344	moves-to	surfaces spec / roadmap	75	likely	How store apps get built is one later feature's plan.
@@ -146,7 +146,7 @@ D-0354	moves-to	F129 spec	80	yes	One feature's answer format.
 D-0359	moves-to	moderation spec (F078)	100	yes	Urgent alerts reach the PM by email for now, by text once SocialUs has its own number (the PM, 2026-11-30)
 D-0362	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0363	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
-D-0366	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
+D-0366	covered	guideline.design-one-accent-for-action	100	yes	Design joins the store as provisional records (the PM, 2026-12-01); terracotta and Aime are the current direction
 D-0367	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0370	moves-to	F129 spec	80	yes	One feature's wording rule.
 D-0371	moves-to	F131 spec	70	likely	How the PM's planning questions are answered is one feature; may overlap the PM-reporting practice.
