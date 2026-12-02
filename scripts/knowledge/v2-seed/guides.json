@@ -1038,7 +1038,7 @@
     "area": "design",
     "name": "Design widgets, not screens",
     "text": "The interface is built for each request from a small set of well-designed widgets, one for each thing people do here: find, look at a Page or Item, compare, see where, respond (RSVP, I'm in), create (offer, ask, propose), and see how a town is doing. We design the widgets and the rules for combining them, starting from what members do in the story map. Each widget is chosen from good existing examples, not invented.",
-    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: Google A2UI and Vercel's AI SDK (the model calls a tool and the app renders a component; its streamUI is experimental, so the pattern matters more than the feature), Material and Apple HIG (components and patterns).",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: Google A2UI, MCP Apps (formerly MCP-UI: a tool returns sandboxed HTML the host renders) and Vercel's AI SDK (the model calls a tool and the app renders a component; its streamUI is experimental, so the pattern matters more than the feature), Material and Apple HIG (components and patterns).",
     "was": [],
     "check": null
   },
