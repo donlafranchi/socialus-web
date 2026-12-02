@@ -202,7 +202,7 @@
     "slug": "concept.proposal",
     "kind": "concept",
     "name": "Proposal",
-    "text": "The first step in finding support or interest for something that doesn't exist yet: an idea to see whether anyone wants it. What is proposed decides the Item (a Service, Product, Event or Project), and the kind can stay open until it becomes real. It exists so people can create new things, which is how SocialUs works as a local economic engine.",
+    "text": "The first step in finding support or interest for something that doesn't exist yet: an idea to see whether anyone wants it. What is proposed decides the Item (a Service, Product, Event or Project), and the kind can stay open until it becomes real. It exists so people can create new things, which is how SocialUs works as a local economic engine. When it succeeds, the author creates the real Item the ordinary way and links it from the Proposal; there is no automatic conversion.",
     "why": "The PM (2026-11-01): \"the name is proposal in the ontology and in the app until or unless we find something better.\" / \"It's really a way to test a market to see if anyone would be interested.\" / The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): proposal is the first step; we want to help people create new things and be an economic engine.",
     "other_names": [
       "wonder",
@@ -1569,7 +1569,7 @@
     "slug": "concept.demand",
     "kind": "concept",
     "name": "Demand",
-    "text": "A verb: a member or Page is looking for an Item. The other side of an Offer, for example someone asking for help painting a fence.",
+    "text": "A verb: a member or Page is looking for an Item. The other side of an Offer, for example someone asking for help painting a fence. Hiring is an Ask for work, with the job as a Service.",
     "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
     "other_names": [
       "ask (as in \"I'm looking for\")",
