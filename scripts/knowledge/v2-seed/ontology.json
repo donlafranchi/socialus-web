@@ -202,8 +202,8 @@
     "slug": "concept.proposal",
     "kind": "concept",
     "name": "Proposal",
-    "text": "An adapted connection: an Offer or Demand with a goal; people say they're in or would help. When it reaches its goal the Item becomes real (an Event, Project, Product or Service). A market test.",
-    "why": "The PM (2026-11-01): \"the name is proposal in the ontology and in the app until or unless we find something better.\" / \"It's really a way to test a market to see if anyone would be interested.\" / The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "text": "The first step in finding support or interest for something that doesn't exist yet: an idea to see whether anyone wants it. What is proposed decides the Item (a Service, Product, Event or Project), and the kind can stay open until it becomes real. It exists so people can create new things, which is how SocialUs works as a local economic engine.",
+    "why": "The PM (2026-11-01): \"the name is proposal in the ontology and in the app until or unless we find something better.\" / \"It's really a way to test a market to see if anyone would be interested.\" / The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): proposal is the first step; we want to help people create new things and be an economic engine.",
     "other_names": [
       "wonder",
       "initiative (before it is real)",
@@ -1434,7 +1434,7 @@
     "kind": "concept",
     "name": "Item",
     "text": "Something people can do together in real life: a Product, Service, Event or Project. A member or a Page offers it, asks for it or proposes it; posts point to it.",
-    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): items are things; offer, ask and propose are verbs around them.",
     "other_names": [
       "thing",
       "listing"
@@ -1519,8 +1519,8 @@
     "slug": "concept.project",
     "kind": "concept",
     "name": "Project",
-    "text": "An ongoing effort people organize together.",
-    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "text": "People gathering to accomplish something together: a build day, a cleanup, a community garden. The thing a Proposal most often grows into. Not built yet.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): the project is people gathering to accomplish something; it is missing from the app today.",
     "other_names": [
       "initiative (when it is real)",
       "cause",
@@ -1545,8 +1545,8 @@
     "slug": "concept.offer",
     "kind": "concept",
     "name": "Offer",
-    "text": "A connection: a member or Page provides an Item, with its terms (price, free, barter, availability).",
-    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "text": "A verb: a member or Page provides an Item, with its terms (price, free, barter, availability). Free applies to any Item: a service (help paint fences) or a product (extra pavers). A time-limited deal is an Offer with an end date.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): free belongs to products too; this replaces the 2026-09-15 stance that free stays on services only.",
     "other_names": [
       "offering",
       "trade",
@@ -1569,7 +1569,7 @@
     "slug": "concept.demand",
     "kind": "concept",
     "name": "Demand",
-    "text": "A connection: a member or Page is looking for an Item.",
+    "text": "A verb: a member or Page is looking for an Item. The other side of an Offer, for example someone asking for help painting a fence.",
     "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
     "other_names": [
       "ask (as in \"I'm looking for\")",
@@ -1593,7 +1593,7 @@
     "slug": "concept.offer-model",
     "kind": "concept",
     "name": "Agent, promise, object (GoodRelations)",
-    "text": "The app view (Martin Hepp, GoodRelations, adopted into schema.org): an agent (a member or Page) makes a promise (Offer, Demand, or our adapted Proposal) about an object (an Item: Product, Service, Event or Project). Things are nodes; promises are connections that carry their own terms.",
+    "text": "The app view (Martin Hepp, GoodRelations, adopted into schema.org): an agent (a member or Page) makes a promise (Offer, Demand, or our adapted Proposal) about an object (an Item: Product, Service, Event or Project). Things are nodes; promises are connections that carry their own terms. Said plainly: Items are the things; Offer, Ask and Propose are the verbs people take around them. Old kinds product, service, gathering, initiative are Items; ask, wonder and offer are verbs, and volunteering is an Offer or Ask on a free Service.",
     "why": "The PM (2026-11-30): store it like the SAFe and Torres models; adopt schema.org, adapt what it lacks.",
     "other_names": [
       "GoodRelations",
