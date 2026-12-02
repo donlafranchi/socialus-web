@@ -980,5 +980,27 @@
       "D-0085"
     ],
     "check": null
+  },
+  {
+    "slug": "guideline.posts-point-to-items",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "A post announces; the Item holds the details",
+    "text": "A post points to an Item on a Page (a person's own page counts) and announces something about it: a sale, an event, a request, an idea. Price, dates and terms live on the Item's Offer, not in the post. Posts are public or for followers, and owners can edit them. Anyone can offer, ask or propose, and free applies to any Item. A Proposal is how people create something new, so it is a core part of the app, not a later one.",
+    "why": "The PM (2026-12-01) approved the posts, offers and events plan. Precedents: Shopify (product and discount), schema.org (Offer on a Product), Eventbrite (event page plus announcements), Kickstarter and Groupon (proposal with a tipping point).",
+    "was": [
+      "D-0046",
+      "D-0053",
+      "D-0055",
+      "D-0057",
+      "D-0078",
+      "D-0177",
+      "D-0307",
+      "D-0309",
+      "D-0455"
+    ],
+    "check": null
   }
 ]

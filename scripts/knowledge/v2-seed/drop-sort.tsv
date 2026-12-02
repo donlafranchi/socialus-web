@@ -20,25 +20,25 @@ D-0036	moves-to	code: get-member-follows.ts (F065)	90	yes	Table and reader choic
 D-0043	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-30): deliberate acts show who; passive acts count
 D-0044	history	concept.business-page	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0045	moves-to	search spec; concept.tag governs	100	yes	Tags decision today: search by meaning plus AI buckets replaces growing a tag dictionary (the PM approved after re-check, 2026-11-30)
-D-0046	history	concept.algospeak	100	yes	Algospeak replaces safe/unsafe tag lists (moderation plan, the PM, 2026-12-01)
+D-0046	history		100	yes	Posts plan: tag dictionary gone; algospeak covers it
 D-0050	moves-to	Page posts section spec (F072)	100	yes	Page sections decision: posts are now a section owners add, so the target is the posts section (the PM approved after re-check, 2026-11-30)
 D-0051	covered	solution.fresh-or-stale	100	yes	Page plan: recency is shown by fresh-or-stale
 D-0052	moves-to	Event item spec (was F072 posts)	100	yes	Items decision: an Event is an Item a post points to, so end time belongs to the Event (the PM approved after re-check, 2026-11-30)
-D-0053	history		85	yes	Parked on Later, speculative and not ruled
+D-0053	history		100	yes	Posts plan: price lives on the Offer
 D-0054	history		100	yes	Page plan: Private group posts are beyond the minimum Page
-D-0055	moves-to	posts spec	100	yes	A post is public or for followers; no other audience (the PM, 2026-12-01)
+D-0055	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0056	history		90	yes	Records a past launch-list cut
-D-0057	moves-to	F072 posts spec	80	yes	Editable posts is one feature's behaviour
+D-0057	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0058	moves-to	shop / Page spec: sellers without a fixed location say where they will be next; Event item location	100	yes	Where-they'll-be-next decision for sellers without a fixed location, and Events as Items, now carry this (the PM approved after re-check, 2026-11-30)
 D-0060	history		100	yes	Page plan: A table name that lives in the code
-D-0061	moves-to	F074 recurrence spec	85	yes	Weekly repeat rules are one feature's design
+D-0061	later	weekly repeats	100	yes	Posts plan: waits until members ask
 D-0062	moves-to	F074 recurrence spec	85	yes	Rolling horizon and cancel-as-state are one feature's mechanics
 D-0063	moves-to	socialus-ops build rules	100	yes	The job choice is one-off, but its why is a reusable build rule: logic where it's tested, constraints where they can't be bypassed (the PM approved as sorted, 2026-11-30)
 D-0073	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
 D-0074	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
 D-0076	moves-to	F078 reporting spec; guideline.moderation-grows-with-the-community governs	100	yes	Courtesy notice first, second report hides and goes to agents; sensitive content hides at once; child content goes to the PM and the CyberTipline (the PM, 2026-11-30)
 D-0077	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
-D-0078	moves-to	moderation spec (F078)	100	yes	Kept in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0078	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0081	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
 D-0082	later	moderation spec (F078)	100	yes	Later in the moderation plan (moderation plan, the PM, 2026-12-01)
 D-0084	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by the three moderation layers (moderation plan, the PM, 2026-12-01)
@@ -80,9 +80,9 @@ D-0153	history	guideline.moderation-grows-with-the-community	100	yes	Replaced by
 D-0156	moves-to	F102 moderation spec (parked options)	100	yes	The PM (2026-11-30): premature; guideline.moderation-grows-with-the-community governs
 D-0157	covered	guideline.keep-only-what-acts-on-bad-faith	100	yes	The PM (2026-11-30)
 D-0166	covered	concept.search-ring	100	yes	Home rings vs a typed place's own area is search-ring plus vantage; uses old area-type wording (the PM approved as sorted, 2026-11-30)
-D-0167	later	moderation spec (F078)	100	yes	Later in the moderation plan (moderation plan, the PM, 2026-12-01)
+D-0167	later	kind pause before harsh words	100	yes	Posts plan: waits until members ask
 D-0169	history	concept.ask	100	yes	Explore shelves retired (concept.ask); no-miles part is covered by guideline.owner-sets-location-precision (the PM approved as sorted, 2026-11-30)
-D-0177	covered	concept.proposal	75	likely	Wonder with I'm in, helpers and a threshold is concept.proposal; v1 detail goes to its feature
+D-0177	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0181	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	100 makers and 1,000 supporters is a placeholder; a town opens on a good mix of maker categories, numbers set with more data (the PM, 2026-11-30)
 D-0182	moves-to	waitlist spec (solution.waitlist)	100	yes	Open-your-town after soft launch still holds (the PM approved after re-check, 2026-11-30)
 D-0183	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
@@ -102,7 +102,7 @@ D-0220	history		100	yes	Page plan: Posts point to offers; no featured-products c
 D-0222	history	solution.identity-badges / concept.local	100	yes	Badges are now an idea, and local is the owner naming their town in words, not a badge (the PM approved after re-check, 2026-11-30)
 D-0225	covered	solution.identity-badges	100	yes	The PM (2026-11-30)
 D-0226	covered	solution.ownership-tips	100	yes	The PM (2026-11-30): a tip, with per-member warnings; needs careful design
-D-0230	history		95	yes	Records a past pruning; nothing to act on.
+D-0230	history		100	yes	Posts plan: already history
 D-0245	history	concept.tag	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
 D-0251	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-30): deliberate acts show who; passive acts count
 D-0260	moves-to	notifications spec; spirit in guideline.no-pull-back	100	yes	The PM (2026-11-30)
@@ -125,8 +125,8 @@ D-0301	moves-to	unclaimed Page claim spec (systems/groups.md)	80	yes	Claim flow 
 D-0302	moves-to	unclaimed Pages / seeding spec (systems/groups.md)	80	yes	Seeder thresholds are one feature's config.
 D-0303	covered	guideline.public-facts-start-unclaimed-pages	100	yes	Public facts start unclaimed Pages now holds this; label wording and source log go to the spec; copyright risk (the PM approved after re-check, 2026-11-30)
 D-0306	history	concept.offer	100	yes	The PM (2026-11-30): newer wins; contradicts the items/Page/tag model
-D-0307	moves-to	code: item_services.rate_model	85	yes	A schema column change.
-D-0309	covered	concept.offer-model	80	yes	Offer and Demand are the connections; volunteering is an Offer or Demand of a Service.
+D-0307	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
+D-0309	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0313	moves-to	Pages and places spec; concept.place holds the rule	100	yes	Which town a Page shows in follows its location now (the PM, 2026-11-30)
 D-0315	covered	guideline.local-independents-lead	100	yes	Local-independents plan, approved (the PM, 2026-12-01)
 D-0327	history	guideline.moderation-grows-with-the-community	100	yes	Moderation grows with the community supersedes it: agents now, member moderators when numbers are real (the PM approved after re-check, 2026-11-30)
@@ -155,7 +155,7 @@ D-0379	moves-to	F080 spec / code: hash check and screening; drop the no-children
 D-0381	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0383	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
 D-0387	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
-D-0391	moves-to	unclaimed Pages spec (systems/groups.md)	75	likely	Photo handling on unclaimed Pages is one feature's call; nothing changes now.
+D-0391	later	photo means an owner posted it	100	yes	Posts plan: waits until members ask
 D-0394	moves-to	search spec; concept.tag governs	100	yes	The PM (2026-11-30): temporary, review with more data
 D-0395	covered	concept.local	100	yes	concept.local and concept.ask already say location is not 'local' and search answers any mix of asks. (the PM approved as sorted, 2026-11-30)
 D-0396	covered	guideline.maps-when-where-decides	100	yes	Search shows what is on now and near is the first map case
@@ -163,8 +163,8 @@ D-0397	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): s
 D-0403	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0405	moves-to	F132 spec	70	likely	Who reads story maps is one feature's access call.
 D-0419	history		90	yes	A removed banner, already built.
-D-0422	moves-to	Issue ranks / roadmap	80	yes	Build order is live queue state, not a record.
-D-0423	moves-to	F074 spec	85	yes	One feature's label rule.
+D-0422	history		100	yes	Posts plan: build order lives in Issue ranks
+D-0423	history		100	yes	Posts plan: repeat display detail waits
 D-0424	history	concept.market	100	yes	Contradicts the new store: concept.market says a zip decides the market and nobody picks one; IP guessing is privacy-sensitive. (the PM approved as sorted, 2026-11-30)
 D-0429	history	concept.place (parks are Pages; no reserving)	100	yes	The PM (2026-11-30)
 D-0431	moves-to	socialus-web INFRASTRUCTURE.md	85	yes	An infra fact.
@@ -176,8 +176,8 @@ D-0447	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): s
 D-0449	covered	guideline.moderation-grows-with-the-community	100	yes	AI runs in the background, then goes live after a passing test and the PM sign-off (moderation plan, the PM, 2026-12-01)
 D-0450	covered	concept.visibility	100	yes	Visibility decision: names show to signed-in members who can see it, count only for signed-out, narrower than anyone (the PM approved after re-check, 2026-11-30)
 D-0453	history	principle.technology-works-for-people	80	yes	A copy line removed; the data-sale stance now lives in the principle.
-D-0455	covered	concept.event	85	yes	concept.event names a class as an Event; tutoring is a concept.service.
+D-0455	covered	guideline.posts-point-to-items	100	yes	Posts plan, approved (the PM, 2026-12-01)
 D-0456	moves-to	Issue ranks / roadmap	80	yes	Build order between two features is queue state.
-D-0459	moves-to	moderation spec (F078); guideline.kind-on-top-explicit-underneath	100	yes	Composer copy stays positive; the explicit warning lives in the (i) explainer and Terms (moderation plan, the PM, 2026-12-01)
+D-0459	moves-to	F080 composer copy	100	yes	Composer copy stays positive; the (i) bubble holds the warning (kind-on-top)
 D-0461	moves-to	F110 Issue	80	yes	Release timing for one feature.
 D-0462	moves-to	F111 Issue	80	yes	Release timing for one feature.
