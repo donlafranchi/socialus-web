@@ -1015,115 +1015,6 @@
     "check": null
   },
   {
-    "slug": "guideline.design-content-leads",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "The chrome steps back so content leads",
-    "text": "A white-dominant canvas with photography first. No tinted backgrounds, color-block cards, or overlays and badges on photos; metadata sits below the image. Separation is a hairline, not a shadow. Text stays dark and neutral, never brand-colored. An overlay holds a state, never decoration.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Precedents: Airbnb and AllTrails (photo-led), Apple HIG (deference to content).",
-    "was": [],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-one-accent-for-action",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "One accent marks what you can press",
-    "text": "The accent color appears only on interactive surfaces and small highlights, with one primary action per screen. Current direction: terracotta and the Aime typeface (the PM, 2026-12-01). The earlier palette (white, navy for actions, gold under 5% of the screen) and Inter are superseded, pending the full design system. Semantic colors mean system feedback only.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Two competing primaries means the page hasn't decided what it wants the visitor to do.",
-    "was": [
-      "D-0339",
-      "D-0366"
-    ],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-controls-where-the-hand-is",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "Controls sit where the hand already is",
-    "text": "On a small phone, controls sit near the bottom for one-handed reach; on larger screens, near the left and right edges. It is an aim, not a prohibition: a layout that puts a control elsewhere needs a reason, not an exemption.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). The PM named AllTrails and Airbnb as good layouts that break it.",
-    "was": [],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-filter-by-search",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "Filtering lives in search, not on the results",
-    "text": "No pill rows, chip rows or control strips sit beside results; a results surface shows results. Categories are not a visible control; search is the filter.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
-    "was": [],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-never-show-zero",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "Never show someone a zero on their own work",
-    "text": "A thing nobody has joined reads \"No one's in yet. Be first.\", not \"0 RSVPs\". A zero counter on your own work is a small daily failure notice.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Confirmed independently in the voice and tone rulings (2026-09-15).",
-    "was": [],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-honest-placeholders",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "Placeholders are honest",
-    "text": "A card's media block always renders so grids stay even. With no photo it shows a neutral field with a glyph, never a color, emoji or stock photograph. Placeholder art never passes for a real photo.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01). Stock photography depicts somewhere that isn't there. Real pictures, video and GIFs are still highly encouraged (guideline.a-page-helps-visitors-decide).",
-    "was": [],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-owner-sees-the-real-page",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "Owners see the real page with controls on top",
-    "text": "Owner controls render inline on the public page, never a separate manage view. Multi-step composers save progress on each step, so \"your work is saved\" is true. Trust text beside a main button states what is true now, never a future promise.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
-    "was": [],
-    "check": null
-  },
-  {
-    "slug": "guideline.design-widths",
-    "kind": "guideline",
-    "principle": "principle.purpose",
-    "holds": "for-now",
-    "status": "provisional",
-    "area": "design",
-    "name": "Design up to about 1440 pixels",
-    "text": "Laptops of 13 to 16 inches are the large screens that matter. Above that, a content cap and centering are enough; a 27-inch screen is treated as two windows of about 1280. Below 1280 an owner gets the phone owner bar and sheets; the nav moves to the top at 744.",
-    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
-    "was": [
-      "D-0338"
-    ],
-    "check": null
-  },
-  {
     "slug": "guideline.design-tokens-in-code",
     "kind": "guideline",
     "principle": "principle.purpose",
@@ -1135,6 +1026,76 @@
     "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
     "was": [
       "D-0340"
+    ],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-widgets-not-screens",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Design widgets, not screens",
+    "text": "The interface is built for each request from a small set of well-designed widgets, one for each thing people do here: find, look at a Page or Item, compare, see where, respond (RSVP, I'm in), create (offer, ask, propose), and see how a town is doing. We design the widgets and the rules for combining them, starting from what members do in the story map. Each widget is chosen from good existing examples, not invented.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: Google A2UI and Vercel's AI SDK (generated interfaces from a component set), Material and Apple HIG (components and patterns).",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-within-reach",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Everything is within reach of one hand",
+    "text": "On a phone, the main controls sit in a small floating island at the bottom center: the few things you reach for most, with chat and search first. Larger screens put them at the edges. It is an aim with reasons, not a prohibition. Menus and filters give way to the agent doing the work.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: Vercel and Supabase mobile (floating bottom island, not generative), Steven Hoober's thumb-zone research, Apple Maps' bottom sheet.",
+    "was": [
+      "D-0338"
+    ],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-talk-or-type",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "Talk or type, however people work",
+    "text": "Anything members can do in the app can be asked for by typing or by voice, and the agent does the steps: no hunting through filters or forms. Forms appear only to confirm or fill in what the agent couldn't. We adapt to how people prefer to work.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: ChatGPT and Siri voice. The PM's view is that younger members prefer voice; worth checking with real members.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-honest-and-encouraging",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "The interface is honest and encouraging",
+    "text": "It shows what is true, with no stock or fake imagery and no promises about the future. It never makes someone feel they failed on their own work (a zero, an empty state) and invites the next step instead. Owners see what visitors see, with their controls on top.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Echoes the voice guide and kind-on-top-explicit-underneath.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.design-look-from-what-we-have",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "area": "design",
+    "name": "The look is chosen from what we actually have",
+    "text": "The visual identity serves what members really upload, which may not be glossy photography, so it must work with ordinary pictures. Current direction: terracotta and the Aime typeface. The accent exists to show what you can act on, and it may change. The full brand and design system settles the rest. Design runs on phones first and laptops up to about 1440 pixels.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedent: Airbnb works because its imagery is strong; ours may not be.",
+    "was": [
+      "D-0339",
+      "D-0366"
     ],
     "check": null
   }
