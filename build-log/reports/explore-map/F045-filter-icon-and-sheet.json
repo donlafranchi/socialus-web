@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "none",
   "retired": true,
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-04",
   "criteria": [
     {
       "id": "1",
@@ -51,10 +51,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "unknown",
-      "smoked": "yes",
+      "smoked": "no",
       "pm_looked": "no",
       "issues": [],
-      "note": "`ExploreFilterSheet.tsx` groups Type, Category, Date (any / today / this weekend / this week, `DATE_OPTIONS` in `lib/browse/filters.ts`) and How far, holds edits as a draft until Show results, and shows Clear all once something is set; it opens from More filters in the header search (#1161) [V]. Checked yes: `ExploreFilterSheet.test.tsx:322` asserts the Date choice, multi-select Category, Show results last and Clear all only once something is set, with 'holds edits as a draft' (111) and 'hides Clear all until something is set' (155) [V]; #1060 claimed it whole and its marker left with the retired scenario (#1069) [A]. Reviewed no (#174, #1060) [A]. Shipped unknown: no deploy-health run read for #174 [A]. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd) opened explore as signed-out, stranger, member and operator, HTTP 200 and passed; the run is red on page and page-business and two sign-ins, not on explore [V gh run log]; it loads the route, it does not open the sheet."
+      "note": "`ExploreFilterSheet.tsx` groups Type, Category, Date (any / today / this weekend / this week, `DATE_OPTIONS` in `lib/browse/filters.ts`) and How far, holds edits as a draft until Show results, and shows Clear all once something is set; it opens from More filters in the header search (#1161) [V]. Checked yes: `ExploreFilterSheet.test.tsx:322` asserts the Date choice, multi-select Category, Show results last and Clear all only once something is set, with 'holds edits as a draft' (111) and 'hides Clear all until something is set' (155) [V]; #1060 claimed it whole and its marker left with the retired scenario (#1069) [A]. Reviewed no (#174, #1060) [A]. Shipped unknown: no deploy-health run read for #174 [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not open the sheet."
     },
     {
       "id": "3b",
@@ -181,12 +181,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "yes",
+      "smoked": "no",
       "pm_looked": "no",
       "issues": [
         652
       ],
-      "note": "The box text is the state: `browseQueryString` writes `q` (Type, Category, Date words and the free search), `metro`, `area` and `reach`; `BrowseSurface` seeds the box from `?q=` and writes the URL with `history.replaceState` (#942) [V query.ts, BrowseSurface.test.tsx]. Checked no: unmarked `query.test.ts:21` ('round-trips through parseBrowseFilters'), `BrowseSurface.test.tsx:497` ('the URL carries the words') and `:551` ('typing writes the words into the URL in place'); nothing asserts a cold `?q=` load lands on the same results (#652) [V]. Reviewed no: #174 no `Reviewed by:`, #750 review-skipped [A]. Shipped yes [A]. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd) opened explore as signed-out, stranger, member and operator, HTTP 200 and passed; the run is red on page and page-business and two sign-ins, not on explore [V gh run log]; it loads the route, it does not open the sheet."
+      "note": "The box text is the state: `browseQueryString` writes `q` (Type, Category, Date words and the free search), `metro`, `area` and `reach`; `BrowseSurface` seeds the box from `?q=` and writes the URL with `history.replaceState` (#942) [V query.ts, BrowseSurface.test.tsx]. Checked no: unmarked `query.test.ts:21` ('round-trips through parseBrowseFilters'), `BrowseSurface.test.tsx:497` ('the URL carries the words') and `:551` ('typing writes the words into the URL in place'); nothing asserts a cold `?q=` load lands on the same results (#652, closed not planned 2026-12-04: 'F045 scenario retired… markers for it are moot'; not refiled) [V]. Reviewed no: #174 no `Reviewed by:`, #750 review-skipped [A]. Shipped yes [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not open the sheet."
     },
     {
       "id": "8",
@@ -215,12 +215,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "unknown",
-      "smoked": "yes",
+      "smoked": "no",
       "pm_looked": "no",
       "issues": [
         652
       ],
-      "note": "The dot is `filter-active-dot` on the header search (`HeaderSearch.tsx:104`), driven by `filtersActive` [V]. Checked no: `HeaderSearch.test.tsx` passes `filtersActive: true` (line 155) but never asserts the dot [V grep] (#652). Reviewed no [A]. Shipped unknown [A]. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd) opened explore as signed-out, stranger, member and operator, HTTP 200 and passed; the run is red on page and page-business and two sign-ins, not on explore [V gh run log]; it loads the route, it does not open the sheet."
+      "note": "The dot is `filter-active-dot` on the header search (`HeaderSearch.tsx:104`), driven by `filtersActive` [V]. Checked no: `HeaderSearch.test.tsx` passes `filtersActive: true` (line 155) but never asserts the dot [V grep] (#652, closed not planned 2026-12-04: 'F045 scenario retired… markers for it are moot'; not refiled). Reviewed no [A]. Shipped unknown [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not open the sheet."
     }
   ]
 }

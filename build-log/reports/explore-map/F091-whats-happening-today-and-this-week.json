@@ -1,150 +1,150 @@
 {
- "schema": 1,
- "feature": "F091",
- "title": "What's happening, today and this week",
- "area": "explore-map",
- "area_source": "label",
- "gates": "none",
- "retired": false,
- "as_of": "2026-11-20",
- "criteria": [
-  {
-   "id": "1a",
-   "text": "A row returns the posts whose start time falls inside its window, soonest first",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    612
-   ],
-   "note": "Since #871 one read, `browse_happening` (migration 20261016170000), returns `browse_feed`'s posts soonest first for the week and the weekend, each with its own limit, and `getHappening` cuts today at tonight; visibility, scope and order are `browse_feed`'s [V]. The rows show at the top of the posts-only Type view (`BrowseSurface.tsx`, #881) [V]. Reviewed no: #266 has no `Reviewed by:`, #815 and #871 are review-skipped. Shipped: green on 2a0d7f7c, b7766901, 0ace38da [V]. Checked no [V 2026-11-20]: the loader test that carried `[guards F091.1 partial]` was deleted with `load-withheld.test.ts` in #1278 (F093's suites); the SQL tests in `tests/migrations-browse-feed.test.ts` and the `browse_happening` DB test (#871) are unmarked (#612) [V]. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap. Rechecked 2026-11-20 [V]: since #1155 and #1161 the labelled search rows put what is happening first, and the new items lead the one list; the 2026-11-06 ruling asks Explore to lead with time, then Pages. Open #612."
-  },
-  {
-   "id": "1b",
-   "text": "A row returns only posts that start inside its window",
-   "kind": [
-    "invariant"
-   ],
-   "status": "spec-conflict",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "#815 (change #814, 2026-10-16, no scenario change) made the window hold a post that is on during it, so a post that started earlier and has not ended appears in 'today' (`coalesce(ends_at, starts_at) >= p_starts_from`; test 'a time window holds a post that is on during it'); #871's `browse_happening` and #914's `post_current_until` keep that rule [V]. That contradicts 'only posts whose start time falls inside'; the scenario has no ruling for it. Routed to `scope-scenario` (amend to 'on during the window'); nothing filed."
-  },
-  {
-   "id": "2",
-   "text": "Windows are in the metro's timezone and bound to the hour",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    173
-   ],
-   "note": "`happeningWindows`: every row starts now, today ends at metro midnight, week and weekend end Monday 00:00, daylight saving handled [V]. The zone is the constant `METRO_TIME_ZONE = 'America/Los_Angeles'` (`src/lib/metro/metro-time.ts:17`) until #173 (open) gives each metro its own [V]. Checked: `[guards F091.2]` in `src/lib/metro/happening.test.ts:11` [V]. Reviewed no (#266 no line). Shipped: green on 2a0d7f7c. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "3",
-   "text": "A row with no results is absent",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "`HappeningRows` filters empty rows [V]. Checked: `[guards F091.3]` in `HappeningRows.test.tsx:42` [V]. Reviewed no (#266 no line). Shipped: green on 2a0d7f7c. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "4",
-   "text": "The stem is absent when every row is",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "`HappeningRows` returns null when no row is present [V]. Checked: `[guards F091.4]` in `HappeningRows.test.tsx:49` [V]. Reviewed no (#266 no line). Shipped: green on 2a0d7f7c. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "5",
-   "text": "The same link reopens the same rows",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    829
-   ],
-   "note": "Rows are a function of the route's metro and area and the clock only; the posts-only view is the word `posts` in `?q=` (#881; an old `?view=updates` link still reads as Posts), so it travels in the link, and #942 writes the URL in place [V]. Checked no [V 2026-11-20]: #1065's `[guards F091.5]` test lived in `load-withheld.test.ts`, which #1278 deleted with F093's suites; no marker for criterion 5 remains in src or tests, so the check is gone and #829 (open) is the ticket to restore it. 'Same rows' holds within the hour the windows are bound to [A]. Reviewed no (#266 no line, #881 and #942 yes; #1065 tests only, review-skipped). Shipped: green on 2a0d7f7c, 3da54545, a6d4682e, 507884bf [V]. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "6",
-   "text": "A series appears at most once in a row",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    600
-   ],
-   "note": "`browse_feed`, `browse_happening` and the 2026-10-26 `browse_nearby` rewrite (#1086) have no grouping by a series [V migrations 20261016150052, 20261016170000, 20261026120000]; #266 says it lands with F074. Repeating posts exist for reminders ('every time', #952), so a weekly series could flood a week row once occurrences are rows [A]. The ticket is #600 (F074 criterion 6, one row per series)."
-  },
-  {
-   "id": "7",
-   "text": "Signed out, the today row shows the same posts a signed-in member with no relation to those Pages sees, readable in full (F134)",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    829
-   ],
-   "note": "Restated 2026-11-12 (F134, the PM; was one 'Sign in to see what's happening' card per Page). Built by #1278: `load.ts:170` reads the same happening rows signed in or out, `browse_happening` and `browse_feed` dropped their `auth.uid() is null` branch, `signedOutToday` and the withheld card are deleted [V]. Checked no: two `[guards F091.7 partial]` markers, one for the database's rows (`tests/browse-happening-db.test.ts:121`) and one for the loader asking the same read (`src/app/explore/load.test.ts:464`); neither is whole, so the open check #829 stays [V]. Reviewed yes: #1278 `Reviewed by: a second session` with a GitHub review [V]. Shipped yes: Deploy health green on def1e35b [V]. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap. PM looked: #519 J11 unticked [V]."
-  }
- ]
+  "schema": 1,
+  "feature": "F091",
+  "title": "What's happening, today and this week",
+  "area": "explore-map",
+  "area_source": "label",
+  "gates": "none",
+  "retired": false,
+  "as_of": "2026-12-04",
+  "criteria": [
+    {
+      "id": "1a",
+      "text": "A row returns the posts whose start time falls inside its window, soonest first",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        612
+      ],
+      "note": "`browse_happening` (migration 20261016170000) returns `browse_feed`'s posts soonest first per window; `getHappening` cuts today at tonight [V]. Reviewed no: #266 has no `Reviewed by:`, #815 and #871 are review-skipped. Shipped: green on 2a0d7f7c, b7766901, 0ace38da [V]. Checked no: no `[guards F091.1]` marker in src or tests [V grep]; the SQL tests are unmarked. Open #612. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Since 2026-11-20 [V]: #1459, #1484 and #1531 changed `src/app/explore/load.ts` (list at every width, visitor admission, zip area); none changed `browse_happening` or `HappeningRows`, which still renders in the posts-only view (`BrowseSurface.tsx:448`)."
+    },
+    {
+      "id": "1b",
+      "text": "A row returns only posts that start inside its window",
+      "kind": [
+        "invariant"
+      ],
+      "status": "spec-conflict",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "unknown",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "#815 (change #814) made a window hold a post that is on during it (`coalesce(ends_at, starts_at) >= p_starts_from`), kept by #871 and #914 [V]. That contradicts 'only posts whose start time falls inside'; no ruling settles it. Routed to `scope-scenario` (amend to 'on during the window'); not filed."
+    },
+    {
+      "id": "2",
+      "text": "Windows are in the metro's timezone and bound to the hour",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        173
+      ],
+      "note": "`happeningWindows`: every row starts now, today ends at metro midnight [V]. The zone is still the constant `METRO_TIME_ZONE` until #173 (open) gives each metro its own. Checked: `[guards F091.2]` in `src/lib/metro/happening.test.ts:11` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "3",
+      "text": "A row with no results is absent",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "`HappeningRows` filters empty rows [V]. Checked: `[guards F091.3]` in `HappeningRows.test.tsx:42` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "4",
+      "text": "The stem is absent when every row is",
+      "kind": [
+        "invariant"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "`HappeningRows` returns null when no row is present; the stem lives only there [V]. Checked: `[guards F091.4]` in `HappeningRows.test.tsx:49` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "5",
+      "text": "The same link reopens the same rows",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        829
+      ],
+      "note": "Rows are a function of the route's metro and area and the clock; the posts-only view is the word `posts` in `?q=` (#881), written into the URL in place (#942) [V]. Checked no: no `[guards F091.5]` marker remains since #1278 deleted `load-withheld.test.ts` [V grep]. Reviewed no (#266). Shipped: green on 2a0d7f7c, 3da54545, a6d4682e, 507884bf [V]. Open #829. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "6",
+      "text": "A series appears at most once in a row",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        600
+      ],
+      "note": "Not built [V]: `browse_feed` and `browse_happening` have no grouping by a series; it lands with F074 (#600, F074 criterion 6, open)."
+    },
+    {
+      "id": "7",
+      "text": "Signed out, the today row shows the same posts a signed-in member with no relation to those Pages sees, readable in full (F134)",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "yes",
+      "pm_looked": "no",
+      "issues": [
+        829
+      ],
+      "note": "Built by #1278: `load.ts` reads the same happening rows signed in or out; `browse_happening` dropped its `auth.uid() is null` branch [V]. Checked no: two partial markers (`tests/browse-happening-db.test.ts:121`, `src/app/explore/load.test.ts:466`), neither whole (#829) [V]. Reviewed: #1278 `Reviewed by: a second session` [V]. Shipped: green on def1e35b [V]. Smoked yes: smoke-live run 47109016000 (2026-12-03, main 0f356a0e) opened explore signed out, green for signedOut and stranger; it was red for member, ownerBusiness and operator (load timeouts, #1166) [V]. PM looked: #519 J11 unticked [V]."
+    }
+  ]
 }
