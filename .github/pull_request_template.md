@@ -16,11 +16,13 @@
 
 Door: two-way | one-way
 <!-- Keep one. two-way: a revert puts it back; merge it yourself once every check is green.
-     one-way: hard to undo (schema or migrations, deleting data, sign-in or security, money,
-     legal pages, links people have shared, the merge rules). Never merge it yourself: it waits
-     for the PM's `pm-approved` label, added after your last commit. Paths in
-     .github/one-way-paths.txt are one-way whatever this line says. A one-way change you can ship
-     dark behind a flag (src/lib/flags) often becomes two-way: say so here. -->
+     one-way: hard to undo (sign-in or security, secrets, money, a migration that drops, rewrites
+     data, edits an applied migration or widens who sees existing data, deleting member data,
+     links people have shared, the door check). Never merge it yourself: it waits for the PM's
+     `pm-approved`, which stands until a later commit touches a one-way file, or for his own run
+     of Apply migrations on the branch when the only one-way files are migrations. A migration
+     that only adds is two-way. Paths in .github/one-way-paths.txt are one-way whatever this line
+     says. A one-way change you can ship dark behind a flag (src/lib/flags) often becomes two-way. -->
 
 Cleanup: none | done | #issue
 <!-- Anything this PR leaves behind (a flag to remove, old code, a temporary path)? none,
@@ -38,7 +40,7 @@ Path: well-worn | new territory
 Verified: live DB | local Postgres | unit tests only | not verified
 <!-- What you ran and what it showed. Say what you could not verify. Unverified work opens as a draft. -->
 
-Reviewed by: <a second session that did not write the code, posting its findings as a GitHub review; required for a UI PR (src/app, src/components) and for anything touching src/actions or supabase/. Rules: REVIEW.md. Otherwise "none: why".>
+Reviewed by: <a second session that did not write the code, posting its findings as a GitHub review; required for a UI PR (src/app, src/components), for anything touching src/actions or supabase/, and for CI and deploy files (.github/second-review-paths.txt; the door check reads this line). Rules: REVIEW.md. Otherwise "none: why".>
 
 Friction: none | #issue
 <!-- Before you mark this ready: what was hard, what was missing? Slow or flaky steps, repeated

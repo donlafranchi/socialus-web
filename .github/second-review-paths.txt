@@ -1,0 +1,8 @@
+# Two-way, but read by a second session before merge: CI and deploy files (the PM, 2026-12-04). The PR names that
+# session on its `Reviewed by:` line. Read by scripts/check-door.cjs. One regular expression per line; `#` comments.
+# New migrations that add a function running with raised rights (security definer) need the same, from the script.
+^\.github/workflows/                                    # CI
+^vercel\.json$                                          # what deploys
+^next\.config\.(ts|js|mjs)$                             # build and headers
+^scripts/vercel-ignore\.mjs$                            # which commits build
+^package(-lock)?\.json$                                 # dependencies
