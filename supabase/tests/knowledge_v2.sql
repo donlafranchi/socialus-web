@@ -33,7 +33,6 @@ select knowledge.put_node('{"slug":"feature.f","level":"feature","name":"F","why
 select knowledge.put_edge('feature.f', 'solution.s', 'serves', 'seed');
 
 -- test: a node whose parent is two levels up is refused
--- [guards #1558 parent one level up]
 do $$
 begin
   assert pg_temp.refused($q$select knowledge.put_node('{"slug":"solution.skip","level":"solution","name":"X","why":"w","domain":"building","status":"idea","placements":[{"framework":"opportunity-tree","parent":"outcome.o"}]}', 'r')$q$) ~* 'one level up',
@@ -62,7 +61,6 @@ begin
 end $$;
 
 -- test: a record with no domain is refused, and so is an unknown domain
--- [guards #1558 domain on every record]
 do $$
 begin
   assert pg_temp.refused($q$select knowledge.put_node('{"slug":"outcome.nodomain","level":"outcome","name":"X","why":"w","status":"idea","placements":[{"framework":"opportunity-tree"}]}', 'r')$q$) ~* 'domain',
@@ -90,7 +88,6 @@ begin
 end $$;
 
 -- test: tree of an old id returns both trees and lists gaps
--- [guards #1558 tree(F076)]
 do $$
 declare
   t jsonb;
