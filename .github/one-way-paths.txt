@@ -1,0 +1,18 @@
+# One-way doors in socialus-web: changes that are hard to undo once merged, so they wait for the PM's `pm-approved`.
+# Read by scripts/check-door.cjs (the door check). One regular expression per line, matched against changed file paths;
+# `#` starts a comment. This list is a floor: anything else hard to undo (deleting member data, changing links people
+# have shared, sending messages to members) is one-way too, and the PR says so itself.
+^supabase/migrations/                                   # schema and data: a migration cannot be un-run on live data
+^supabase/config\.toml$                                 # sign-in settings
+^supabase/templates/                                    # sign-in emails
+^src/(lib|app|components)/auth/                         # sign-in
+^src/app/api/internal/                                  # trusted server-to-server routes
+^src/proxy\.ts$                                         # runs before every request: sessions and security headers
+^scripts/staff/                                         # who gets staff powers
+^src/app/(terms|privacy)/                               # legal pages
+(^|/)(payments?|payouts?|billing|checkout|stripe|fees?)(/|\.|-)   # money
+^scripts/backup/                                        # backups and restores
+^vercel\.json$                                          # what deploys
+^\.github/workflows/(ci|door|issue-lint|apply|migrations|backup|backup-restore-test|staff-roles|flags|knowledge-import)\.yml$  # merge rules, live data, live switches
+^\.github/one-way-paths\.txt$                           # this list
+^scripts/check-door\.cjs$                               # the door check itself

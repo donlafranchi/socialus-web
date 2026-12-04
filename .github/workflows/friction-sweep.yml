@@ -1,0 +1,50 @@
+name: Friction sweep (weekly)
+# Groups open `friction` issues that share a cause into one chore each, so an agent fixes the cause once (factory
+# practices, the PM, 2026-12-04). Grouping rules: scripts/friction-digest.cjs. Opens issues and adds labels only;
+# never closes, edits code or merges. Also runs by hand: Actions → Friction sweep (weekly) → Run workflow.
+on:
+  schedule:
+    - cron: '17 15 * * 1'   # Mondays, 7:17 AM Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - name: Self-test
+        run: node scripts/friction-digest.cjs --self-test
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { group, choreIssue } = require(`${process.env.GITHUB_WORKSPACE}/scripts/friction-digest.cjs`);
+            const { owner, repo } = context.repo;
+            const ensureLabel = async (name, color, description) => {
+              try { await github.rest.issues.getLabel({ owner, repo, name }); }
+              catch { await github.rest.issues.createLabel({ owner, repo, name, color, description }); }
+            };
+            await ensureLabel('friction-group', '5319e7', 'A chore made from friction reports that share a cause');
+            await ensureLabel('friction-grouped', 'c5def5', 'This friction report is already in a friction-group chore');
+            await ensureLabel('chore', 'ededed', 'Upkeep work');
+            const open = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: 'friction', per_page: 100 }))
+              .filter((i) => !i.pull_request)
+              .map((i) => ({ number: i.number, title: i.title, body: i.body || '', labels: i.labels.map((l) => l.name) }));
+            const fresh = open.filter((i) => !i.labels.includes('friction-grouped'));
+            // socialus-web's issue-lint wants Kind/Scenario/Path on every Issue; the others don't.
+            const hasKind = repo === 'socialus-web';
+            const groups = group(fresh);
+            core.info(`${open.length} open friction reports, ${fresh.length} not yet grouped, ${groups.length} new groups.`);
+            for (const g of groups) {
+              const c = choreIssue(g, hasKind);
+              const made = await github.rest.issues.create({ owner, repo, title: c.title, body: c.body, labels: c.labels });
+              for (const n of g.members) await github.rest.issues.addLabels({ owner, repo, issue_number: n, labels: ['friction-grouped'] });
+              core.info(`#${made.data.number} ${c.title}: ${g.members.map((n) => `#${n}`).join(' ')}`);
+            }
+            await core.summary.addHeading('Friction sweep').addRaw(`${open.length} open reports; ${groups.length} new chores.`).write();
