@@ -6,7 +6,7 @@
  "area_source": "guess",
  "gates": "none",
  "retired": false,
- "as_of": "2026-11-27",
+ "as_of": "2026-12-04",
  "criteria": [
   {
    "id": "1",
@@ -22,7 +22,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1257 [V]. Checked: `[guards F132.1]` in `supabase/tests/knowledge_maps.sql`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1257 [V]. Checked: `[guards F132.1]` in `supabase/tests/knowledge_maps.sql`."
   },
   {
    "id": "2",
@@ -38,7 +38,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "`story_map` / `knowledge.map_place` (#1257; every-department read #1343, #1350) [V]. Checked: `[guards F132.2]` in `tests/knowledge-maps.test.ts` and `supabase/tests/knowledge_maps.sql`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `story_map` / `knowledge.map_place` (#1257; every-department read #1343, #1350) [V]. Checked: `[guards F132.2]` in `tests/knowledge-maps.test.ts` and `supabase/tests/knowledge_maps.sql`."
   },
   {
    "id": "3",
@@ -54,7 +54,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1257; built read from shipped state (#1341, reviewed twice). The shipped-count test was split so each #1341 fix is guarded on its own (#1474, closing #1472) [V]. Checked: `[guards F132.3]` in both suites."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1257; built read from shipped state (#1341, reviewed twice). The shipped-count test was split so each #1341 fix is guarded on its own (#1474, closing #1472) [V]. Checked: `[guards F132.3]` in both suites."
   },
   {
    "id": "4",
@@ -70,7 +70,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "`propose_map_change` / `decide_map_change` (#1257) [V]. Checked: `[guards F132.4]` in both suites."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `propose_map_change` / `decide_map_change` (#1257) [V]. Checked: `[guards F132.4]` in both suites."
   },
   {
    "id": "5",
@@ -86,7 +86,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "`fits` (#1257) [V]. Checked: `[guards F132.5]` in `tests/knowledge-maps.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `fits` (#1257) [V]. Checked: `[guards F132.5]` in `tests/knowledge-maps.test.ts`. #1532 (F137.4, no review) extends `fits` to name themes too; counted against F137, not this criterion [A]. #1256 (the build Issue) closed as done 2026-12-04."
   },
   {
    "id": "6",
@@ -102,7 +102,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "`maps.ts` and `maps-seed.json` (#1257; later ideas #1331). Seed has grown with JY-VALUES (#1413), JY-LAUNCH (#1417, #1422), JY-LOCAL (#1429) and two placements (#1470), none with a `Reviewed by:` line [V]. Checked: `[guards F132.6]` in `tests/knowledge-maps.test.ts`. Reviewed: #1331 carries no `Reviewed by:`, so no."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `maps.ts` and `maps-seed.json` (#1257; later ideas #1331). Seed has grown with JY-VALUES (#1413), JY-LAUNCH (#1417, #1422), JY-LOCAL (#1429) and two placements (#1470), none with a `Reviewed by:` line [V]. Checked: `[guards F132.6]` in `tests/knowledge-maps.test.ts`. Reviewed: #1331 carries no `Reviewed by:`, so no."
   },
   {
    "id": "7",
@@ -118,7 +118,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Loaded from `maps-seed.json` (#1257) [V]. Checked: `[guards F132.7]` in `tests/knowledge-maps.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Loaded from `maps-seed.json` (#1257) [V]. Checked: `[guards F132.7]` in `tests/knowledge-maps.test.ts`."
   },
   {
    "id": "8",
@@ -134,7 +134,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Twelve lines or fewer (#1257) [V]. Checked: `[guards F132.8]` in `tests/knowledge-maps.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Twelve lines or fewer (#1257) [V]. Checked: `[guards F132.8]` in `tests/knowledge-maps.test.ts`."
   }
  ]
 }

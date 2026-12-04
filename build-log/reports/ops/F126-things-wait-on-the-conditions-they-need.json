@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-11-27",
+ "as_of": "2026-12-04",
  "criteria": [
   {
    "id": "1",
@@ -22,7 +22,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1225 (`20261111120000_knowledge_conditions.sql`); CN-0001 to CN-0016 recorded 2026-11-22 (#1418 body) [V]. Checked: `[guards F126.1]` in `supabase/tests/knowledge_conditions.sql`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1225 (`20261111120000_knowledge_conditions.sql`); CN-0001 to CN-0016 recorded 2026-11-22 (#1418 body) [V]. Checked: `[guards F126.1]` in `supabase/tests/knowledge_conditions.sql`."
   },
   {
    "id": "2",
@@ -40,7 +40,7 @@
    "issues": [
     1418
    ],
-   "note": "`_condition_status` in #1225 [V]. Checked: `[guards F126.2]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `part_of` is operator-only and no live path writes it, so CN-0002..16 are not yet parts of CN-0001."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `_condition_status` in #1225 [V]. Checked: `[guards F126.2]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `part_of` is operator-only and no live path writes it, so CN-0002..16 are not yet parts of CN-0001."
   },
   {
    "id": "3",
@@ -56,7 +56,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Scheduled-check job in #1225 [V]. Checked: `[guards F126.3]` in `tests/knowledge-conditions-job.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Scheduled-check job in #1225 [V]. Checked: `[guards F126.3]` in `tests/knowledge-conditions-job.test.ts`."
   },
   {
    "id": "4",
@@ -74,7 +74,7 @@
    "issues": [
     1418
    ],
-   "note": "Links and their trigger in #1225 [V]. Checked: `[guards F126.4]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `propose` and the import write no `starts_when`, so in practice nothing is linked yet; JY-LAUNCH names its waits in words."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Links and their trigger in #1225 [V]. Checked: `[guards F126.4]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `propose` and the import write no `starts_when`, so in practice nothing is linked yet; JY-LAUNCH names its waits in words."
   },
   {
    "id": "5",
@@ -90,10 +90,9 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [
-    1491,
-    1383
+    1491
    ],
-   "note": "Not built [V]: #1225's body left `unlocks` / `waits_on` to the lookup tool, and `src/lib/knowledge/tools.ts` registers no such verb; no store function by those names exists. The last report's 'built' rested on a wrong reading. Build is #1491 (filed today); check #1383 follows it."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1225's body left `unlocks` / `waits_on` to the lookup tool, and `src/lib/knowledge/tools.ts` registers no such verb; no store function by those names exists. The last report's 'built' rested on a wrong reading. Build is #1491 (filed today); check #1383 follows it. #1383 closed 2026-12-04 as a duplicate of #1491, whose build carries the check."
   },
   {
    "id": "6",
@@ -109,7 +108,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1225 [V]. Checked: `[guards F126.6]` in `tests/knowledge-conditions-job.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1225 [V]. Checked: `[guards F126.6]` in `tests/knowledge-conditions-job.test.ts`."
   },
   {
    "id": "7",
@@ -127,7 +126,7 @@
    "issues": [
     1493
    ],
-   "note": "Half built [V]: `knowledge.revise` refuses to mark parked work building and logs it (#1225). The answer half is not: no lookup verb or `lookups.ts` path mentions parked work or its condition (#1225 left it to #1219, which closed without it). Checked: only `[guards F126.7 partial]`. Filed #1493 today."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Half built [V]: `knowledge.revise` refuses to mark parked work building and logs it (#1225). The answer half is not: no lookup verb or `lookups.ts` path mentions parked work or its condition (#1225 left it to #1219, which closed without it). Checked: only `[guards F126.7 partial]`. Filed #1493 today. #1493 open, in the cleanup's old-store question (#1569)."
   },
   {
    "id": "8",
@@ -145,7 +144,7 @@
    "issues": [
     1384
    ],
-   "note": "`knowledge-conditions.yml`: daily 15:17 UTC, and by hand with condition and status inputs, only the PM's runs may mark (#1225) [V]. Checked: two `[guards F126.8 partial]` in `tests/knowledge-conditions-job.test.ts`, so no."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `knowledge-conditions.yml`: daily 15:17 UTC, and by hand with condition and status inputs, only the PM's runs may mark (#1225) [V]. Checked: two `[guards F126.8 partial]` in `tests/knowledge-conditions-job.test.ts`, so no. #1538 (11-27, reviewed, deploy-health green on ea8aa7a) keeps marking a condition met with the PM's key."
   },
   {
    "id": "9",
@@ -163,7 +162,7 @@
    "issues": [
     1385
    ],
-   "note": "Not built [V]: no import of waiting lines in `scripts/knowledge/conditions.ts` or `import.ts`; #1225 left it to a follow-on. #1385 (open)."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: no import of waiting lines in `scripts/knowledge/conditions.ts` or `import.ts`; #1225 left it to a follow-on. #1385 (open)."
   }
  ]
 }

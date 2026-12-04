@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-11-20",
+ "as_of": "2026-12-04",
  "criteria": [
   {
    "id": "1",
@@ -24,7 +24,7 @@
    "issues": [
     582
    ],
-   "note": "[V reread 2026-11-20] `src/app/you/page.tsx` and what it renders (OwnPages, YouNotices, YouInterests, ZipChange, SearchSharingSwitch, SignOutButton, the Getting updates and Saved rows) show none of the three words; grep of src/app/you and src/components/member finds none outside tests, and the only data read is `members`, `member_notices`, `member_interests`, `saves` (this member's own rows), the `market_name` function and the follows reader. Built in #379 (review-skipped); deploy-health green on 9ff415f and every later /you merge. No standing guard, ticket #582 (open). Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) covers `you` and nothing has changed the criterion since [V]."
+   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] `src/app/you/page.tsx` and what it renders (OwnPages, YouNotices, YouInterests, ZipChange, SearchSharingSwitch, SignOutButton, the Getting updates and Saved rows) show none of the three words; grep of src/app/you and src/components/member finds none outside tests, and the only data read is `members`, `member_notices`, `member_interests`, `saves` (this member's own rows), the `market_name` function and the follows reader. Built in #379 (review-skipped); deploy-health green on 9ff415f and every later /you merge. No standing guard, ticket #582 (open). Smoked: yes. /you was last smoked 2026-11-29 on 0f356a0 (run 46297386189): all five personas passed `you`; that run was red only on page and explore (timeouts, #1166). It covers `you` and nothing has changed the criterion since [V]."
   },
   {
    "id": "2",
@@ -42,7 +42,7 @@
    "issues": [
     1011
    ],
-   "note": "[V reread 2026-11-20] built half: no shop controls on /you. Missing: the invitation. With no Page the section is one line, 'You haven't made a Page yet. Tap Create to start one.' (OwnPages.tsx:139) and 'Start something' is a link in the Your Pages header (you/page.tsx:95); grep for maker, invitation and worked example in src/app/you and src/components/member finds nothing. #15 (T125) was closed 2026-10-18 as 'nothing left to build'; the invitation was never built, so it is refiled as #1011 (open, needs-pm, no comment since filing). The copy is Don's."
+   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] built half: no shop controls on /you. Missing: the invitation. With no Page the section is one line, 'You haven't made a Page yet. Tap Create to start one.' (OwnPages.tsx:139) and 'Start something' is a link in the Your Pages header (you/page.tsx:95); grep for maker, invitation and worked example in src/app/you and src/components/member finds nothing. #15 (T125) was closed 2026-10-18 as 'nothing left to build'; the invitation was never built, so it is refiled as #1011 (open, needs-pm, no comment since filing). The copy is Don's."
   },
   {
    "id": "3",
@@ -60,7 +60,7 @@
    "issues": [
     1011
    ],
-   "note": "[V reread 2026-11-20] not built: no maker categories and no worked example anywhere on You (same grep). New user-facing copy, so the wording goes to Don (PM queue). Filed with criterion 2 as #1011."
+   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: no maker categories and no worked example anywhere on You (same grep). New user-facing copy, so the wording goes to Don (PM queue). Filed with criterion 2 as #1011."
   },
   {
    "id": "4a",
@@ -78,7 +78,7 @@
    "issues": [
     1012
    ],
-   "note": "[V reread 2026-11-20] built in #1071 (merged 2026-11-12, #1012 closed by it): an Edit link on each live or archived Page card on You to the Page's own editor (`OwnPages.tsx` editLink, `/g/<id>/edit` or the readable address plus `/edit`); a deleted Page has Restore only; drafts keep Continue and Delete; 'Start something' sits in the section header; the card per Page comes from getOwnPages (#424, #516). Checked: yes for this row: `OwnPages.test.tsx` 'F057 criterion 4a' (two tests) assert the Edit links, the draft and deleted cases; seen failing per the PR body. The marker reads `guards F057.4 partial` only because the listings half is 4b, so the marker cannot say 4a; no `guards F057.4a` form exists. Reviewed: #1071 and #516 carry `Reviewed by:`. Shipped: deploy-health green on 3d665ec. Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) covers `you`, after the 11-12 merge. The 'Edit shop' wording is gone."
+   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] built in #1071 (merged 2026-11-12, #1012 closed by it): an Edit link on each live or archived Page card on You to the Page's own editor (`OwnPages.tsx` editLink, `/g/<id>/edit` or the readable address plus `/edit`); a deleted Page has Restore only; drafts keep Continue and Delete; 'Start something' sits in the section header; the card per Page comes from getOwnPages (#424, #516). Checked: yes for this row: `OwnPages.test.tsx` 'F057 criterion 4a' (two tests) assert the Edit links, the draft and deleted cases; seen failing per the PR body. The marker reads `guards F057.4 partial` only because the listings half is 4b, so the marker cannot say 4a; no `guards F057.4a` form exists. Reviewed: #1071 and #516 carry `Reviewed by:`. Shipped: deploy-health green on 3d665ec. Smoked: yes. /you was last smoked 2026-11-29 on 0f356a0 (run 46297386189): all five personas passed `you`; that run was red only on page and explore (timeouts, #1166). It covers `you`, after the 11-12 merge. The 'Edit shop' wording is gone."
   },
   {
    "id": "4b",
@@ -94,7 +94,7 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V reread 2026-11-20] 'listings' is the vendor-era Items noun (/you/sell still writes Items); the 2026-10-01 ruling on You (#303: private, for the Pages you manage, the Pages you follow, your name and area) names what You holds and listings are not in it, and a Page's products and services now live on the Page itself (#909, #920). No ruling has touched it since. Cannot tell what the criterion asks for on today's model: routed to scope-scenario (the scenario file still reads 'and their listings'; #1012 and the #1071 tests say the same)."
+   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] 'listings' is the vendor-era Items noun (/you/sell still writes Items); the 2026-10-01 ruling on You (#303: private, for the Pages you manage, the Pages you follow, your name and area) names what You holds and listings are not in it, and a Page's products and services now live on the Page itself (#909, #920). No ruling has touched it since. Cannot tell what the criterion asks for on today's model: routed to scope-scenario (the scenario file still reads 'and their listings'; #1012 and the #1071 tests say the same)."
   },
   {
    "id": "5",
@@ -112,7 +112,7 @@
    "issues": [
     583
    ],
-   "note": "[V reread 2026-11-20] redirect in next.config.ts line 26 (direct commit f6b84e0, 2026-09-10, no PR and no deploy-health run, so Reviewed no and Shipped unknown); the follow list was rebuilt in #966 (2026-10-19, Reviewed by: Claude, green on 43bcf96) and relabelled 'Getting updates' in #1172 (2026-11-02, Reviewed by: a second session, green on 49f942f): /you/following lists Pages with Unfollow and Undo through getMemberFollows; `src/app/you/following/page.tsx` has not changed since. SignOutButton on /you. Unmarked tests: tests/retired-routes.test.ts, you-following-row.test.tsx, FollowingManager.test.tsx; no test of sign-out; ticket #583 (open). Smoked: unknown. The 11-19 run covers `you` but not `you-following` (nor `/following`), and no green run has covered it since #1172 changed it [V gh run view]."
+   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] redirect in next.config.ts line 26 (direct commit f6b84e0, 2026-09-10, no PR and no deploy-health run, so Reviewed no and Shipped unknown); the follow list was rebuilt in #966 (2026-10-19, Reviewed by: Claude, green on 43bcf96) and relabelled 'Getting updates' in #1172 (2026-11-02, Reviewed by: a second session, green on 49f942f): /you/following lists Pages with Unfollow and Undo through getMemberFollows; `src/app/you/following/page.tsx` has not changed since. SignOutButton on /you. Unmarked tests: tests/retired-routes.test.ts, you-following-row.test.tsx, FollowingManager.test.tsx; no test of sign-out; ticket #583 (open). Smoked: unknown. The runs since cover `you` (2026-11-29, green on that route) but not `you-following` (nor `/following`), and no green run has covered it since #1172 changed it [V gh run view]."
   }
  ]
 }

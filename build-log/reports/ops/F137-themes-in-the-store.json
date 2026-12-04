@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-11-27",
+ "as_of": "2026-12-04",
  "criteria": [
   {
    "id": "1",
@@ -15,16 +15,16 @@
     "behavior"
    ],
    "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
+   "built": "yes",
+   "checked": "yes",
+   "reviewed": "yes",
+   "shipped": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     1498
    ],
-   "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1498."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: e15cf9a, #1529: `theme` kind (TH-) with a why and status; only the PM's key records one live. Checked: three `[guards F137.1]` in `supabase/tests/knowledge_themes.sql`. Reviewed: second-session review posted on #1529. #1498 closed as done 2026-12-04. Shipped: deploy-health green on e15cf9a."
   },
   {
    "id": "2",
@@ -33,16 +33,16 @@
     "behavior"
    ],
    "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
+   "built": "yes",
+   "checked": "yes",
+   "reviewed": "yes",
+   "shipped": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     1499
    ],
-   "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1499."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1529: `knowledge.theme_journeys`, append-only, latest row wins. Checked: two `[guards F137.2]` in `supabase/tests/knowledge_themes.sql`. Reviewed: second-session review posted on #1529. #1499 closed as done. Shipped: deploy-health green on e15cf9a."
   },
   {
    "id": "3",
@@ -51,16 +51,16 @@
     "behavior"
    ],
    "status": "active",
-   "built": "no",
-   "checked": "no",
+   "built": "yes",
+   "checked": "yes",
    "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
+   "shipped": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     1500
    ],
-   "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1500."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1529 (`theme_of`, `themes_for`) and #1532 (the `theme` verb); #1554 fixed agent-key timeouts (bug #1553, reviewed). Checked: `[guards F137.3]` in `knowledge_themes.sql` and `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review and no `Reviewed by:` line, so no. Open friction #1555: built() runs hundreds of times per theme lookup. #1500 closed as done. Shipped: deploy-health green on e15cf9a, ce3c123, 0f356a0."
   },
   {
    "id": "4",
@@ -69,16 +69,16 @@
     "behavior"
    ],
    "status": "active",
-   "built": "no",
-   "checked": "no",
+   "built": "yes",
+   "checked": "yes",
    "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
+   "shipped": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     1501
    ],
-   "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. `fits` (F132.5) names journey, activity and task only. Filed #1501."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1532: `fits` names the themes as well as the journey, or 'no theme yet'. Checked: `[guards F137.4]` in `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review, so no. #1501 closed as done. Shipped: deploy-health green on ce3c123."
   },
   {
    "id": "5",
@@ -87,16 +87,16 @@
     "behavior"
    ],
    "status": "active",
-   "built": "no",
-   "checked": "no",
+   "built": "yes",
+   "checked": "yes",
    "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
+   "shipped": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     1502
    ],
-   "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. JY-LOCAL exists as a story map (#1429), not as a theme. Filed #1502."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1533: `maps-seed.json` gains TH-GROW and TH-LOCAL with their journeys, loaded by the import as the operator. Checked: `[guards F137.5]` in `tests/knowledge-themes.test.ts`. Reviewed: #1533 has no review, so no. Live load rests on the manual imports of 11-28/11-29 [A]; scheduled imports are dry runs and real imports are on hold (#1558). #1502 closed as done. Shipped: deploy-health green on 1e5ecf3."
   },
   {
    "id": "6",
@@ -105,16 +105,16 @@
     "behavior"
    ],
    "status": "active",
-   "built": "no",
-   "checked": "no",
+   "built": "yes",
+   "checked": "yes",
    "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
+   "shipped": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     1503
    ],
-   "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1503."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1532: every theme answer one phone screen, no ticket numbers. Checked: `[guards F137.6]` in `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review, so no. #1503 closed as done. Shipped: deploy-health green on ce3c123."
   }
  ]
 }

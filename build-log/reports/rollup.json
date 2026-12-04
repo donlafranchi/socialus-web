@@ -9186,7 +9186,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "ops/F125-one-store-for-decisions-and-whys.md",
    "n": 14,
    "totals": {
@@ -9239,7 +9239,7 @@
      "issues": [
       1379
      ],
-     "note": "Import built (#1222, `scripts/knowledge/import.ts`, `export.ts`); kept in step since by #1411 (constraints header), #1424, #1446 (bug #1445: retires rulings whose replaces tag quotes a dated or re-dated line), #1448, #1483; a daily dry-run import now runs (#1464) [V]. Checked: only `[guards F125.1 partial]` in `tests/knowledge-import.test.ts`, so no. Reviewed: #1222, #1411 and #1446 say 'Reviewed by: none', so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Import built (#1222, `scripts/knowledge/import.ts`, `export.ts`); kept in step since by #1411 (constraints header), #1424, #1446 (bug #1445: retires rulings whose replaces tag quotes a dated or re-dated line), #1448, #1483; a daily dry-run import now runs (#1464) [V]. Checked: only `[guards F125.1 partial]` in `tests/knowledge-import.test.ts`, so no. Reviewed: #1222, #1411 and #1446 say 'Reviewed by: none', so no. #1379 (the check) closed not-planned 2026-12-04 by the open-chore cleanup: import on hold until the store v2 switch (#1558, the PM 2026-11-29); not refiled.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -9265,7 +9265,7 @@
      "issues": [
       1380
      ],
-     "note": "Retire-needs-link, history triggers and append-only versions in #1221 (`20261110120000_knowledge_store.sql`); a `retire` lookup verb calling the same function added in #1371 [V] (counted as exposing, not building, the criterion [A]). Checked: three `[guards F125.2 partial]` blocks in `supabase/tests/knowledge_store.sql`, no whole marker, so no standing guard.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Retire-needs-link, history triggers and append-only versions in #1221 (`20261110120000_knowledge_store.sql`); a `retire` lookup verb calling the same function added in #1371 [V] (counted as exposing, not building, the criterion [A]). Checked: three `[guards F125.2 partial]` blocks in `supabase/tests/knowledge_store.sql`, no whole marker, so no standing guard.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-SMOKED",
@@ -9288,7 +9288,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1221 [V]. Checked: `[guards F125.3]` in `supabase/tests/knowledge_store.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1221 [V]. Checked: `[guards F125.3]` in `supabase/tests/knowledge_store.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9310,7 +9310,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1221 and the lookup tool #1226 [V]. Checked: `[guards F125.4]` in `supabase/tests/knowledge_store.sql` and `tests/knowledge-lookup.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1221 and the lookup tool #1226 [V]. Checked: `[guards F125.4]` in `supabase/tests/knowledge_store.sql` and `tests/knowledge-lookup.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9332,7 +9332,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Lookup tables in #1221 [V]. Checked: `[guards F125.5]` in `supabase/tests/knowledge_store.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Lookup tables in #1221 [V]. Checked: `[guards F125.5]` in `supabase/tests/knowledge_store.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9355,7 +9355,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1221, import #1222 [V]. Checked: `[guards F125.6]` in `supabase/tests/knowledge_store.sql`. Reviewed: #1222 says 'Reviewed by: none', so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1221, import #1222 [V]. Checked: `[guards F125.6]` in `supabase/tests/knowledge_store.sql`. Reviewed: #1222 says 'Reviewed by: none', so no.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -9378,7 +9378,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`refusals` and the refusal in #1221 [V]. Checked: `[guards F125.7]` in `supabase/tests/knowledge_store.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `refusals` and the refusal in #1221 [V]. Checked: `[guards F125.7]` in `supabase/tests/knowledge_store.sql`. Since 11-27: #1519 (department-limits switch, off), #1538 (settling and condition marking stay with the PM's key) and #1551 (overrule powers stay with the PM's key) each carry a posted second-session review and green deploy-health (2e742ce, ea8aa7a, fbb8b01); seven more `[guards F125.7 partial]` blocks in `supabase/tests/knowledge_department_limits.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9403,7 +9403,7 @@
      "issues": [
       1381
      ],
-     "note": "Wall built in #1221 (PM picked A for stage 1, [for now]) [V]. Checked: six `[guards F125.8 partial]` blocks in `supabase/tests/knowledge_store.sql`, no whole marker, so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Wall built in #1221 (PM picked A for stage 1, [for now]) [V]. Checked: six `[guards F125.8 partial]` blocks in `supabase/tests/knowledge_store.sql`, no whole marker, so no. Since 11-27: #1519 adds the switch for department limits (off for now) with three `[guards F125.8 partial]` blocks in `knowledge_department_limits.sql`; still no whole marker. #1381 open, one-way, in the cleanup's old-store question (#1569).",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-SMOKED",
@@ -9428,7 +9428,7 @@
      "issues": [
       1286
      ],
-     "note": "`live('moderation-and-reports')` measured 1,822 tokens in #1411, which raised the test's margin to 1,900; still under 2,000 but growing; #1286 (open) is the scaling fix [V]. Checked: `[guards F125.9]` in `tests/knowledge-lookup.test.ts`. Reviewed: #1285 says 'Reviewed by: none', so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `live('moderation-and-reports')` measured 1,822 tokens in #1411, which raised the test's margin to 1,900; still under 2,000 but growing; #1286 (open) is the scaling fix [V]. Checked: `[guards F125.9]` in `tests/knowledge-lookup.test.ts`. Reviewed: #1285 says 'Reviewed by: none', so no.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -9451,7 +9451,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`precedents` verb (#1226) [V]. Checked: `[guards F125.10]` in `tests/knowledge-lookup.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `precedents` verb (#1226) [V]. Checked: `[guards F125.10]` in `tests/knowledge-lookup.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9473,7 +9473,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1221 [V]. Checked: `[guards F125.11]` in `supabase/tests/knowledge_store.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1221 [V]. Checked: `[guards F125.11]` in `supabase/tests/knowledge_store.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9495,7 +9495,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`unanswered` log (#1226) [V]. Checked: `[guards F125.12]` in `tests/knowledge-lookup.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `unanswered` log (#1226) [V]. Checked: `[guards F125.12]` in `tests/knowledge-lookup.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9520,7 +9520,7 @@
       1220,
       1224
      ],
-     "note": "Not built [V]: `knowledge-import.yml` now runs daily at 13:20 UTC, but only as a dry run of the import (#1464); no workflow writes the store's export to socialus-plan or opens a PR. #1220 (open) is this criterion; open bug #1224 is tagged to it.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built: no workflow writes the store's export to socialus-plan by PR; `knowledge-import.yml` runs daily as a dry run only. #1220 (this criterion) and bug #1224 closed not-planned 2026-12-04 by the open-chore cleanup: the old store is to be frozen after the v2 switch (#1558, the PM 2026-11-29: build v2 beside, then freeze) and `constraints/code.md` is already generated in socialus-plan by `scripts/markers.py`. No dated Rulings line retires the criterion, so it stays active and is not refiled; whether old-store criteria are finished or closed is the group question in #1569.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9543,7 +9543,7 @@
      "issues": [
       1382
      ],
-     "note": "Suite in `supabase/tests/knowledge_store.sql`, run by `tests/knowledge-store-db.test.ts`, each guard seen red (#1221 body) [V]. Checked: one `[guards F125.14 partial]`, so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Suite in `supabase/tests/knowledge_store.sql`, run by `tests/knowledge-store-db.test.ts`, each guard seen red (#1221 body) [V]. Checked: one `[guards F125.14 partial]`, so no.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -9561,7 +9561,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "ops/F126-things-wait-on-the-conditions-they-need.md",
    "n": 9,
    "totals": {
@@ -9612,7 +9612,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1225 (`20261111120000_knowledge_conditions.sql`); CN-0001 to CN-0016 recorded 2026-11-22 (#1418 body) [V]. Checked: `[guards F126.1]` in `supabase/tests/knowledge_conditions.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1225 (`20261111120000_knowledge_conditions.sql`); CN-0001 to CN-0016 recorded 2026-11-22 (#1418 body) [V]. Checked: `[guards F126.1]` in `supabase/tests/knowledge_conditions.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9636,7 +9636,7 @@
      "issues": [
       1418
      ],
-     "note": "`_condition_status` in #1225 [V]. Checked: `[guards F126.2]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `part_of` is operator-only and no live path writes it, so CN-0002..16 are not yet parts of CN-0001.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `_condition_status` in #1225 [V]. Checked: `[guards F126.2]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `part_of` is operator-only and no live path writes it, so CN-0002..16 are not yet parts of CN-0001.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9658,7 +9658,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Scheduled-check job in #1225 [V]. Checked: `[guards F126.3]` in `tests/knowledge-conditions-job.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Scheduled-check job in #1225 [V]. Checked: `[guards F126.3]` in `tests/knowledge-conditions-job.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9682,7 +9682,7 @@
      "issues": [
       1418
      ],
-     "note": "Links and their trigger in #1225 [V]. Checked: `[guards F126.4]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `propose` and the import write no `starts_when`, so in practice nothing is linked yet; JY-LAUNCH names its waits in words.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Links and their trigger in #1225 [V]. Checked: `[guards F126.4]` in `supabase/tests/knowledge_conditions.sql`. #1418 (open): `propose` and the import write no `starts_when`, so in practice nothing is linked yet; JY-LAUNCH names its waits in words.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9704,10 +9704,9 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [
-      1491,
-      1383
+      1491
      ],
-     "note": "Not built [V]: #1225's body left `unlocks` / `waits_on` to the lookup tool, and `src/lib/knowledge/tools.ts` registers no such verb; no store function by those names exists. The last report's 'built' rested on a wrong reading. Build is #1491 (filed today); check #1383 follows it.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1225's body left `unlocks` / `waits_on` to the lookup tool, and `src/lib/knowledge/tools.ts` registers no such verb; no store function by those names exists. The last report's 'built' rested on a wrong reading. Build is #1491 (filed today); check #1383 follows it. #1383 closed 2026-12-04 as a duplicate of #1491, whose build carries the check.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9728,7 +9727,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1225 [V]. Checked: `[guards F126.6]` in `tests/knowledge-conditions-job.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1225 [V]. Checked: `[guards F126.6]` in `tests/knowledge-conditions-job.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9752,7 +9751,7 @@
      "issues": [
       1493
      ],
-     "note": "Half built [V]: `knowledge.revise` refuses to mark parked work building and logs it (#1225). The answer half is not: no lookup verb or `lookups.ts` path mentions parked work or its condition (#1225 left it to #1219, which closed without it). Checked: only `[guards F126.7 partial]`. Filed #1493 today.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Half built [V]: `knowledge.revise` refuses to mark parked work building and logs it (#1225). The answer half is not: no lookup verb or `lookups.ts` path mentions parked work or its condition (#1225 left it to #1219, which closed without it). Checked: only `[guards F126.7 partial]`. Filed #1493 today. #1493 open, in the cleanup's old-store question (#1569).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9775,7 +9774,7 @@
      "issues": [
       1384
      ],
-     "note": "`knowledge-conditions.yml`: daily 15:17 UTC, and by hand with condition and status inputs, only the PM's runs may mark (#1225) [V]. Checked: two `[guards F126.8 partial]` in `tests/knowledge-conditions-job.test.ts`, so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `knowledge-conditions.yml`: daily 15:17 UTC, and by hand with condition and status inputs, only the PM's runs may mark (#1225) [V]. Checked: two `[guards F126.8 partial]` in `tests/knowledge-conditions-job.test.ts`, so no. #1538 (11-27, reviewed, deploy-health green on ea8aa7a) keeps marking a condition met with the PM's key.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -9800,7 +9799,7 @@
      "issues": [
       1385
      ],
-     "note": "Not built [V]: no import of waiting lines in `scripts/knowledge/conditions.ts` or `import.ts`; #1225 left it to a follow-on. #1385 (open).",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: no import of waiting lines in `scripts/knowledge/conditions.ts` or `import.ts`; #1225 left it to a follow-on. #1385 (open).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9816,7 +9815,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "ops/F127-versions-are-plans-of-feature-slices.md",
    "n": 8,
    "totals": {
@@ -9867,7 +9866,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1241 [V]. Checked: `[guards F127.1]` in `supabase/tests/knowledge_plans.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1241 [V]. Checked: `[guards F127.1]` in `supabase/tests/knowledge_plans.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9889,7 +9888,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1241 [V]. The first real version, VN-0001 (Sacramento beta, due 2027-01-06), now comes in from `scripts/knowledge/versions-seed.json` (#1437, 'Reviewed by: none', counted as data, not building the criterion [A]). Checked: `[guards F127.2]` in `supabase/tests/knowledge_plans.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1241 [V]. The first real version, VN-0001 (Sacramento beta, due 2027-01-06), now comes in from `scripts/knowledge/versions-seed.json` (#1437, 'Reviewed by: none', counted as data, not building the criterion [A]). Checked: `[guards F127.2]` in `supabase/tests/knowledge_plans.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9912,7 +9911,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`due_on` refused on other kinds (#1241) [V]. Checked: `[guards F127.3]` in `supabase/tests/knowledge_plans.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `due_on` refused on other kinds (#1241) [V]. Checked: `[guards F127.3]` in `supabase/tests/knowledge_plans.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9934,7 +9933,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`replan` in #1241; the seed import changes a plan only through `replan` with a why (#1437) [V]. Checked: `[guards F127.4]` in `supabase/tests/knowledge_plans.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `replan` in #1241; the seed import changes a plan only through `replan` with a why (#1437) [V]. Checked: `[guards F127.4]` in `supabase/tests/knowledge_plans.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9956,7 +9955,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`plan` and `plan_changes` (#1241) [V]. Checked: `[guards F127.5]` in `supabase/tests/knowledge_plans.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `plan` and `plan_changes` (#1241) [V]. Checked: `[guards F127.5]` in `supabase/tests/knowledge_plans.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -9978,7 +9977,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1241 [V]. Checked: `[guards F127.6]` in `supabase/tests/knowledge_plans.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1241 [V]. Checked: `[guards F127.6]` in `supabase/tests/knowledge_plans.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10002,7 +10001,7 @@
      "issues": [
       1473
      ],
-     "note": "Import in #1241 (`F###-S1`) [V]. Checked: `[guards F127.7]` in `tests/knowledge-plans.test.ts`. Open bug #1473: the import sets a feature's status only when it first makes it (F137 stays 'draft' after approval); slice horizon and rank are followed.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Import in #1241 (`F###-S1`) [V]. Checked: `[guards F127.7]` in `tests/knowledge-plans.test.ts`. Open bug #1473: the import sets a feature's status only when it first makes it (F137 stays 'draft' after approval); slice horizon and rank are followed. #1473 closed not-planned 2026-12-04 (import on hold until the store v2 switch, #1558), so the bug stands unfixed; it does not unbuild the criterion.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10026,7 +10025,7 @@
      "issues": [
       1242
      ],
-     "note": "Not built [V]: #1241 body sends it to #1242 (open, no change since 2026-11-11).",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1241 body sends it to #1242 (open, no change since 2026-11-11).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -10039,10 +10038,10 @@
    "feature": "F128",
    "title": "how we work lives in the store, so any method can be checked against it quickly",
    "area": "ops",
-   "area_source": "guess",
+   "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "ops/F128-how-we-work-lives-in-the-store.md",
    "n": 9,
    "totals": {
@@ -10057,8 +10056,8 @@
      "unknown": 0
     },
     "reviewed": {
-     "yes": 7,
-     "no": 2,
+     "yes": 6,
+     "no": 3,
      "unknown": 0
     },
     "shipped": {
@@ -10095,7 +10094,7 @@
      "issues": [
       1386
      ],
-     "note": "100 practices loaded from the seed, 6 absolutes left to their own records (#1243 PR body) [V]. Checked: only `[guards F128.1 partial]` in `tests/knowledge-practices.test.ts` and `supabase/tests/knowledge_practices.sql`, so no. Reviewed: #1243 reviewed, but #1355 and #1362 (seed edits) carry no `Reviewed by:`, so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] 100 practices loaded from the seed, 6 absolutes left to their own records (#1243 PR body) [V]. Checked: only `[guards F128.1 partial]` in `tests/knowledge-practices.test.ts` and `supabase/tests/knowledge_practices.sql`, so no. Reviewed: #1243 reviewed, but #1355 and #1362 (seed edits) carry no `Reviewed by:`, so no. #1477 (11-27) removed the file-to-store sync: the store is now the source of practices.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -10119,7 +10118,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`how` verb with `area_words` in #1243 [V]. Checked: `[guards F128.2]` in `tests/knowledge-practices.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `how` verb with `area_words` in #1243 [V]. Checked: `[guards F128.2]` in `tests/knowledge-practices.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10143,7 +10142,7 @@
      "issues": [
       1387
      ],
-     "note": "Step added to `knowledge-drift.yml` (Mondays 16:41 UTC), `scripts/knowledge/practice-drift.ts` [V]. Checked: only `[guards F128.3 partial]` in `tests/knowledge-practices.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Step added to `knowledge-drift.yml` (Mondays 16:41 UTC), `scripts/knowledge/practice-drift.ts` [V]. Checked: only `[guards F128.3 partial]` in `tests/knowledge-practices.test.ts`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10168,7 +10167,7 @@
      "issues": [
       1388
      ],
-     "note": "`review_method` verb returns the steps and the pack and fetches nothing (#1243) [V]. The review itself is an agent procedure. Checked: only `[guards F128.4 partial]` in `tests/knowledge-practices.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `review_method` verb returns the steps and the pack and fetches nothing (#1243) [V]. The review itself is an agent procedure. Checked: only `[guards F128.4 partial]` in `tests/knowledge-practices.test.ts`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10191,7 +10190,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`ring` column, moved only through `revise` (#1243) [V]. Checked: `[guards F128.5]` in `supabase/tests/knowledge_practices.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `ring` column, moved only through `revise` (#1243) [V]. Checked: `[guards F128.5]` in `supabase/tests/knowledge_practices.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10215,7 +10214,7 @@
      "issues": [
       1389
      ],
-     "note": "`experiment` kind, 8 experiments loaded (#1243) [V]. Checked: only `[guards F128.6 partial]` in `tests/knowledge-practices.test.ts` and `supabase/tests/knowledge_practices.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `experiment` kind, 8 experiments loaded (#1243) [V]. Checked: only `[guards F128.6 partial]` in `tests/knowledge-practices.test.ts` and `supabase/tests/knowledge_practices.sql`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10226,27 +10225,28 @@
     },
     {
      "id": "7",
-     "text": "The monthly upkeep lists practices not confirmed in 90 days and experiments past their verdict date",
+     "text": "The weekly retro reads them: practices not confirmed in 90 days and experiments past their verdict date are listed for the PM in the Monday retro",
      "kind": [
       "behavior"
      ],
      "status": "active",
      "built": "yes",
      "checked": "no",
-     "reviewed": "yes",
+     "reviewed": "no",
      "shipped": "yes",
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1390
      ],
-     "note": "`upkeep` verb (#1243) [V]. Checked: only `[guards F128.7 partial]`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Scenario amended 2026-11-27 (plan #464): the list moves from a monthly Issue to the Monday retro. Built: `scripts/knowledge/upkeep-digest.ts` read by `.github/workflows/weekly-retro.yml` (#1521, deploy-health green on 95b963a); the `upkeep` verb from #1243 supplies the list. Checked: only `[guards F128.7 partial]` in `tests/knowledge-how-we-work.test.ts` and `supabase/tests/knowledge_practices.sql`, so no; #1390 open. Reviewed: #1521 says 'Reviewed by: none', so no.",
      "gaps": [
       "NO-CHECK",
+      "NOT-REVIEWED",
       "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 2,
      "red": false
     },
     {
@@ -10265,7 +10265,7 @@
      "issues": [
       1244
      ],
-     "note": "Not built [V]: PR body 'Criterion 8 ... follow-up #1244'. #1244 (open) waits a week after the first import that loads practices.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: PR body 'Criterion 8 ... follow-up #1244'. #1244 (open) waits a week after the first import that loads practices.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -10288,7 +10288,7 @@
      "issues": [
       1391
      ],
-     "note": "`knowledge-pack.yml` writes `how-we-work.md` (4,881 tokens from the real seed) and `review-a-method.md` to a `knowledge-pack` branch in socialus-ops by PR (#1243) [V]. Checked: only `[guards F128.9 partial]` in `tests/knowledge-practices.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `knowledge-pack.yml` writes `how-we-work.md` (4,881 tokens from the real seed) and `review-a-method.md` to a `knowledge-pack` branch in socialus-ops by PR (#1243) [V]. Checked: only `[guards F128.9 partial]` in `tests/knowledge-practices.test.ts`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10303,10 +10303,10 @@
    "feature": "F129",
    "title": "anyone can ask what SocialUs can and can't do, and get a short true answer",
    "area": "ops",
-   "area_source": "guess",
+   "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "ops/F129-what-socialus-can-and-cant-do.md",
    "n": 8,
    "totals": {
@@ -10357,7 +10357,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`who` column and `capabilities(who)` (#1245) [V]. Checked: `[guards F129.1]` in `tests/knowledge-capabilities.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `who` column and `capabilities(who)` (#1245) [V]. Checked: `[guards F129.1]` in `tests/knowledge-capabilities.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10379,7 +10379,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "33 hand-kept lines in `capability-words.json`, 582 words dry run (#1245) [V]. Checked: `[guards F129.2]` in `tests/knowledge-capabilities.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] 33 hand-kept lines in `capability-words.json`, 582 words dry run (#1245) [V]. Checked: `[guards F129.2]` in `tests/knowledge-capabilities.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10401,7 +10401,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Rule built in #1245; PR body marks 'Proven live (F129.3, F129.7): partial', because the overnight smoke tests screens, not criteria [V]. Checked: `[guards F129.3]` in `tests/knowledge-capabilities.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Rule built in #1245; PR body marks 'Proven live (F129.3, F129.7): partial', because the overnight smoke tests screens, not criteria [V]. Checked: `[guards F129.3]` in `tests/knowledge-capabilities.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10423,7 +10423,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`set_capability` refuses any other reason (#1245; amended in plan #311) [V]. Checked: `[guards F129.4]` in `tests/knowledge-capabilities.test.ts` and the SQL suite.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `set_capability` refuses any other reason (#1245; amended in plan #311) [V]. Checked: `[guards F129.4]` in `tests/knowledge-capabilities.test.ts` and the SQL suite.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10445,7 +10445,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`can_do` verb (#1245) [V]. Checked: `[guards F129.5]` in `tests/knowledge-capabilities.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `can_do` verb (#1245) [V]. Checked: `[guards F129.5]` in `tests/knowledge-capabilities.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10469,7 +10469,7 @@
      "issues": [
       1392
      ],
-     "note": "`packs/what-socialus-can-do.md` sent by auto-merging PR on `knowledge-capabilities.yml` (11:47 UTC) (#1245) [V]. Checked: only `[guards F129.6 partial]` in `tests/knowledge-capabilities.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `packs/what-socialus-can-do.md` sent by auto-merging PR on `knowledge-capabilities.yml` (11:47 UTC) (#1245) [V]. Checked: only `[guards F129.6 partial]` in `tests/knowledge-capabilities.test.ts`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10492,7 +10492,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built via the open `bug · live:` Issue and the smoke report, screen-level only (#1245) [V]. Checked: `[guards F129.7]` in `tests/knowledge-capabilities.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built via the open `bug · live:` Issue and the smoke report, screen-level only (#1245) [V]. Checked: `[guards F129.7]` in `tests/knowledge-capabilities.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10516,7 +10516,7 @@
      "issues": [
       1246
      ],
-     "note": "Not built [V]: #1245 PR body 'F129.8 ... #1246'. #1246 (open) needs a week of nightly packs and `PLAN_PACK_TOKEN`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1245 PR body 'F129.8 ... #1246'. #1246 (open) needs a week of nightly packs and `PLAN_PACK_TOKEN`.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -10529,21 +10529,21 @@
    "feature": "F130",
    "title": "a concept keeps one identity from first idea to what got built",
    "area": "ops",
-   "area_source": "guess",
+   "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "ops/F130-a-concept-keeps-one-identity.md",
    "n": 10,
    "totals": {
     "built": {
-     "yes": 8,
-     "no": 2,
+     "yes": 9,
+     "no": 1,
      "unknown": 0
     },
     "checked": {
-     "yes": 5,
-     "no": 5,
+     "yes": 6,
+     "no": 4,
      "unknown": 0
     },
     "reviewed": {
@@ -10553,13 +10553,13 @@
     },
     "shipped": {
      "yes": 8,
-     "no": 2,
-     "unknown": 0
+     "no": 1,
+     "unknown": 1
     },
     "smoked": {
      "yes": 0,
-     "no": 2,
-     "unknown": 8
+     "no": 1,
+     "unknown": 9
     },
     "pm_looked": {
      "yes": 0,
@@ -10583,7 +10583,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`concept`, `concept_names` (#1233) [V]. Checked: `[guards F130.1]` in `supabase/tests/knowledge_concepts.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `concept`, `concept_names` (#1233) [V]. Checked: `[guards F130.1]` in `supabase/tests/knowledge_concepts.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10605,7 +10605,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`concept_events`, append-only (#1233) [V]. Checked: `[guards F130.2]` in `supabase/tests/knowledge_concepts.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `concept_events`, append-only (#1233) [V]. Checked: `[guards F130.2]` in `supabase/tests/knowledge_concepts.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10627,7 +10627,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Four lineage link types (#1233) [V]. Checked: `[guards F130.3]` in `supabase/tests/knowledge_concepts.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Four lineage link types (#1233) [V]. Checked: `[guards F130.3]` in `supabase/tests/knowledge_concepts.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10649,7 +10649,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`concepts-seed.json` holds both timelines (#1233; the test reads the real brief in CI) [V]. Checked: `[guards F130.4]` in `tests/knowledge-concepts.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `concepts-seed.json` holds both timelines (#1233; the test reads the real brief in CI) [V]. Checked: `[guards F130.4]` in `tests/knowledge-concepts.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10673,7 +10673,7 @@
      "issues": [
       1393
      ],
-     "note": "Import creates the ideas (#1233; story-map placement #1331) [V]. Checked: only `[guards F130.5 partial]` in `tests/knowledge-concepts.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Import creates the ideas (#1233; story-map placement #1331) [V]. Checked: only `[guards F130.5 partial]` in `tests/knowledge-concepts.test.ts`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10698,7 +10698,7 @@
      "issues": [
       1394
      ],
-     "note": "Not built [V]: socialus-plan `IMAGINE.md` still lists its ideas (42 `CO-` lines on 2026-11-20); #1233 PR body: 'removal ... socialus-plan's half, done by the parent session'. This is socialus-plan work.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Half done: socialus-plan #307 (2026-11-11) moved the 41 original ideas out of `IMAGINE.md` once loaded as CO-0003..CO-0043. Since then ideas stay after loading: e.g. 'Market rings' carries CO-0070 and 'Get specific' CO-0059/CO-0066 but are still in the file, and 15 ideas sit under 'Added under the house rules'. Removal is by hand in socialus-plan; the import that would load the newest is on hold (#1558). The last report's count of 42 `CO-` lines was the id list, not ideas. #1394 open.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -10721,7 +10721,7 @@
      "issues": [
       1395
      ],
-     "note": "Import reads `concept:` frontmatter (#1233; `concept: new` #1251) [V]. Checked: only `[guards F130.6 partial]` in `tests/knowledge-concepts.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Import reads `concept:` frontmatter (#1233; `concept: new` #1251) [V]. Checked: only `[guards F130.6 partial]` in `tests/knowledge-concepts.test.ts`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10737,20 +10737,23 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
+     "built": "yes",
+     "checked": "yes",
      "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "shipped": "unknown",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1396
      ],
-     "note": "Not built [V]: no concept check in socialus-plan `scripts/*.py`; #1233 PR body leaves it to socialus-plan.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built, a false gap in the last report: socialus-plan `scripts/lint.sh` section 1d (`concept_missing`, from 2026-11-12, plan #307 on 2026-11-11) fails a scenario changed after 2026-11-11 without `concept: CO-0000` or `concept: new`. Checked: the same section proves itself on planted good and bad files before checking the repo. Reviewed: plan #307 carries no `Reviewed by:`, so no. Shipped: socialus-plan has no deploy-health, so unknown. #1396 is still open and can be closed as done on this evidence.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-REVIEWED",
+      "NOT-SHIPPED",
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 2,
      "red": false
     },
     {
@@ -10767,7 +10770,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`concept` verb and `concept_timeline` (#1233) [V]. Checked: `[guards F130.7]` in `tests/knowledge-concepts.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `concept` verb and `concept_timeline` (#1233) [V]. Checked: `[guards F130.7]` in `tests/knowledge-concepts.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10792,7 +10795,7 @@
       1345,
       1397
      ],
-     "note": "`knowledge-drift.yml` opens one Issue (#1345 is its latest, open; it lists 3 stale 'Bulletins, cut' lines in socialus-plan) [V]. Checked: only `[guards F130.8 partial]`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `knowledge-drift.yml` opens one Issue (#1345 is its latest, open; it lists 3 stale 'Bulletins, cut' lines in socialus-plan) [V]. Checked: only `[guards F130.8 partial]`.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -10807,10 +10810,10 @@
    "feature": "F131",
    "title": "three short answers: what we built, where we are, what's next",
    "area": "ops",
-   "area_source": "guess",
+   "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "ops/F131-three-short-answers.md",
    "n": 9,
    "totals": {
@@ -10861,7 +10864,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`src/lib/knowledge/answers.ts` (#1252) [V]. Checked: `[guards F131.1]` in `tests/knowledge-answers.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `src/lib/knowledge/answers.ts` (#1252) [V]. Checked: `[guards F131.1]` in `tests/knowledge-answers.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10883,7 +10886,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1252 [V]. Checked: `[guards F131.2]` in `tests/knowledge-answers.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.2]` in `tests/knowledge-answers.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10905,7 +10908,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1252 [V]. Checked: `[guards F131.3]` in `tests/knowledge-answers.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.3]` in `tests/knowledge-answers.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10927,7 +10930,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1252 [V]. Checked: `[guards F131.4]` in `tests/knowledge-answers.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.4]` in `tests/knowledge-answers.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10951,7 +10954,7 @@
      "issues": [
       1398
      ],
-     "note": "Half built: `knowledge.live_state` and `knowledge-answers.yml` (nightly 12:07 UTC) cover alarms, deploy, failing checks, launch blockers and PM items in socialus-web. Missing: items waiting on the PM in socialus-plan and socialus-ops (the workflow token reaches only this repo), per #1252 PR body [V]. Checked: only `[guards F131.5 partial]`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Half built: `knowledge.live_state` and `knowledge-answers.yml` (nightly 12:07 UTC) cover alarms, deploy, failing checks, launch blockers and PM items in socialus-web. Missing: items waiting on the PM in socialus-plan and socialus-ops (the workflow token reaches only this repo), per #1252 PR body [V]. Checked: only `[guards F131.5 partial]`.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -10973,7 +10976,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1252 [V]. Checked: `[guards F131.6]` in `tests/knowledge-answers.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.6]` in `tests/knowledge-answers.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -10995,7 +10998,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Same three texts written to socialus-plan `ANSWERS.md` by auto-merging PR (#1252) [V]. Checked: `[guards F131.7]` in `tests/knowledge-answers.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Same three texts written to socialus-plan `ANSWERS.md` by auto-merging PR (#1252) [V]. Checked: `[guards F131.7]` in `tests/knowledge-answers.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11019,7 +11022,7 @@
      "issues": [
       1254
      ],
-     "note": "Not built [V]: #1252 PR body 'F131.8 ... #1254'. #1254 (open) starts a week after the first nightly run.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1252 PR body 'F131.8 ... #1254'. #1254 (open) starts a week after the first nightly run.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -11042,7 +11045,7 @@
      "issues": [
       1255
      ],
-     "note": "Not built [V]: #1252 PR body 'F131.9 ... #1255'. #1255 (open).",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1252 PR body 'F131.9 ... #1255'. #1255 (open).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -11058,7 +11061,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "ops/F132-story-maps-in-the-store.md",
    "n": 8,
    "totals": {
@@ -11109,7 +11112,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1257 [V]. Checked: `[guards F132.1]` in `supabase/tests/knowledge_maps.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1257 [V]. Checked: `[guards F132.1]` in `supabase/tests/knowledge_maps.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11131,7 +11134,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`story_map` / `knowledge.map_place` (#1257; every-department read #1343, #1350) [V]. Checked: `[guards F132.2]` in `tests/knowledge-maps.test.ts` and `supabase/tests/knowledge_maps.sql`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `story_map` / `knowledge.map_place` (#1257; every-department read #1343, #1350) [V]. Checked: `[guards F132.2]` in `tests/knowledge-maps.test.ts` and `supabase/tests/knowledge_maps.sql`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11153,7 +11156,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1257; built read from shipped state (#1341, reviewed twice). The shipped-count test was split so each #1341 fix is guarded on its own (#1474, closing #1472) [V]. Checked: `[guards F132.3]` in both suites.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1257; built read from shipped state (#1341, reviewed twice). The shipped-count test was split so each #1341 fix is guarded on its own (#1474, closing #1472) [V]. Checked: `[guards F132.3]` in both suites.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11175,7 +11178,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`propose_map_change` / `decide_map_change` (#1257) [V]. Checked: `[guards F132.4]` in both suites.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `propose_map_change` / `decide_map_change` (#1257) [V]. Checked: `[guards F132.4]` in both suites.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11197,7 +11200,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`fits` (#1257) [V]. Checked: `[guards F132.5]` in `tests/knowledge-maps.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `fits` (#1257) [V]. Checked: `[guards F132.5]` in `tests/knowledge-maps.test.ts`. #1532 (F137.4, no review) extends `fits` to name themes too; counted against F137, not this criterion [A]. #1256 (the build Issue) closed as done 2026-12-04.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11219,7 +11222,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`maps.ts` and `maps-seed.json` (#1257; later ideas #1331). Seed has grown with JY-VALUES (#1413), JY-LAUNCH (#1417, #1422), JY-LOCAL (#1429) and two placements (#1470), none with a `Reviewed by:` line [V]. Checked: `[guards F132.6]` in `tests/knowledge-maps.test.ts`. Reviewed: #1331 carries no `Reviewed by:`, so no.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `maps.ts` and `maps-seed.json` (#1257; later ideas #1331). Seed has grown with JY-VALUES (#1413), JY-LAUNCH (#1417, #1422), JY-LOCAL (#1429) and two placements (#1470), none with a `Reviewed by:` line [V]. Checked: `[guards F132.6]` in `tests/knowledge-maps.test.ts`. Reviewed: #1331 carries no `Reviewed by:`, so no.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -11242,7 +11245,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Loaded from `maps-seed.json` (#1257) [V]. Checked: `[guards F132.7]` in `tests/knowledge-maps.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Loaded from `maps-seed.json` (#1257) [V]. Checked: `[guards F132.7]` in `tests/knowledge-maps.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11264,7 +11267,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Twelve lines or fewer (#1257) [V]. Checked: `[guards F132.8]` in `tests/knowledge-maps.test.ts`.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Twelve lines or fewer (#1257) [V]. Checked: `[guards F132.8]` in `tests/knowledge-maps.test.ts`.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11733,34 +11736,34 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "ops/F137-themes-in-the-store.md",
    "n": 6,
    "totals": {
     "built": {
-     "yes": 0,
-     "no": 6,
+     "yes": 6,
+     "no": 0,
      "unknown": 0
     },
     "checked": {
-     "yes": 0,
-     "no": 6,
+     "yes": 6,
+     "no": 0,
      "unknown": 0
     },
     "reviewed": {
-     "yes": 0,
-     "no": 6,
+     "yes": 2,
+     "no": 4,
      "unknown": 0
     },
     "shipped": {
-     "yes": 0,
-     "no": 6,
+     "yes": 6,
+     "no": 0,
      "unknown": 0
     },
     "smoked": {
      "yes": 0,
-     "no": 6,
-     "unknown": 0
+     "no": 0,
+     "unknown": 6
     },
     "pm_looked": {
      "yes": 0,
@@ -11777,20 +11780,21 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
-     "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "built": "yes",
+     "checked": "yes",
+     "reviewed": "yes",
+     "shipped": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1498
      ],
-     "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1498.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: e15cf9a, #1529: `theme` kind (TH-) with a why and status; only the PM's key records one live. Checked: three `[guards F137.1]` in `supabase/tests/knowledge_themes.sql`. Reviewed: second-session review posted on #1529. #1498 closed as done 2026-12-04. Shipped: deploy-health green on e15cf9a.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 4,
      "red": false
     },
     {
@@ -11800,20 +11804,21 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
-     "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "built": "yes",
+     "checked": "yes",
+     "reviewed": "yes",
+     "shipped": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1499
      ],
-     "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1499.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1529: `knowledge.theme_journeys`, append-only, latest row wins. Checked: two `[guards F137.2]` in `supabase/tests/knowledge_themes.sql`. Reviewed: second-session review posted on #1529. #1499 closed as done. Shipped: deploy-health green on e15cf9a.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 4,
      "red": false
     },
     {
@@ -11823,20 +11828,22 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
+     "built": "yes",
+     "checked": "yes",
      "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "shipped": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1500
      ],
-     "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1500.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1529 (`theme_of`, `themes_for`) and #1532 (the `theme` verb); #1554 fixed agent-key timeouts (bug #1553, reviewed). Checked: `[guards F137.3]` in `knowledge_themes.sql` and `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review and no `Reviewed by:` line, so no. Open friction #1555: built() runs hundreds of times per theme lookup. #1500 closed as done. Shipped: deploy-health green on e15cf9a, ce3c123, 0f356a0.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-REVIEWED",
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 3,
      "red": false
     },
     {
@@ -11846,20 +11853,22 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
+     "built": "yes",
+     "checked": "yes",
      "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "shipped": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1501
      ],
-     "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. `fits` (F132.5) names journey, activity and task only. Filed #1501.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1532: `fits` names the themes as well as the journey, or 'no theme yet'. Checked: `[guards F137.4]` in `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review, so no. #1501 closed as done. Shipped: deploy-health green on ce3c123.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-REVIEWED",
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 3,
      "red": false
     },
     {
@@ -11869,20 +11878,22 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
+     "built": "yes",
+     "checked": "yes",
      "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "shipped": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1502
      ],
-     "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. JY-LOCAL exists as a story map (#1429), not as a theme. Filed #1502.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1533: `maps-seed.json` gains TH-GROW and TH-LOCAL with their journeys, loaded by the import as the operator. Checked: `[guards F137.5]` in `tests/knowledge-themes.test.ts`. Reviewed: #1533 has no review, so no. Live load rests on the manual imports of 11-28/11-29 [A]; scheduled imports are dry runs and real imports are on hold (#1558). #1502 closed as done. Shipped: deploy-health green on 1e5ecf3.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-REVIEWED",
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 3,
      "red": false
     },
     {
@@ -11892,20 +11903,22 @@
       "behavior"
      ],
      "status": "active",
-     "built": "no",
-     "checked": "no",
+     "built": "yes",
+     "checked": "yes",
      "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
+     "shipped": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       1503
      ],
-     "note": "Not built [V]: no theme kind, record or verb on main; no PR cites F137. Filed #1503.",
+     "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1532: every theme answer one phone screen, no ticket numbers. Checked: `[guards F137.6]` in `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review, so no. #1503 closed as done. Shipped: deploy-health green on ce3c123.",
      "gaps": [
-      "NOT-BUILT"
+      "NOT-REVIEWED",
+      "NOT-SMOKED",
+      "NOT-LOOKED"
      ],
-     "score": 0,
+     "score": 3,
      "red": false
     }
    ]
@@ -12607,7 +12620,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "sign-in-you/F030-newcomer-signs-up-and-lands.md",
    "n": 8,
    "totals": {
@@ -12658,7 +12671,7 @@
      "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "[V 2026-11-27] built by #1278 (F134 T1023; Reviewed by: second session with a linked review; deploy-health green on def1e35). Checked: yes through F134's own guards, tests/f134-visitors-read-rest.test.ts [guards F134.1] and tests/f134-writes-ask-first.test.tsx [guards F134.4], which assert the same claim; no F030 marker. Smoked: yes, `smoke-live` 2026-11-25 on e93e53c (run 45691147708, green, routes root and explore) and the signedOut persona passing root, explore and page on 2026-11-26 (71107bc); it checks only that a screen loads with no error and no stray email.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] built by #1278 (F134 T1023; Reviewed by: second session with a linked review; deploy-health green on def1e35). Checked: yes through F134's own guards, tests/f134-visitors-read-rest.test.ts [guards F134.1] and tests/f134-writes-ask-first.test.tsx [guards F134.4], which assert the same claim; no F030 marker. Smoked: yes, the signedOut persona passed root and explore in every run since, latest 2026-12-03 on 0f356a0 (run 47109016000; that run was red only for signed-in personas, #1166); it checks only that a screen loads with no error and no stray email.",
      "gaps": [
       "NOT-LOOKED"
      ],
@@ -12681,7 +12694,7 @@
      "issues": [
       1489
      ],
-     "note": "[V 2026-11-27] the banner left in #1302 (human-review; 'Reviewed by: a second session … (requested next)', only COMMENTED reviews, so no; green on 60c7fe3); the feed, empty state and ScopePicker left in #1440 (closes #1363; Reviewed by: second session; green on e93e53c). grep of src finds 'Make this yours' only in BrowseSurface.test.tsx, whose test covers signed-in members on one surface; no standing guard scans signed-out surfaces. The locality_feed_items SQL function remains (dropping it needs a migration). Filed #1489. Smoked: yes, run 45691147708 on e93e53c (#1440's own merge) green on root and explore.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] the banner left in #1302 (human-review; 'Reviewed by: a second session … (requested next)', only COMMENTED reviews, so no; green on 60c7fe3); the feed, empty state and ScopePicker left in #1440 (closes #1363; Reviewed by: second session; green on e93e53c). grep of src finds 'Make this yours' only in BrowseSurface.test.tsx, whose test covers signed-in members on one surface; no standing guard scans signed-out surfaces. The locality_feed_items SQL function remains (dropping it needs a migration). Filed #1489. Smoked: yes, signedOut and stranger passed root and explore on 2026-12-03 (0f356a0, run 47109016000); member, ownerBusiness and operator timed out on explore there (#1166), not a banner or feed. Issues #1489 open.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -12704,7 +12717,7 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [],
-     "note": "[V 2026-11-27] cannot be met as written without reversing live rulings: members have one way in, the email then a 6-digit code (SignInForm, #946; signInWithOtp makes the account when the email is new, so there is no known/unknown fork and no password), and socialus-plan product/systems/member.md 2026-11-12 rules 'No passwords anywhere' with phone first (F081 2026-11-12, #1280). The password fork described here exists only at /auth/password, the unlinked page kept for evals and the live smoke (EmailFirstSignup). F030 was restated on 2026-11-26 'to match what is built'; this criterion describes the eval page, not the member path. Routed to scope-scenario (restate to the emailed code until #1280 lands).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] cannot be met as written without reversing live rulings: members have one way in, the email then a 6-digit code (SignInForm, #946; signInWithOtp makes the account when the email is new, so there is no known/unknown fork and no password), and socialus-plan product/systems/member.md 2026-11-12 rules 'No passwords anywhere' with phone first (F081 2026-11-12, #1280). The password fork described here exists only at /auth/password, the unlinked page kept for evals and the live smoke (EmailFirstSignup). F030 was restated on 2026-11-26 'to match what is built'; this criterion describes the eval page, not the member path. Routed to scope-scenario (restate to the emailed code until #1280 lands).",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -12727,7 +12740,7 @@
      "issues": [
       1490
      ],
-     "note": "[V 2026-11-27] OnboardingFlow: the profile form (#497, review-skipped, green on d5ebc93), then 'You're in {market}' or the waiting screen (#709, #1273), then 'What are you into?' with Save and Skip for now (#911, Reviewed by: the build agent itself, green on afcb911). Each step's server action saves on submit. The phone step (off until PHONE_VERIFICATION_REQUIRED, #707) would come first. OnboardingFlow.test.tsx and onboarding/actions.test.ts test parts, unmarked for F030; filed #1490. The legal name asked here is what runs today; F081's 2026-11-12 ruling ('never a legal name', #1280) will change it, as F030's Not this says. Smoked: unknown, /onboarding is skipped by the smoke (no stable live address).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] OnboardingFlow: the profile form (#497, review-skipped, green on d5ebc93), then 'You're in {market}' or the waiting screen (#709, #1273), then 'What are you into?' with Save and Skip for now (#911, Reviewed by: the build agent itself, green on afcb911). Each step's server action saves on submit. The phone step (off until PHONE_VERIFICATION_REQUIRED, #707) would come first. OnboardingFlow.test.tsx and onboarding/actions.test.ts test parts, unmarked for F030; filed #1490. The legal name asked here is what runs today; F081's 2026-11-12 ruling ('never a legal name', #1280) will change it, as F030's Not this says. Smoked: unknown, /onboarding is skipped by the smoke (no stable live address).",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -12753,7 +12766,7 @@
      "issues": [
       1492
      ],
-     "note": "[V 2026-11-27] finishOnboardingAction marks the login onboarded and redirects to /welcome (#1091, 'Reviewed by: pending', green on 5c3c24e); /welcome shows once and marks the login welcomed (#1133, 'Reviewed by: second session pending', green on fe89aee). welcome.test.tsx ('shows once') and actions.test.ts assert it, unmarked; filed #1492. Smoked: unknown, /welcome is not a smoke route.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] finishOnboardingAction marks the login onboarded and redirects to /welcome (#1091, 'Reviewed by: pending', green on 5c3c24e); /welcome shows once and marks the login welcomed (#1133, 'Reviewed by: second session pending', green on fe89aee). welcome.test.tsx ('shows once') and actions.test.ts assert it, unmarked; filed #1492. Smoked: unknown, /welcome is not a smoke route.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -12780,7 +12793,7 @@
       1494,
       1328
      ],
-     "note": "[V 2026-11-27] not built: there is no chat route; the welcome's Get started goes to /, and src/proxy.ts sends a signed-in member to /explore, the scenario's interim landing. Needs the front door (#1328, F136, needs-pm, milestoned 2027-01-06). Ruling: what-this-is.md 2026-11-26, 'a new member lands in chat'. Filed #1494.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: there is no chat route; the welcome's Get started goes to /, and src/proxy.ts sends a signed-in member to /explore, the scenario's interim landing. Needs the front door (#1328, F136, needs-pm, milestoned 2027-01-06). Ruling: what-this-is.md 2026-11-26, 'a new member lands in chat'. Filed #1494. #1328 is in the 2026-12-04 Jan 6 queue; still no chat route on main.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12803,7 +12816,7 @@
      "issues": [
       1495
      ],
-     "note": "[V by reading 2026-11-27, not run] not built: a new member has no legal name, so src/proxy.ts redirects to /onboarding and drops the original path; /onboarding takes no next and OnboardingFlow always navigates to '/', so /welcome?next=/ follows. /welcome would honour next, and its header comment claims this behavior. Filed #1495.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] (read, not run) not built: a new member has no legal name, so src/proxy.ts redirects to /onboarding and drops the original path; /onboarding takes no next and OnboardingFlow always navigates to '/', so /welcome?next=/ follows. /welcome would honour next, and its header comment claims this behavior. Filed #1495.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12826,7 +12839,7 @@
      "issues": [
       1497
      ],
-     "note": "[V 2026-11-27] not built: #1440 retired the quarantined sign-up-lands-on-the-feed test, the only browser check of sign-up through onboarding; evals/features/F030-newcomer-signs-up-and-lands-in-feed.spec.ts keeps only the returning-member sign-in test (driven through /auth/password). Filed #1497.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: #1440 retired the quarantined sign-up-lands-on-the-feed test, the only browser check of sign-up through onboarding; evals/features/F030-newcomer-signs-up-and-lands-in-feed.spec.ts keeps only the returning-member sign-in test (driven through /auth/password). Filed #1497.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12842,7 +12855,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "sign-in-you/F057-you-shows-the-way-in.md",
    "n": 6,
    "totals": {
@@ -12895,7 +12908,7 @@
      "issues": [
       582
      ],
-     "note": "[V reread 2026-11-20] `src/app/you/page.tsx` and what it renders (OwnPages, YouNotices, YouInterests, ZipChange, SearchSharingSwitch, SignOutButton, the Getting updates and Saved rows) show none of the three words; grep of src/app/you and src/components/member finds none outside tests, and the only data read is `members`, `member_notices`, `member_interests`, `saves` (this member's own rows), the `market_name` function and the follows reader. Built in #379 (review-skipped); deploy-health green on 9ff415f and every later /you merge. No standing guard, ticket #582 (open). Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) covers `you` and nothing has changed the criterion since [V].",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] `src/app/you/page.tsx` and what it renders (OwnPages, YouNotices, YouInterests, ZipChange, SearchSharingSwitch, SignOutButton, the Getting updates and Saved rows) show none of the three words; grep of src/app/you and src/components/member finds none outside tests, and the only data read is `members`, `member_notices`, `member_interests`, `saves` (this member's own rows), the `market_name` function and the follows reader. Built in #379 (review-skipped); deploy-health green on 9ff415f and every later /you merge. No standing guard, ticket #582 (open). Smoked: yes. /you was last smoked 2026-11-29 on 0f356a0 (run 46297386189): all five personas passed `you`; that run was red only on page and explore (timeouts, #1166). It covers `you` and nothing has changed the criterion since [V].",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -12920,7 +12933,7 @@
      "issues": [
       1011
      ],
-     "note": "[V reread 2026-11-20] built half: no shop controls on /you. Missing: the invitation. With no Page the section is one line, 'You haven't made a Page yet. Tap Create to start one.' (OwnPages.tsx:139) and 'Start something' is a link in the Your Pages header (you/page.tsx:95); grep for maker, invitation and worked example in src/app/you and src/components/member finds nothing. #15 (T125) was closed 2026-10-18 as 'nothing left to build'; the invitation was never built, so it is refiled as #1011 (open, needs-pm, no comment since filing). The copy is Don's.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] built half: no shop controls on /you. Missing: the invitation. With no Page the section is one line, 'You haven't made a Page yet. Tap Create to start one.' (OwnPages.tsx:139) and 'Start something' is a link in the Your Pages header (you/page.tsx:95); grep for maker, invitation and worked example in src/app/you and src/components/member finds nothing. #15 (T125) was closed 2026-10-18 as 'nothing left to build'; the invitation was never built, so it is refiled as #1011 (open, needs-pm, no comment since filing). The copy is Don's.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12943,7 +12956,7 @@
      "issues": [
       1011
      ],
-     "note": "[V reread 2026-11-20] not built: no maker categories and no worked example anywhere on You (same grep). New user-facing copy, so the wording goes to Don (PM queue). Filed with criterion 2 as #1011.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: no maker categories and no worked example anywhere on You (same grep). New user-facing copy, so the wording goes to Don (PM queue). Filed with criterion 2 as #1011.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12966,7 +12979,7 @@
      "issues": [
       1012
      ],
-     "note": "[V reread 2026-11-20] built in #1071 (merged 2026-11-12, #1012 closed by it): an Edit link on each live or archived Page card on You to the Page's own editor (`OwnPages.tsx` editLink, `/g/<id>/edit` or the readable address plus `/edit`); a deleted Page has Restore only; drafts keep Continue and Delete; 'Start something' sits in the section header; the card per Page comes from getOwnPages (#424, #516). Checked: yes for this row: `OwnPages.test.tsx` 'F057 criterion 4a' (two tests) assert the Edit links, the draft and deleted cases; seen failing per the PR body. The marker reads `guards F057.4 partial` only because the listings half is 4b, so the marker cannot say 4a; no `guards F057.4a` form exists. Reviewed: #1071 and #516 carry `Reviewed by:`. Shipped: deploy-health green on 3d665ec. Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) covers `you`, after the 11-12 merge. The 'Edit shop' wording is gone.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] built in #1071 (merged 2026-11-12, #1012 closed by it): an Edit link on each live or archived Page card on You to the Page's own editor (`OwnPages.tsx` editLink, `/g/<id>/edit` or the readable address plus `/edit`); a deleted Page has Restore only; drafts keep Continue and Delete; 'Start something' sits in the section header; the card per Page comes from getOwnPages (#424, #516). Checked: yes for this row: `OwnPages.test.tsx` 'F057 criterion 4a' (two tests) assert the Edit links, the draft and deleted cases; seen failing per the PR body. The marker reads `guards F057.4 partial` only because the listings half is 4b, so the marker cannot say 4a; no `guards F057.4a` form exists. Reviewed: #1071 and #516 carry `Reviewed by:`. Shipped: deploy-health green on 3d665ec. Smoked: yes. /you was last smoked 2026-11-29 on 0f356a0 (run 46297386189): all five personas passed `you`; that run was red only on page and explore (timeouts, #1166). It covers `you`, after the 11-12 merge. The 'Edit shop' wording is gone.",
      "gaps": [
       "NOT-LOOKED"
      ],
@@ -12987,7 +13000,7 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [],
-     "note": "[V reread 2026-11-20] 'listings' is the vendor-era Items noun (/you/sell still writes Items); the 2026-10-01 ruling on You (#303: private, for the Pages you manage, the Pages you follow, your name and area) names what You holds and listings are not in it, and a Page's products and services now live on the Page itself (#909, #920). No ruling has touched it since. Cannot tell what the criterion asks for on today's model: routed to scope-scenario (the scenario file still reads 'and their listings'; #1012 and the #1071 tests say the same).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] 'listings' is the vendor-era Items noun (/you/sell still writes Items); the 2026-10-01 ruling on You (#303: private, for the Pages you manage, the Pages you follow, your name and area) names what You holds and listings are not in it, and a Page's products and services now live on the Page itself (#909, #920). No ruling has touched it since. Cannot tell what the criterion asks for on today's model: routed to scope-scenario (the scenario file still reads 'and their listings'; #1012 and the #1071 tests say the same).",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -13010,7 +13023,7 @@
      "issues": [
       583
      ],
-     "note": "[V reread 2026-11-20] redirect in next.config.ts line 26 (direct commit f6b84e0, 2026-09-10, no PR and no deploy-health run, so Reviewed no and Shipped unknown); the follow list was rebuilt in #966 (2026-10-19, Reviewed by: Claude, green on 43bcf96) and relabelled 'Getting updates' in #1172 (2026-11-02, Reviewed by: a second session, green on 49f942f): /you/following lists Pages with Unfollow and Undo through getMemberFollows; `src/app/you/following/page.tsx` has not changed since. SignOutButton on /you. Unmarked tests: tests/retired-routes.test.ts, you-following-row.test.tsx, FollowingManager.test.tsx; no test of sign-out; ticket #583 (open). Smoked: unknown. The 11-19 run covers `you` but not `you-following` (nor `/following`), and no green run has covered it since #1172 changed it [V gh run view].",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] redirect in next.config.ts line 26 (direct commit f6b84e0, 2026-09-10, no PR and no deploy-health run, so Reviewed no and Shipped unknown); the follow list was rebuilt in #966 (2026-10-19, Reviewed by: Claude, green on 43bcf96) and relabelled 'Getting updates' in #1172 (2026-11-02, Reviewed by: a second session, green on 49f942f): /you/following lists Pages with Unfollow and Undo through getMemberFollows; `src/app/you/following/page.tsx` has not changed since. SignOutButton on /you. Unmarked tests: tests/retired-routes.test.ts, you-following-row.test.tsx, FollowingManager.test.tsx; no test of sign-out; ticket #583 (open). Smoked: unknown. The runs since cover `you` (2026-11-29, green on that route) but not `you-following` (nor `/following`), and no green run has covered it since #1172 changed it [V gh run view].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -13030,7 +13043,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "sign-in-you/F065-someone-follows-something.md",
    "n": 6,
    "totals": {
@@ -13083,7 +13096,7 @@
      "issues": [
       606
      ],
-     "note": "[V reread 2026-11-20] person: member_follows + member.followed in withTransaction (src/actions/member/follow.ts, last changed 2026-06-02); Page: group_memberships + group.member_joined (src/actions/group/follow.ts, last changed 2026-10-06; #104 merged 2026-09-15, no Reviewed by, before deploy-health runs began); venue: member_saved_searches + member.saved_search.created in withTransaction (saved-search-create.ts, last changed 2026-05-25). #1172 renamed the button and lists 'Get updates' and kept the same handlers. Unmarked: group/follow.test.ts ('writes an event', mock only); the person and venue tests only read source text. Ticket #606 (open). Smoked: unknown, the follow is an action the smoke never runs [V].",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] person: member_follows + member.followed in withTransaction (src/actions/member/follow.ts, last changed 2026-06-02); Page: group_memberships + group.member_joined (src/actions/group/follow.ts, last changed 2026-10-06; #104 merged 2026-09-15, no Reviewed by, before deploy-health runs began); venue: member_saved_searches + member.saved_search.created in withTransaction (saved-search-create.ts, last changed 2026-05-25). #1172 renamed the button and lists 'Get updates' and kept the same handlers. Unmarked: group/follow.test.ts ('writes an event', mock only); the person and venue tests only read source text. Ticket #606 (open). Smoked: unknown, the follow is an action the smoke never runs [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -13110,7 +13123,7 @@
      "issues": [
       607
      ],
-     "note": "[V reread 2026-11-20] follower rows are role='member', source='soft_via_follow', relationship='follower'; manager checks key on role; owner and steward rows are untouched by follow and unfollow (#268, green on 7a78277, no Reviewed by). follow.ts unchanged since 2026-10-06. Partial proofs only: group/follow.test.ts ('grants no role beyond the plain one'), tests/follower-privacy-db.test.ts, tests/page-owner-follow-db.test.ts. No standing guard walks every roster and authorization path, ticket #607 (open). Smoked: unknown, no route shows it.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] follower rows are role='member', source='soft_via_follow', relationship='follower'; manager checks key on role; owner and steward rows are untouched by follow and unfollow (#268, green on 7a78277, no Reviewed by). follow.ts unchanged since 2026-10-06. Partial proofs only: group/follow.test.ts ('grants no role beyond the plain one'), tests/follower-privacy-db.test.ts, tests/page-owner-follow-db.test.ts. No standing guard walks every roster and authorization path, ticket #607 (open). Smoked: unknown, no route shows it.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -13134,7 +13147,7 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [],
-     "note": "[V reread 2026-11-20] group.follow on a private Page still writes relationship='member', source='explicit' at once (follow.ts, unchanged since 2026-10-06): the follower becomes a member and reads the Page. That follows F067 and the 2026-09-15 ruling ('private means membership, not following') and contradicts this criterion's 'never grants membership … or read access to anything unlisted'; the 2026-09-29 ruling adds that the two relationships no longer carry identical rights. No ruling in F065 newer than 2026-10-11 and none touches it. Two live rulings disagree on one surface: routed to scope-scenario.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] group.follow on a private Page still writes relationship='member', source='explicit' at once (follow.ts, unchanged since 2026-10-06): the follower becomes a member and reads the Page. That follows F067 and the 2026-09-15 ruling ('private means membership, not following') and contradicts this criterion's 'never grants membership … or read access to anything unlisted'; the 2026-09-29 ruling adds that the two relationships no longer carry identical rights. No ruling in F065 newer than 2026-10-11 and none touches it. Two live rulings disagree on one surface: routed to scope-scenario.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -13157,7 +13170,7 @@
      "issues": [
       604
      ],
-     "note": "[V reread 2026-11-20] there is no Sell control any more (/you/sell retired to Create, Don 2026-10-05, #336): the ➕ in the header row opens a sheet whose first choice is 'Start a Page' for every signed-in member (src/lib/create/create-targets.ts), and /you shows 'Start something' in the Your Pages header with no look at follows (src/app/you/page.tsx:95; #379 review-skipped, #1095 for the ➕). SellCta and hasActiveBusinessGroup, which #604 is about, are imported by no routed surface (src/app/you/sell/page.tsx says SellCta is the walkthrough Create replaced), so #604 is stale and the criterion text still names the Sell control. No test with a follower-only member. Reviewed: no (#379 skipped). Smoked: unknown: the 11-19 run covers `you` but its personas (stranger, member, ownerBusiness, operator, signedOut) include no follower-only account.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] there is no Sell control any more (/you/sell retired to Create, Don 2026-10-05, #336): the ➕ in the header row opens a sheet whose first choice is 'Start a Page' for every signed-in member (src/lib/create/create-targets.ts), and /you shows 'Start something' in the Your Pages header with no look at follows (src/app/you/page.tsx:95; #379 review-skipped, #1095 for the ➕). SellCta and hasActiveBusinessGroup, which #604 is about, are imported by no routed surface (src/app/you/sell/page.tsx says SellCta is the walkthrough Create replaced), so #604 is stale and the criterion text still names the Sell control. No test with a follower-only member. Reviewed: no (#379 skipped). Smoked: unknown: the 2026-11-29 run covers `you` (green there) but its personas (stranger, member, ownerBusiness, operator, signedOut) include no follower-only account.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -13183,7 +13196,7 @@
      "issues": [
       606
      ],
-     "note": "[V reread 2026-11-20] person: on conflict unfollowed_at = null; Page: on conflict left_at = null, role kept (follow.ts); venue: saved-search-restore clears removed_at. Page half merged in #104 (no Reviewed by; before deploy-health runs). #966 adds Unfollow with Undo on /you/following, which re-follows through the same handler. Unmarked: group/follow.test.ts ('is idempotent', mock), FollowingManager.test.tsx; the person and venue tests only read source text. Ticket #606 (open). Smoked: unknown, an action the smoke never runs.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] person: on conflict unfollowed_at = null; Page: on conflict left_at = null, role kept (follow.ts); venue: saved-search-restore clears removed_at. Page half merged in #104 (no Reviewed by; before deploy-health runs). #966 adds Unfollow with Undo on /you/following, which re-follows through the same handler. Unmarked: group/follow.test.ts ('is idempotent', mock), FollowingManager.test.tsx; the person and venue tests only read source text. Ticket #606 (open). Smoked: unknown, an action the smoke never runs.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -13210,7 +13223,7 @@
      "issues": [
       605
      ],
-     "note": "[V reread 2026-11-20] src/lib/follows/one-reader.test.ts [guards F065.5] checks that /you, /you/following and the followed-pages loader read through getMemberFollows and query none of the three tables, with a self-test that the guard sees a bad surface (#752, no Reviewed by, deploy-health green on 3308e09; #966 widened it, Reviewed by: Claude, green on 43bcf96; the reader moved in #1146, green on 8a9fb51). Reviewed: no, #752 carries none. Ticket #605 closed on the PM's option B. Smoked: unknown: the 11-19 run covers `you` but not `you-following`.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] src/lib/follows/one-reader.test.ts [guards F065.5] checks that /you, /you/following and the followed-pages loader read through getMemberFollows and query none of the three tables, with a self-test that the guard sees a bad surface (#752, no Reviewed by, deploy-health green on 3308e09; #966 widened it, Reviewed by: Claude, green on 43bcf96; the reader moved in #1146, green on 8a9fb51). Reviewed: no, #752 carries none. Ticket #605 closed on the PM's option B. Smoked: unknown: the 2026-11-29 run covers `you` (green there) but not `you-following`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -13228,38 +13241,38 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-11-20",
+   "as_of": "2026-12-04",
    "path": "sign-in-you/F077-display-name-public-legal-name-private.md",
-   "n": 4,
+   "n": 3,
    "totals": {
     "built": {
      "yes": 2,
-     "no": 2,
+     "no": 1,
      "unknown": 0
     },
     "checked": {
      "yes": 1,
-     "no": 3,
+     "no": 2,
      "unknown": 0
     },
     "reviewed": {
      "yes": 0,
-     "no": 4,
+     "no": 3,
      "unknown": 0
     },
     "shipped": {
      "yes": 2,
-     "no": 2,
+     "no": 1,
      "unknown": 0
     },
     "smoked": {
-     "yes": 2,
+     "yes": 1,
      "no": 2,
      "unknown": 0
     },
     "pm_looked": {
      "yes": 0,
-     "no": 4,
+     "no": 3,
      "unknown": 0
     }
    },
@@ -13282,7 +13295,7 @@
       610,
       847
      ],
-     "note": "[V reread 2026-11-20] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email', which collects 'a name (a first or display name, never a legal name)' and tags [replaces 2026-09-14: Signup collects legal name, email and zip]; the PM: \"don't ask for a legal name\" (also #1299, F076 2026-11-12). What is on main is the older build: the profile screen still requires a legal name of 2-120 characters (signup/profile.ts, OnboardingFlow, signup-profile-set; #497 review-skipped) and src/proxy.ts sends a signed-in member with no legal_name to /onboarding (#1032, review-skipped; deploy-health on 730abcf cancelled, superseded by e97cdf0 green); members.legal_name is nullable. Taking the field out is F081.1 (#1280). Shown, not counted; `sync-roadmap` amends the scenario. #610 (check) and #847 (closed) were filed against the old wording.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email', which collects 'a name (a first or display name, never a legal name)' and tags [replaces 2026-09-14: Signup collects legal name, email and zip]; the PM: \"don't ask for a legal name\" (also #1299, F076 2026-11-12). What is on main is the older build: the profile screen still requires a legal name of 2-120 characters (signup/profile.ts, OnboardingFlow, signup-profile-set; #497 review-skipped) and src/proxy.ts sends a signed-in member with no legal_name to /onboarding (#1032, review-skipped; deploy-health on 730abcf cancelled, superseded by e97cdf0 green); members.legal_name is nullable. Taking the field out is F081.1 (#1280). Shown, not counted; `sync-roadmap` amends the scenario. #610 (check) and #847 (closed) were filed against the old wording. #610 closed not-planned 2026-12-04 by the open-chore cleanup (obsolete: sign-up asks a name, never a legal name).",
      "gaps": [],
      "score": 2,
      "red": false
@@ -13298,17 +13311,18 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "yes",
+     "smoked": "no",
      "pm_looked": "no",
      "issues": [
       1013
      ],
-     "note": "[V reread 2026-11-20] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) opened `page` (where Started by shows), though it looks for stray emails, not names.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: no. The last run covering `page` (where Started by shows), 2026-11-29 on 0f356a0 (run 46297386189), was red on page for member, ownerBusiness and operator (pages not opening in time, #1166); signedOut and stranger passed. It looks for stray emails, not names.",
      "gaps": [
       "NOT-REVIEWED",
+      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 3,
      "red": false
     },
     {
@@ -13327,7 +13341,7 @@
      "issues": [
       611
      ],
-     "note": "[V reread 2026-11-20] holds today: members has only members_select_self (migration 20260930180000, #249; green on aba449d); the src files naming legal_name are the signup path (signup/profile.ts, OnboardingFlow, signup-profile-set, onboarding/page.tsx), the gate (proxy.ts), reports-queue.ts and ReportEntry.tsx (comments only) and tests; the F134 migration (20261113000000, #1278) opens nothing on members. No standing guard marked F077.3: the #1072 test scans src for legal_name reads and checks page_founder_public for anon, part of what #611 asks (open), not members, views or functions generally. Reviewed: no (#249 has no Reviewed by). Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) opened explore and page, the public surfaces, but looks for stray emails, not names.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] holds today: members has only members_select_self (migration 20260930180000, #249; green on aba449d); the src files naming legal_name are the signup path (signup/profile.ts, OnboardingFlow, signup-profile-set, onboarding/page.tsx), the gate (proxy.ts), reports-queue.ts and ReportEntry.tsx (comments only) and tests; the F134 migration (20261113000000, #1278) opens nothing on members. No standing guard marked F077.3: the #1072 test scans src for legal_name reads and checks page_founder_public for anon, part of what #611 asks (open), not members, views or functions generally. Reviewed: no (#249 has no Reviewed by). Smoked: yes for the anonymous and public half: signedOut and stranger passed root and explore on 2026-12-03 (run 47109016000) and page on 2026-11-29 (run 46297386189), both on 0f356a0; signed-in personas timed out on explore and page (#1166). The smoke looks for stray emails, not names.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -13352,7 +13366,7 @@
      "issues": [
       608
      ],
-     "note": "[V reread 2026-11-20] not built: src/lib/admin/reports-queue.ts:30 still says 'there is no `members.legal_name` column' and ReportEntry.tsx:95 shows display name and handle only (the column exists since #497; unchanged since 2026-10-25). Now also unmeetable as written: the 2026-11-12 F081 ruling stops collecting a legal name, so a member who signs up from now on has none for the view to show; the operator would hold a verified phone instead. Does the view show the phone, the legal name where one exists, or both? Routed to scope-scenario; nothing is built against it until ruled. #608 was filed against the old text and waits.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: src/lib/admin/reports-queue.ts:30 still says 'there is no `members.legal_name` column' and ReportEntry.tsx:95 shows display name and handle only (the column exists since #497; unchanged since 2026-10-25). Now also unmeetable as written: the 2026-11-12 F081 ruling stops collecting a legal name, so a member who signs up from now on has none for the view to show; the operator would hold a verified phone instead. Does the view show the phone, the legal name where one exists, or both? Routed to scope-scenario; nothing is built against it until ruled. #608 was filed against the old text and waits.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -13365,7 +13379,7 @@
      "kind": [
       "behavior"
      ],
-     "status": "active",
+     "status": "retired",
      "built": "no",
      "checked": "no",
      "reviewed": "no",
@@ -13375,10 +13389,8 @@
      "issues": [
       609
      ],
-     "note": "[V reread 2026-11-20] built part: the QA personas (supabase/seeds/personas.sql, #1041) and the Playwright fixtures (#1040) set legal_name, done 2026-10-24. Missing: the showcase members in supabase/seeds/the-good-place.sql insert no legal_name (0 matches, file unchanged since 2026-10-05), migration 20261007200000 has no backfill and none later touches the column, and nothing flags a member without one. The criterion is about seeded and test members, so the 2026-11-12 'never ask' ruling does not overtake it, but it shrinks to the seeds. Ticket #609 (open).",
-     "gaps": [
-      "NOT-BUILT"
-     ],
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email … a name (a first or display name, never a legal name)' [replaces 2026-09-14: Signup collects legal name, email and zip]. With no legal name collected, there is nothing to backfill seeded members with. #609 was closed not-planned on 2026-12-04 (open-chore cleanup: 'legal name no longer collected (PM 2026-11-12, F081 ruling)', see #1280). What exists: QA personas and Playwright fixtures set legal_name (#1041, #1040); the-good-place.sql does not. Shown, not counted; sync-roadmap amends the scenario.",
+     "gaps": [],
      "score": 0,
      "red": false
     },
@@ -13398,7 +13410,7 @@
      "issues": [
       219
      ],
-     "note": "[V reread 2026-11-20] out of scope: 2026-09-30 ruling 'Real names between people who dealt with each other (F077, #219) are out of scope; revisit with legal counsel', and the scenario's out-of-scope line. No purchase or RSVP confirmation record exists to bind a name to",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] out of scope: 2026-09-30 ruling 'Real names between people who dealt with each other (F077, #219) are out of scope; revisit with legal counsel', and the scenario's out-of-scope line. No purchase or RSVP confirmation record exists to bind a name to. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12).",
      "gaps": [],
      "score": 0,
      "red": false
@@ -13419,7 +13431,7 @@
      "issues": [
       219
      ],
-     "note": "[V reread 2026-11-20] out of scope with 6 by the 2026-09-30 ruling; depends on 6",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] out of scope with 6 by the 2026-09-30 ruling; depends on 6. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12).",
      "gaps": [],
      "score": 0,
      "red": false
@@ -13441,7 +13453,7 @@
       611,
       219
      ],
-     "note": "[V reread 2026-11-20] out of scope with 6 and 7 by the 2026-09-30 ruling. Holds only because nothing renders a legal name; the guard in #611 keeps it so meanwhile",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] out of scope with 6 and 7 by the 2026-09-30 ruling. Holds only because nothing renders a legal name; the guard in #611 keeps it so meanwhile. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12).",
      "gaps": [],
      "score": 0,
      "red": false
@@ -13455,42 +13467,42 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "sign-in-you/F081-one-signup-zip-sets-metro.md",
-   "n": 19,
+   "n": 20,
    "totals": {
     "built": {
      "yes": 7,
-     "no": 12,
+     "no": 13,
      "unknown": 0
     },
     "checked": {
      "yes": 5,
-     "no": 14,
+     "no": 15,
      "unknown": 0
     },
     "reviewed": {
      "yes": 1,
-     "no": 18,
+     "no": 19,
      "unknown": 0
     },
     "shipped": {
      "yes": 7,
-     "no": 12,
+     "no": 13,
      "unknown": 0
     },
     "smoked": {
      "yes": 0,
-     "no": 12,
+     "no": 13,
      "unknown": 7
     },
     "pm_looked": {
      "yes": 0,
-     "no": 19,
+     "no": 20,
      "unknown": 0
     }
    },
-   "red": 12,
+   "red": 13,
    "criteria": [
     {
      "id": "1",
@@ -13509,7 +13521,7 @@
      "issues": [
       1280
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] amended 2026-11-12 from email to phone first. Built half: SignInForm and CodeEntry (email, then a 6-digit code; #946, Reviewed by, green on 5e902cb) are still the way in, with Google in EmailFirstSignup; after it the profile screen takes the 18+/Terms box and the zip (#497, review-skipped; src/proxy.ts sends a member with no name to /onboarding, #1032), and it still requires a legal name (2-120) and a display name, the opposite of 'never a legal name'. The phone step (#282, #749, PhoneVerifyStep) exists and is off until PHONE_VERIFICATION_REQUIRED and the Twilio keys (#707, open, needs-fix); it sends the code through Supabase, not Twilio Verify's pooled senders (#1290), and no Apple sign-in exists. 'What they plan to do' is asked on the waitlist (criterion 6), not at sign-up. Missing: phone first, Verify, no legal name, Apple. Ticket #1280 (open, filed 2026-11-12, no comment but the lint's); the legal-name field also reverses F077.1. The check `signup-screens.test.tsx` is marked `guards F081.1 partial` for the old email path. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders). [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] amended 2026-11-12 from email to phone first. Built half: SignInForm and CodeEntry (email, then a 6-digit code; #946, Reviewed by, green on 5e902cb) are still the way in, with Google in EmailFirstSignup; after it the profile screen takes the 18+/Terms box and the zip (#497, review-skipped; src/proxy.ts sends a member with no name to /onboarding, #1032), and it still requires a legal name (2-120) and a display name, the opposite of 'never a legal name'. The phone step (#282, #749, PhoneVerifyStep) exists and is off until PHONE_VERIFICATION_REQUIRED and the Twilio keys (#707, open, needs-fix); it sends the code through Supabase, not Twilio Verify's pooled senders (#1290), and no Apple sign-in exists. 'What they plan to do' is asked on the waitlist (criterion 6), not at sign-up. Missing: phone first, Verify, no legal name, Apple. Ticket #1280 (open, filed 2026-11-12, no comment but the lint's); the legal-name field also reverses F077.1. The check `signup-screens.test.tsx` is marked `guards F081.1 partial` for the old email path. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders). [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13532,7 +13544,7 @@
      "issues": [
       852
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] members.zip is readable by its owner only (members_select_self; the F134 migration opens nothing on members). Checked: yes, tests/member-zip-private-db.test.ts marked [guards F081.2] (#852, PR #910, deploy-health green on 82a9edc): no visitor or other member reads it by row, view or callable function, and no page selects it outside sign-up, You and the zip change; seen failing against a view on members.zip and a page selecting it. Reviewed: no, the zip itself landed in #497 (review-skipped). Smoked: unknown, the smoke looks for stray emails, not zips.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] members.zip is readable by its owner only (members_select_self; the F134 migration opens nothing on members). Checked: yes, tests/member-zip-private-db.test.ts marked [guards F081.2] (#852, PR #910, deploy-health green on 82a9edc): no visitor or other member reads it by row, view or callable function, and no page selects it outside sign-up, You and the zip change; seen failing against a view on members.zip and a page selecting it. Reviewed: no, the zip itself landed in #497 (review-skipped). Smoked: unknown, the smoke looks for stray emails, not zips. #1531 keeps a visitor's own zip in an httpOnly cookie on their device and shows it only to that visitor; it does not touch members.zip [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -13557,7 +13569,7 @@
      "issues": [
       853
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] Checked: yes, tests/signup-zip-market-db.test.tsx marked [guards F081.3] and [guards F103.3] (#853, PR #910): sign-up through the real action, handler and database names the market the zip decided, the zip box starts empty, nothing to pick, no IP, position or default on the sign-up path; seen failing against a default market, a pre-filled zip and a geolocation read. Built in #497 (review-skipped), green on d5ebc93. The 2026-11-12 phone-first ruling moves where the zip is asked (before the code), not how it decides. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders). Since 2026-11-20: #1484 (2026-11-26, Reviewed by: second session, deploy-health green on 71107bc) applies the 2026-11-25 ruling for signed-out visitors only (Vercel's IP guess places a visitor within an hour of an open market on Explore, never stored); it never places a signed-in member, whose market stays the zip's, and the sign-up path still reads no IP, so this criterion's cells stand. The ruling's zip ask with an opt-out is not built (#1484 'Not in this PR').",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] Checked: yes, tests/signup-zip-market-db.test.tsx marked [guards F081.3] and [guards F103.3] (#853, PR #910): sign-up through the real action, handler and database names the market the zip decided, the zip box starts empty, nothing to pick, no IP, position or default on the sign-up path; seen failing against a default market, a pre-filled zip and a geolocation read. Built in #497 (review-skipped), green on d5ebc93. The 2026-11-12 phone-first ruling moves where the zip is asked (before the code), not how it decides. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders). Since 2026-11-20: #1484 (2026-11-26, Reviewed by: second session, deploy-health green on 71107bc) applies the 2026-11-25 ruling for signed-out visitors only (Vercel's IP guess places a visitor within an hour of an open market on Explore, never stored); it never places a signed-in member, whose market stays the zip's, and the sign-up path still reads no IP, so this criterion's cells stand. The ruling's zip ask with an opt-out landed after the last report in #1531 (2026-11-27, closes #1530; Reviewed by: second session, approved after changes; deploy-health green on 49293a9): a signed-out visitor on Explore can give a zip, kept in a device cookie (su_zip) with Forget my zip; it never sets a member's market. No numbered F081 criterion carries the 2026-11-25 visitor ruling, so #1484 and #1531 count toward none here (noted for scope-scenario, not a conflict: the criterion is about sign-up).",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -13582,7 +13594,7 @@
      "issues": [
       854
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] Checked: yes, tests/signup-zip-market-db.test.tsx marked [guards F081.4] (#854, PR #910): sign up in Sacramento with nothing to pick, then three zip changes on You move the market and home town each time; seen failing against a zip that locks after sign-up. /you's Zip row shows the area the zip decided (ZipChange, #757; Default metro row gone, #895). Reviewed: no (#757 review-skipped). Smoked: unknown, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) opened /you but the zip change is an action the smoke never runs.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] Checked: yes, tests/signup-zip-market-db.test.tsx marked [guards F081.4] (#854, PR #910): sign up in Sacramento with nothing to pick, then three zip changes on You move the market and home town each time; seen failing against a zip that locks after sign-up. /you's Zip row shows the area the zip decided (ZipChange, #757; Default metro row gone, #895). Reviewed: no (#757 review-skipped). Smoked: unknown. /you was last smoked 2026-11-29 on 0f356a0 (run 46297386189): all five personas passed `you`; that run was red only on page and explore (timeouts, #1166). It opened /you but the zip change is an action the smoke never runs.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -13607,7 +13619,7 @@
      "issues": [
       1271
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] amended 2026-11-12 (the PM, 'A'). Not built: the profile screen still carries the older placeholder, COPY.signupLine in src/lib/copy.ts ('This is a community building app. It was made for good and decent people…'); grep finds 'Locals, finding and supporting locals.' nowhere in src. No never-sell line on any screen (still true). Open: #1271 (gap 9; the copy goes to the PM as a human-review PR, ruled 2026-11-12). The check `signup-screens.test.tsx` [guards F081.5] asserts the old line word for word, so it now guards superseded text; the new line needs its own check. Built in #497 (review-skipped).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] amended 2026-11-12 (the PM, 'A'). Not built: the profile screen still carries the older placeholder, COPY.signupLine in src/lib/copy.ts ('This is a community building app. It was made for good and decent people…'); grep finds 'Locals, finding and supporting locals.' nowhere in src. No never-sell line on any screen (still true). Open: #1271 (gap 9; the copy goes to the PM as a human-review PR, ruled 2026-11-12). The check `signup-screens.test.tsx` [guards F081.5] asserts the old line word for word, so it now guards superseded text; the new line needs its own check. Built in #497 (review-skipped).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13630,7 +13642,7 @@
      "issues": [
       1404
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] amended 2026-11-12. Built: the waitlist asks it once, as the plans step of the join journey (src/lib/waitlist/journey.ts, #1321, Reviewed by: second session, green on 233bd97), and a waiting-market zip at sign-up shows the 'Are you here mainly to…' question (waiting-copy.ts) which is the waitlist entry; sign-up in an open market asks nothing (the handler takes no plan input). Checked: no, tests/signup-zip-market-db.test.tsx is marked [guards F081.6] but asserts only the old half (sign-up neither asks nor records make-or-find), not that the plan is asked on the waitlist and never again for an invited person; filed as #1404. Reviewed: yes for the waitlist half (#1321); the sign-up half is #497 (review-skipped), so no. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] amended 2026-11-12. Built: the waitlist asks it once, as the plans step of the join journey (src/lib/waitlist/journey.ts, #1321, Reviewed by: second session, green on 233bd97), and a waiting-market zip at sign-up shows the 'Are you here mainly to…' question (waiting-copy.ts) which is the waitlist entry; sign-up in an open market asks nothing (the handler takes no plan input). Checked: no, tests/signup-zip-market-db.test.tsx is marked [guards F081.6] but asserts only the old half (sign-up neither asks nor records make-or-find), not that the plan is asked on the waitlist and never again for an invited person; filed as #1404. Reviewed: yes for the waitlist half (#1321); the sign-up half is #497 (review-skipped), so no. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders).",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -13654,7 +13666,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] completeOnboardingAction writes no place (#283, #497); the home town comes from the zip (F103.5, #757). Checked: yes, src/app/onboarding/actions.test.ts ('writes no home place for anyone') carries [guards F081.7]. Reviewed: no (#283 no Reviewed by, #497 skipped). Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] completeOnboardingAction writes no place (#283, #497); the home town comes from the zip (F103.5, #757). Checked: yes, src/app/onboarding/actions.test.ts ('writes no home place for anyone') carries [guards F081.7]. Reviewed: no (#283 no Reviewed by, #497 skipped). Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders).",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -13679,7 +13691,7 @@
      "issues": [
       853
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] Checked: yes for this row: tests/signup-zip-market-db.test.tsx marked `F081.8 partial` (#853, PR #910; partial only for the source, row 8b): every zip in the national table resolves, an unknown zip is refused in the exact words on screen, a waiting zip joins that market's waitlist with the zip kept; seen failing against a reworded refusal. Connecticut's planning regions were added by #959 (green on 4f691c0). Built in #709 (review-skipped), green on 4f571f5. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] Checked: yes for this row: tests/signup-zip-market-db.test.tsx marked `F081.8 partial` (#853, PR #910; partial only for the source, row 8b): every zip in the national table resolves, an unknown zip is refused in the exact words on screen, a waiting zip joins that market's waitlist with the zip kept; seen failing against a reworded refusal. Connecticut's planning regions were added by #959 (green on 4f691c0). Built in #709 (review-skipped), green on 4f571f5. Smoked: unknown, sign-up has no live address in the smoke (/onboarding and the phone step are not smoked and the smoke signs in as builders).",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -13704,7 +13716,7 @@
      "issues": [
       849
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] stand-in: Census 2020 ZCTA files, largest land area, 10,174 zips flagged `guess` (scripts/generate-zip-county-migration.ts). The HUD token is not registered; #849 is open (needs-pm, no comment since filing on 2026-10-16). Same gap as F103.2b.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] stand-in: Census 2020 ZCTA files, largest land area, 10,174 zips flagged `guess` (scripts/generate-zip-county-migration.ts). The HUD token is not registered; #849 is open (needs-pm, no comment since filing on 2026-10-16). Same gap as F103.2b.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13729,7 +13741,7 @@
       1289,
       707
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] amended 2026-11-12 (was: refuse non-fixed VoIP). Built half: src/lib/auth/line-type.ts refuses only `nonFixedVoip` (#749, review-skipped, green on 7f2db1a); a landline, fixed VoIP or unknown type passes, and a Lookup failure lets the number through as ruled. It is a stub until the Twilio keys exist (#707, open, no comment since the PM's last): with no credentials it blocks nothing. Missing: refuse everything except `mobile`. Ticket #1289 (open). The check PhoneVerifyStep.voip.test.tsx [guards F081.9] asserts the old VoIP-only rule, so it is stale for the new wording. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] amended 2026-11-12 (was: refuse non-fixed VoIP). Built half: src/lib/auth/line-type.ts refuses only `nonFixedVoip` (#749, review-skipped, green on 7f2db1a); a landline, fixed VoIP or unknown type passes, and a Lookup failure lets the number through as ruled. It is a stub until the Twilio keys exist (#707, open, no comment since the PM's last): with no credentials it blocks nothing. Missing: refuse everything except `mobile`. Ticket #1289 (open). The check PhoneVerifyStep.voip.test.tsx [guards F081.9] asserts the old VoIP-only rule, so it is stale for the new wording. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13752,7 +13764,7 @@
      "issues": [
       1271
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: AuthCard, SignInForm, CodeEntry and EmailFirstSignup use `--color-accent`, which is blue-700 (src/app/globals.css:94), and a plain font; nothing under src/components/onboarding, src/components/auth or AuthCard has changed since 2026-11-12 except the spelling pass (#1302). Open: #1271 (gap 11, 'sign-up looks like a different app'; the PM ruled 'A' on 2026-11-12). [V 2026-11-27] the terracotta accent exists only inside `.landing` (globals.css, #1091); the auth screens are outside it.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: AuthCard, SignInForm, CodeEntry and EmailFirstSignup use `--color-accent`, which is blue-700 (src/app/globals.css:94), and a plain font; nothing under src/components/onboarding, src/components/auth or AuthCard has changed since 2026-11-12 except the spelling pass (#1302). Open: #1271 (gap 11, 'sign-up looks like a different app'; the PM ruled 'A' on 2026-11-12). [V 2026-11-27] the terracotta accent exists only inside `.landing` (globals.css, #1091); the auth screens are outside it.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13775,7 +13787,7 @@
      "issues": [
       1289
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: the phone is a verification step on an account that already exists (email first), nothing keys an account by number, and there is no phone sign-in. Ticket #1289 (open) carries it, with #1280 for the phone-first order. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: the phone is a verification step on an account that already exists (email first), nothing keys an account by number, and there is no phone sign-in. Ticket #1289 (open) carries it, with #1280 for the phone-first order. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13799,7 +13811,7 @@
      "issues": [
       1291
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: grep of src for turnstile finds no widget and no server check. Ticket #1291 (open, no comment). Needs the Cloudflare site and secret keys. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: grep of src for turnstile finds no widget and no server check. Ticket #1291 (open, no comment). Needs the Cloudflare site and secret keys. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13822,7 +13834,7 @@
      "issues": [
       1291
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: the only limits in src are Supabase's own project defaults (30 texts an hour, raised before launch per #1290) and the report and problem-report limits, none on the number screen. Ticket #1291 (open): 1 a minute and 5 an hour per number, 10 an hour per IP, 20 an hour per first-six-digits range. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: the only limits in src are Supabase's own project defaults (30 texts an hour, raised before launch per #1290) and the report and problem-report limits, none on the number screen. Ticket #1291 (open): 1 a minute and 5 an hour per number, 10 an hour per IP, 20 an hour per first-six-digits range. [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13846,7 +13858,7 @@
      "issues": [
       1291
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: codes do not go through Twilio Verify yet (#1290, blocked on the keys in #707), so neither setting exists; they are Twilio console settings, so the check will be a run against the live service. The number screen refuses a non-US number in code (normalizeUsPhone). Ticket #1291 (open). [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: codes do not go through Twilio Verify yet (#1290, blocked on the keys in #707), so neither setting exists; they are Twilio console settings, so the check will be a run against the live service. The number screen refuses a non-US number in code (normalizeUsPhone). Ticket #1291 (open). [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13869,7 +13881,7 @@
      "issues": [
       1403
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] the session is a persistent 400-day cookie with sameSite=lax and Secure, the Supabase session has no time-box or inactivity timeout, and every visit refreshes the cookie in src/proxy.ts (src/lib/auth/cookie-options.ts; #946, Reviewed by: reviewer subagent, green on 5e902cb). Checked: no, src/lib/auth/cookie-options.test.ts asserts the cookie outlasts 30 days but carries no `guards F081.15` marker and nothing asserts the refresh or the absent timeout; filed as #1403. Smoked: unknown, it is not a screen.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] the session is a persistent 400-day cookie with sameSite=lax and Secure, the Supabase session has no time-box or inactivity timeout, and every visit refreshes the cookie in src/proxy.ts (src/lib/auth/cookie-options.ts; #946, Reviewed by: reviewer subagent, green on 5e902cb). Checked: no, src/lib/auth/cookie-options.test.ts asserts the cookie outlasts 30 days but carries no `guards F081.15` marker and nothing asserts the refresh or the absent timeout; filed as #1403. Smoked: unknown, it is not a screen.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -13879,10 +13891,32 @@
      "red": false
     },
     {
-     "id": "16",
-     "text": "SocialUs says \"Every member is a real person with a real phone.\" and never claims no bots",
+     "id": "16a",
+     "text": "The Terms carry \"Every member is a real person with a real phone.\" (ruled 2026-11-27); where else it appears is the PM's open question",
      "kind": [
-      "behavior",
+      "behavior"
+     ],
+     "status": "active",
+     "built": "no",
+     "checked": "no",
+     "reviewed": "no",
+     "shipped": "no",
+     "smoked": "no",
+     "pm_looked": "no",
+     "issues": [
+      1405
+     ],
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] split 2026-12-04 after the 2026-11-27 amendment (scenario: 'The Terms carry it', plus an open question on other places). Not built: grep of src finds the line nowhere; the Terms draft (src/lib/text-pages.ts) still says sign-up asks a legal name and email and a phone check is 'only to check that you are a real person'. #1405 (open) now says 'Build now': the line in the Terms as a human-review PR (Terms are drafts until the PM approves). Other places wait on the PM.",
+     "gaps": [
+      "NOT-BUILT"
+     ],
+     "score": 0,
+     "red": true
+    },
+    {
+     "id": "16b",
+     "text": "SocialUs never claims no bots",
+     "kind": [
       "invariant"
      ],
      "status": "active",
@@ -13895,7 +13929,7 @@
      "issues": [
       1405
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: grep of src finds the line nowhere, and no open Issue named it (the waitlist's phone screen says 'Your mobile number keeps out bots and spam', journey.ts PHONE_WHY, which is neither the line nor a no-bots claim). Filed as #1405 (needs-pm: the words are ruled, the places are not).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] split 2026-12-04. grep of src finds no 'no bots', 'zero bots' or 'bot-free', but the waitlist's phone screen says 'Your mobile number keeps out bots and spam.' (src/lib/waitlist/journey.ts PHONE_WHY, #1321), which reads as the claim the 2026-11-12 positioning ruling forbids [A: judgment]; the last report read it as neither. Marked not built until the PM says whether that line may stay (asked on #1405). No standing copy check either; #1405 asks for one, seen failing against a no-bots string.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13918,7 +13952,7 @@
      "issues": [
       1293
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] built on the waitlist only: SAFETY in src/lib/waitlist/journey.ts has both lines and the join screen test checks the soft line (#1321). The sign-up number screen (PhoneVerifyStep) carries neither, and the Terms draft (src/lib/text-pages.ts) still talks about a legal name, an email and a phone check and not the line. Ticket #1293 (open, new territory, copy ruled).",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] built on the waitlist only: SAFETY in src/lib/waitlist/journey.ts has both lines and the join screen test checks the soft line (#1321). The sign-up number screen (PhoneVerifyStep) carries neither, and the Terms draft (src/lib/text-pages.ts) still talks about a legal name, an email and a phone check and not the line. Ticket #1293 (open, new territory, copy ruled). 2026-12-04: the Terms draft still names a legal name and email at sign-up and carries neither line [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13941,7 +13975,7 @@
      "issues": [
       1280
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] not built: today the email code is sent before any zip is known, and the zip is asked after it (profile screen); a closed market's zip then lands on the waiting screen (#1273), so no text is wasted only because the phone step is off. Phone first and zip-gated is the order #1280 builds (an invite email or a zip given first; open goes to the number, closed goes to the waitlist and nothing is sent). [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: today the email code is sent before any zip is known, and the zip is asked after it (profile screen); a closed market's zip then lands on the waiting screen (#1273), so no text is wasted only because the phone step is off. Phone first and zip-gated is the order #1280 builds (an invite email or a zip given first; open goes to the number, closed goes to the waitlist and nothing is sent). [V] #1280, #1289, #1290 and #1291 were milestoned 'Sacramento opening 2027-01-06' on 2026-11-23; still no PR. 2026-12-04: #1280, #1289 and #1291 were each given a goal and done-when list in the Jan 6 queue (1, 2 and 3 of 10); still no PR [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -13957,7 +13991,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-04",
    "path": "sign-in-you/F103-the-zip-decides-the-market.md",
    "n": 7,
    "totals": {
@@ -14011,7 +14045,7 @@
       850,
       1101
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] `markets`, `market_members`, `market_key()` (#693, PR #708, review-skipped, deploy-health green on 4431c25). Checked: yes, `tests/f103-markets-db.test.ts` marked F103.1 (#850, PR #910, green on 82a9edc): Sacramento's counties and the Tahoe carve-outs, every US county in exactly one market, one row moves a county, and a Nevada county joins Tahoe; seen failing against a market_key that ignores out-of-state members. The 2026-10-27 ruling (F103 Rulings; web #1101, open, no PR yet) grows Sacramento to its 60-minute drive-time reach (Yuba City, Marysville, Vacaville, Dixon, Grass Valley, Nevada City) by an assignment script and an overrides file, reviewed as a diff of market_members rows first: it changes which rows, not the mechanism, so the criterion's example list is overtaken (sync-roadmap amends it) and the cells stand. The 2026-11-06 ruling (beta market is Northern California) changes no data until the PM rules which counties; #1101 (the assignment script and overrides) is still open with no PR; the 2026-10-27 growth of Sacramento is not on main. Since 2026-11-20: the PM ruled #1101 on 2026-11-23 (option E, the one-hour method, about six rows; acceptance adds a zip-either-side-of-each-edge test) and milestoned it for 2027-01-06; still no PR, so Sacramento's grown edge is not on main. #1426 (open, needs-fix) adds the market-rings and search-rings concepts to the knowledge store; no code. #1437 lists F103 in the Sacramento beta plan (VN-0001); no cell changes.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] `markets`, `market_members`, `market_key()` (#693, PR #708, review-skipped, deploy-health green on 4431c25). Checked: yes, `tests/f103-markets-db.test.ts` marked F103.1 (#850, PR #910, green on 82a9edc): Sacramento's counties and the Tahoe carve-outs, every US county in exactly one market, one row moves a county, and a Nevada county joins Tahoe; seen failing against a market_key that ignores out-of-state members. The 2026-10-27 ruling (F103 Rulings; web #1101, open, no PR yet) grows Sacramento to its 60-minute drive-time reach (Yuba City, Marysville, Vacaville, Dixon, Grass Valley, Nevada City) by an assignment script and an overrides file, reviewed as a diff of market_members rows first: it changes which rows, not the mechanism, so the criterion's example list is overtaken (sync-roadmap amends it) and the cells stand. The 2026-11-06 ruling (beta market is Northern California) changes no data until the PM rules which counties; #1101 (the assignment script and overrides) is still open with no PR; the 2026-10-27 growth of Sacramento is not on main. Since 2026-11-20: the PM ruled #1101 on 2026-11-23 (option E, the one-hour method, about six rows; acceptance adds a zip-either-side-of-each-edge test) and milestoned it for 2027-01-06; still no PR, so Sacramento's grown edge is not on main. #1426 (open, needs-fix) adds the market-rings and search-rings concepts to the knowledge store; no code. #1437 lists F103 in the Sacramento beta plan (VN-0001); no cell changes. 2026-12-04: #1101 still open, no PR.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -14036,7 +14070,7 @@
      "issues": [
       850
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] `zip_county`, `zip_market_key`, refusal \"We don't recognize that zip, try again.\" (#694, PR #709, review-skipped, green on 4f571f5); Connecticut's planning regions added by #959 (green on 4f691c0). Checked: yes for this row, `tests/f103-markets-db.test.ts` marked F103.2 partial (#850): zip → county → market, the subdivision decides inside split Placer, one county per zip, same answer every time, unknown zip refused; seen failing against a lookup that ignores the subdivision. The marker is partial only for the source (row 2b, #849). Nothing touched it since 10-23 (git log)",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] `zip_county`, `zip_market_key`, refusal \"We don't recognize that zip, try again.\" (#694, PR #709, review-skipped, green on 4f571f5); Connecticut's planning regions added by #959 (green on 4f691c0). Checked: yes for this row, `tests/f103-markets-db.test.ts` marked F103.2 partial (#850): zip → county → market, the subdivision decides inside split Placer, one county per zip, same answer every time, unknown zip refused; seen failing against a lookup that ignores the subdivision. The marker is partial only for the source (row 2b, #849). Nothing touched it since 10-23 (git log)",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -14062,7 +14096,7 @@
      "issues": [
       849
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] stand-in: Census 2020 ZCTA files, largest land area, 10,174 zips flagged `guess`; PO-box-only zips unknown (#694 PR body, #693 comment; scripts/generate-zip-county-migration.ts). HUD token not registered; #849 open with the PM (needs-pm), no comment since filing on 2026-10-16",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] stand-in: Census 2020 ZCTA files, largest land area, 10,174 zips flagged `guess`; PO-box-only zips unknown (#694 PR body, #693 comment; scripts/generate-zip-county-migration.ts). HUD token not registered; #849 open with the PM (needs-pm), no comment since filing on 2026-10-16",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -14085,7 +14119,7 @@
      "issues": [
       850
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] Checked: yes, `tests/signup-zip-market-db.test.tsx` marked F103.3 (#850, PR #910): an open zip signs the person in and names the market, a waiting zip names its market and joins that waitlist, nothing to pick, and a scan finds no IP, position or default on the signup path; seen failing against a default market. The zip step is reached through the profile screen, which every new member now lands on since #1032 (F081.1). Explore's visitor fallback is F104/F105 (#588), not sign-up",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] Checked: yes, `tests/signup-zip-market-db.test.tsx` marked F103.3 (#850, PR #910): an open zip signs the person in and names the market, a waiting zip names its market and joins that waitlist, nothing to pick, and a scan finds no IP, position or default on the signup path; seen failing against a default market. The zip step is reached through the profile screen, which every new member now lands on since #1032 (F081.1). Explore's visitor fallback is F104/F105 (#588), not sign-up",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -14110,7 +14144,7 @@
      "issues": [
       1015
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] #1038 (2026-10-24, closes #1015; human-review, review-skipped; deploy-health green on 337830c): every leftover 'metro' became 'area' (area picker, not-covered panel, waitlist step, waitlist popup, Page location line, Privacy page, seeder message), and neighbourhood search, /api/boundaries and the main-town anchor no longer filter by places.msa_code or take an msa parameter; saveDefaultMetroAction removed; markets.msa_code stays report-only. Checked: yes, a standing guard: src/lib/copy-no-metro-words.test.ts marked [guards F103.4] whole scans member-facing .tsx prose and .ts string literals for metro, MSA and CSA (only RecruitmentGrid's farm 'CSA' allow-listed) and fails on any msa_code or ?msa= read in app code; seen failing before the swap (3 screen strings, 7 .ts strings) and against the old neighborhood-search.ts. Reads of metro_polygons by the waitlist handlers remain (grep 2026-10-30): that is the waitlist table keyed from markets.metro_id, not the MSA code. Smoked: yes, `smoke-live` 2026-11-19 on main 05178ea (routes explore, page, you; personas signedOut, stranger, member, ownerBusiness, operator at 390 and 1280 px; 15 passed, run 44594715209; it checks only that a screen loads with no error and shows no stray email) covers the surfaces (explore, page, you) after the merge. PM looked: the PR asked for a look on socialus.org; no uat Issue or pm-reviewed label records one. Smoked now no: the latest `smoke-live` on main, 2026-11-26 on 71107bc (run 45885931303), was red on page, page-business, page-private and root for signed-in personas (pages not opening in time at 390 px; builder sign-in stalling at /auth/password), tracked in #1166; the signed-out persona passed on root, explore and page. The metro-words guard itself is green.",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] #1038 (2026-10-24, closes #1015; human-review, review-skipped; deploy-health green on 337830c): every leftover 'metro' became 'area' (area picker, not-covered panel, waitlist step, waitlist popup, Page location line, Privacy page, seeder message), and neighbourhood search, /api/boundaries and the main-town anchor no longer filter by places.msa_code or take an msa parameter; saveDefaultMetroAction removed; markets.msa_code stays report-only. Checked: yes, a standing guard: src/lib/copy-no-metro-words.test.ts marked [guards F103.4] whole scans member-facing .tsx prose and .ts string literals for metro, MSA and CSA (only RecruitmentGrid's farm 'CSA' allow-listed) and fails on any msa_code or ?msa= read in app code; seen failing before the swap (3 screen strings, 7 .ts strings) and against the old neighborhood-search.ts. Reads of metro_polygons by the waitlist handlers remain (grep 2026-10-30): that is the waitlist table keyed from markets.metro_id, not the MSA code. PM looked: the PR asked for a look on socialus.org; no uat Issue or pm-reviewed label records one. Smoked: no. latest smoke-live on main 0f356a0 (2026-12-03, run 47109016000) was red: member on explore and ownerBusiness and operator on root and explore did not open in time (#1166); signedOut and stranger passed root and explore, member passed root. The run before (2026-12-02, run 46838827004) was green on root and explore for all five personas. `page` was last smoked 2026-11-29 (run 46297386189) and was red for member, ownerBusiness and operator. The metro-words guard itself is green.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -14135,7 +14169,7 @@
      "issues": [
       850
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] `members.home_town`, `zip_home()`, `member.zip.set` (#695, PR #757, review-skipped, green on e0f16a9). Checked: yes for this row, `tests/f103-markets-db.test.ts` marked F103.5 partial (#850): signup stores the Place, a zip in no Place gives the county remainder, each move re-resolves it, and no visitor or other member reads it by row, view, function or page (town_board, F118, returns counts only); seen failing against a zip change that keeps the old town. The marker is partial only for the day-it-opens half (row 5b)",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] `members.home_town`, `zip_home()`, `member.zip.set` (#695, PR #757, review-skipped, green on e0f16a9). Checked: yes for this row, `tests/f103-markets-db.test.ts` marked F103.5 partial (#850): signup stores the Place, a zip in no Place gives the county remainder, each move re-resolves it, and no visitor or other member reads it by row, view, function or page (town_board, F118, returns counts only); seen failing against a zip change that keeps the old town. The marker is partial only for the day-it-opens half (row 5b)",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -14161,7 +14195,7 @@
       616,
       1112
      ],
-     "note": "[V reread 2026-11-27; code and tests unchanged since 2026-11-20: git log on src/lib/auth, src/app/onboarding, src/components/onboarding, src/lib/market, src/lib/signup, scripts/market, supabase/migrations and the zip and market tests shows no commit after 2026-11-19] `backfill_home_towns(market)` exists, is idempotent and tested (`home-town-db.test`), service_role-only since #919. Since #1056 (2026-10-25, #616) there is a way to open a market: scripts/market/open-market.ts calls openMarket (src/lib/market/open-market.ts), which sets markets.is_open and metro_polygons.is_open, sends the one message and discards the addresses; it never calls backfill_home_towns (lines 27-38, read 2026-10-30), so a member who signed up while the market waited keeps no home town after it opens. Filed today as #1112 (launch-blocking: one call in the opener, agents alone)",
+     "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] `backfill_home_towns(market)` exists, is idempotent and tested (`home-town-db.test`), service_role-only since #919. Since #1056 (2026-10-25, #616) there is a way to open a market: scripts/market/open-market.ts calls openMarket (src/lib/market/open-market.ts), which sets markets.is_open and metro_polygons.is_open, sends the one message and discards the addresses; it never calls backfill_home_towns (lines 27-38, read 2026-10-30), so a member who signed up while the market waited keeps no home town after it opens. Filed today as #1112 (launch-blocking: one call in the opener, agents alone) 2026-12-04: #1112 queued for the Jan 6 opening (8 of 10) with done-when lines; still no PR.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -14326,29 +14360,29 @@
    "red": 0,
    "totals": {
     "built": {
-     "yes": 78,
-     "no": 19,
+     "yes": 85,
+     "no": 12,
      "unknown": 0
     },
     "checked": {
-     "yes": 61,
-     "no": 36,
+     "yes": 68,
+     "no": 29,
      "unknown": 0
     },
     "reviewed": {
-     "yes": 74,
-     "no": 23,
+     "yes": 75,
+     "no": 22,
      "unknown": 0
     },
     "shipped": {
-     "yes": 78,
-     "no": 19,
-     "unknown": 0
+     "yes": 84,
+     "no": 12,
+     "unknown": 1
     },
     "smoked": {
      "yes": 0,
-     "no": 19,
-     "unknown": 78
+     "no": 12,
+     "unknown": 85
     },
     "pm_looked": {
      "yes": 0,
@@ -14397,7 +14431,7 @@
   "sign-in-you": {
    "features": 6,
    "n": 50,
-   "red": 14,
+   "red": 15,
    "totals": {
     "built": {
      "yes": 26,
@@ -14420,8 +14454,8 @@
      "unknown": 3
     },
     "smoked": {
-     "yes": 6,
-     "no": 25,
+     "yes": 5,
+     "no": 26,
      "unknown": 19
     },
     "pm_looked": {
@@ -14435,32 +14469,32 @@
  "all": {
   "features": 48,
   "n": 435,
-  "red": 30,
+  "red": 31,
   "totals": {
    "built": {
-    "yes": 294,
-    "no": 141,
+    "yes": 301,
+    "no": 134,
     "unknown": 0
    },
    "checked": {
-    "yes": 207,
-    "no": 228,
+    "yes": 214,
+    "no": 221,
     "unknown": 0
    },
    "reviewed": {
-    "yes": 137,
-    "no": 298,
+    "yes": 138,
+    "no": 297,
     "unknown": 0
    },
    "shipped": {
-    "yes": 262,
-    "no": 141,
-    "unknown": 32
+    "yes": 268,
+    "no": 134,
+    "unknown": 33
    },
    "smoked": {
-    "yes": 19,
-    "no": 179,
-    "unknown": 237
+    "yes": 18,
+    "no": 173,
+    "unknown": 244
    },
    "pm_looked": {
     "yes": 0,
@@ -14577,17 +14611,10 @@
    "F128.8",
    "F129.8",
    "F130.5b",
-   "F130.6b",
    "F131.5",
    "F131.8",
    "F131.9",
    "F135.6",
-   "F137.1",
-   "F137.2",
-   "F137.3",
-   "F137.4",
-   "F137.5",
-   "F137.6",
    "F056.4",
    "F056.9b",
    "F069.2",
@@ -14601,7 +14628,6 @@
    "F030.5",
    "F057.2",
    "F057.3",
-   "F077.5",
    "F081.1",
    "F081.5",
    "F081.8b",
@@ -14611,7 +14637,8 @@
    "F081.12",
    "F081.13",
    "F081.14",
-   "F081.16",
+   "F081.16a",
+   "F081.16b",
    "F081.17",
    "F081.18",
    "F103.2b",
@@ -14832,7 +14859,13 @@
    "F125.6",
    "F125.9",
    "F128.1",
+   "F128.7",
+   "F130.6b",
    "F132.6",
+   "F137.3",
+   "F137.4",
+   "F137.5",
+   "F137.6",
    "F056.1a",
    "F056.2",
    "F056.7a",
@@ -14893,6 +14926,7 @@
    "F101.14",
    "F102.14",
    "F102.18",
+   "F130.6b",
    "F069.3",
    "F057.5",
    "F065.1",
@@ -15110,6 +15144,7 @@
    "F130.4",
    "F130.5a",
    "F130.6a",
+   "F130.6b",
    "F130.7",
    "F130.8",
    "F131.1",
@@ -15141,6 +15176,12 @@
    "F135.5",
    "F135.7",
    "F135.8",
+   "F137.1",
+   "F137.2",
+   "F137.3",
+   "F137.4",
+   "F137.5",
+   "F137.6",
    "F056.1a",
    "F056.2",
    "F056.5",
@@ -15160,6 +15201,7 @@
    "F065.3",
    "F065.4",
    "F065.5",
+   "F077.2",
    "F081.2",
    "F081.3",
    "F081.4",
@@ -15398,6 +15440,7 @@
    "F130.4",
    "F130.5a",
    "F130.6a",
+   "F130.6b",
    "F130.7",
    "F130.8",
    "F131.1",
@@ -15429,6 +15472,12 @@
    "F135.5",
    "F135.7",
    "F135.8",
+   "F137.1",
+   "F137.2",
+   "F137.3",
+   "F137.4",
+   "F137.5",
+   "F137.6",
    "F056.1a",
    "F056.2",
    "F056.5",
@@ -15477,10 +15526,6 @@
   "F063: area 'explore-map' is a guess; no Issue carries an area: label",
   "F093: scenario retired; shown, not counted",
   "F127: area 'ops' is a guess; no Issue carries an area: label",
-  "F128: area 'ops' is a guess; no Issue carries an area: label",
-  "F129: area 'ops' is a guess; no Issue carries an area: label",
-  "F130: area 'ops' is a guess; no Issue carries an area: label",
-  "F131: area 'ops' is a guess; no Issue carries an area: label",
   "F132: area 'ops' is a guess; no Issue carries an area: label",
   "F030: area 'sign-in-you' is a guess; no Issue carries an area: label",
   "F060: unknown cells: Smoked 4",
@@ -15508,11 +15553,12 @@
   "F127: unknown cells: Smoked 7",
   "F128: unknown cells: Smoked 8",
   "F129: unknown cells: Smoked 7",
-  "F130: unknown cells: Smoked 8",
+  "F130: unknown cells: Shipped 1, Smoked 9",
   "F131: unknown cells: Smoked 6",
   "F132: unknown cells: Smoked 8",
   "F133: unknown cells: Smoked 8",
   "F135: unknown cells: Smoked 7",
+  "F137: unknown cells: Smoked 6",
   "F056: unknown cells: Smoked 7",
   "F069: unknown cells: Shipped 1, Smoked 3",
   "F106: unknown cells: Smoked 1",

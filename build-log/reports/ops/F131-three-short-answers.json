@@ -3,10 +3,10 @@
  "feature": "F131",
  "title": "three short answers: what we built, where we are, what's next",
  "area": "ops",
- "area_source": "guess",
+ "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-11-20",
+ "as_of": "2026-12-04",
  "criteria": [
   {
    "id": "1",
@@ -22,7 +22,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "`src/lib/knowledge/answers.ts` (#1252) [V]. Checked: `[guards F131.1]` in `tests/knowledge-answers.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `src/lib/knowledge/answers.ts` (#1252) [V]. Checked: `[guards F131.1]` in `tests/knowledge-answers.test.ts`."
   },
   {
    "id": "2",
@@ -38,7 +38,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1252 [V]. Checked: `[guards F131.2]` in `tests/knowledge-answers.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.2]` in `tests/knowledge-answers.test.ts`."
   },
   {
    "id": "3",
@@ -54,7 +54,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1252 [V]. Checked: `[guards F131.3]` in `tests/knowledge-answers.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.3]` in `tests/knowledge-answers.test.ts`."
   },
   {
    "id": "4",
@@ -70,7 +70,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1252 [V]. Checked: `[guards F131.4]` in `tests/knowledge-answers.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.4]` in `tests/knowledge-answers.test.ts`."
   },
   {
    "id": "5",
@@ -88,7 +88,7 @@
    "issues": [
     1398
    ],
-   "note": "Half built: `knowledge.live_state` and `knowledge-answers.yml` (nightly 12:07 UTC) cover alarms, deploy, failing checks, launch blockers and PM items in socialus-web. Missing: items waiting on the PM in socialus-plan and socialus-ops (the workflow token reaches only this repo), per #1252 PR body [V]. Checked: only `[guards F131.5 partial]`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Half built: `knowledge.live_state` and `knowledge-answers.yml` (nightly 12:07 UTC) cover alarms, deploy, failing checks, launch blockers and PM items in socialus-web. Missing: items waiting on the PM in socialus-plan and socialus-ops (the workflow token reaches only this repo), per #1252 PR body [V]. Checked: only `[guards F131.5 partial]`."
   },
   {
    "id": "6",
@@ -105,7 +105,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Built in #1252 [V]. Checked: `[guards F131.6]` in `tests/knowledge-answers.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.6]` in `tests/knowledge-answers.test.ts`."
   },
   {
    "id": "7",
@@ -121,7 +121,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Same three texts written to socialus-plan `ANSWERS.md` by auto-merging PR (#1252) [V]. Checked: `[guards F131.7]` in `tests/knowledge-answers.test.ts`."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Same three texts written to socialus-plan `ANSWERS.md` by auto-merging PR (#1252) [V]. Checked: `[guards F131.7]` in `tests/knowledge-answers.test.ts`."
   },
   {
    "id": "8",
@@ -139,7 +139,7 @@
    "issues": [
     1254
    ],
-   "note": "Not built [V]: #1252 PR body 'F131.8 ... #1254'. #1254 (open) starts a week after the first nightly run."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1252 PR body 'F131.8 ... #1254'. #1254 (open) starts a week after the first nightly run."
   },
   {
    "id": "9",
@@ -157,7 +157,7 @@
    "issues": [
     1255
    ],
-   "note": "Not built [V]: #1252 PR body 'F131.9 ... #1255'. #1255 (open)."
+   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1252 PR body 'F131.9 ... #1255'. #1255 (open)."
   }
  ]
 }
