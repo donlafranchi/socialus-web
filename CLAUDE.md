@@ -83,6 +83,15 @@ Steps are for someone holding a phone who has not read the ticket. No file paths
 
 Full rule, including when he looks: `socialus-ops/process/PIPELINE.md` § Who checks what.
 
+## Doors, cleanup and friction (factory practices, the PM, 2026-12-04)
+
+Every PR fills `Door:`, `Cleanup:` and `Friction:` in `.github/pull_request_template.md`; the `door` check reads them.
+
+- **Two-way door** (a revert puts it back): merge it yourself once every check is green, by § Who checks what.
+- **One-way door** (hard to undo: schema and migrations, deleting member data, sign-in and security, money, legal pages, links people have shared, the merge rules and this check): never merge it yourself. The `door` check stays red until the PM adds `pm-approved` after your last commit; put the ask on the PM's to-do list (socialus-plan `TODO.md`), never mid-task in chat. `.github/one-way-paths.txt` is the floor; say one-way yourself for anything else hard to undo. Prefer shipping dark behind a flag (`src/lib/flags`), which often turns a one-way change into a two-way one.
+- **Cleanup:** anything the PR leaves behind (a flag to remove, an old path) is `done`, or a `chore · Cleanup: …` Issue that says when it is ready, linked on the line.
+- **Friction:** before marking a PR ready, ask yourself "what was hard, what was missing?" Slow or flaky steps, repeated work, missing or wrong information. File each lasting answer as a friction Issue (`.github/ISSUE_TEMPLATE/friction.md`, label `friction`; search open ones first and comment on a match) and list them on the line, or write `none`. Don't fix friction mid-task unless it is small and in scope. A weekly sweep groups reports that share a cause into one `friction-group` chore; fix those like any chore.
+
 ## The seeds are privileged
 
 `supabase/seeds/` writes as `postgres`: RLS bypassed, two triggers disabled,

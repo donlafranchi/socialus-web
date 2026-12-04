@@ -1,0 +1,59 @@
+name: door
+# Factory practices (the PM, 2026-12-04): every PR says whether it is a two-way door (easy to undo; agents merge it on
+# green) or a one-way door (hard to undo; waits for the PM's `pm-approved`). Also checks the Cleanup and Friction lines.
+# The rules live in scripts/check-door.cjs and .github/one-way-paths.txt, read from the BASE branch so a PR cannot
+# loosen the check that judges it. Tripwire, not a lock: see the LIMIT note in the script.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: door-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  door:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: |
+            scripts
+            .github
+      - name: Self-test
+        run: |
+          if [ -f scripts/check-door.cjs ]; then node scripts/check-door.cjs --self-test; else echo "door check lands with this PR; nothing on the base branch yet"; fi
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const ws = process.env.GITHUB_WORKSPACE;
+            if (!fs.existsSync(`${ws}/scripts/check-door.cjs`)) { core.notice('The door check lands with this PR; it judges PRs once merged.'); return; }
+            const { judge, readPatterns } = require(`${ws}/scripts/check-door.cjs`);
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const files = (await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 }))
+              .flatMap((f) => [f.filename, f.previous_filename].filter(Boolean));
+            const events = await github.paginate(github.rest.issues.listEvents, { owner, repo, issue_number: pr.number, per_page: 100 });
+            const commit = await github.rest.repos.getCommit({ owner, repo, ref: pr.head.sha });
+            const r = judge({
+              body: pr.body || '', files, patterns: readPatterns(`${ws}/.github/one-way-paths.txt`),
+              events, owner, lastCommitAt: commit.data.commit.committer.date,
+            });
+            // The one-way label is how the PM finds what waits on him (GitHub app: Pull requests, filter by label).
+            const has = pr.labels.some((l) => l.name === 'one-way');
+            try {
+              if (r.oneWay && !has) await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: ['one-way'] });
+              if (!r.oneWay && has) await github.rest.issues.removeLabel({ owner, repo, issue_number: pr.number, name: 'one-way' });
+            } catch (e) { core.warning(`could not set the one-way label: ${e.message}`); }
+            if (r.hits.length) core.info(`One-way paths touched: ${r.hits.join(', ')}`);
+            if (r.problems.length) { core.setFailed(`Fix the PR description:\n- ${r.problems.join('\n- ')}`); return; }
+            if (r.waiting) { core.setFailed(`One-way door: waits for the PM (${r.waiting}). Agents never merge this themselves.`); return; }
+            core.info(r.oneWay ? 'One-way door, approved by the PM after the last commit.' : 'Two-way door: agents may merge once the other checks are green.');
