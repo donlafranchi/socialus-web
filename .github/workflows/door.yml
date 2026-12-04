@@ -69,7 +69,12 @@ jobs:
               const runs = await github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: 'apply.yml', branch: pr.head.ref, per_page: 50 });
               applyRuns = runs.data.workflow_runs.map((r) => ({ by: (r.triggering_actor || r.actor)?.login, ok: r.conclusion === 'success', at: r.updated_at }));
             } catch (e) { core.info('No Apply migrations workflow here.'); }
-            const r = judge({
+            // Until this version of the script is on the base branch, the older judge takes paths and the last commit time.
+            const legacy = !MIGRATION;
+            const r = legacy ? judge({
+              body: pr.body || '', files: files.map((f) => f.filename), patterns: readPatterns(`${ws}/.github/one-way-paths.txt`),
+              events, owner, lastCommitAt: commits.length ? commits[commits.length - 1].at : new Date().toISOString(),
+            }) : judge({
               body: pr.body || '', files,
               patterns: readPatterns(`${ws}/.github/one-way-paths.txt`),
               reviewPatterns: readPatterns(`${ws}/.github/second-review-paths.txt`),
@@ -81,8 +86,8 @@ jobs:
               if (r.oneWay && !has) await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: ['one-way'] });
               if (!r.oneWay && has) await github.rest.issues.removeLabel({ owner, repo, issue_number: pr.number, name: 'one-way' });
             } catch (e) { core.warning(`could not set the one-way label: ${e.message}`); }
-            if (r.hits.length) core.info(`One-way: ${r.hits.map((h) => `${h.file} (${h.why})`).join(', ')}`);
-            if (r.review.length) core.info(`Second review: ${r.review.join(', ')}`);
+            if (r.hits.length) core.info(`One-way: ${r.hits.map((h) => (h.file ? `${h.file} (${h.why})` : h)).join(', ')}`);
+            if (r.review?.length) core.info(`Second review: ${r.review.join(', ')}`);
             let fail = null;
             if (r.problems.length) fail = `Fix the PR description:\n- ${r.problems.join('\n- ')}`;
             else if (r.waiting) fail = `One-way door: waits for the PM (${r.waiting}). Agents never merge this themselves.`;
