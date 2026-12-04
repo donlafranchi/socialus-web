@@ -34,6 +34,20 @@ describe('the v2 loader plans only a seed that holds together', () => {
     expect(plan.calls.filter((c) => c.file === 'trees').length + plan.held.length).toBeGreaterThanOrEqual(seed.trees.length)
   })
 
+  it('loads the moved practices, each with a domain by its subject, and practice.talk-to-the-pm with the old store\'s words', () => {
+    const slugs = seed.guides.map((g) => g.slug)
+    expect(slugs).toContain('practice.talk-to-the-pm')
+    const moved = readSeed(SEED).guides.filter((g) => ['practice.value-test', 'practice.builder-accounts', 'practice.planning-views'].includes(g.slug as string))
+    expect(Object.fromEntries(moved.map((g) => [g.slug, g.domain]))).toEqual({ 'practice.value-test': 'building', 'practice.builder-accounts': 'telemetry-and-bugs', 'practice.planning-views': 'building' })
+    expect(seed.guides.filter((g) => !g.domain)).toEqual([])
+    expect(seed.guides.find((g) => g.slug === 'practice.talk-to-the-pm')?.text).toMatch(/^Say what changed for the PM and what it means, in plain words\./)
+  })
+
+  it('holds back only solution.direct-messaging (no opportunity is named for it yet)', () => {
+    const plan = planLoad(seed, oldStoreFor(seed))
+    expect(plan.held.map((h) => h.split(':')[0])).toEqual(['solution.direct-messaging'])
+  })
+
   it('a dangling was id fails the load', () => {
     const plan = planLoad(tiny(), oldOf())
     expect(plan.problems).toEqual(['principle.p: was D-1 is not a record in the old store'])

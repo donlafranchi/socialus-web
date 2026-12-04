@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "practice.talk-to-the-pm",
+    "kind": "practice",
+    "name": "Talk to the PM",
+    "text": "Say what changed for the PM and what it means, in plain words. Bullets, one line each; never multiple paragraphs, never one single paragraph. Explain only when asked, and then in one long sentence. No file names, ticket or PR numbers, code terms, tool names or workflow names unless the PM asks; a number may follow in brackets only to help lookup. Say what the thing is in a few words. Status first. Recommend one option, with A/B/C and a one-line trade-off only when the PM must choose. End with the one next action, and say who does it. Say what was checked and what was only assumed. If something is blocked, say what the PM needs to do, in steps they can follow on a phone. A report to Dispatch follows the same rule, because Dispatch relays it to the PM.",
+    "why": "The PM does not read code: a reply that makes them ask \"huh?\" is wrong.",
+    "holds": "always",
+    "status": "live",
+    "was": [
+      "practice.talk-to-the-pm"
+    ],
+    "check": null,
+    "domain": "communications"
+  }
+]

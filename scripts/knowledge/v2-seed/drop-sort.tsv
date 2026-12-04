@@ -1,5 +1,5 @@
 id	verdict	target	confidence	pm_agrees	reason
-D-0003	moves-to	F056 Pages contact settings spec	80	likely	Per-field everyone/members switch is one feature's design; privacy spirit sits in principle.you-choose
+D-0003	moves-to	F056 Pages contact settings spec	80	yes	Per-field everyone/members switch is one feature's design; privacy spirit sits in principle.you-choose
 D-0004	covered	guideline.a-page-helps-visitors-decide	100	yes	Page plan, approved with changes (the PM, 2026-12-01)
 D-0006	covered	guideline.a-page-helps-visitors-decide	100	yes	Page plan, approved with changes (the PM, 2026-12-01)
 D-0007	history	concept.tag	100	yes	Search by meaning plus AI buckets replaced picking from a tag list; untagged Pages are still findable by meaning (the PM approved after re-check, 2026-11-30)
@@ -55,7 +55,7 @@ D-0104	history		100	yes	Replaced: owners agree once, not per Page (the PM chose 
 D-0105	moves-to	F082 spec; code change web #1563	100	yes	Agree once, before the first Page goes live (not drafts), and again when the rules change (the PM chose B, 2026-11-30)
 D-0107	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0108	covered	concept.page-owner / concept.post (local tip)	100	yes	The PM (2026-11-30)
-D-0109	moves-to	code: copy module (F084)	70	likely	Where copy strings live is a code structure choice; approval is practice.copy-voice
+D-0109	moves-to	code: copy module (F084)	70	yes	Where copy strings live is a code structure choice; approval is practice.copy-voice
 D-0110	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0111	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0112	moves-to	F086 /you spec	80	yes	One screen's purpose; concept.member already names You
@@ -65,7 +65,7 @@ D-0115	history	concept.item	100	yes	The PM (2026-11-30): newer wins; contradicts
 D-0116	history	concept.page / concept.section	100	yes	Page sections decision: one Page per entity can sell and host by adding sections, so the premise is gone (the PM approved after re-check, 2026-11-30)
 D-0117	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0121	moves-to	market intelligence spec (search demand); unknown words get their own record	100	yes	Search demand is market intelligence; the unknown-word list is a separate safety question about slang and code words (the PM, 2026-11-30)
-D-0123	moves-to	F090 links spec	75	likely	Consented imports count as typed links is one feature's rule
+D-0123	moves-to	F090 links spec	75	yes	Consented imports count as typed links is one feature's rule
 D-0126	moves-to	F091 copy	85	yes	A heading string
 D-0128	history	concept.request	100	yes	Filter modal likely superseded by chat-search answers (concept.request); if kept, it belongs in F092 (the PM approved as sorted, 2026-11-30)
 D-0133	later	neighbourhood search	100	yes	Typed neighbourhood search waits until members ask; maps plan (the PM, 2026-12-01)
@@ -88,14 +88,14 @@ D-0182	moves-to	waitlist spec (solution.waitlist)	100	yes	Open-your-town after s
 D-0183	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0185	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
 D-0186	moves-to	waitlist / open-your-town spec (solution.waitlist)	100	yes	The PM (2026-11-30); switching on after soft launch comes to the PM
-D-0192	moves-to	F125 knowledge store spec	75	likely	Serving outside agents from a snapshot is one feature's design
+D-0192	covered	practice.how-the-store-is-built	100	yes	Tools plan, approved by topic (the PM, 2026-12-04)
 D-0193	covered	practice.how-the-store-is-built (domain field); web #1558	100	yes	The PM (2026-11-30)
-D-0194	moves-to	F125 spec / store infra code	80	yes	Where the old store is hosted is one feature's setup, not a reusable rule.
-D-0198	moves-to	F125 spec / store infra code	80	yes	Stage-1 login reach is a setup detail of one feature.
-D-0199	moves-to	F126 spec	75	likely	How store conditions unlock is one feature's design.
-D-0202	moves-to	F128 spec	80	yes	What the chat-project pack carries is one feature's call.
+D-0194	covered	practice.how-the-store-is-built	100	yes	Tools plan, approved by topic (the PM, 2026-12-04)
+D-0198	covered	practice.how-the-store-is-built	100	yes	Tools plan, approved by topic (the PM, 2026-12-04)
+D-0199	moves-to	spec	100	yes	Tool setting stays in its spec (tools plan, 2026-12-04)
+D-0202	moves-to	spec	100	yes	Tool setting stays in its spec (tools plan, 2026-12-04)
 D-0203	covered	solution.direct-messaging	100	yes	The PM (2026-11-30): idea with direction
-D-0204	moves-to	foundation/metrics.md	70	likely	Illustrative thresholds belong in the metrics doc; measure-before-target is that doc's own rule.
+D-0204	moves-to	foundation/metrics.md	70	yes	Illustrative thresholds belong in the metrics doc; measure-before-target is that doc's own rule.
 D-0205	history	principle.real-relationships-in-real-life	100	yes	The charter and its generator belong to the old store; its three flips now live in the principles. (the PM approved as sorted, 2026-11-30)
 D-0219	covered	guideline.public-facts-start-unclaimed-pages	100	yes	The Page is labeled unclaimed; its dated shows from the venue's own schedule are real events, credited (the PM approved after re-check, 2026-11-30)
 D-0220	history		100	yes	Page plan: Posts point to offers; no featured-products cap
@@ -108,7 +108,7 @@ D-0251	history	guideline.producers-see-aggregates-only	100	yes	The PM (2026-11-3
 D-0260	moves-to	notifications spec; spirit in guideline.no-pull-back	100	yes	The PM (2026-11-30)
 D-0268	history	practice.copy-voice	85	yes	A log that the voice guide confirmed rules; the rules live in the copy tone guide.
 D-0269	history	practice.copy-voice	85	yes	A log that rules were added to the voice guide; they live there.
-D-0270	moves-to	copy tone guide (voice guide)	70	likely	A locked tagline is a copy string, owned by the voice guide and the PM's copy approval.
+D-0270	moves-to	copy tone guide (voice guide)	70	yes	A locked tagline is a copy string, owned by the voice guide and the PM's copy approval.
 D-0273	history	concept.page-owner	85	yes	Superseded: creator was retired 2026-11-16; person-nouns now sit as other names on page-owner and page-supporter.
 D-0282	moves-to	code: advisor allowlist in tests	90	yes	An accepted security-advisor exception belongs in the allowlist with its reason.
 D-0283	covered	concept.local / solution.registration-check / solution.identity-badges	100	yes	Local self-declared, registration check idea and identity badges idea now hold all of this (the PM approved after re-check, 2026-11-30)
@@ -137,19 +137,19 @@ D-0339	covered	guideline.design-look-from-what-we-have	100	yes	Design joins the 
 D-0340	covered	guideline.design-tokens-in-code	100	yes	Design joins the store as provisional records (the PM, 2026-12-01); terracotta and Aime are the current direction
 D-0341	moves-to	design language doc	100	yes	One-hand reach is a UI design aim; lives with the design principles, not the store. (the PM approved as sorted, 2026-11-30)
 D-0343	moves-to	waitlist spec (solution.waitlist); concept.waitlist holds the rule	100	yes	Duplicate of the thresholds record: 100/1,000 is a placeholder; a good mix of maker categories matters, numbers set with data (the PM approved after re-check, 2026-11-30)
-D-0344	moves-to	surfaces spec / roadmap	75	likely	How store apps get built is one later feature's plan.
+D-0344	moves-to	surfaces spec / roadmap	75	yes	How store apps get built is one later feature's plan.
 D-0346	covered	concept.place	100	yes	Address /<town>-<st>/<page> fixed at first publish, built in the app; old links forward (the PM, 2026-11-30)
 D-0347	history		100	yes	One-time cleanup of old URL shapes (maps plan)
-D-0349	moves-to	samples / unclaimed Pages spec	75	likely	How sample cards are marked is one feature's UI.
-D-0351	moves-to	F128 spec	80	yes	Pack refresh cadence is one feature's call.
-D-0354	moves-to	F129 spec	80	yes	One feature's answer format.
+D-0349	moves-to	samples / unclaimed Pages spec	75	yes	How sample cards are marked is one feature's UI.
+D-0351	moves-to	spec	100	yes	Tool setting stays in its spec (tools plan, 2026-12-04)
+D-0354	covered	guideline.say-only-what-works-today	100	yes	Tools plan, approved by topic (the PM, 2026-12-04)
 D-0359	moves-to	moderation spec (F078)	100	yes	Urgent alerts reach the PM by email for now, by text once SocialUs has its own number (the PM, 2026-11-30)
 D-0362	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0363	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
 D-0366	covered	guideline.design-look-from-what-we-have	100	yes	Design joins the store as provisional records (the PM, 2026-12-01); terracotta and Aime are the current direction
 D-0367	moves-to	F102 safety spec	100	yes	The PM (2026-11-30): detail moves to the safety spec; NCMEC under rule.illegal-content-preserved-and-reported
-D-0370	moves-to	F129 spec	80	yes	One feature's wording rule.
-D-0371	moves-to	F131 spec	70	likely	How the PM's planning questions are answered is one feature; may overlap the PM-reporting practice.
+D-0370	covered	guideline.say-only-what-works-today	100	yes	Tools plan, approved by topic (the PM, 2026-12-04)
+D-0371	moves-to	spec	100	yes	Tool setting stays in its spec (tools plan, 2026-12-04)
 D-0375	covered	guideline.signed-out-reads-as-stranger	100	yes	Visitor scope is set there; note its every-write-needs-an-account line limits letting visitors support owners. (the PM approved as sorted, 2026-11-30)
 D-0379	moves-to	F080 spec / code: hash check and screening; drop the no-children confirmation	100	yes	Child-photo block retired today: the uploader's no-children confirmation goes; the hash check stays (the PM approved after re-check, 2026-11-30)
 D-0381	covered	guideline.one-door-in	100	yes	Joining plan, approved (the PM, 2026-12-01)
@@ -161,7 +161,7 @@ D-0395	covered	concept.local	100	yes	concept.local and concept.request already s
 D-0396	covered	guideline.maps-when-where-decides	100	yes	Search shows what is on now and near is the first map case
 D-0397	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
 D-0403	moves-to	search / market intelligence spec	100	yes	The PM (2026-11-30): search is global market intelligence; guideline.producers-see-aggregates-only governs
-D-0405	moves-to	F132 spec	70	likely	Who reads story maps is one feature's access call.
+D-0405	moves-to	spec	100	yes	Tool setting stays in its spec (tools plan, 2026-12-04)
 D-0419	history		90	yes	A removed banner, already built.
 D-0422	history		100	yes	Posts plan: build order lives in Issue ranks
 D-0423	history		100	yes	Posts plan: repeat display detail waits

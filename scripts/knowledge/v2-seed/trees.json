@@ -690,7 +690,7 @@
     "slug": "assumption-test.survey-says-it-matters",
     "level": "assumption-test",
     "name": "The survey says knowing the owner matters",
-    "parent": "opportunity.know-who-im-supporting",
+    "parent": "solution.know-your-page-owner",
     "status": "planned",
     "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
     "text": "An early, weaker read of the want: survey-takers say knowing who's behind a business matters to them. What people say, not what they do."

@@ -243,9 +243,27 @@ export function planLoad(seed: Seed, old: OldStore): Plan {
   return { calls, problems, held, domainsDefaulted, statusDefaulted }
 }
 
+/** The practices moved out of the practices list, each in the domain of its subject (the PM's key edits every domain for now). */
+export const MOVED_DOMAINS: Record<string, string> = {
+  'practice.design-for-one-part-time-operator': 'building',
+  'practice.members-self-correct-first': 'trust-and-safety',
+  'practice.no-bare-vague-terms': 'communications',
+  'practice.value-test': 'building',
+  'practice.untagged-rulings-are-for-now': 'building',
+  'practice.planning-views': 'building',
+  'practice.builder-accounts': 'telemetry-and-bugs',
+  'practice.flags-of-our-own': 'building',
+  'practice.load-sim-and-checkpoints': 'telemetry-and-bugs',
+}
+
 export function readSeed(dir: string): Seed {
   const read = (f: string) => JSON.parse(readFileSync(resolve(dir, f), 'utf8')) as Json[]
-  return { guides: read('guides.json'), ontology: read('ontology.json'), trees: read('trees.json'), asks: read('asks.json') }
+  const moved = read('moved-out-of-practices.json').map((r) => {
+    const domain = MOVED_DOMAINS[r.slug as string]
+    if (!domain) throw new Error(`${r.slug} is a moved practice with no domain chosen in MOVED_DOMAINS.`)
+    return { ...r, domain }
+  })
+  return { guides: [...read('guides.json'), ...moved, ...read('added-practices.json')], ontology: read('ontology.json'), trees: read('trees.json'), asks: read('asks.json') }
 }
 
 export async function readOldStore(db: ClientBase): Promise<OldStore> {
