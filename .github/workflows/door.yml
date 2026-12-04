@@ -54,7 +54,7 @@ jobs:
             const files = (await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 }))
               .flatMap((f) => [{ filename: f.filename, status: f.status }, ...(f.previous_filename ? [{ filename: f.previous_filename, status: 'removed' }] : [])]);
             const migrationTexts = {};
-            for (const f of files.filter((x) => x.status === 'added' && MIGRATION.test(x.filename))) {
+            for (const f of files.filter((x) => x.status === 'added' && MIGRATION && MIGRATION.test(x.filename))) {
               const c = await github.rest.repos.getContent({ owner, repo, path: f.filename, ref: pr.head.sha });
               migrationTexts[f.filename] = Buffer.from(c.data.content, 'base64').toString('utf8');
             }
