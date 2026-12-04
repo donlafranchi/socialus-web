@@ -1802,5 +1802,32 @@
       "Google A2UI",
       "MCP Apps"
     ]
+  },
+  {
+    "slug": "concept.brand-and-design-system",
+    "kind": "concept",
+    "name": "Brand and design system",
+    "text": "The full design package: a design system (tokens for color, type and spacing, components, patterns, content and voice rules) plus brand guidelines (logo, color, type, imagery, voice). Written so agents can read it; tokens run in code and the store holds the choices and their reasons.",
+    "why": "The PM (2026-12-01): asked what a full design package for the program is called.",
+    "other_names": [
+      "style guide (the narrower term)",
+      "brand book",
+      "design language"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      "guideline.design-widgets-not-screens"
+    ],
+    "status": "provisional",
+    "holds": "for-now",
+    "was": [],
+    "precedents": [
+      "Material",
+      "Apple HIG",
+      "Shopify Polaris",
+      "Stripe"
+    ]
   }
 ]

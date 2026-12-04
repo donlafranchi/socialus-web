@@ -3,7 +3,7 @@
 Written 2026-12-04. Everything the review settled went into the new store. What is below still needs a home or a decision, grouped by topic. Nothing here blocks the new store.
 
 ## Open decisions
-- **Plan 8, our own tools:** honesty rule (D-0354, 0370) as a guideline; security records (D-0192, 0194, 0198) go to the pending practice how-the-store-is-built (needs the operator key); tool settings (D-0199, 0202, 0351, 0371, 0405) stay in their specs. Not yet decided.
+- **Plan 8, our own tools:** done by topic (2026-12-04): honesty guideline recorded; security rules added to practice how-the-store-is-built (needs the operator key to lock in); tool settings stay in specs.
 - **Test the rules against failure cases:** robustness and gaps for Plan 8. The store's own SQL suite (supabase/tests/knowledge_store.sql) already covers the wall between departments; the rest is open.
 - **Housekeeping drops:** about 7 records, history only.
 - **Pending practices:** PR-0011 how-the-store-is-built and record-only-what-agents-reuse need the PM's operator key.
@@ -15,7 +15,7 @@ Written 2026-12-04. Everything the review settled went into the new store. What 
 - Choose the generated-interface approach at build time (own components via the tool-call pattern is the fit; A2UI and MCP Apps are for other hosts).
 
 ## Marketing (domain: marketing)
-- Not started. Same pattern: PM decides goal, audience, one message, go or no-go; agents bring options. A campaign is a tree under the outcome 'Sacramento opens'. D-0270 (name line and subhead locked) belongs here.
+- Five provisional guidelines drafted (2026-12-04). Same pattern: PM decides goal, audience, one message, go or no-go; agents bring options. A campaign is a tree under the outcome 'Sacramento opens'. D-0270 (name line and subhead locked) belongs here.
 
 ## Build tickets
 - #1560 Items: things as nodes, Offer, Ask and Propose as verbs; add Project; free applies to products too.
