@@ -502,7 +502,10 @@
     "built": "not-built",
     "was": [],
     "example": "know-your-page-owner",
-    "story_map": "story-map.who-is-local-here"
+    "story_map": [
+      "story-map.back-someone-local",
+      "story-map.tell-my-story-as-a-page-owner"
+    ]
   },
   {
     "slug": "feature.page-owner-card",

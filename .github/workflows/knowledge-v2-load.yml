@@ -1,0 +1,56 @@
+name: Knowledge v2 load
+
+# #1558 — loads the reviewed v2 seed (scripts/knowledge/v2-seed) into the new
+# knowledge tables in socialus-db. The tables come from a migration, applied
+# first by apply.yml.
+#
+# MANUAL ONLY, like knowledge-import.yml: type "load" to write; anything else
+# is a dry run that does all the work and rolls it back. Re-runnable: a second
+# run on an unchanged seed changes nothing. It refuses, writing nothing, when
+# a `was` id is not an old-store record or a slug or link points nowhere.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "load" to write to the production database. Anything else is a dry run.'
+        required: false
+        type: string
+        default: dry run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knowledge-import
+  cancel-in-progress: false
+
+jobs:
+  load:
+    name: Load the v2 seed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build the database connection string
+        id: dburl
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          url="$(bash scripts/supabase-db-url.sh)"
+          echo "::add-mask::$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Load
+        env:
+          DATABASE_URL: ${{ steps.dburl.outputs.url }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          write=""
+          if [ "$CONFIRM" = "load" ]; then write="--commit"; else echo "Dry run: nothing will be written."; fi
+          npx tsx scripts/knowledge/v2-load.ts $write
