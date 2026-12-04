@@ -11,7 +11,7 @@
 //      tsx scripts/knowledge/backup.ts --verify <dir>   (also reads the live counts when DATABASE_URL is set)
 
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import { Client, type ClientBase } from 'pg'
 
@@ -24,8 +24,17 @@ export interface Manifest {
 }
 
 export function assertPrivatePlace(dir: string): void {
-  const p = resolve(dir)
-  if (p === REPO || p.startsWith(REPO + sep)) {
+  // Follow symlinks through the nearest existing ancestor, and compare without case (macOS).
+  let head = resolve(dir)
+  const tail: string[] = []
+  while (!existsSync(head) && head !== resolve(head, '..')) {
+    tail.unshift(head.slice(resolve(head, '..').length + 1))
+    head = resolve(head, '..')
+  }
+  const p = resolve(realpathSync(head), ...tail)
+  const lower = p.toLowerCase()
+  const repo = realpathSync(REPO).toLowerCase()
+  if (lower === repo || lower.startsWith(repo + sep)) {
     throw new Error(`${p} is inside this public repository. Back up to the private socialus-legal repo instead.`)
   }
 }

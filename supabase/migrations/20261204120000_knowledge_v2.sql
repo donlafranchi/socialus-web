@@ -238,7 +238,20 @@ $$;
 -- One slug, once: registers it, or checks it is still the same kind of thing.
 create function knowledge._v2_slug(p_slug text, p_type text, p_domain text, p_prefix text) returns void
 language plpgsql security definer set search_path = '' as $$
+declare
+  w knowledge.agents := knowledge._writer();
+  was_domain text;
 begin
+  -- Moving a record to another domain needs the right to the one it leaves, and legal access for anything into or out of legal.
+  select domain into was_domain from knowledge.slugs where slug = p_slug;
+  if was_domain is not null and was_domain <> p_domain then
+    if not w.operator and was_domain <> all (w.departments) then
+      raise exception 'This key may not change a record in another domain.' using errcode = 'insufficient_privilege';
+    end if;
+    if (was_domain = 'legal' or p_domain = 'legal') and not knowledge.legal_access() then
+      raise exception 'Moving a record into or out of legal needs legal access.' using errcode = 'insufficient_privilege';
+    end if;
+  end if;
   if p_slug is null or left(p_slug, length(p_prefix) + 1) <> p_prefix || '.' then
     raise exception 'The slug % must start with "%." (its kind or level).', p_slug, p_prefix using errcode = 'check_violation';
   end if;
@@ -374,6 +387,8 @@ declare
   par_rank integer;
   fw text;
   par text;
+  old_pl jsonb;
+  new_pl jsonb;
 begin
   perform knowledge._v2_known(p, array['slug', 'level', 'name', 'text', 'why', 'domain', 'status', 'built', 'was', 'code_area', 'extra', 'placements']);
   w := knowledge._v2_writer(p ->> 'domain', p_reason);
@@ -414,6 +429,10 @@ begin
     'domain', p ->> 'domain', 'status', p ->> 'status', 'built', p ->> 'built', 'was', to_jsonb(knowledge._v2_arr(p, 'was')),
     'code_area', to_jsonb(knowledge._v2_arr(p, 'code_area')), 'extra', coalesce(p -> 'extra', '{}'::jsonb));
   select to_jsonb(n) - 'version' - 'created_at' - 'updated_at' into old_row from knowledge.nodes n where n.slug = p ->> 'slug';
+  select coalesce(jsonb_agg(jsonb_build_object('framework', np.framework, 'parent', np.parent) order by np.framework), '[]'::jsonb)
+    into old_pl from knowledge.node_parents np where np.node = p ->> 'slug';
+  select coalesce(jsonb_agg(jsonb_build_object('framework', x ->> 'framework', 'parent', x ->> 'parent') order by x ->> 'framework'), '[]'::jsonb)
+    into new_pl from jsonb_array_elements(p -> 'placements') x;
   if old_row is not null and old_row ->> 'level' <> p ->> 'level' then
     raise exception 'A node keeps its level (and so its slug).' using errcode = 'check_violation';
   end if;
@@ -422,7 +441,7 @@ begin
     values (p ->> 'slug', p ->> 'level', p ->> 'name', p ->> 'text', p ->> 'why', p ->> 'domain', p ->> 'status', p ->> 'built',
             knowledge._v2_arr(p, 'was'), knowledge._v2_arr(p, 'code_area'), coalesce(p -> 'extra', '{}'::jsonb))
     returning version into v;
-  elsif old_row is distinct from new_row then
+  elsif old_row is distinct from new_row or old_pl is distinct from new_pl then
     update knowledge.nodes set name = p ->> 'name', text = p ->> 'text', why = p ->> 'why', domain = p ->> 'domain', status = p ->> 'status',
            built = p ->> 'built', was = knowledge._v2_arr(p, 'was'), code_area = knowledge._v2_arr(p, 'code_area'),
            extra = coalesce(p -> 'extra', '{}'::jsonb), version = version + 1, updated_at = now()
@@ -431,11 +450,13 @@ begin
     v := (select version from knowledge.nodes where slug = p ->> 'slug');
   end if;
   -- Places: set to exactly those given.
+  delete from knowledge.node_parents np where np.node = p ->> 'slug'
+    and np.framework <> all (array(select x ->> 'framework' from jsonb_array_elements(p -> 'placements') x));
   for pl in select * from jsonb_array_elements(p -> 'placements') loop
     insert into knowledge.node_parents (node, framework, parent) values (p ->> 'slug', pl ->> 'framework', pl ->> 'parent')
     on conflict (node, framework) do update set parent = excluded.parent;
   end loop;
-  if old_row is not distinct from new_row then
+  if old_row is not distinct from new_row and old_pl is not distinct from new_pl then
     return jsonb_build_object('slug', p ->> 'slug', 'result', 'same', 'version', v);
   end if;
   perform knowledge._v2_log(p ->> 'slug', v, new_row || jsonb_build_object('placements', p -> 'placements'), w, p_reason);

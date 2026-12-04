@@ -185,3 +185,27 @@ begin
   assert not has_table_privilege('anon', 'knowledge.guides', 'select') and not has_table_privilege('authenticated', 'knowledge.nodes', 'select'),
     'an app role can read the new tables';
 end $$;
+
+-- test: a record cannot be taken over by moving it to another domain, and re-parenting is a change that leaves a version
+do $$
+declare
+  r jsonb;
+begin
+  perform knowledge.put_guide('{"slug":"rule.secret","kind":"rule","name":"S","text":"t","why":"w","status":"live","holds":"always","domain":"legal"}', 'r');
+  perform pg_temp.act('build');
+  assert pg_temp.refused($q$select knowledge.put_guide('{"slug":"rule.secret","kind":"rule","name":"S","text":"t","why":"w","status":"live","holds":"always","domain":"building"}', 'move')$q$) is not null,
+    'a building key moved a legal guide into building';
+  perform pg_temp.act('ops');
+  assert (select domain from knowledge.guides where slug = 'rule.secret') = 'legal', 'the legal guide moved';
+  perform knowledge.put_guide('{"slug":"rule.fin","kind":"rule","name":"S","text":"t","why":"w","status":"live","holds":"always","domain":"finance"}', 'r');
+  perform pg_temp.act('build');
+  assert pg_temp.refused($q$select knowledge.put_guide('{"slug":"rule.fin","kind":"rule","name":"S","text":"t","why":"w","status":"live","holds":"always","domain":"building"}', 'move')$q$) is not null,
+    'a building key took a finance guide into its own domain';
+  perform pg_temp.act('ops');
+  perform knowledge.put_node('{"slug":"outcome.o2","level":"outcome","name":"O","why":"w","domain":"building","status":"approved","placements":[{"framework":"opportunity-tree"}]}', 'r');
+  perform knowledge.put_node('{"slug":"opportunity.a","level":"opportunity","name":"A","why":"w","domain":"building","status":"approved","placements":[{"framework":"opportunity-tree","parent":"outcome.o"}]}', 'r');
+  r := knowledge.put_node('{"slug":"opportunity.a","level":"opportunity","name":"A","why":"w","domain":"building","status":"approved","placements":[{"framework":"opportunity-tree","parent":"outcome.o2"}]}', 'move parent');
+  assert r->>'result' = 'changed' and (r->>'version')::int = 2, format('re-parenting was not a change: %s', r);
+  assert (select parent from knowledge.node_parents where node = 'opportunity.a') = 'outcome.o2', 'the parent did not change';
+  assert (select count(*) from knowledge.v2_history where slug = 'opportunity.a') = 2, 're-parenting left no version';
+end $$;
