@@ -1,0 +1,1161 @@
+[
+  {
+    "slug": "outcome.more-towns-open-with-active-members",
+    "view": "opportunity-tree",
+    "level": "outcome",
+    "name": "More towns open with active members",
+    "text": "Members bring their own town onto SocialUs, by their own act, until it opens.",
+    "why": "Shown to the PM as the worked example he approved (2026-11-29, \"A\"); #1558: outcome names are new words the PM approves before they go live.",
+    "parent": null,
+    "status": "approved",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "opportunity.i-want-socialus-in-my-town",
+    "view": "opportunity-tree",
+    "level": "opportunity",
+    "name": "I want SocialUs in my town",
+    "text": "A newcomer wants to say what they'd do here, simply, one question at a time, and be told when their town opens.",
+    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in a format that allows them to answer one question at a time and walk though some screens.\"",
+    "parent": "outcome.more-towns-open-with-active-members",
+    "status": "approved",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "solution.waitlist",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "The waitlist",
+    "text": "Communities open their own town by meeting public thresholds; until then, people wait on its list.",
+    "why": "The PM (2026-06-22, returned in F118, 2026-10-31). CO-0002 is marked deferred; its waitlist part is built.",
+    "parent": "opportunity.i-want-socialus-in-my-town",
+    "status": "built",
+    "built": "part-built",
+    "was": [
+      "CO-0002"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "opportunity.help-my-town-open-first",
+    "view": "opportunity-tree",
+    "level": "opportunity",
+    "name": "Help my town open first",
+    "text": "Members want to see their town's progress and help it open sooner by bringing others in, in a friendly race with nearby towns.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous.",
+    "parent": "outcome.more-towns-open-with-active-members",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "solution.search-open-everywhere",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Search open in every town",
+    "text": "Anyone can search in any town, open or not; in a town not yet open, searches become anonymous counts of what it wants, shown to Page creators there and used to pick where to open next.",
+    "why": "The PM (2026-11-30). Precedents: Uber and DoorDash collect demand in cities they don't serve yet; Google Trends shows only terms with enough volume.",
+    "parent": "opportunity.help-my-town-open-first",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "solution.friendly-town-race",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Friendly town race",
+    "text": "Towns' progress toward opening, shown side by side as anonymous counts; nobody loses, a town just waits until it opens.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous. Precedents: Google Fiber's 2010 city contest (mobilized ~1,100 cities); Amazon HQ2 (backlash when towns bid giveaways, so compete on what members do); Duolingo leagues and Strava clubs (small, friendly).",
+    "parent": "opportunity.help-my-town-open-first",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "solution.growth-leaderboard",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Who helped us grow",
+    "text": "Members who choose to can appear on a leaderboard of how much they helped SocialUs grow (people brought in, Pages started); off unless they opt in.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous. Builds on Founders and Movers & Shakers (the PM, 2026-10-31).",
+    "parent": "opportunity.help-my-town-open-first",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "slug": "assumption-test.don-walks-waitlist",
+    "view": "opportunity-tree",
+    "level": "assumption-test",
+    "name": "The PM walks the waitlist on his phone by December 4",
+    "text": "Assumption: a newcomer says what they're after in four or five phone screens. Test: the PM walks it live on his phone.",
+    "why": "Brief criterion (approved 2026-11-13): the PM walks the whole journey on his phone at a live socialus.org link before anyone else sees it.",
+    "parent": "solution.waitlist",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join",
+    "due": "2026-12-04"
+  },
+  {
+    "slug": "strategic-theme.opening-a-town",
+    "view": "delivery",
+    "level": "strategic-theme",
+    "name": "Opening a town",
+    "text": "Getting a town onto SocialUs: people hear about it, find out whether it's open, and join or wait.",
+    "why": "Name from the worked example the PM approved (2026-11-29).",
+    "parent": null,
+    "status": "ruled",
+    "built": null,
+    "was": [],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "epic.sacramento-opens",
+    "view": "delivery",
+    "level": "epic",
+    "name": "Sacramento opens",
+    "text": "The Sacramento area launches as one campaign: chat-search homepage, sample prompts, is-my-town-open, emails and stickers.",
+    "why": "The PM (2026-11-22): \"this is the town launch. I'm thinking the sacramento area and for January 1 or so.\"",
+    "parent": "strategic-theme.opening-a-town",
+    "status": "ruled",
+    "built": "part-built",
+    "was": [
+      "CO-0070",
+      "D-0412"
+    ],
+    "example": "waitlist-join",
+    "story_map": "story-map.sacramento-opens"
+  },
+  {
+    "slug": "feature.waitlist-join",
+    "view": "delivery",
+    "level": "feature",
+    "name": "Join the waitlist",
+    "text": "Someone outside an open market joins its waitlist in four or five screens; email and mobile are not checked; the invite goes by email.",
+    "why": "The PM (2026-11-12): \"I don't want to spend 7 cents until the person is ready to join.\" (2026-11-14): \"We can just ask all the business questions and the contact questions each on their own separate page.\"",
+    "parent": "epic.sacramento-opens",
+    "status": "built",
+    "built": "built",
+    "was": [
+      "F076",
+      "D-0393",
+      "D-0384",
+      "D-0386",
+      "D-0066",
+      "D-0392"
+    ],
+    "example": "waitlist-join",
+    "serves": "solution.waitlist",
+    "code_area": [
+      "src/app/join",
+      "src/components/waitlist",
+      "src/actions/metro/waitlist-journey-join.ts",
+      "src/lib/waitlist/journey.ts",
+      "src/lib/metro/waitlist-counts.ts"
+    ],
+    "detail": "Screens: plans; a business page only for be-found picks (skippable); one contact page (name, zip, email, mobile last); the finish. No Twilio Lookup or code at join; padded counts accepted for now."
+  },
+  {
+    "slug": "story.waitlist-four-screens",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Join in four or five screens",
+    "text": "Not yet open: a person gives their plans, any business, then name, zip, email and mobile, and sees the market's cached count.",
+    "why": "The PM (2026-11-14): \"We can just ask all the business questions and the contact questions each on their own separate page.\"",
+    "parent": "feature.waitlist-join",
+    "status": "built",
+    "built": "built",
+    "was": [
+      "F076-S1",
+      "JY-LAUNCH.A4.T1.D2",
+      "D-0065"
+    ],
+    "example": "waitlist-join",
+    "map_step": "step.ask-is-my-town-open",
+    "release_slice": "release-slice.sacramento-beta",
+    "code_area": [
+      "src/app/join/[step]/page.tsx",
+      "src/components/waitlist/JourneyScreen.tsx",
+      "src/lib/waitlist/journey.ts"
+    ]
+  },
+  {
+    "slug": "story.waitlist-invite-by-email",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Invited by email when the market opens",
+    "text": "When a market opens, each person on its waitlist gets one email; its link opens sign-up, where the phone check runs.",
+    "why": "The PM (2026-11-12): \"I don't want to spend 7 cents until the person is ready to join.\"",
+    "parent": "feature.waitlist-join",
+    "status": "planned",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A5.T1.D2",
+      "D-0064"
+    ],
+    "example": "waitlist-join",
+    "map_step": "step.sign-up-with-a-mobile-number",
+    "release_slice": "release-slice.sacramento-beta",
+    "code_area": [
+      "src/lib/market/open-market.ts"
+    ],
+    "waits_on": [
+      "CN-0006"
+    ]
+  },
+  {
+    "slug": "story-map.sacramento-opens",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Sacramento opens",
+    "text": "People hear about SocialUs, learn what it's for, find out their town is open, and join.",
+    "why": "The PM (2026-11-22): \"the launch campaign is going to comprise of the new chat search, oriented homepage, and it will also include some sample prompts that teach the users how they can use the site\".",
+    "parent": null,
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.hear-about-it",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Hear about it",
+    "text": "Hear about it.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.get-an-email-from-socialus",
+    "view": "story-map",
+    "level": "step",
+    "name": "Get an email from SocialUs: what we're about, where to find us, why use us",
+    "text": "Get an email from SocialUs: what we're about, where to find us, why use us.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.hear-about-it",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A1.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.see-a-find-us-here-sticker",
+    "view": "story-map",
+    "level": "step",
+    "name": "See a \"Find us here\" sticker at a local business",
+    "text": "See a \"Find us here\" sticker at a local business.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.hear-about-it",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A1.T2"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.ask-the-front-door",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Ask the front door",
+    "text": "Ask the front door.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A2"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.type-a-question-on-the-homepage",
+    "view": "story-map",
+    "level": "step",
+    "name": "Type a question into the homepage in plain words",
+    "text": "Type a question into the homepage in plain words.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.ask-the-front-door",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A2.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.learn-what-its-for",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Learn what it's for",
+    "text": "Learn what it's for.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A3"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.tap-a-sample-prompt",
+    "view": "story-map",
+    "level": "step",
+    "name": "Tap a sample prompt that shows what SocialUs is for and how to use it",
+    "text": "Tap a sample prompt that shows what SocialUs is for and how to use it.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.learn-what-its-for",
+    "status": "live",
+    "built": "not-built",
+    "was": [
+      "JY-LAUNCH.A3.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.find-out-if-my-town-is-open",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Find out if my town is open",
+    "text": "Find out if my town is open.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A4"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.ask-is-my-town-open",
+    "view": "story-map",
+    "level": "step",
+    "name": "Ask \"is my town open?\" and get a straight answer",
+    "text": "Ask \"is my town open?\" and get a straight answer.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.find-out-if-my-town-is-open",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A4.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "activity.join",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Join",
+    "text": "Join.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "story-map.sacramento-opens",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A5"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "step.sign-up-with-a-mobile-number",
+    "view": "story-map",
+    "level": "step",
+    "name": "Sign up with a mobile number",
+    "text": "Sign up with a mobile number.",
+    "why": "From the PM's 2026-11-22 launch words (JY-LAUNCH).",
+    "parent": "activity.join",
+    "status": "live",
+    "built": "part-built",
+    "was": [
+      "JY-LAUNCH.A5.T1"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "release-slice.sacramento-beta",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "Sacramento beta, January 6",
+    "text": "Sacramento opens as a beta on Wednesday 2027-01-06, after a private dry run the week of 2026-12-28; must-haves only.",
+    "why": "The PM (2026-11-23): cut B, must-haves only; the beta tests one market until about April or May 2027.",
+    "parent": "story-map.sacramento-opens",
+    "status": "planned",
+    "built": null,
+    "was": [
+      "JY-LAUNCH-S1",
+      "D-0413",
+      "D-0416"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "release-slice.sacramento-january",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "Sacramento, through January",
+    "text": "In January, stickers lead people in, item tags sharpen answers, and Google or Apple sign-in arrives.",
+    "why": "JY-LAUNCH-S2 (2026-11-22).",
+    "parent": "story-map.sacramento-opens",
+    "status": "planned",
+    "built": null,
+    "was": [
+      "JY-LAUNCH-S2"
+    ],
+    "example": "waitlist-join"
+  },
+  {
+    "slug": "outcome.more-members-support-a-local-page",
+    "view": "opportunity-tree",
+    "level": "outcome",
+    "name": "More members support a locally owned Page each month",
+    "text": "Measured monthly: members who buy from, join or attend a locally owned Page.",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "parent": null,
+    "status": "approved",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "opportunity.know-who-im-supporting",
+    "view": "opportunity-tree",
+    "level": "opportunity",
+    "name": "I want to know who I'm supporting",
+    "text": "A supporter wants to know the person behind a Page, and whether spending there supports a neighbour.",
+    "why": "The PM (2026-11-24): \"for page owners: let people know who you are, or what you stand for, and conversely for supporters: know who you're supporting.\"",
+    "parent": "outcome.more-members-support-a-local-page",
+    "status": "approved",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "solution.know-your-page-owner",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "The owner's card",
+    "text": "The public half: a Page owner says who they are and why they do it, so anyone can choose by it.",
+    "why": "The PM (2026-11-23): \"It's about the person behind the business or the page that's the [know] your seller or know your page owner\".",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": "not-built",
+    "was": [
+      "CO-0071"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "assumption-test.card-choice",
+    "view": "opportunity-tree",
+    "level": "assumption-test",
+    "name": "People pick a Page because of its owner's card",
+    "text": "We believe people choose a Page because of its owner's card. We watch: which of 3 similar Pages they pick, with and without a card. Pass: the Page with a card is picked at least half the time, set before running.",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "parent": "solution.know-your-page-owner",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "strategic-theme.members-choose-local-pages",
+    "view": "delivery",
+    "level": "strategic-theme",
+    "name": "Members choose locally owned Pages",
+    "text": "A business objective: members choose locally owned Pages first.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": null,
+    "status": "approved",
+    "built": null,
+    "was": [
+      "TH-LOCAL"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "epic.know-your-page-owner",
+    "view": "delivery",
+    "level": "epic",
+    "name": "Know your Page owner",
+    "text": "Hypothesis: for members who want to back local people, Know your Page owner shows the person behind each Page so they can choose by who. Outcome: more members support a local Page each month. Early sign: owners who add a card.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "strategic-theme.members-choose-local-pages",
+    "status": "idea",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "story_map": "story-map.who-is-local-here"
+  },
+  {
+    "slug": "feature.page-owner-card",
+    "view": "delivery",
+    "level": "feature",
+    "name": "The Page owner's card",
+    "text": "Each Page owner may add a card about themself: the name they go by, a photo if they like, their town, since when, a few short answers. Benefit: Pages with a card get picked more often.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "epic.know-your-page-owner",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "serves": "solution.know-your-page-owner",
+    "code_area": [
+      "src/app/g/[handle]",
+      "src/components/group"
+    ],
+    "done_when": [
+      "The card shows on the Page only, not on result cards, in search or in ranking",
+      "A Page whose owner adds nothing looks and reads exactly as it does today"
+    ]
+  },
+  {
+    "slug": "feature.page-owner-clips",
+    "view": "delivery",
+    "level": "feature",
+    "name": "The Page owner's own clips",
+    "text": "An owner pastes up to three links to their own TikTok, YouTube or Instagram clips, with their own still picture; a tap plays it. Benefit: owners keep their story fresh using posts they already make.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "epic.know-your-page-owner",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "D-0411"
+    ],
+    "example": "know-your-page-owner",
+    "serves": "solution.know-your-page-owner",
+    "code_area": [
+      "src/app/g/[handle]",
+      "src/components/media"
+    ],
+    "done_when": [
+      "Only an owner of a claimed Page adds clips, removable in one tap; none added for them or in a seeding run",
+      "Nothing loads before a tap"
+    ]
+  },
+  {
+    "slug": "story.owner-card-basics",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Add who I am",
+    "text": "As a Page owner, I want to add the name I go by, a photo if I like, my town and since when, so people know who they're supporting.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "feature.page-owner-card",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1.D1"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.write-my-card",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/app/g/[handle]/edit"
+    ]
+  },
+  {
+    "slug": "story.owner-card-answers",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Say why I do this",
+    "text": "As a Page owner, I want to answer up to three short questions in my own words (the PM writes the questions), so people know why I do this.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "feature.page-owner-card",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1.D2"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.write-my-card",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/app/g/[handle]/edit"
+    ]
+  },
+  {
+    "slug": "story.owner-pastes-clips",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Paste my clips",
+    "text": "As a Page owner, I want to paste up to three of my own clip links with a still picture (screened before it shows), so my Page tells my story without new work.",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "feature.page-owner-clips",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T4.D1",
+      "JY-LOCAL.A2.T4.D2"
+    ],
+    "example": "know-your-page-owner",
+    "map_step": "step.bring-your-own-clips",
+    "release_slice": "release-slice.owner-card-and-clips",
+    "code_area": [
+      "src/components/media"
+    ]
+  },
+  {
+    "slug": "story.vendor-email-asks-who-you-are",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "The vendor email asks who you are",
+    "text": "As a Page owner invited by email, I want to be asked who I am and to add my links, so my Page shows the person behind it from day one (words only, by January 6).",
+    "why": "The PM (2026-11-30): approved against the SAFe sample and checks.",
+    "parent": "feature.page-owner-card",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "map_step": "step.get-asked-who-i-am",
+    "release_slice": "release-slice.sacramento-beta",
+    "code_area": [
+      "src/app/g/[handle]/edit"
+    ]
+  },
+  {
+    "slug": "outcome.more-people-join-for-what-we-stand-for",
+    "level": "outcome",
+    "status": "approved",
+    "name": "More people join because of what SocialUs stands for",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "text": "Measured by the 'who told you about us?' answer and sign-ups from the campaign."
+  },
+  {
+    "slug": "opportunity.technology-that-works-for-me",
+    "level": "opportunity",
+    "parent": "outcome.more-people-join-for-what-we-stand-for",
+    "status": "approved",
+    "name": "I want technology that works for me, not one that replaces me",
+    "why": "The PM, 2026-11-30: modern technology looks for ways to remove employees while extracting as much income from them as possible (e.g. algorithmic pricing). / The PM (2026-11-30): approved against the Torres sample and checks."
+  },
+  {
+    "slug": "solution.what-if-campaign",
+    "level": "solution",
+    "parent": "opportunity.technology-that-works-for-me",
+    "status": "idea",
+    "name": "The \"What if...\" campaign",
+    "why": "The PM, 2026-11-30: ask \"What if a platform put people above profits, didn't consider workers a liability, wasn't proposing that AI and robots replace humans\". Next: an agent pulls the relevant store material for the copywriter. Concept needs work."
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner",
+    "slug": "solution.blue-dot",
+    "level": "solution",
+    "name": "The blue dot",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "text": "The private half: a viewer sees a dot on Pages whose owner's values align with theirs, when both took the values survey."
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner",
+    "slug": "assumption-test.blue-dot-choice",
+    "level": "assumption-test",
+    "name": "People pick a Page because of its blue dot",
+    "parent": "solution.blue-dot",
+    "status": "planned",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "text": "We believe people choose a Page because of the blue dot. We watch: which of 3 similar Pages survey-takers pick, with and without a dot. Pass: the Page with a dot is picked at least half the time, set before running."
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner",
+    "slug": "assumption-test.survey-says-it-matters",
+    "level": "assumption-test",
+    "name": "The survey says knowing the owner matters",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "planned",
+    "why": "The PM (2026-11-30): approved against the Torres sample and checks.",
+    "text": "An early, weaker read of the want: survey-takers say knowing who's behind a business matters to them. What people say, not what they do."
+  },
+  {
+    "slug": "story-map.back-someone-local",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Back someone local",
+    "text": "A member finds who is local, meets the person behind a Page, chooses and supports them, and sees it come back to their place.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": null,
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.wonder-whos-local",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Wonder who's local",
+    "text": "Wonder who's local.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.ask-who-i-can-support",
+    "view": "story-map",
+    "level": "step",
+    "name": "Ask who I can support, at home or where I'm visiting",
+    "text": "Ask who I can support, at home or where I'm visiting.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.wonder-whos-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A1.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.meet-the-person",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Meet the person",
+    "text": "Meet the person.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-who-is-behind-a-page",
+    "view": "story-map",
+    "level": "step",
+    "name": "See who's behind a Page, in their own words",
+    "text": "See who's behind a Page, in their own words.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.meet-the-person",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.find-we-share-values",
+    "view": "story-map",
+    "level": "step",
+    "name": "See we share values (the blue dot)",
+    "text": "See we share values (the blue dot).",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.meet-the-person",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T3"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.choose-and-support",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Choose and support",
+    "text": "Choose and support.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.pick-a-page",
+    "view": "story-map",
+    "level": "step",
+    "name": "Pick a Page over similar ones",
+    "text": "Pick a Page over similar ones.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.choose-and-support",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.buy-join-or-attend",
+    "view": "story-map",
+    "level": "step",
+    "name": "Buy, join or attend",
+    "text": "Buy, join or attend.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.choose-and-support",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.see-it-come-back",
+    "view": "story-map",
+    "level": "activity",
+    "name": "See it come back",
+    "text": "See it come back.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.back-someone-local",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-where-give-back-goes",
+    "view": "story-map",
+    "level": "step",
+    "name": "See which community the give-back goes to",
+    "text": "See which community the give-back goes to.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.see-it-come-back",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A4.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.see-a-place-improve",
+    "view": "story-map",
+    "level": "step",
+    "name": "See the place improve",
+    "text": "See the place improve.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.see-it-come-back",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A5.T1"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "release-slice.back-someone-local-first",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "First slice, January 6",
+    "text": "Ask who I can support → see the owner's card → pick a Page, with picks recorded. Ships with or after the owner's slice (cards must exist).",
+    "why": "The PM (2026-11-30): slice completed against Patton's check (walks to the goal).",
+    "parent": "story-map.back-someone-local",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner",
+    "depends_on": [
+      "release-slice.owner-card-and-clips"
+    ]
+  },
+  {
+    "slug": "story-map.tell-my-story-as-a-page-owner",
+    "view": "story-map",
+    "level": "story-map",
+    "name": "Tell my story as a Page owner",
+    "text": "A Page owner is asked who they are, writes their card, adds their clips and keeps the story fresh.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": null,
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.get-started",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Get started",
+    "text": "Get started.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.tell-my-story-as-a-page-owner",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.get-asked-who-i-am",
+    "view": "story-map",
+    "level": "step",
+    "name": "Get asked who I am",
+    "text": "Get asked who I am.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.get-started",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "activity.tell-my-story",
+    "view": "story-map",
+    "level": "activity",
+    "name": "Tell my story",
+    "text": "Tell my story.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.tell-my-story-as-a-page-owner",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.write-my-card",
+    "view": "story-map",
+    "level": "step",
+    "name": "Write my card",
+    "text": "Write my card.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.tell-my-story",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.bring-your-own-clips",
+    "view": "story-map",
+    "level": "step",
+    "name": "Bring my own Instagram, TikTok or YouTube clips onto my Page",
+    "text": "Bring my own Instagram, TikTok or YouTube clips onto my Page.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.tell-my-story",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T4"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "step.keep-telling-the-story",
+    "view": "story-map",
+    "level": "step",
+    "name": "Keep telling the story",
+    "text": "Keep telling the story.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "activity.tell-my-story",
+    "status": "approved",
+    "built": "not-built",
+    "was": [
+      "JY-LOCAL.A2.T2"
+    ],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "release-slice.owner-card-and-clips",
+    "view": "story-map",
+    "level": "release-slice",
+    "name": "The owner's card and clips",
+    "text": "The owner's card with up to three pasted clips, plus the January 6 words in the vendor email.",
+    "why": "The PM (2026-11-30): approved against the Patton sample and checks.",
+    "parent": "story-map.tell-my-story-as-a-page-owner",
+    "status": "planned",
+    "built": null,
+    "was": [],
+    "example": "know-your-page-owner"
+  },
+  {
+    "slug": "story.record-picks",
+    "view": "delivery+story-map",
+    "level": "story",
+    "name": "Record which Page was picked",
+    "text": "As the PM, I want to see which Page a member picked from similar ones and whether it had a card (or a blue dot), so we know if the card works.",
+    "why": "The PM (2026-11-30): slice completed against Patton's check (walks to the goal).",
+    "parent": "feature.page-owner-card",
+    "status": "approved",
+    "built": "not-built",
+    "was": [],
+    "example": "know-your-page-owner",
+    "map_step": "step.pick-a-page",
+    "release_slice": "release-slice.back-someone-local-first"
+  },
+  {
+    "slug": "solution.member-ai-assistant",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "An AI assistant that can do anything a member can",
+    "text": "Anything a person can do in SocialUs, an assistant can do for them: search, recommend, discover, plan, organize. Candidate tool for its quick sorting and scoring calls: Jev (TypeSafe), which returns calibrated confidence; weigh against the paid-tools practice when it's built.",
+    "why": "The PM (2026-11-30): park Jev as an idea for use in the platform; heavy AI assistance for members in every way.",
+    "parent": "opportunity.technology-that-works-for-me",
+    "status": "idea",
+    "built": null,
+    "was": []
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "outcome.local-money-comes-back",
+    "level": "outcome",
+    "name": "Money spent locally comes back to where it was made",
+    "text": "A later goal; how it is measured is open.",
+    "parent": null,
+    "status": "later"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "opportunity.my-spending-makes-my-place-better",
+    "level": "opportunity",
+    "name": "I want my spending to make my place better",
+    "text": "People want their purchases to improve their own place.",
+    "parent": "outcome.local-money-comes-back",
+    "status": "idea"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "solution.steer-purchases-to-local",
+    "level": "solution",
+    "name": "Steer local purchases toward local businesses",
+    "text": "Help people find and choose locally owned businesses, so money stays where it was made. What we build toward now.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "solution.community-dividend",
+    "level": "solution",
+    "name": "A community dividend",
+    "text": "Pages that earn money send a share back to their community, which uses it to improve the place. An idea; may not be popular.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea"
+  },
+  {
+    "view": "opportunity-tree",
+    "built": null,
+    "was": [],
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "slug": "solution.business-chosen-give-back",
+    "level": "solution",
+    "name": "Businesses choose where their give-back goes",
+    "text": "A business sends its give-back where it chooses; SocialUs uses that to show whether money stays local. An idea.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea"
+  },
+  {
+    "slug": "solution.direct-messaging",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Direct messaging",
+    "text": "Messages between people with a relationship, or between a member and a Page about that Page; blocking and reporting built in; the phone number is the safeguard. Details designed when built.",
+    "why": "The PM (2026-11-30). Precedents: Meetup, Nextdoor messaging. Opportunity not yet named.",
+    "parent": null,
+    "principle": "principle.real-relationships-in-real-life",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0203"
+    ]
+  },
+  {
+    "slug": "solution.ownership-tips",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Ownership tips and warnings",
+    "text": "Members share tips about who owns a business (private equity, B Corp, family), as a post with a public source. A member can turn on warnings on their own account, e.g. warn me about any business suspected of private-equity ownership, so they can avoid supporting it. Needs careful design: accuracy, 'suspected' wording, sources, the owner's reply.",
+    "why": "The PM (2026-11-30): belongs as a tip; needs to be well designed. Precedents: Buycott, Goods Unite Us, Community Notes (sources).",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0226"
+    ]
+  },
+  {
+    "slug": "solution.identity-badges",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Identity badges",
+    "text": "Owners may show badges about who they are (veteran-owned, woman-owned, family-owned…), self-declared and shown only if the owner chooses.",
+    "why": "The PM (2026-11-30). Precedent: Google Business Profile attributes.",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0225"
+    ]
+  },
+  {
+    "slug": "solution.registration-check",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Check local with a business registration",
+    "text": "If self-declared 'local' is abused: an owner provides their business registration, kept private, shown only as a badge such as 'registered here'.",
+    "why": "The PM (2026-11-30). Precedents: Google owner verification, Cedar Rapids property-tax test.",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0286"
+    ]
+  },
+  {
+    "slug": "solution.place-dashboard",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "A place's page and dashboard",
+    "text": "A place's page lists what's there now (Pages, upcoming posts); later it carries the local-money measures. Shown at the place's address and in chat on request.",
+    "why": "The PM (2026-11-30). Precedents: Nextdoor, Meetup, Yelp city pages.",
+    "parent": "opportunity.my-spending-makes-my-place-better",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0332"
+    ]
+  },
+  {
+    "slug": "solution.fresh-or-stale",
+    "view": "opportunity-tree",
+    "level": "solution",
+    "name": "Fresh or stale",
+    "text": "Results show how recently a Page or post was active, so members can judge for themselves. Nothing is hidden for being quiet: if the only kombucha maker in town hasn't posted in 30 days, it still shows, marked as quiet.",
+    "why": "The PM (2026-12-01): replace the 14-day hide rule with a fresh/stale indicator; the only one of its kind still belongs in results.",
+    "parent": "opportunity.know-who-im-supporting",
+    "status": "idea",
+    "built": null,
+    "was": [
+      "D-0051"
+    ]
+  }
+]
