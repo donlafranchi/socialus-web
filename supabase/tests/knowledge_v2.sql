@@ -95,6 +95,10 @@ do $$
 declare
   t jsonb;
 begin
+  perform knowledge.put_node('{"slug":"story-map.m","level":"story-map","name":"M","why":"w","domain":"building","status":"live","placements":[{"framework":"story-map"}]}', 'r');
+  perform knowledge.put_node('{"slug":"activity.a","level":"activity","name":"A","why":"w","domain":"building","status":"live","placements":[{"framework":"story-map","parent":"story-map.m"}]}', 'r');
+  perform knowledge.put_node('{"slug":"step.st","level":"step","name":"St","why":"w","domain":"building","status":"live","placements":[{"framework":"story-map","parent":"activity.a"}]}', 'r');
+  perform knowledge.put_node('{"slug":"story.sy","level":"story","name":"Sy","why":"w","domain":"building","status":"built","placements":[{"framework":"delivery","parent":"feature.f"},{"framework":"story-map","parent":"step.st"}]}', 'r');
   perform knowledge.put_node('{"slug":"feature.nowhy","level":"feature","name":"NW","domain":"building","status":"idea","placements":[{"framework":"delivery","parent":"epic.e"}]}', 'r');
   t := knowledge.tree('F076');
   assert t->'matched' @> '["feature.f"]', format('F076 did not find its feature: %s', t);
@@ -104,6 +108,8 @@ begin
     'the opportunity tree path is not whole';
   assert (select count(*) from jsonb_array_elements(t->'frameworks'->'delivery') n where n->>'slug' in ('strategic-theme.t', 'epic.e', 'feature.f', 'story.sy')) = 4,
     'the delivery path up and children down are not whole';
+  assert (select count(*) from jsonb_array_elements(t->'frameworks'->'story-map') n where n->>'slug' in ('story-map.m', 'activity.a', 'step.st', 'story.sy')) = 4,
+    'the story map path of a child story is missing';
   assert t->'serves' @> '[{"from":"feature.f","to":"solution.s"}]', 'the serves link is missing';
   t := knowledge.tree('epic.e');
   assert exists (select 1 from jsonb_array_elements(t->'gaps') g where g->>'slug' = 'feature.nowhy' and g->>'gap' = 'why'), 'a node with no why is not a gap';
