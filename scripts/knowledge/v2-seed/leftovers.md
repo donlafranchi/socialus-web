@@ -8,13 +8,13 @@ Written 2026-12-04. Everything the review settled went into the new store. What 
 - **Housekeeping drops:** about 7 records, history only.
 - **Pending practices:** PR-0011 how-the-store-is-built and record-only-what-agents-reuse need the PM's operator key.
 
-## Design (area: design)
+## Design (domain: design)
 - Run the design-direction exercise: PM states the feeling and references, agents return 3 directions as real screens, PM picks. Then a full brand and design system (design system plus brand guidelines).
 - Five provisional guidelines are in the store: widgets not screens, within reach of one hand, talk or type, honest and encouraging, look from what we have. Terracotta and Aime are the current direction.
 - Check with real members that younger members prefer voice.
 - Choose the generated-interface approach at build time (own components via the tool-call pattern is the fit; A2UI and MCP Apps are for other hosts).
 
-## Marketing (area: marketing)
+## Marketing (domain: marketing)
 - Not started. Same pattern: PM decides goal, audience, one message, go or no-go; agents bring options. A campaign is a tree under the outcome 'Sacramento opens'. D-0270 (name line and subhead locked) belongs here.
 
 ## Build tickets

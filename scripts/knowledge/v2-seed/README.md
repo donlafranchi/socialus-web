@@ -21,5 +21,5 @@
 - Epic was ["CO-0070","D-0412"] and solution.waitlist keeps CO-0002's "deferred" though its waitlist part is built. The "by December 4" date for the PM's walk came from the task, not a record.
 - concept.tag touches open ASKs D-0047, D-0229, D-0443; concept.page vs D-0208/D-0454 (Items) and D-0231 (components) is open too. principle.find-and-discover may be overtaken by concept.ask (noted).
 
-## Areas
-Every record has an area: product (default), design, marketing, ops. Added when the first design or marketing record arrives (guideline.one-store-many-areas).
+## Domains
+Every record has a domain (PM-approved 2026-11-30, #1558): building, finance, telemetry-and-bugs, communications, trust-and-safety, legal. Design and marketing are new values, added when their first record arrives (guideline.one-store-many-areas).
