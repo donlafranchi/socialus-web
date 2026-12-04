@@ -1,5 +1,7 @@
 # Handoff to planning: restate F030 (newcomer signs up)
 
+**As of 2026-11-26** · Source: hand-written · Maintained by: hand (set by tend-docs from the last commit date; the owner confirms on next edit)
+
 *From the socialus-web build session, 2026-11-26. For the socialus-plan session.*
 
 ## What changed in code
