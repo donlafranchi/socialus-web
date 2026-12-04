@@ -20,6 +20,7 @@ import { CAPABILITY_TOOLS } from './capabilities' // F129
 import { ANSWER_TOOLS } from './answers' // F131
 import { MAP_TOOLS } from './maps' // F132
 import { RUN_TOOLS } from './runs' // F135
+import { V2_TOOLS } from './v2' // #1558
 
 export interface ToolResult {
   text: string
@@ -326,6 +327,7 @@ export const TOOLS: KnowledgeTool[] = [
   ...ANSWER_TOOLS, // F131: built, where, next
   ...MAP_TOOLS, // F132: story_map, fits, place_on_map, propose_map_change, decide_map_change; F137: theme
   ...RUN_TOOLS, // F135: runs, drop_idea
+  ...V2_TOOLS, // #1558: tree, guides, concepts, put (the new store)
 
   define({
     name: 'how',

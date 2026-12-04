@@ -1,0 +1,145 @@
+// #1558 — the new knowledge store's tools: the planning trees, guides,
+// concepts, and one write verb. They read through row-level security as the
+// caller's key (legal-domain records need legal access) and write only through
+// the store's put_* functions. The old store stays beside them, read-only.
+
+import { z } from 'zod'
+import type { KnowledgeTool, ToolResult } from './tools'
+
+const define = <S extends import('zod').ZodRawShape>(t: KnowledgeTool<S>) => t as unknown as KnowledgeTool
+
+/** The old store's write verbs are refused here once the new store is the one agents use (#1558; deleted in #1583). */
+export const OLD_STORE_FROZEN = true
+export const OLD_WRITE_TOOLS = new Set(['propose', 'decide', 'retire', 'place_on_map', 'propose_map_change', 'decide_map_change', 'drop_idea'])
+
+export function frozenReply(name: string): ToolResult | null {
+  if (!OLD_STORE_FROZEN || !OLD_WRITE_TOOLS.has(name)) return null
+  return {
+    text: `The old store is read-only: ${name} writes to it. Write to the new store with put (guides, concepts, nodes, links) and read it with tree, guides and concepts.`,
+    isError: true,
+  }
+}
+
+interface TreeNode {
+  slug: string
+  level: string
+  name: string
+  parent: string | null
+  status: string
+  built: string | null
+  matched: boolean
+}
+interface Tree {
+  matched: string[]
+  frameworks: Record<string, TreeNode[]>
+  serves: { from: string; to: string }[]
+  gaps: { slug: string; gap: string }[]
+}
+
+const GAP_WORDS: Record<string, string> = { why: 'no why', serves: 'serves no opportunity' }
+
+/** One line per node, indented under its parent; * marks what was asked for. */
+export function treeText(ref: string, t: Tree): string {
+  const out = [`${ref}: ${t.matched.join(', ')}`]
+  for (const [fw, nodes] of Object.entries(t.frameworks)) {
+    out.push(`${fw}:`)
+    const kids = new Map<string | null, TreeNode[]>()
+    for (const n of nodes) kids.set(n.parent, [...(kids.get(n.parent) ?? []), n])
+    const walk = (parent: string | null, depth: number) => {
+      for (const n of kids.get(parent) ?? []) {
+        const meta = [n.status, n.built && n.built !== n.status ? n.built : null].filter(Boolean).join(', ')
+        out.push(`${'  '.repeat(depth + 1)}${n.slug}${n.matched ? ' *' : ''} (${meta}): ${n.name}`)
+        walk(n.slug, depth + 1)
+      }
+    }
+    // A node whose parent is not in this answer starts a path of its own.
+    const present = new Set(nodes.map((n) => n.slug))
+    for (const n of nodes) if (n.parent && !present.has(n.parent)) kids.set(null, [...(kids.get(null) ?? []), n])
+    walk(null, 0)
+  }
+  if (t.serves.length) out.push('Serves:', ...t.serves.map((s) => `  ${s.from} serves ${s.to}`))
+  out.push(t.gaps.length ? `Gaps: ${t.gaps.map((g) => `${g.slug}: ${GAP_WORDS[g.gap] ?? g.gap}`).join('; ')}` : 'Gaps: none')
+  return out.join('\n')
+}
+
+const one = (r: Record<string, unknown>): string => {
+  const meta = [r.kind, r.status, r.holds, r.domain].filter(Boolean).join(' · ')
+  return `- ${r.slug} · ${meta}: ${r.text}`
+}
+
+export const V2_TOOLS: KnowledgeTool[] = [
+  define({
+    name: 'tree',
+    description:
+      'The why and the how of any work in one call. Give a node slug (feature.waitlist-join) or an old id (F076, CO-0002): get the path up and the ' +
+      'children down in every tree it sits in (opportunity tree, delivery, story map), what serves what, and the gaps (a node with no why; a feature serving nothing).',
+    input: { ref: z.string().min(1).describe('A node slug or an old record id.') },
+    run: async (db, { ref }) => {
+      const { rows } = await db.query<{ t: Tree | null }>('select knowledge.tree($1) as t', [ref])
+      const t = rows[0]?.t
+      if (!t) return { text: `No node ${ref} that this key can read.`, isError: true }
+      return { text: treeText(ref, t) }
+    },
+  }),
+
+  define({
+    name: 'guides',
+    description:
+      'Principles, guidelines, rules and practices. Give a slug to read one in full (with what it serves and what serves it); otherwise search by words, ' +
+      'old id (D-0039), domain or kind. Each line: slug, kind, status, whether it holds always or for now, domain.',
+    input: {
+      slug: z.string().optional().describe('One guide, in full.'),
+      query: z.string().optional().describe('Words or an old id.'),
+      domain: z.string().optional(),
+      kind: z.enum(['principle', 'guideline', 'rule', 'practice']).optional(),
+    },
+    run: async (db, { slug, query, domain, kind }) => {
+      if (slug) {
+        const { rows } = await db.query('select knowledge.guide($1) as g', [slug])
+        return rows[0]?.g ? { text: JSON.stringify(rows[0].g) } : { text: `No guide ${slug} that this key can read.`, isError: true }
+      }
+      const { rows } = await db.query('select * from knowledge.find_guides($1, $2, $3)', [query ?? '', domain ?? null, kind ?? null])
+      return rows.length ? { text: rows.map(one).join('\n') } : { text: 'No guide matches.' }
+    },
+  }),
+
+  define({
+    name: 'concepts',
+    description:
+      'The nouns of the platform. Give a slug to read one in full (other names, broader and narrower, schema.org match, links both ways); otherwise search ' +
+      'by name, other name, words or old id.',
+    input: { slug: z.string().optional(), query: z.string().optional(), domain: z.string().optional() },
+    run: async (db, { slug, query, domain }) => {
+      if (slug) {
+        const { rows } = await db.query('select knowledge.concept($1) as c', [slug])
+        return rows[0]?.c ? { text: JSON.stringify(rows[0].c) } : { text: `No concept ${slug} that this key can read.`, isError: true }
+      }
+      const { rows } = await db.query('select * from knowledge.find_concepts($1, $2)', [query ?? '', domain ?? null])
+      return rows.length
+        ? { text: rows.map((r) => `${one(r)}${(r.other_names as string[]).length ? ` (also: ${(r.other_names as string[]).join(', ')})` : ''}`).join('\n') }
+        : { text: 'No concept matches.' }
+    },
+  }),
+
+  define({
+    name: 'put',
+    description:
+      'Internal. Write to the new store: a guide, concept, node (with its placements) or ask, or a link between two slugs (type edge: from, to, rel). ' +
+      'Every record carries a domain; a node sits under a parent exactly one level up in its framework. The PM\'s key edits every domain; a department key only its own. ' +
+      'Answers created, changed or same; a refusal says which rule.',
+    input: {
+      type: z.enum(['guide', 'concept', 'node', 'ask', 'edge']),
+      record: z.record(z.unknown()).describe('The record as in the seed; for an edge: {from, to, rel}.'),
+      reason: z.string().min(1),
+    },
+    run: async (db, { type, record, reason }) => {
+      if (type === 'edge') {
+        const { from, to, rel } = record as { from?: string; to?: string; rel?: string }
+        const { rows } = await db.query('select knowledge.put_edge($1, $2, $3, $4) as r', [from, to, rel, reason])
+        return { text: JSON.stringify(rows[0].r) }
+      }
+      const { rows } = await db.query(`select knowledge.put_${type}($1::jsonb, $2) as r`, [JSON.stringify(record), reason])
+      return { text: JSON.stringify(rows[0].r) }
+    },
+  }),
+]

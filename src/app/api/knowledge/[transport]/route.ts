@@ -19,6 +19,7 @@
 
 import { createMcpHandler, withMcpAuth } from 'mcp-handler'
 import { TOOLS, runTool } from '@/lib/knowledge/tools'
+import { frozenReply } from '@/lib/knowledge/v2'
 import { agentFor, withKey } from '@/actions/_lib/knowledge-db'
 
 export const dynamic = 'force-dynamic'
@@ -28,6 +29,9 @@ const handler = createMcpHandler(
   (server) => {
     for (const tool of TOOLS) {
       server.tool(tool.name, tool.description, tool.input, async (args, extra) => {
+        // #1558: the old store is read-only; its write verbs point at the new store.
+        const frozen = frozenReply(tool.name)
+        if (frozen) return { content: [{ type: 'text' as const, text: frozen.text }], isError: true }
         const key = extra.authInfo?.token ?? ''
         const out = await withKey(key, (db) => runTool(db, tool.name, args as Record<string, unknown>))
         return { content: [{ type: 'text' as const, text: out.text }], isError: out.isError ?? false }

@@ -1,0 +1,52 @@
+import { describe, it, expect } from 'vitest'
+import { V2_TOOLS, treeText, frozenReply, OLD_WRITE_TOOLS, OLD_STORE_FROZEN } from '@/lib/knowledge/v2'
+import { TOOLS, runTool } from '@/lib/knowledge/tools'
+
+const sample = {
+  matched: ['feature.f'],
+  frameworks: {
+    delivery: [
+      { slug: 'epic.e', level: 'epic', name: 'E', parent: null, status: 'ruled', built: null, matched: false },
+      { slug: 'feature.f', level: 'feature', name: 'F', parent: 'epic.e', status: 'built', built: 'built', matched: true },
+      { slug: 'story.s', level: 'story', name: 'S', parent: 'feature.f', status: 'built', built: 'built', matched: false },
+    ],
+    'opportunity-tree': [
+      { slug: 'solution.s', level: 'solution', name: 'S', parent: null, status: 'idea', built: null, matched: false },
+    ],
+  },
+  serves: [{ from: 'feature.f', to: 'solution.s' }],
+  gaps: [{ slug: 'feature.f', gap: 'why' }],
+}
+
+describe('the v2 tools', () => {
+  it('are in the tool list, and name no model', () => {
+    const names = V2_TOOLS.map((t) => t.name).sort()
+    expect(names).toEqual(['concepts', 'guides', 'put', 'tree'])
+    for (const n of names) expect(TOOLS.map((t) => t.name)).toContain(n)
+    for (const t of V2_TOOLS) expect(t.description).not.toMatch(/\b(claude|anthropic|openai|gpt|gemini|llama|haiku|sonnet|opus)\b/i)
+  })
+
+  it('tree text shows each framework indented by parent, the serves links, and the gaps', () => {
+    const t = treeText('F076', sample)
+    expect(t).toContain('delivery')
+    expect(t).toMatch(/epic\.e[^\n]*\n\s+feature\.f[^\n]*\*[^\n]*\n {6}story\.s/)
+    expect(t).toContain('opportunity-tree')
+    expect(t).toContain('feature.f serves solution.s')
+    expect(t).toContain('feature.f: no why')
+  })
+
+  it('the old store is read-only at the tool: its writes answer with a pointer to the new store', () => {
+    expect(OLD_STORE_FROZEN).toBe(true)
+    for (const n of ['propose', 'decide', 'retire', 'place_on_map', 'propose_map_change', 'decide_map_change', 'drop_idea']) {
+      expect(OLD_WRITE_TOOLS.has(n), n).toBe(true)
+      expect(frozenReply(n)?.isError, n).toBe(true)
+      expect(frozenReply(n)?.text, n).toMatch(/read-only/)
+    }
+    for (const n of ['live', 'search', 'get', 'tree', 'put']) expect(frozenReply(n), n).toBeNull()
+  })
+
+  it('refuses a put with an unknown type, in words', async () => {
+    const out = await runTool({ query: async () => ({ rows: [] }) } as never, 'put', { type: 'banana', record: {}, reason: 'x' })
+    expect(out.isError).toBe(true)
+  })
+})
