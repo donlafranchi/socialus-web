@@ -1,177 +1,177 @@
 {
- "schema": 1,
- "feature": "F119",
- "title": "A member asks a question, and the app opens the page that answers it",
- "area": "explore-map",
- "area_source": "label",
- "gates": "none",
- "retired": false,
- "as_of": "2026-11-27",
- "criteria": [
-  {
-   "id": "1",
-   "text": "Ask bar: one text box on every signed-in page that takes a question in plain words",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1192
-   ],
-   "note": "Not built. Rechecked 2026-11-27 [V grep, gh pr list --search F119]: no ask bar, router, page registry or question log in src; no PR has built any of F119. Open #1192."
-  },
-  {
-   "id": "2",
-   "text": "Routing: one cheap model call turns the question into one page plus its filters, and the app opens it",
-   "kind": [
-    "behavior",
-    "external"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1193
-   ],
-   "note": "Not built: the only model calls are moderation (F100) and problem-report triage [V grep]. #1459 (11-26) removed Explore's map and says the map returns as part of an answer under F119 (the 2026-11-25 F059 ruling) [V PR body]. Open #1193 (needs-pm)."
-  },
-  {
-   "id": "3",
-   "text": "Fallback: if the call fails, times out or finds no page, the question runs as an ordinary search",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1194
-   ],
-   "note": "Not built; Explore search (#924) is the fallback it would use [V]. Open #1194."
-  },
-  {
-   "id": "4",
-   "text": "Deep links: every page and every filter it supports can be reached by URL",
-   "kind": [
-    "coverage"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1195
-   ],
-   "note": "Not built as a set: Explore carries `metro`, `area`, `q`, `category`, `schedule` and `reach` (`src/lib/browse/query.ts`) and You `?tab=`; #1459 dropped `?view=map` (it now opens the list) [V]. No prefilled post draft by URL [A]. Open #1195."
-  },
-  {
-   "id": "5",
-   "text": "One page registry: a single list in the code describes each page, its URL and its filters; the router reads only that list",
-   "kind": [
-    "behavior",
-    "invariant"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1196
-   ],
-   "note": "Not built. Rechecked 2026-11-27 [V grep, gh pr list --search F119]: no ask bar, router, page registry or question log in src; no PR has built any of F119. Open #1196."
-  },
-  {
-   "id": "6",
-   "text": "Nothing is done for the member: the router only opens pages; a prefilled draft is not posted until the member posts it",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1197
-   ],
-   "note": "Not built; needs a standing guard once the router exists. Open #1197."
-  },
-  {
-   "id": "7",
-   "text": "Questions logged by the search-demand rules (F089): anonymous, aggregated with a floor of ten members in one metro, raw rows deleted after 30 days, never tied to a member; a member's own questions join their search history (F136)",
-   "kind": [
-    "behavior",
-    "invariant"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1198
-   ],
-   "note": "Not built for questions. Search-demand logging exists for Explore search (`search-demand-actions.ts`) [V grep]; F136's history is open (#1326). Open #1198 (needs-pm)."
-  },
-  {
-   "id": "8",
-   "text": "Opt-out: one setting stops a member's questions being logged; routing still works for them",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1199
-   ],
-   "note": "Not built. Open #1199 (needs-pm)."
-  },
-  {
-   "id": "9",
-   "text": "Cost cap: a per-member daily limit on model calls, after which the bar falls back to search",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1200
-   ],
-   "note": "Not built. Open #1200 (needs-pm)."
-  }
- ]
+  "schema": 1,
+  "feature": "F119",
+  "title": "A member asks a question, and the app opens the page that answers it",
+  "area": "explore-map",
+  "area_source": "label",
+  "gates": "none",
+  "retired": false,
+  "as_of": "2026-12-04",
+  "criteria": [
+    {
+      "id": "1",
+      "text": "Ask bar: one text box on every signed-in page that takes a question in plain words",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1192
+      ],
+      "note": "Not built. Rechecked 2026-12-04 [V grep, gh pr list --search F119]: no ask bar, router, page registry or question log in src; no PR has built any of F119. Open #1192."
+    },
+    {
+      "id": "2",
+      "text": "Routing: one cheap model call turns the question into one page plus its filters, and the app opens it",
+      "kind": [
+        "behavior",
+        "external"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1193
+      ],
+      "note": "Not built: the only model calls are moderation (F100) and problem-report triage [V grep]. #1459 (11-26) removed Explore's map and says the map returns as part of an answer under F119 (the 2026-11-25 F059 ruling) [V PR body]. Open #1193 (needs-pm). Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    },
+    {
+      "id": "3",
+      "text": "Fallback: if the call fails, times out or finds no page, the question runs as an ordinary search",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1194
+      ],
+      "note": "Not built; Explore search (#924) is the fallback it would use [V]. Open #1194. Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    },
+    {
+      "id": "4",
+      "text": "Deep links: every page and every filter it supports can be reached by URL",
+      "kind": [
+        "coverage"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1195
+      ],
+      "note": "Not built as a set: Explore carries `metro`, `area`, `q`, `category`, `schedule` and `reach` (`src/lib/browse/query.ts`) and You `?tab=`; #1459 dropped `?view=map` (it now opens the list) [V]. No prefilled post draft by URL [A]. Open #1195. Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    },
+    {
+      "id": "5",
+      "text": "One page registry: a single list in the code describes each page, its URL and its filters; the router reads only that list",
+      "kind": [
+        "behavior",
+        "invariant"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1196
+      ],
+      "note": "Not built. Rechecked 2026-12-04 [V grep, gh pr list --search F119]: no ask bar, router, page registry or question log in src; no PR has built any of F119. Open #1196."
+    },
+    {
+      "id": "6",
+      "text": "Nothing is done for the member: the router only opens pages; a prefilled draft is not posted until the member posts it",
+      "kind": [
+        "invariant"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1197
+      ],
+      "note": "Not built; needs a standing guard once the router exists. Open #1197. Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    },
+    {
+      "id": "7",
+      "text": "Questions logged by the search-demand rules (F089): anonymous, aggregated with a floor of ten members in one metro, raw rows deleted after 30 days, never tied to a member; a member's own questions join their search history (F136)",
+      "kind": [
+        "behavior",
+        "invariant"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1198
+      ],
+      "note": "Not built for questions. Search-demand logging exists for Explore search (`search-demand-actions.ts`) [V grep]; F136's history is open (#1326). Open #1198 (needs-pm). Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    },
+    {
+      "id": "8",
+      "text": "Opt-out: one setting stops a member's questions being logged; routing still works for them",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1199
+      ],
+      "note": "Not built. Open #1199 (needs-pm). Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    },
+    {
+      "id": "9",
+      "text": "Cost cap: a per-member daily limit on model calls, after which the bar falls back to search",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1200
+      ],
+      "note": "Not built. Open #1200 (needs-pm). Rechecked 2026-12-04 [V grep for an ask bar, router or page registry; no PR since 11-27 cites F119]: unchanged."
+    }
+  ]
 }

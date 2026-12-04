@@ -3,10 +3,10 @@
   "feature": "F113",
   "title": "get specific: a thumbs up teaches SocialUs a member's taste",
   "area": "explore-map",
-  "area_source": "guess",
+  "area_source": "label",
   "gates": "none",
   "retired": false,
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-04",
   "criteria": [
     {
       "id": "1",
@@ -24,7 +24,7 @@
       "issues": [
         1505
       ],
-      "note": "Not built: no thumbs-up control, table or handler [V grep src, migrations]. The heart (#1172) is not this: a Page's managers see who hearted, by name [V src/ontology/links.ts]. Needs the PM: does the thumbs up replace the heart or sit beside it?"
+      "note": "Not built: no thumbs-up control, table or handler [V grep src, migrations]. The heart (#1172) is not this: a Page's managers see who hearted, by name [V src/ontology/links.ts]. Needs the PM: does the thumbs up replace the heart or sit beside it? Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "2",
@@ -42,7 +42,7 @@
       "issues": [
         1506
       ],
-      "note": "Not built: posts carry owner-chosen labels from a shared list (`post_tags`, #1180), not model-assigned ones [V post.ts]. Depends on the item-tag dictionary, #1318 (F092, open)."
+      "note": "Not built: posts carry owner-chosen labels from a shared list (`post_tags`, #1180), not model-assigned ones [V post.ts]. Depends on the item-tag dictionary, #1318 (F092, open). Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "3",
@@ -61,7 +61,7 @@
       "issues": [
         1507
       ],
-      "note": "Not built [V grep]."
+      "note": "Not built [V grep]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "4",
@@ -79,7 +79,7 @@
       "issues": [
         1508
       ],
-      "note": "Not built: nothing on You [V src/app/you]."
+      "note": "Not built: nothing on You [V src/app/you]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "5",
@@ -97,7 +97,7 @@
       "issues": [
         1509
       ],
-      "note": "Not built: nothing ranks by a taste signal [V grep]."
+      "note": "Not built: nothing ranks by a taste signal [V grep]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "6",
@@ -115,7 +115,7 @@
       "issues": [
         1510
       ],
-      "note": "Not built: #1172's body says the F113 off switch is not built; the search-sharing opt-out (#923) is a different switch [V]."
+      "note": "Not built: #1172's body says the F113 off switch is not built; the search-sharing opt-out (#923) is a different switch [V]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "7",
@@ -133,7 +133,7 @@
       "issues": [
         1511
       ],
-      "note": "Not built: nothing to guard yet [V]."
+      "note": "Not built: nothing to guard yet [V]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "8",
@@ -151,7 +151,7 @@
       "issues": [
         1512
       ],
-      "note": "Not built: no learning exists; absence proves nothing until a standing guard does [V]."
+      "note": "Not built: no learning exists; absence proves nothing until a standing guard does [V]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     },
     {
       "id": "9",
@@ -169,7 +169,7 @@
       "issues": [
         1513
       ],
-      "note": "Not built [V]."
+      "note": "Not built [V]. Rechecked 2026-12-04 [V grep `thumbs`, `more like this` in src and migrations; no PR since 11-27 cites F113]: unchanged."
     }
   ]
 }

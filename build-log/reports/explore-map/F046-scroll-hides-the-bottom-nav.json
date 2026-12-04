@@ -1,150 +1,150 @@
 {
- "schema": 1,
- "feature": "F046",
- "title": "scrolling hides the bottom nav",
- "area": "explore-map",
- "area_source": "label",
- "gates": "none",
- "retired": true,
- "as_of": "2026-11-20",
- "criteria": [
-  {
-   "id": "1",
-   "text": "Scroll down more than 20px: nav slides out, ~200ms ease-out",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "unknown",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    651
-   ],
-   "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked. Reviewed no. Shipped unknown. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "2",
-   "text": "Scroll up more than 20px: nav returns",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "unknown",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    651
-   ],
-   "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked. Reviewed no. Shipped unknown. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "3",
-   "text": "At scrollTop <= 0 the nav is visible",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "unknown",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    651
-   ],
-   "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked. Reviewed no. Shipped unknown. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "4",
-   "text": "Nav visible on first render of any tab",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "unknown",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    651
-   ],
-   "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked. Reviewed no. Shipped unknown. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "5",
-   "text": "No layout shift or scroll jump when it shows or hides",
-   "kind": [
-    "behavior"
-   ],
-   "status": "retired",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Overtaken by #1095 (2026-10-31, Don: one ➕ and a You avatar replace the bottom tab bar) and #1161 (2026-11-02): there is no bottom bar to hold out of flow or to size and colour; `BottomNav` and its tests are deleted [V]. Shown, not counted."
-  },
-  {
-   "id": "6",
-   "text": "Same behavior on every tab (Home, Explore, You)",
-   "kind": [
-    "coverage"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "unknown",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    651
-   ],
-   "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked. Reviewed no. Shipped unknown. Smoked: smoke-live run 44594715209 (2026-11-19, main 05178eab, 15 passed) opened explore, page and you as signed-out, stranger, member, owner and operator, green, as was 44375353553 (11-18), after the last merge touching this (#1278, 11-12); the runs of 11-12 to 11-17 were red, I did not read why [V gh run list]; it loads the route, it does not tap."
-  },
-  {
-   "id": "7a",
-   "text": "Nav look: 20px icons at 1.5 stroke, filled when active; charcoal active, #717171 inactive; 1px #EBEBEB top border; opaque white; safe-area padding",
-   "kind": [
-    "behavior"
-   ],
-   "status": "retired",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Overtaken by #1095 (2026-10-31, Don: one ➕ and a You avatar replace the bottom tab bar) and #1161 (2026-11-02): there is no bottom bar to hold out of flow or to size and colour; `BottomNav` and its tests are deleted [V]. Shown, not counted."
-  },
-  {
-   "id": "7b",
-   "text": "Nav size: 44px high, 9px labels, 3px below the icon",
-   "kind": [
-    "behavior"
-   ],
-   "status": "retired",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Overtaken by #1095 (2026-10-31, Don: one ➕ and a You avatar replace the bottom tab bar) and #1161 (2026-11-02): there is no bottom bar to hold out of flow or to size and colour; `BottomNav` and its tests are deleted [V]. Shown, not counted."
-  }
- ]
+  "schema": 1,
+  "feature": "F046",
+  "title": "scrolling hides the bottom nav",
+  "area": "explore-map",
+  "area_source": "label",
+  "gates": "none",
+  "retired": true,
+  "as_of": "2026-12-04",
+  "criteria": [
+    {
+      "id": "1",
+      "text": "Scroll down more than 20px: nav slides out, ~200ms ease-out",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "unknown",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        651
+      ],
+      "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll."
+    },
+    {
+      "id": "2",
+      "text": "Scroll up more than 20px: nav returns",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "unknown",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        651
+      ],
+      "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll."
+    },
+    {
+      "id": "3",
+      "text": "At scrollTop <= 0 the nav is visible",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "unknown",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        651
+      ],
+      "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll."
+    },
+    {
+      "id": "4",
+      "text": "Nav visible on first render of any tab",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "unknown",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        651
+      ],
+      "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll."
+    },
+    {
+      "id": "5",
+      "text": "No layout shift or scroll jump when it shows or hides",
+      "kind": [
+        "behavior"
+      ],
+      "status": "retired",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Overtaken by #1095 (2026-10-31, Don: one ➕ and a You avatar replace the bottom tab bar) and #1161 (2026-11-02): there is no bottom bar to hold out of flow or to size and colour; `BottomNav` and its tests are deleted [V]. Shown, not counted."
+    },
+    {
+      "id": "6",
+      "text": "Same behavior on every tab (Home, Explore, You)",
+      "kind": [
+        "coverage"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "unknown",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        651
+      ],
+      "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll."
+    },
+    {
+      "id": "7a",
+      "text": "Nav look: 20px icons at 1.5 stroke, filled when active; charcoal active, #717171 inactive; 1px #EBEBEB top border; opaque white; safe-area padding",
+      "kind": [
+        "behavior"
+      ],
+      "status": "retired",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Overtaken by #1095 (2026-10-31, Don: one ➕ and a You avatar replace the bottom tab bar) and #1161 (2026-11-02): there is no bottom bar to hold out of flow or to size and colour; `BottomNav` and its tests are deleted [V]. Shown, not counted."
+    },
+    {
+      "id": "7b",
+      "text": "Nav size: 44px high, 9px labels, 3px below the icon",
+      "kind": [
+        "behavior"
+      ],
+      "status": "retired",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Overtaken by #1095 (2026-10-31, Don: one ➕ and a You avatar replace the bottom tab bar) and #1161 (2026-11-02): there is no bottom bar to hold out of flow or to size and colour; `BottomNav` and its tests are deleted [V]. Shown, not counted."
+    }
+  ]
 }

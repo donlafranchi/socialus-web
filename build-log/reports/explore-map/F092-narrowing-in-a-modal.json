@@ -1,134 +1,128 @@
 {
- "schema": 1,
- "feature": "F092",
- "title": "Narrowing happens in a modal that writes what it did",
- "area": "explore-map",
- "area_source": "label",
- "gates": "none",
- "retired": false,
- "as_of": "2026-11-27",
- "criteria": [
-  {
-   "id": "1a",
-   "text": "No chips or pills beside the results; the panel opens from one control",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    624
-   ],
-   "note": "`ActiveFilterChips` and `KindFilterPills` were deleted in #174; since #1161 (2026-11-02, Don's 11-01 asks) the one header row holds the search pill and Explore carries no bottom bar, List|Map tabs or reach line; the sheet opens only through the header search's 'More filters' (`onOpenFilters`, `BrowseSurface.tsx:397`) [V]. #956 (Don, 2026-10-18 [always]) removed the last chips and pills app-wide [V]. Open question: #1161's full-screen Search panel also holds Type and When choices that write the same box, which sits close to the scenario's Not-this line 'a second entry point to the panel'; its PR says every choice writes the one box and no chip returns [A, for the PM's eye in a look]. Checked no: `tests/no-chips.test.ts` (#956) scans for `*Chip`/`*Pill` names, the `.chip` class and rounded-full chip shapes but carries no `[guards F092.1]` marker and does not catch a plain-text filter row (#624) [V grep]. Reviewed no (#174 no `Reviewed by:`; #956 and #1161 reviewed). Shipped: deploy-health green on 9dde664f, 546f0862, d1267059 [V]. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd, after #1459 and #1484) opened explore at 390px as signed-out, stranger, member and operator, HTTP 200 and passed; the run was red elsewhere (member page-business, operator page and page-business timed out; ownerBusiness and operator sign-in stalled), not on explore [V gh run view]; it loads the route, it does not tap. Rechecked 2026-11-27 [V]: no `[guards F092.1]` marker anywhere in src or tests; `tests/no-chips.test.ts` still carries none. #1459 (2026-11-26, deploy-health green on 722b7a26) removed the 'Show on map' link, the side-by-side map and the ➕ menu's Show the map from Explore, so the results surface now holds the cards and the header search alone; the sheet still opens only from the header search's More filters (`HeaderSearch.tsx:204`, `BrowseSurface.tsx:357`). Open #624."
-  },
-  {
-   "id": "1b",
-   "text": "Nothing else that narrows sits beside the results",
-   "kind": [
-    "invariant"
-   ],
-   "status": "retired",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Retired: Don's 2026-10-18 ruling on #796 and #922 (built in #932) puts a reach line under the search bar, above the results: 'Within 15 minutes of you · Show more nearby', a plain text link that widens the reach one ring, which the sheet's How far group also sets; it hides while a search or filter narrows the list [V, 2026-10-30]. Since #1161 (2026-11-02) the line is gone from Explore; the How far group stays in the sheet [V `ExploreFilterSheet.tsx`]. That is a narrowing control on the results surface, which the 2026-09-19 ruling and this criterion forbid; the newer ruling wins. `sync-roadmap` should amend the scenario; `tests/no-chips.test.ts` keeps it a text link."
-  },
-  {
-   "id": "2",
-   "text": "Apply closes the panel and writes the selection into the box as readable, retypable text",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "#750, extended by #881 and #911: the sheet closes and the box reads e.g. 'food & drink this weekend' or 'my interests', plain lowercase words, no hashtag; typed words are kept in front (PM, 2026-10-11) [V]. Checked: `[guards F092.2]` in `BrowseSurface.test.tsx:370` plus `box-text.test.ts:16` (partial); red before green per #750 [V]. Reviewed no (#750 review-skipped; #881, #911 reviewed). Shipped: green on c16c86a7, 3da54545, afcb9111; #1161 (d1267059) and the labelled rows of #1155 (316aa1db) also green, and they keep the box the one state [V]. #619 closed by #750. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd, after #1459 and #1484) opened explore at 390px as signed-out, stranger, member and operator, HTTP 200 and passed; the run was red elsewhere (member page-business, operator page and page-business timed out; ownerBusiness and operator sign-in stalled), not on explore [V gh run view]; it loads the route, it does not tap."
-  },
-  {
-   "id": "3",
-   "text": "Results match the box text, panel-written or typed",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    620
-   ],
-   "note": "`readBox` takes the Type, Category, Date and 'my interests' words out of the box and the rest is the free search; a filter is one targeted `browse_feed` read and search is server-side (#881, #924), so the words and the results come from one state [V]. The reach (`?reach=`, #932) and the area are scope, outside the box, like `?metro=` before them; read here as 'where', not narrowing, per F105's where/what split [A]. Checked: #1064 (2026-10-26, closed #830) added `[guards F092.3]` in `BrowseSurface.test.tsx:431` ('text written by the panel and the same text typed by hand give the same results and the same sheet'), seen failing with tags dropped from the box read [V]. Reviewed no (#750 review-skipped; #881, #924 reviewed; #1064 tests only). Shipped: green on c16c86a7, 3da54545, bc919743, 7f97937e. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd, after #1459 and #1484) opened explore at 390px as signed-out, stranger, member and operator, HTTP 200 and passed; the run was red elsewhere (member page-business, operator page and page-business timed out; ownerBusiness and operator sign-in stalled), not on explore [V gh run view]; it loads the route, it does not tap."
-  },
-  {
-   "id": "4",
-   "text": "Every string the panel can write is understood by the box reader",
-   "kind": [
-    "coverage"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    621
-   ],
-   "note": "One grammar read both ways in `box-text.ts` (#750, extended for Type, Date and My interests by #881 and #911) [V]. Checked: `[guards F092.4]` in `box-text.test.ts:74`, a round trip over the selections, seen red first per #750; `BrowseSurface.test.tsx:393` carries a partial [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111. #621 is still open (2026-11-27) though built; the PR's 'Closes #619, #621' closed only #619, so it needs closing by whoever owns the lane. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd, after #1459 and #1484) opened explore at 390px as signed-out, stranger, member and operator, HTTP 200 and passed; the run was red elsewhere (member page-business, operator page and page-business timed out; ownerBusiness and operator sign-in stalled), not on explore [V gh run view]; it loads the route, it does not tap."
-  },
-  {
-   "id": "5",
-   "text": "Text not understood opens the panel; never errors, never silently empties",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    622
-   ],
-   "note": "Free text never errors: unknown words stay as the free search and go to the server (#924), a pending search says 'Searching…' and a failed one says so with Try again (#953), never a false zero; an empty result reads 'Nothing matches … yet' with Clear filters [V `BrowseSurface.tsx` lines 468, 525, 541, 563]. Nothing opens the sheet on text it does not understand: `setSheetOpen(true)` is reached only through the header search's 'More filters' [V]. Replaces #57's chips fallback. Still not built, unchanged since 2026-10-30. Open #622. Rechecked 2026-11-27 [V]: `setSheetOpen(true)` is still reached only through `onOpenFilters`, the header search's More filters (`BrowseSurface.tsx:357`); #1459 and #1484 did not touch the box reader."
-  },
-  {
-   "id": "6",
-   "text": "Clearing the box clears the narrowing",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    623
-   ],
-   "note": "The box is the narrowing state, so emptying it clears Type, Category, Date and My interests; the search bar's close also clears (`BrowseSurface.tsx`) [V]. The reach and area stay, as scope [A, see 3]. Checked: #1064 (2026-10-26, closed #830) added `[guards F092.6]` in `BrowseSurface.test.tsx:413` ('clearing the box clears the narrowing: category, schedule and the sheet's own state'), seen failing with the schedule parse removed and with tags dropped from the box read [V]. Reviewed no (#750 review-skipped; #1064 tests only). Shipped: green on c16c86a7, 3da54545, 7f97937e. Smoked: smoke-live run 45885931303 (2026-11-26, main 71107bcd, after #1459 and #1484) opened explore at 390px as signed-out, stranger, member and operator, HTTP 200 and passed; the run was red elsewhere (member page-business, operator page and page-business timed out; ownerBusiness and operator sign-in stalled), not on explore [V gh run view]; it loads the route, it does not tap."
-  }
- ]
+  "schema": 1,
+  "feature": "F092",
+  "title": "Narrowing happens in a modal that writes what it did",
+  "area": "explore-map",
+  "area_source": "label",
+  "gates": "none",
+  "retired": false,
+  "as_of": "2026-12-04",
+  "criteria": [
+    {
+      "id": "1a",
+      "text": "No chips or pills beside the results; the panel opens from one control",
+      "kind": [
+        "invariant"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        624
+      ],
+      "note": "`ActiveFilterChips`/`KindFilterPills` deleted (#174); since #1161 and #1459 the results surface holds the cards and the header search; the sheet opens only via the header search's More filters (`onOpenFilters`, `BrowseSurface.tsx:383`) [V]. Checked no: `tests/no-chips.test.ts` scans chip names and shapes but carries no `[guards F092.1]` marker and would not catch a plain-text filter row (#624) [V grep]. Reviewed no (#174 no line). Shipped: green on 9dde664f, 546f0862, d1267059, 722b7a26 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Since 2026-11-27 [V]: only #1531 (zip area) touched `src/components/browse`, not the sheet or `box-text`."
+    },
+    {
+      "id": "1b",
+      "text": "Nothing else that narrows sits beside the results",
+      "kind": [
+        "invariant"
+      ],
+      "status": "retired",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Overtaken by the PM's 2026-10-18 ruling (#796, #922, built in #932) putting a reach line above the results; since #1161 that line is gone from Explore and the How far group lives in the sheet [V]. Shown, not counted."
+    },
+    {
+      "id": "2",
+      "text": "Apply closes the panel and writes the selection into the box as readable, retypable text",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "#750, extended by #881 and #911: the sheet closes and the box reads plain lowercase words, no hashtag [V]. Checked: `[guards F092.2]` in `BrowseSurface.test.tsx:457` plus `box-text.test.ts:16` (partial) [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "3",
+      "text": "Results match the box text, panel-written or typed",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "`readBox` derives Type, Category, Date and 'my interests' from the box; the rest is the server-side free search (#881, #924) [V]. Checked: `[guards F092.3]` in `BrowseSurface.test.tsx:518` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, bc919743, 7f97937e. #620 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "4",
+      "text": "Every string the panel can write is understood by the box reader",
+      "kind": [
+        "coverage"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "One grammar read both ways in `box-text.ts` [V]. Checked: `[guards F092.4]` in `box-text.test.ts:74`, a round trip over the selections; `BrowseSurface.test.tsx:480` partial [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111. #621 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    },
+    {
+      "id": "5",
+      "text": "Text not understood opens the panel; never errors, never silently empties",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        622
+      ],
+      "note": "Half built, so no [V]: free text never errors and an empty result says so with Clear filters (#924, #953); nothing opens the sheet on text it does not understand, `setSheetOpen(true)` is reached only through `onOpenFilters` (`BrowseSurface.tsx:383`). Open #622. Since 2026-11-27 [V]: only #1531 (zip area) touched `src/components/browse`, not the sheet or `box-text`."
+    },
+    {
+      "id": "6",
+      "text": "Clearing the box clears the narrowing",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "no",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "The box is the narrowing state; emptying it or the search bar's close clears Type, Category, Date and My interests [V]. Checked: `[guards F092.6]` in `BrowseSurface.test.tsx:500` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, 7f97937e. #623 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+    }
+  ]
 }

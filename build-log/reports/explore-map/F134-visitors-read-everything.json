@@ -1,198 +1,198 @@
 {
- "schema": 1,
- "feature": "F134",
- "title": "visitors read everything; anything that writes asks them to sign in first",
- "area": "explore-map",
- "area_source": "label",
- "gates": "none",
- "retired": false,
- "as_of": "2026-11-27",
- "criteria": [
-  {
-   "id": "1",
-   "text": "Signed out reads what a signed-in stranger reads: for every Page and post the same fields (location, tags, public posts with body, time, place, photo, counts), compared field by field",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Checked: `tests/f134-visitors-read-rest.test.ts` [guards F134.1] compares anon and a signed-in stranger over PostgREST with the publishable key, on rows made through the handlers. #1454 (11-26, deploy-health green on 92c0341d) fixed this file's 1-in-25 CI flake (PostgREST v16.2 refusing fresh tokens as issued in the future; CLI 2.118.0) and made `both()` throw on a refused read instead of returning null; markers unchanged [V PR body, file]. Smoked: `smoke-live` 45885931303 (2026-11-26, main 71107bcd, after every merge here) was red overall on member page-business, operator page and page-business (timeouts) and two sign-in stalls, but signedOut and stranger opened root, explore, page and page-business at HTTP 200 and passed [V log]."
-  },
-  {
-   "id": "2",
-   "text": "Explore and the map are open: signed out, Explore lists Pages and posts as signed in (less the personal rows); a map in an answer shows its pins, not sign-in",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    1402
-   ],
-   "note": "Reworded 2026-11-25 (socialus-plan #411: \"a map in an answer\"). Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. #1459 (11-26, reviewed, deploy-health green on 722b7a26) took the map off Explore; the only map now is a Page's, and signed out it opens with its pins, not sign-in (`BrowseSurface.layout.test.tsx`) [V]. Checked: no, partial markers only (`load.test.ts` x2, `BrowseSurface.layout.test.tsx`, `f134-visitors-read-rest.test.ts`); #1402. Smoked: `smoke-live` 45885931303 (2026-11-26, main 71107bcd, after every merge here) was red overall on member page-business, operator page and page-business (timeouts) and two sign-in stalls, but signedOut and stranger opened root, explore, page and page-business at HTTP 200 and passed [V log]. The Page map itself is not smoked: smoke-live's `explore-map` route is `/explore`."
-  },
-  {
-   "id": "3",
-   "text": "Places at their public precision: the exact place or the neighbourhood the owner chose; a signed-out map pin sits at that precision and never closer",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Checked: `f134-visitors-read-rest.test.ts` [guards F134.3]. Smoked: `smoke-live` 45885931303 (2026-11-26, main 71107bcd, after every merge here) was red overall on member page-business, operator page and page-business (timeouts) and two sign-in stalls, but signedOut and stranger opened root, explore, page and page-business at HTTP 200 and passed [V log]. Pin precision is not asserted by the smoke."
-  },
-  {
-   "id": "4a",
-   "text": "Every write asks first: heart, save, get updates, join, Remind me, the Wonder's \"I'm in\", a neighbour post's answer and report each open the sign-in sheet before anything is saved, and the tap completes after sign-in",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. `useSignInFirst` opens the sheet signed out and finishes the tap once after sign-in. Checked: `tests/f134-writes-ask-first.test.tsx` [guards F134.4]. Smoked unknown: the smoke never taps a write."
-  },
-  {
-   "id": "4b",
-   "text": "Following a venue asks in the sign-in sheet and finishes after sign-in",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1401
-   ],
-   "note": "Not built [V 2026-11-27]: `FollowVenueButton` still shows a signed-out visitor a link to `/auth/login?next=`, no sheet, and the follow is not completed after sign-in. Open #1401."
-  },
-  {
-   "id": "5",
-   "text": "Enforced in SQL: the REST endpoint with the publishable key returns the public posts with body, starts_at and location, and refuses every insert, update and delete on every member table",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Standing guard: `f134-visitors-read-rest.test.ts` [guards F134.5] tries insert, update and delete as anon on every public table. #1454 (11-26, deploy-health green on 92c0341d) fixed this file's 1-in-25 CI flake (PostgREST v16.2 refusing fresh tokens as issued in the future; CLI 2.118.0) and made `both()` throw on a refused read instead of returning null; markers unchanged [V PR body, file]. Smoked unknown: the smoke never calls the REST endpoint."
-  },
-  {
-   "id": "6",
-   "text": "What stays private stays private, in SQL too: the anonymous request gets nothing a signed-in stranger cannot read (no followers-only post, no private group Page contents, no members-only contact field, no legal name, zip, interests or follows, no members row)",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Standing guard: `f134-visitors-read-rest.test.ts` [guards F134.6]; seen failing against mutants (phone granted, wide post policy). Smoked unknown."
-  },
-  {
-   "id": "7",
-   "text": "Member names stay between members: signed out, a member's display name and avatar do not show (founder, a Wonder's who-is-in list, a member's own post show \"a neighbour\"), while the counts show",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Checked: `f134-visitors-read-rest.test.ts` [guards F134.7], fails against a names-back mutant. Smoked unknown."
-  },
-  {
-   "id": "8",
-   "text": "The withheld card is gone: no \"Sign in to see what's happening\" card and no \"the details are for members and followers\" line on Explore, Home, the today row or a Page; a link to #announcement-<id> lands on that post, readable",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "yes",
-   "pm_looked": "no",
-   "issues": [
-    1402
-   ],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Checked: no, partial markers only (`f134-visitors-read-rest.test.ts`, `f134-signed-out-explore.test.tsx`, `resolve-shared-post.test.ts`); Home, the today row and a Page uncovered; #1402. Smoked: `smoke-live` 45885931303 (2026-11-26, main 71107bcd, after every merge here) was red overall on member page-business, operator page and page-business (timeouts) and two sign-in stalls, but signedOut and stranger opened root, explore, page and page-business at HTTP 200 and passed [V log]."
-  },
-  {
-   "id": "9",
-   "text": "A signed-in member sees no change: same posts, same order, same places",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [
-    1402
-   ],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. [A: the PR says signed-in code is unchanged; no before-and-after read repeated]. Checked: no, `guards F134.9 partial` only; #1402. Smoked unknown for sameness; member opened explore green, member page-business timed out in 45885931303."
-  },
-  {
-   "id": "10",
-   "text": "Each check has been seen failing against a fixture that should fail it, including an anonymous write that must be refused and a followers-only body that must not come back",
-   "kind": [
-    "coverage"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "no",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [
-    1402
-   ],
-   "note": "Built in #1278 (merged 2026-11-12; Reviewed by: a second session; deploy-health green on def1e35; migration 20261113000000_visitors_read.sql applied 2026-11-12) [V reread 2026-11-27]. Seen failing once, recorded in #1278's and #1454's bodies (#1454: a forged token and an extra anon column both fail); no standing self-test re-proves each REST check against its mutant. Checked: no; #1402."
-  }
- ]
+  "schema": 1,
+  "feature": "F134",
+  "title": "visitors read everything; anything that writes asks them to sign in first",
+  "area": "explore-map",
+  "area_source": "label",
+  "gates": "none",
+  "retired": false,
+  "as_of": "2026-12-04",
+  "criteria": [
+    {
+      "id": "1",
+      "text": "Signed out reads what a signed-in stranger reads: for every Page and post the same fields (location, tags, public posts with body, time, place, photo, counts), compared field by field",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "yes",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.1]` at `tests/f134-visitors-read-rest.test.ts:204` compares anon and a signed-in stranger over PostgREST with the publishable key; #1454 (deploy-health green on 92c0341d) fixed its CI flake [V]. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]. Page routes were last smoked green for signed-out in 45885931303 (2026-11-26) [V 11-27 log, A today]."
+    },
+    {
+      "id": "2",
+      "text": "Explore and the map are open: signed out, Explore lists Pages and posts as signed in (less the personal rows); a map in an answer shows its pins, not sign-in",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "yes",
+      "pm_looked": "no",
+      "issues": [
+        1402
+      ],
+      "note": "Reworded 2026-11-25 ('a map in an answer'). Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. #1459 (reviewed, deploy-health green on 722b7a26) took the map off Explore; a Page's map opens signed out with its pins [V]. Checked no: partial markers only (`load.test.ts:337,455`, `BrowseSurface.layout.test.tsx:175`, `f134-signed-out-explore.test.tsx:135`, `f134-visitors-read-rest.test.ts:239`) [V]; #1402 open. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]."
+    },
+    {
+      "id": "3",
+      "text": "Places at their public precision: the exact place or the neighbourhood the owner chose; a signed-out map pin sits at that precision and never closer",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "yes",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.3]` at `f134-visitors-read-rest.test.ts:252` [V]. `locations` and its children are granted to anon again (migration section 2) [V]; comments in `src/lib/items/item-location.ts` still cite the retired F093.8 refusal [V grep], stale words only [A]. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]. Pin precision is not asserted by the smoke."
+    },
+    {
+      "id": "4a",
+      "text": "Every write asks first: heart, save, get updates, join, Remind me, the Wonder's \"I'm in\", a neighbour post's answer and report each open the sign-in sheet before anything is saved, and the tap completes after sign-in",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "unknown",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. `useSignInFirst` opens the sheet signed out and finishes the tap once after sign-in [A]. Checked: `[guards F134.4]` at `tests/f134-writes-ask-first.test.tsx:106` [V]. Smoked unknown: the smoke never taps a write."
+    },
+    {
+      "id": "4b",
+      "text": "Following a venue asks in the sign-in sheet and finishes after sign-in",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "no",
+      "checked": "no",
+      "reviewed": "no",
+      "shipped": "no",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1401
+      ],
+      "note": "Not built [V]: `FollowVenueButton.tsx:39` still links a signed-out visitor to `/auth/login?next=`, no sheet, and the follow does not complete after sign-in (`FollowMemberButton.tsx:39` likewise). #1401 open (no milestone: gates none) [V]."
+    },
+    {
+      "id": "5",
+      "text": "Enforced in SQL: the REST endpoint with the publishable key returns the public posts with body, starts_at and location, and refuses every insert, update and delete on every member table",
+      "kind": [
+        "invariant"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "unknown",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Standing guard: `[guards F134.5]` at `f134-visitors-read-rest.test.ts:266` tries insert, update and delete as anon on every public table; the migration revokes every anon write in `public` [V]. Smoked unknown: the smoke never calls the REST endpoint."
+    },
+    {
+      "id": "6",
+      "text": "What stays private stays private, in SQL too: the anonymous request gets nothing a signed-in stranger cannot read (no followers-only post, no private group Page contents, no members-only contact field, no legal name, zip, interests or follows, no members row)",
+      "kind": [
+        "invariant"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "unknown",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Standing guard: `[guards F134.6]` at `f134-visitors-read-rest.test.ts:298`, seen failing against mutants (phone granted, wide post policy) per #1278 [V body]; `ShopPublicPage.test.tsx:489` partial for the screen [V]. Smoked unknown."
+    },
+    {
+      "id": "7",
+      "text": "Member names stay between members: signed out, a member's display name and avatar do not show (founder, a Wonder's who-is-in list, a member's own post show \"a neighbour\"), while the counts show",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "yes",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "unknown",
+      "pm_looked": "no",
+      "issues": [],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.7]` at `f134-visitors-read-rest.test.ts:327` [V]. Smoked unknown."
+    },
+    {
+      "id": "8",
+      "text": "The withheld card is gone: no \"Sign in to see what's happening\" card and no \"the details are for members and followers\" line on Explore, Home, the today row or a Page; a link to #announcement-<id> lands on that post, readable",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "yes",
+      "pm_looked": "no",
+      "issues": [
+        1402
+      ],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked no: partial markers only (`f134-visitors-read-rest.test.ts:349`, `f134-signed-out-explore.test.tsx:135`, `resolve-shared-post.test.ts:23`); Home, the today row and a Page uncovered [V]; #1402 open. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]."
+    },
+    {
+      "id": "9",
+      "text": "A signed-in member sees no change: same posts, same order, same places",
+      "kind": [
+        "behavior"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "no",
+      "pm_looked": "no",
+      "issues": [
+        1402
+      ],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. The PR says signed-in code is unchanged [A]. Checked no: `[guards F134.9 partial]` at `f134-visitors-read-rest.test.ts:361` only [V]; #1402 open. Smoked no: member timed out on root and explore in 47109016000 (#1166) [V]."
+    },
+    {
+      "id": "10",
+      "text": "Each check has been seen failing against a fixture that should fail it, including an anonymous write that must be refused and a followers-only body that must not come back",
+      "kind": [
+        "coverage"
+      ],
+      "status": "active",
+      "built": "yes",
+      "checked": "no",
+      "reviewed": "yes",
+      "shipped": "yes",
+      "smoked": "unknown",
+      "pm_looked": "no",
+      "issues": [
+        1402
+      ],
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Seen failing once, recorded in #1278's and #1454's bodies; no standing self-test re-proves each REST check against its mutant [V grep]. Checked no; #1402 open."
+    }
+  ]
 }
