@@ -1,5 +1,7 @@
 # socialus-web — code repo
 
+> **New rules and concepts:** the reviewed knowledge store v2 content is in `~/Projects/socialus-plan/product/knowledge-v2/` until the store is live (#1558). Read it before deciding anything. Where it differs from the old store, it wins.
+
 *As of 2026-10-06 (content last changed that day). Review notes: `docs/DOC-INVENTORY.md`.*
 
 SocialUs: local discovery, buy/sell/trade/gather. Beta 2026-11-06 (soft target) to one metro. Next.js App Router + TypeScript + Tailwind v4 + Supabase (Postgres/Auth/Realtime) + Mapbox GL JS, deployed on Vercel. Planning lives in the sibling repo `socialus-plan`, the method in `socialus-ops`, design in `socialus-design`; this repo is code. Which folder holds what: `~/.claude/CLAUDE.md` § The repos.
