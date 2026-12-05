@@ -28,7 +28,7 @@ Where each kind of thing goes (one home each, budgets, generated vs maintained):
 
 ## When to ask the store
 
-The knowledge store is the MCP server at `socialus.org/api/knowledge/mcp`. **Ask the new store (#1558):** `tree(slug or old id)` walks the why and the how of any work in one call (path up, children down, what serves what, the gaps); `guides` reads or searches principles, guidelines, rules and practices (by words, old id such as D-0039, domain, kind); `concepts` reads or searches the nouns; `put` writes (internal). Every record carries a `domain` (building, finance, telemetry-and-bugs, communications, trust-and-safety, legal, design, marketing); legal ones need legal access.
+The knowledge store is the MCP server at `https://www.socialus.org/api/knowledge/mcp` (always `www`: the bare domain answers 308 and a client that does not follow it sees no tools). **Ask the new store (#1558):** `tree(slug or old id)` walks the why and the how of any work in one call (path up, children down, what serves what, the gaps); `guides` reads or searches principles, guidelines, rules and practices (by words, old id such as D-0039, domain, kind); `concepts` reads or searches the nouns; `put` writes (internal). Every record carries a `domain` (building, finance, telemetry-and-bugs, communications, trust-and-safety, legal, design, marketing); legal ones need legal access.
 
 The old store (`live`, `search`, `get`, `history` and the rest) was deleted on 2026-12-05 (#1583). Its tables are exported to the private socialus-legal repo (`knowledge-backup/2026-12-04`); a record dropped in the move is read there, not from the store. `practice.talk-to-the-pm` and the other moved practices are in `guides`.
 
