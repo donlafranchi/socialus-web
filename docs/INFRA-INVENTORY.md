@@ -23,8 +23,6 @@
 | Boundaries | GitHub job | unused 30+ days; last ran 2026-10-16 | By-hand tool for loading a new metro's map boundaries; next needed when a metro opens. |
 | Builder accounts (production) | GitHub job | unused 30+ days; last ran 2026-10-03 | By-hand tool for the builder accounts on the live app; rarely needed by design. |
 | Feature flags | GitHub job | never run; last ran never | Added 11-10; the tool for switching our own feature flags, unused so far because no flag has needed switching. |
-| Knowledge answers | GitHub job | last run failed; last ran 2026-11-26 | Failing since 11-24; tied to the knowledge import fix in progress (#1446). |
-| Knowledge import | GitHub job | last run failed; last ran 2026-11-26 | Failing since 11-24; a fix is open (#1446). |
 | Problem reports self-test | GitHub job | unused 30+ days; last ran 2026-10-15 | By-hand end-to-end test of Report a problem; run it after changing that flow. |
 | signup hook readiness | GitHub job | unused 30+ days; last ran 2026-09-22 | By-hand check of the sign-up hook; run it after any auth change. |
 | Staff roles | GitHub job | unused 30+ days; last ran 2026-10-09 | By-hand tool until the staff admin screen exists. |
@@ -66,11 +64,6 @@ Plus 1 one-off reminder sessions set for themselves (Re-check import fix PR); th
 | CI `0 10 * * *` | What every PR is checked against. | #269 | 2026-11-26 | success | not reviewed yet |
 | Content origins purge (daily) `41 11 * * *` | Criterion 13 — the address and time a post or upload came from is kept one year, then deleted. | F102 | 2026-11-25 | skipped | not reviewed yet |
 | Deploy health `0 13 * * *` | Does the deployed app have a working database connection? | — | 2026-11-26 | success | not reviewed yet |
-| Knowledge answers `7 12 * * *` | Three short answers (what we built, where we are, what's next). | F131 | 2026-11-26 | failure | keep: Failing since 11-24; tied to the knowledge import fix in progress (#1446). |
-| Knowledge capabilities `47 11 * * *` | Keeps "what SocialUs can and can't do" true in the knowledge store, nightly after the live smoke, and writes the same answer as one Markdown pack into social… | F129 | 2026-11-25 | success | not reviewed yet |
-| Knowledge conditions `17 15 * * *` | Runs every condition's check in the knowledge store, records what changed, and opens one Issue for each condition or part that became met, listing what it st… | F126 | 2026-11-25 | success | not reviewed yet |
-| Knowledge drift `41 16 * * 1` | Weekly: lists concepts in the knowledge store whose built and ruled states disagree, and socialus-plan docs that still call a concept cut after it came back,… | F130 | 2026-11-24 | success | not reviewed yet |
-| Knowledge pack `17 15 1 * *` | Writes the pack of how we work (how-we-work.md, under 10,000 tokens) and the review-a-method steps beside it into socialus-ops packs/ (exempt from socialus-o… | F128 | 2026-11-26 | skipped | not reviewed yet |
 | migrations (check) `0 14 * * *` | Applies database migrations to socialus-db, and guards against the repo and the database drifting apart. | — | 2026-11-25 | success | not reviewed yet |
 | Notifications `*/15 * * * *`, `0 0-4 * * 5`, `20 15 * * 1`, `40 15 1 * *` | Opt-in web push. | #904 | 2026-11-26 | success | not reviewed yet |
 | Page purge (daily) `23 11 * * *` | A Page its owner deleted is restorable from You for 14 days, then removed for good, with its posts. | #423 | 2026-11-25 | skipped | not reviewed yet |
@@ -95,7 +88,6 @@ Plus 1 one-off reminder sessions set for themselves (Re-check import fix PR); th
 |---|---|---|---|---|---|
 | CI (docs only) | The four required checks never report on a PR that touches only docs: ci.yml skips it with paths-ignore, so the PR sat BLOCKED with every check green (#485). | #485 | 2026-11-26 | success | not reviewed yet |
 | issue-lint | (no header comment) | — | 2026-11-26 | success | not reviewed yet |
-| Knowledge run links | What changed after a run links itself. | F135 | 2026-11-26 | success | not reviewed yet |
 | Load simulation | What happens when many people use the same Page at once, and what breaks first (socialus-ops process/PERFORMANCE.md § Load simulation). | #1261 | 2026-11-22 | success | not reviewed yet |
 | Moderation eval | The evaluation harness runs on every prompt change. | #638 | 2026-10-23 | success | not reviewed yet |
 | preview-on-label | Don ruled C (2026-10-05): previews build only for PRs labelled for review. | #394 | 2026-11-14 | skipped | not reviewed yet |
@@ -133,7 +125,6 @@ Plus 1 one-off reminder sessions set for themselves (Re-check import fix PR); th
 | Builder content | What the builder agents made, all at once (Don, 2026-10-05). | #388 | never | — | remove: Never run since it was added on 10-05; Builders (daily) does the ongoing work. |
 | Builder accounts (production) | Builder accounts on the live app (Don, 2026-10-01). | #280 | 2026-10-03 | success | keep: By-hand tool for the builder accounts on the live app; rarely needed by design. |
 | Feature flags | Feature flags of our own (PM, 2026-11-10). | #1227 | never | — | keep: Added 11-10; the tool for switching our own feature flags, unused so far because no flag has needed switching. |
-| Knowledge import | Brings socialus-plan's live rulings and principles, the two absolutes files and the ontology registry into the knowledge store (#1217) in socialus-db. | F125 | 2026-11-26 | failure | keep: Failing since 11-24; a fix is open (#1446). |
 | Knowledge keys | The knowledge store's lookup tool lets an agent in by its own key, and reaches the store as the store's own login. | F125 | 2026-11-19 | success | not reviewed yet |
 | Problem reports self-test | The bug-report pipeline end to end on production, by hand: at phone size, Report a problem is reachable signed out and signed in; the builder member files ON… | #443 | 2026-10-15 | success | keep: By-hand end-to-end test of Report a problem; run it after changing that flow. |
 | Report self-test | The report flow and the AI first read, end to end on production, by hand: the builder member files ONE report marked TEST on a builder Page through the real … | #486 | 2026-10-20 | failure | restore: Its only run (10-20) failed (the report sheet did not load in time); fix and run once, or remove it if the problem-reports self-test covers the same flow. |

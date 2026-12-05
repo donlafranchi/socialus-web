@@ -3,8 +3,7 @@ name: weekly-retro
 # #1433 — Mondays: the week's code PRs, which had no review, alarm Issues, how stale the scores are, and the
 # measured experiment, posted on the standing retro Issue (scripts/retro-digest.cjs). The agent pass reads that
 # comment and the week's reviews, writes what repeated, and builds at most one new check.
-# #1520 — also the store's upkeep list (F128.7, folded in from the retired monthly Issue) and what each merged
-# change cost (EX-0001). The store is read only: a key is minted for the run and the transaction rolled back.
+# #1520 — also what each merged change cost (EX-0001). (The old store's upkeep list went with the store, #1583.)
 on:
   schedule:
     - cron: '0 15 * * 1'
@@ -34,23 +33,6 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # The same connection apply.yml and knowledge-drift.yml use (scripts/supabase-db-url.sh).
-      - name: Build the database connection string
-        id: dburl
-        env:
-          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
-          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: |
-          url="$(bash scripts/supabase-db-url.sh)"
-          echo "::add-mask::$url"
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-
-      # A failure here still posts the digest, which then says the upkeep was not read.
-      - name: Read the upkeep list from the store
-        continue-on-error: true
-        env:
-          DATABASE_URL: ${{ steps.dburl.outputs.url }}
-        run: npx tsx scripts/knowledge/upkeep-digest.ts --out upkeep.json
       - uses: actions/github-script@v8
         with:
           script: |
@@ -93,9 +75,7 @@ jobs:
               }
             } catch (e) { core.warning(`cost: ${e.message}`); costs = null; }
 
-            const upkeep = fs.existsSync('upkeep.json') ? JSON.parse(fs.readFileSync('upkeep.json', 'utf8')) : null;
-
-            const final = render({ from, to, prs: week, measurePrs: prs, alarms, scoresLast, now, measureStart: MEASURE_START, costs, upkeep });
+            const final = render({ from, to, prs: week, measurePrs: prs, alarms, scoresLast, now, measureStart: MEASURE_START, costs });
 
             const title = 'chore · weekly retro';
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: 'open', labels: 'retro', per_page: 100 });

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from 'pg'
 import { exportStore, verifyExport, assertPrivatePlace } from '../scripts/knowledge/backup'
-import { enterStore, leaveStore } from '../scripts/knowledge/import'
+import { enterStore, leaveStore } from '../scripts/knowledge/store'
 import { requireRunnable } from './support/runnable'
 import { databaseWriteSafety } from './support/write-safe'
 
@@ -26,7 +26,7 @@ const RUNNABLE = requireRunnable({
   remedy: `${safety.reason} Recipe in .env.local.example`,
 })
 
-describe.skipIf(!RUNNABLE)('the old store export', () => {
+describe.skipIf(!RUNNABLE)('the store export', () => {
   let db: Client
   beforeAll(async () => {
     db = new Client({ connectionString: DATABASE_URL })
@@ -41,21 +41,21 @@ describe.skipIf(!RUNNABLE)('the old store export', () => {
     try {
       await enterStore(db, 'backup-test', 'the PM')
       await db.query(
-        `select knowledge.record('{"kind":"decision","concern":"posts","answer":"Backup probe","why":"A test.","path":"well-worn"}', 'backup test')`,
+        `select knowledge.put_guide('{"slug":"principle.backup-probe","kind":"principle","text":"Backup probe","domain":"building","status":"live","holds":"always"}', 'backup test')`,
       )
       await leaveStore(db, 'backup-test')
       const dir = mkdtempSync(join(tmpdir(), 'kbackup-'))
       const manifest = await exportStore(db, dir)
-      expect(manifest.tables.records.rows).toBeGreaterThanOrEqual(1)
+      expect(manifest.tables.guides.rows).toBeGreaterThanOrEqual(1)
       expect(manifest.tables.agents).toBeDefined()
       expect(readFileSync(join(dir, 'agents.jsonl'), 'utf8')).not.toContain('key_hash')
       const ok = await verifyExport(dir, db)
       expect(ok.problems).toEqual([])
-      const live = (await db.query('select count(*)::int as n from knowledge.records')).rows[0].n
-      expect(manifest.tables.records.rows).toBe(live)
+      const live = (await db.query('select count(*)::int as n from knowledge.guides')).rows[0].n
+      expect(manifest.tables.guides.rows).toBe(live)
 
-      writeFileSync(join(dir, 'records.jsonl'), readFileSync(join(dir, 'records.jsonl'), 'utf8').replace('Backup probe', 'Changed'))
-      expect((await verifyExport(dir, db)).problems.join(' ')).toMatch(/records/)
+      writeFileSync(join(dir, 'guides.jsonl'), readFileSync(join(dir, 'guides.jsonl'), 'utf8').replace('Backup probe', 'Changed'))
+      expect((await verifyExport(dir, db)).problems.join(' ')).toMatch(/guides/)
     } finally {
       await db.query('rollback')
     }

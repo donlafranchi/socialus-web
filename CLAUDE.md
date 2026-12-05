@@ -1,7 +1,5 @@
 # socialus-web — code repo
 
-> **New rules and concepts:** the reviewed knowledge store v2 content is in `~/Projects/socialus-plan/product/knowledge-v2/` until the store is live (#1558). Read it before deciding anything. Where it differs from the old store, it wins.
-
 *As of 2026-10-06 (content last changed that day). Review notes: `docs/DOC-INVENTORY.md`.*
 
 SocialUs: local discovery, buy/sell/trade/gather. Beta 2026-11-06 (soft target) to one metro. Next.js App Router + TypeScript + Tailwind v4 + Supabase (Postgres/Auth/Realtime) + Mapbox GL JS, deployed on Vercel. Planning lives in the sibling repo `socialus-plan`, the method in `socialus-ops`, design in `socialus-design`; this repo is code. Which folder holds what: `~/.claude/CLAUDE.md` § The repos.
@@ -32,7 +30,7 @@ Where each kind of thing goes (one home each, budgets, generated vs maintained):
 
 The knowledge store is the MCP server at `socialus.org/api/knowledge/mcp`. **Ask the new store (#1558):** `tree(slug or old id)` walks the why and the how of any work in one call (path up, children down, what serves what, the gaps); `guides` reads or searches principles, guidelines, rules and practices (by words, old id such as D-0039, domain, kind); `concepts` reads or searches the nouns; `put` writes (internal). Every record carries a `domain` (building, finance, telemetry-and-bugs, communications, trust-and-safety, legal, design, marketing); legal ones need legal access.
 
-The old store (`live`, `search`, `get`, `history`, `as_of`, `precedents`, `why`, `concept`, `how`, `review_method`, `upkeep` and the like) is **read-only** until it is deleted (#1583): use it only for what the new store does not hold yet (for example `get practice.talk-to-the-pm`), and never write to it (`propose`, `decide`, `retire` are refused).
+The old store (`live`, `search`, `get`, `history` and the rest) was deleted on 2026-12-05 (#1583). Its tables are exported to the private socialus-legal repo (`knowledge-backup/2026-12-04`); a record dropped in the move is read there, not from the store. `practice.talk-to-the-pm` and the other moved practices are in `guides`.
 
 | When | Ask the store |
 |---|---|
@@ -46,7 +44,7 @@ The old store (`live`, `search`, `get`, `history`, `as_of`, `precedents`, `why`,
 | CI, deploys, speed, errors | `guides` with domain telemetry-and-bugs |
 | What a word means, or what the PM calls something | `concepts` (other names are the PM's words) |
 | Two live records conflict, or "why is it this way" | `guides` on the slug (its why and what it serves); build to the newer, then `put` the retiring change with the reason. |
-| A record not in the new store yet (old `D-` ids that were dropped or moved to a spec) | the old store's `get` and `history`, read-only |
+| A record the new store does not hold (an old `D-` id that was dropped or moved to a spec) | the backup in socialus-legal (`knowledge-backup/2026-12-04`), by hand |
 
 If the store can't be reached, say so and work from the repo docs.
 
@@ -170,8 +168,8 @@ product docs. Read it before building;
 it is the only rulings file this repo points at. Never edit it — change the tag on
 the decision in socialus-plan. It lists only live rulings; superseded ones are gone.
 Rulings that moved into the knowledge store (Pages and groups: PH-0047, PH-0048 and the
-decisions linked to them) are no longer in that file: ask the store (`live`, security and
-privacy, and the concern you touch) before building on schema, RLS or auth.
+decisions linked to them) are no longer in that file: ask the store (`guides`, domain trust-and-safety and
+building, and the slug you touch) before building on schema, RLS or auth.
 
 **If two live rulings conflict, build to the newer, then retire the older in the knowledge store** so one remains (see § When to ask the store). Never stop to ask Don which is true, and never split the difference.
 

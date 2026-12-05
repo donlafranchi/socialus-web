@@ -391,6 +391,7 @@
   },
   {
     "slug": "release-slice.sacramento-beta",
+    "domain": "communications",
     "view": "story-map",
     "level": "release-slice",
     "name": "Sacramento beta, January 6",
@@ -1121,6 +1122,7 @@
   },
   {
     "slug": "solution.registration-check",
+    "domain": "trust-and-safety",
     "view": "opportunity-tree",
     "level": "solution",
     "name": "Check local with a business registration",
