@@ -138,7 +138,13 @@ export const V2_TOOLS: KnowledgeTool[] = [
         const { rows } = await db.query('select knowledge.put_edge($1, $2, $3, $4) as r', [from, to, rel, reason])
         return { text: JSON.stringify(rows[0].r) }
       }
-      const { rows } = await db.query(`select knowledge.put_${type}($1::jsonb, $2) as r`, [JSON.stringify(record), reason])
+      const sql = {
+        guide: 'select knowledge.put_guide($1::jsonb, $2) as r',
+        concept: 'select knowledge.put_concept($1::jsonb, $2) as r',
+        node: 'select knowledge.put_node($1::jsonb, $2) as r',
+        ask: 'select knowledge.put_ask($1::jsonb, $2) as r',
+      }[type]
+      const { rows } = await db.query(sql, [JSON.stringify(record), reason])
       return { text: JSON.stringify(rows[0].r) }
     },
   }),
