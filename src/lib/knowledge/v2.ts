@@ -50,6 +50,10 @@ export function treeText(ref: string, t: Tree): string {
   return out.join('\n')
 }
 
+/** The search answers one row past this, so the reply can say that more exist (#1612). */
+export const SHOWN = 25
+const more = (n: number) => (n > SHOWN ? [`More match than these ${SHOWN}; add a word, a domain or a kind to narrow it.`] : [])
+
 const one = (r: Record<string, unknown>): string => {
   const meta = [r.kind, r.status, r.holds, r.domain].filter(Boolean).join(' · ')
   return `- ${r.slug} · ${meta}: ${r.text}`
@@ -73,7 +77,7 @@ export const V2_TOOLS: KnowledgeTool[] = [
   define({
     name: 'guides',
     description:
-      'Principles, guidelines, rules and practices. Give a slug to read one in full (with what it serves and what serves it); otherwise search by words, ' +
+      'Principles, guidelines, rules and practices. Give a slug to read one in full (with what it serves and what serves it); otherwise search by words (any order; more words matched ranks higher), ' +
       'old id (D-0039), domain or kind. Each line: slug, kind, status, whether it holds always or for now, domain.',
     input: {
       slug: z.string().optional().describe('One guide, in full.'),
@@ -87,7 +91,7 @@ export const V2_TOOLS: KnowledgeTool[] = [
         return rows[0]?.g ? { text: JSON.stringify(rows[0].g) } : { text: `No guide ${slug} that this key can read.`, isError: true }
       }
       const { rows } = await db.query('select * from knowledge.find_guides($1, $2, $3)', [query ?? '', domain ?? null, kind ?? null])
-      return rows.length ? { text: rows.map(one).join('\n') } : { text: 'No guide matches.' }
+      return rows.length ? { text: [...rows.slice(0, SHOWN).map(one), ...more(rows.length)].join('\n') } : { text: 'No guide matches.' }
     },
   }),
 
@@ -104,7 +108,7 @@ export const V2_TOOLS: KnowledgeTool[] = [
       }
       const { rows } = await db.query('select * from knowledge.find_concepts($1, $2)', [query ?? '', domain ?? null])
       return rows.length
-        ? { text: rows.map((r) => `${one(r)}${(r.other_names as string[]).length ? ` (also: ${(r.other_names as string[]).join(', ')})` : ''}`).join('\n') }
+        ? { text: [...rows.slice(0, SHOWN).map((r) => `${one(r)}${(r.other_names as string[]).length ? ` (also: ${(r.other_names as string[]).join(', ')})` : ''}`), ...more(rows.length)].join('\n') }
         : { text: 'No concept matches.' }
     },
   }),
