@@ -30,23 +30,23 @@ Where each kind of thing goes (one home each, budgets, generated vs maintained):
 
 ## When to ask the store
 
-The knowledge store is the MCP server at `socialus.org/api/knowledge/mcp` (tools: `live`, `search`, `get`, `history`, `as_of`, `precedents`, `why`, `concept`, `how`, `review_method`, `upkeep`, `propose`).
+The knowledge store is the MCP server at `socialus.org/api/knowledge/mcp`. **Ask the new store (#1558):** `tree(slug or old id)` walks the why and the how of any work in one call (path up, children down, what serves what, the gaps); `guides` reads or searches principles, guidelines, rules and practices (by words, old id such as D-0039, domain, kind); `concepts` reads or searches the nouns; `put` writes (internal). Every record carries a `domain` (building, finance, telemetry-and-bugs, communications, trust-and-safety, legal, design, marketing); legal ones need legal access.
+
+The old store (`live`, `search`, `get`, `history`, `as_of`, `precedents`, `why`, `concept`, `how`, `review_method`, `upkeep` and the like) is **read-only** until it is deleted (#1583): use it only for what the new store does not hold yet (for example `get practice.talk-to-the-pm`), and never write to it (`propose`, `decide`, `retire` are refused).
 
 | When | Ask the store |
 |---|---|
-| Starting work in an area | `live` for each concern touched (pages, posts, explore-and-map, search-and-ranking, onboarding, notifications and the like) |
-| Deciding something not covered | `precedents`, then `search`. No well-worn path means A/B/C. |
-| Touching schema, RLS, auth or migrations | `live` for security and privacy, plus `how` building |
-| Opening or merging a PR | `how` reviewing and `how` shipping |
-| Planning, or writing a scenario or ticket | `how` planning |
-| Writing words members will read | `live` words-and-voice, and landing-and-announcements for those pages |
-| Reports, moderation, user content, AI reading content | `live` moderation-and-reports and child-safety |
-| Money, fees, payments | `live` fees-and-income and payments. Legal goes to counsel. |
-| CI, deploys, speed, errors | `live` ci-and-deploys, performance, errors, uptime-and-alerts |
-| Two live records conflict, or "why is it this way" | `get`, `history`, `why`. Build to the newer, then `propose` retiring the older with the reason so one remains. A refusal is kept as a flag for Don. |
-| "What did we decide back then", or how an idea changed | `as_of`, `concept` |
-| Judging a new tool or method | `review_method` |
-| Writing or trimming docs | `how` docs |
+| Starting work in an area, or on a scenario, feature or story | `tree` on its slug or old id (F076, CO-0002), then `guides` with the domain |
+| Deciding something not covered | `guides` for precedents and rulings, then the decision rule. No well-worn path means A/B/C. |
+| Touching schema, RLS, auth or migrations | `guides` with domain building and trust-and-safety |
+| Opening or merging a PR, planning, or writing a scenario or ticket | `guides` kind practice (reviewing, shipping, planning) |
+| Writing words members will read | `guides` with domain communications |
+| Reports, moderation, user content, AI reading content | `guides` with domain trust-and-safety |
+| Money, fees, payments | `guides` with domain finance. Legal goes to counsel. |
+| CI, deploys, speed, errors | `guides` with domain telemetry-and-bugs |
+| What a word means, or what the PM calls something | `concepts` (other names are the PM's words) |
+| Two live records conflict, or "why is it this way" | `guides` on the slug (its why and what it serves); build to the newer, then `put` the retiring change with the reason. |
+| A record not in the new store yet (old `D-` ids that were dropped or moved to a spec) | the old store's `get` and `history`, read-only |
 
 If the store can't be reached, say so and work from the repo docs.
 

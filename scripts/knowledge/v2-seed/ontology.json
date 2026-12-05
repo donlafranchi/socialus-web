@@ -1,0 +1,1833 @@
+[
+  {
+    "slug": "concept.member",
+    "kind": "concept",
+    "name": "Member",
+    "text": "One real person: one US mobile number and a display name; no legal name yet, no password; known to the platform as a real person. Others see their display name. SocialUs holds a verified phone number, not shown to anyone, to act if someone deals in bad faith; a legal name is gathered later (when members interact, especially once payment is connected), how is deferred.",
+    "why": "The PM (2026-11-12): \"The goal is to get a phone number and a name (don't ask for a legal name), a zip code and then what they plan on doing in the app.\" (2026-09-14): never anonymous to the platform, pseudonymous to everyone else. / The PM (2026-11-30): legal names are for SocialUs to use against bad faith; phone numbers serve that for now; display name for now, legal name later.",
+    "other_names": [
+      "person (refused as a noun, 2026-09-19)",
+      "user",
+      "account",
+      "You (their private surface)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Person",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.town"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0382",
+      "D-0072",
+      "D-0361",
+      "D-0388"
+    ]
+  },
+  {
+    "slug": "concept.page",
+    "kind": "concept",
+    "name": "Page",
+    "text": "An entity people organize around, of any kind and size: a sole trader, shop, farm or restaurant; a club, team or meetup group; a market, venue, school, congregation, nonprofit or cause. A Page is that entity's home on SocialUs. It holds everything the entity offers, asks for or proposes (its Items), its posts and its locations, and it is where the people around it (owners, members, supporters, customers) gather online and arrange to meet in real life. One Page per entity and one mechanism for every kind: owners add the sections they need (a products section, a services section, a calendar for recurring meetups or classes, and so on), and the kind of Page only sets which sections it starts with, not what it may do. Starting a Page, the app guides the creator by asking what they want to create and sets up the sections to match; the exact steps are a design choice.",
+    "why": "The PM (2026-09-12): an organizing entity for something that needs more than one of anything. The PM (2026-11-30): Pages serve every kind of entity; a Page houses what its entity does and offers and is the gathering place for it and its people. Precedents: Facebook Pages, Google Business Profile, schema.org Organization and its subtypes. / The PM (2026-12-01): the UI guides the creator by asking what they want to create; the details are dictated by design.",
+    "other_names": [
+      "group (the groups table)",
+      "organization",
+      "listing (not used in copy, 2026-10-08)",
+      "shop"
+    ],
+    "broader": [],
+    "narrower": [
+      "concept.business-page",
+      "concept.social-group"
+    ],
+    "schema_org": "schema:Organization (any subtype: LocalBusiness, NGO, SportsTeam, EducationalOrganization…); the agent in concept.offer-model",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.item"
+      },
+      {
+        "rel": "has",
+        "to": "concept.post"
+      },
+      {
+        "rel": "has",
+        "to": "concept.page-owner"
+      },
+      {
+        "rel": "has",
+        "to": "concept.follower"
+      },
+      {
+        "rel": "has",
+        "to": "concept.page-member"
+      },
+      {
+        "rel": "has",
+        "to": "concept.tag"
+      },
+      {
+        "rel": "has",
+        "to": "concept.location"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.business-page",
+    "kind": "concept",
+    "name": "Business Page",
+    "text": "A Page for an enterprise that sells products or services; the type sets a new Page's defaults, not what it may do.",
+    "why": "2026-10-05: Business and Social group are the two types of Page, with use cases as presets under them.",
+    "other_names": [
+      "business",
+      "enterprise",
+      "vendor (retired)"
+    ],
+    "broader": [
+      "concept.page"
+    ],
+    "narrower": [],
+    "schema_org": "schema:LocalBusiness",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.social-group",
+    "kind": "concept",
+    "name": "Social group",
+    "text": "A Page for people who do things together: a group, club, meetup or community; it can have members.",
+    "why": "2026-10-05: Business and Social group are the two types of Page.",
+    "other_names": [
+      "group",
+      "community",
+      "meetup group",
+      "club"
+    ],
+    "broader": [
+      "concept.page"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Organization",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.post",
+    "kind": "concept",
+    "name": "Post",
+    "text": "What a Page or a member publishes. One mechanism: an announcement, a local tip, lost and found or free/for sale is a post used that way. A post can point to an Item (an event, a proposal). A member who doesn't need a Page can post a one-time thing (an event, something for sale or free) on their own. A local tip is what members know about a Page or place, shared for others, including flagging a claim that seems dishonest or misleading: a kind of review without star ratings or a review site.",
+    "why": "The PM (2026-10-01): \"Posts will replace announcements as the noun but an announcement is a post so could remain in the ontology as pointing to the post.\" / The PM (2026-11-30): local tips are how members flag dishonest claims, a review without becoming a review site. Precedents: Nextdoor recommendations, Community Notes.",
+    "other_names": [
+      "announcement",
+      "local tip",
+      "member post",
+      "lost and found",
+      "free / for sale",
+      "update"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:SocialMediaPosting",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0224",
+      "D-0049",
+      "D-0059",
+      "D-0223",
+      "D-0228",
+      "D-0435"
+    ]
+  },
+  {
+    "slug": "concept.event",
+    "kind": "concept",
+    "name": "Event",
+    "text": "An Item that happens at a time and place. A class is an Event (one run of a course); a post announces it.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "gathering",
+      "meetup",
+      "class",
+      "course session",
+      "happening",
+      "occasion (withdrawn)",
+      "one-time event Page (retired)"
+    ],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Event",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.proposal",
+    "kind": "concept",
+    "name": "Proposal",
+    "text": "The first step in finding support or interest for something that doesn't exist yet: an idea to see whether anyone wants it. What is proposed decides the Item (a Service, Product, Event or Project), and the kind can stay open until it becomes real. It exists so people can create new things, which is how SocialUs works as a local economic engine. When it succeeds, the author creates the real Item the ordinary way and links it from the Proposal; there is no automatic conversion.",
+    "why": "The PM (2026-11-01): \"the name is proposal in the ontology and in the app until or unless we find something better.\" / \"It's really a way to test a market to see if anyone would be interested.\" / The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): proposal is the first step; we want to help people create new things and be an economic engine.",
+    "other_names": [
+      "wonder",
+      "initiative (before it is real)",
+      "Idea (retired)",
+      "Rally (retired)",
+      "Wish it existed",
+      "Propose something (the button)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Demand (adapted: goal and \"I'm in\")",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0216",
+      "D-0175",
+      "D-0176",
+      "D-0217"
+    ]
+  },
+  {
+    "slug": "concept.page-owner",
+    "kind": "concept",
+    "name": "Page owner",
+    "text": "A member who runs or represents a Page, by owner authority on it; a person's relation to a Page, not a stored type. An owner self-attests when making or claiming a Page, backed by their verified phone number; members can flag a dishonest claim with a local tip; stronger checks only if false claims show up.",
+    "why": "The PM (2026-11-26): people are the center, so a Page owner and a Page supporter are two relations to a Page, not two kinds of person. Internal vocabulary; member-facing copy uses verbs (2026-09-14).",
+    "other_names": [
+      "creator (retired 2026-11-16; shorthand per C-0001)",
+      "owner",
+      "producer",
+      "organizer",
+      "seller",
+      "maker",
+      "vendor (retired)",
+      "representative",
+      "founder (only who started it)",
+      "steward"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:OrganizationRole",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0432",
+      "D-0248",
+      "D-0271",
+      "D-0320"
+    ]
+  },
+  {
+    "slug": "concept.page-supporter",
+    "kind": "concept",
+    "name": "Page supporter",
+    "text": "Everyone on the other side of a Page from its owner; a party to its RSVP or transaction is a consumer. Derived, not stored.",
+    "why": "The PM (2026-09-14): \"The other side is patron. That's the closest I think we'll get.\" (2026-09-30): \"It's the opposite side of the creator/producer/organizer (page owner:founder).\"",
+    "other_names": [
+      "patron (internal)",
+      "consumer (internal: party to an RSVP or transaction)",
+      "supporter",
+      "customer",
+      "neighbour"
+    ],
+    "broader": [],
+    "narrower": [
+      "concept.follower"
+    ],
+    "schema_org": "schema:Role",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0234",
+      "D-0100"
+    ]
+  },
+  {
+    "slug": "concept.follower",
+    "kind": "concept",
+    "name": "Follower",
+    "text": "A member who watches a Page and gets its updates, coordinating nothing; private Pages have members, not followers.",
+    "why": "The PM (2026-09-29): \"a follower is more passive. Just getting updates announcements but not needing to coordinate\".",
+    "other_names": [
+      "get updates (the subscription)",
+      "subscriber",
+      "follow"
+    ],
+    "broader": [
+      "concept.page-supporter"
+    ],
+    "narrower": [
+      "concept.page-member"
+    ],
+    "schema_org": "schema:follows",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.page-supporter"
+      }
+    ],
+    "status": "under-review",
+    "holds": "for-now",
+    "was": [],
+    "note": "One-way; tension with principle.real-relationships-in-real-life. May suit special cases (PM, 2026-11-30)."
+  },
+  {
+    "slug": "concept.page-member",
+    "kind": "concept",
+    "name": "Page member",
+    "text": "A more involved follower who joined a Page to coordinate and RSVP; the Page decides whether joining needs approval.",
+    "why": "The PM (2026-09-29): \"A member is basically a more involved follower\". (2026-09-15): \"Anything private wouldn't have followers, they have members\".",
+    "other_names": [
+      "member (of a Page)",
+      "community member",
+      "membership"
+    ],
+    "broader": [
+      "concept.follower"
+    ],
+    "narrower": [],
+    "schema_org": "schema:member",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.follower"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0041",
+      "D-0042",
+      "D-0235"
+    ]
+  },
+  {
+    "slug": "concept.support",
+    "kind": "concept",
+    "name": "Support",
+    "text": "A one-tap soft backing of a Page; it puts nothing in anyone's inbox.",
+    "why": "The PM (2026-09-17): \"Support is a like or a follow. I don't know if there's a difference yet. I just don't want to copy Airbnb exactly which is why the ribbon.\"",
+    "other_names": [
+      "the ribbon",
+      "heart",
+      "like"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:LikeAction",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "not-built",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.rsvp",
+    "kind": "concept",
+    "name": "Response",
+    "text": "A member says they're coming to an event: a thumbs up or nothing; its parties see it.",
+    "why": "2026-09-12: now a thumbs up or nothing; later four states. Who sees it: rule.transactions-visible-to-parties.",
+    "other_names": [
+      "RSVP",
+      "I'm coming"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:RsvpAction",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.event"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.purchase",
+    "kind": "concept",
+    "name": "Purchase",
+    "text": "A member bought from a business Page, confirmed by the seller, dated, with both members on it. Deferred.",
+    "why": "2026-09-30: purchasing in the app is deferred, and with it who sees a purchase.",
+    "other_names": [
+      "transaction",
+      "sale"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:BuyAction",
+    "links": [],
+    "status": "deferred",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.venue",
+    "kind": "concept",
+    "name": "Venue",
+    "text": "A role, not a noun: an organization hosting at a Location; anything can host.",
+    "why": "The PM's confirmation (2026-09-12): the Page is justified by what the organization is, not by the hosting.",
+    "other_names": [
+      "host",
+      "venue Page kind (refused)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.location"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0249"
+    ],
+    "note": "No schema.org class: a role. Closest property: schema:location."
+  },
+  {
+    "slug": "concept.location",
+    "kind": "concept",
+    "name": "Location",
+    "text": "A physical place a member declared: permanent, recurring-temporary or an area; it has no members of its own.",
+    "why": "nouns.md spine: Person, Item, Location. Precision: rule.owner-sets-location-precision.",
+    "other_names": [
+      "address",
+      "pin",
+      "anchor"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Place",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.place"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.appearance",
+    "kind": "concept",
+    "name": "Appearance",
+    "text": "A Page at a venue for a bounded time; appearances don't overlap, because people are in one place at a time.",
+    "why": "2026-11-27: a Page is people, and people are in one place at a time.",
+    "other_names": [
+      "pop-up",
+      "stall"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      },
+      {
+        "rel": "has",
+        "to": "concept.location"
+      }
+    ],
+    "status": "not-built",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.place",
+    "kind": "concept",
+    "name": "Place",
+    "text": "A place SocialUs reserves (a neighborhood, town or city up to a state), not claimed by members; kept for official uses such as a place's dashboard. Its address is the place itself (/sacramento-ca, /sacramento-ca/midtown; the state is added because towns share names), owned by structure because every Page lives under a place; no names need reserving. Its dashboard shows both there and in chat when someone asks (generative UI). A park or other gathering spot (a third place) is not a Place but a Page, owned by whoever runs it or unclaimed until someone does. A Page's address uses its home town, fixed when it first goes live so links never break; which town it shows in for browsing follows where it is now.",
+    "why": "places.md: a place is an infrastructural scope nobody declares, kept apart from Locations. / The PM (2026-11-30): place pages as dashboards; works with generative UI (A2UI) plus stable URLs. / The PM (2026-11-30): address fixed at first publish, browsing follows the current location. Precedents: W3C 'Cool URIs don't change'; Eventbrite and Nextdoor add the state.",
+    "other_names": [
+      "place tree",
+      "area"
+    ],
+    "broader": [],
+    "narrower": [
+      "concept.neighborhood",
+      "concept.town",
+      "concept.market"
+    ],
+    "schema_org": "schema:AdministrativeArea",
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.town",
+    "kind": "concept",
+    "name": "Town",
+    "text": "A member's home community, decided by their zip.",
+    "why": "Approved 2026-10-11 (F103 to F106): the town is where a Page's give-back returns.",
+    "other_names": [
+      "home town",
+      "community",
+      "city",
+      "CDP"
+    ],
+    "broader": [
+      "concept.place"
+    ],
+    "narrower": [],
+    "schema_org": "schema:City",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.place"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.market"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.market",
+    "kind": "concept",
+    "name": "Market",
+    "text": "A named set of whole counties and county subdivisions; a member's zip decides their market and home town; nobody picks one.",
+    "why": "The PM (2026-09-30), keeping the zip: \"How will we know what's going on in their area without it.\" (2026-10-11): the metro rulings were scaffolding.",
+    "other_names": [
+      "metro (retired 2026-10-11)",
+      "MSA (retired)",
+      "region (its row kind)",
+      "area",
+      "market area"
+    ],
+    "broader": [
+      "concept.place"
+    ],
+    "narrower": [],
+    "schema_org": "schema:AdministrativeArea",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.place"
+      },
+      {
+        "rel": "has",
+        "to": "concept.town"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0335",
+      "D-0096",
+      "D-0184"
+    ]
+  },
+  {
+    "slug": "concept.market-ring",
+    "kind": "concept",
+    "name": "Market ring",
+    "text": "Where a market ends: the one-hour method (hubs of 50,000, free-flow drive time from the hub); set once, moved by a ruling.",
+    "why": "The PM (2026-11-23): \"Let's separate these two concerns and one concern is a market opening and which consumers can also sign up.\" Option E approved.",
+    "other_names": [
+      "market edge",
+      "market three ring"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.market"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0417"
+    ]
+  },
+  {
+    "slug": "concept.search-ring",
+    "kind": "concept",
+    "name": "Search ring",
+    "text": "How far one person's search widens from their vantage, hood, town, area, then beyond, until it finds enough.",
+    "why": "The PM (2026-11-23): \"the three ring search is that's how wide we go when we're trying to find a certain number of results\".",
+    "other_names": [
+      "three ring search",
+      "rings"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.request"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0418"
+    ]
+  },
+  {
+    "slug": "concept.vantage",
+    "kind": "concept",
+    "name": "Vantage",
+    "text": "The place a member looks from: their home town by default, changed for the session by typing a place.",
+    "why": "Approved 2026-10-11 (F105): a vantage is session state, not a stored travel plan.",
+    "other_names": [
+      "where I'm looking from"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Place",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.request"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.tag",
+    "kind": "concept",
+    "name": "Tag",
+    "text": "An owner's own plain words for what their Page, Items or posts are; public. Search matches by meaning (embeddings), not a fixed list; members never pick from a category list. For counting (trends, market intelligence) and browsing, an AI sorts each Page, Item or post into a short set of buckets (the PM's list, borrowing Shopify's open taxonomy names where they fit) and flags uncertain sorts. Tags decide what matches, not what comes first.",
+    "why": "The PM (2026-11-30): owners write tags in their own words; search maps them to a shared dictionary. Precedent: Etsy (seller tags mapped to its taxonomy). / The PM (2026-11-30): search by meaning plus AI-filled buckets; temporary, to review with more data. Precedent: Shopify's AI categorization into its open taxonomy.",
+    "other_names": [
+      "hashtag (refused)",
+      "keyword",
+      "label / item tag (internal, 2026-11-26)",
+      "interest category (internal, 2026-10-12)",
+      "collection (platform-owned, not a tag)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:DefinedTerm",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.item"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.post"
+      }
+    ],
+    "status": "live",
+    "holds": "until-more-data",
+    "was": [],
+    "review": "Revisit once there is real search and listing data."
+  },
+  {
+    "slug": "concept.value",
+    "kind": "concept",
+    "name": "Value",
+    "text": "What a member or Page owner cares about when buying; the member chooses whether it is private, shared or public.",
+    "why": "The PM (2026-10-01): \"A persons values are only known to them.\" (2026-11-25): what you stand for can be public or private. Rule: rule.values-are-private.",
+    "other_names": [
+      "values tag (not a tag)",
+      "what you stand for"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.request",
+    "kind": "concept",
+    "name": "Request",
+    "text": "What a member says to the agent in chat or search, by typing or voice; the answer is built for it. Behind the scenes: members just chat. Not to be confused with an Ask (the verb for looking for something, which creates an Item). Explore and the map are things a request returns.",
+    "why": "The PM (2026-11-26): \"/explore is now a request from chat. so a new member should land in the chat interface and then the interface is based on user request like from generative ui\". The PM (2026-12-01): chatting with an agent is requesting, kept behind the scenes, so the capital-A Ask can be the verb.",
+    "other_names": [
+      "chat-search",
+      "generated interface",
+      "front door",
+      "Explore (a result, not a destination)",
+      "shelves (retired 2026-11-24)",
+      "ask (lowercase, everyday talk with the agent)",
+      "Ask (old name, renamed 2026-12-01)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:SearchAction",
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0430",
+      "D-0428"
+    ]
+  },
+  {
+    "slug": "concept.waitlist",
+    "kind": "concept",
+    "name": "Waitlist",
+    "text": "Anyone can sign up, no invite needed; a person whose zip is outside an open market joins its waitlist and gets in when it opens (emailed once). Staff-only, counted per market. A market opens when it has enough makers across a good mix of categories, not just a count (100 nail salons isn't a market), plus enough supporters; the numbers are placeholders until there's data. Towns wait so SocialUs can pay for its own growth rather than borrow or take investors; revenue that pays for a town can shorten its wait.",
+    "why": "The PM (2026-11-12): \"I need a nice simple way for people to say what they're interested in\". / The PM (2026-11-30): sign-up is open, gated only by whether the market is open. Precedents: Nextdoor, Clubhouse area-by-area launches. / The PM (2026-11-30): the 100 makers and 1,000 supporters threshold needs adjusting with more data; a good mix of categories matters more than a count. / The PM (2026-11-30): waiting is so the app pays for itself and doesn't grow so fast it needs investors (principle.grow-without-selling-out).",
+    "other_names": [
+      "waiting list",
+      "landing list"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.market"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "precedents": [
+      "Andrew Chen, The Cold Start Problem: launch an 'atomic network', the smallest set of people and offers that is useful on its own. https://andrewchen.com/the-cold-start-problem/"
+    ]
+  },
+  {
+    "slug": "concept.give-back",
+    "kind": "concept",
+    "name": "Give-back",
+    "text": "An open idea: how Pages give back to their community, and how SocialUs helps. Not designed yet; see outcome.local-money-comes-back.",
+    "why": "The PM (2026-11-30): a lofty future goal, left wide open; ideas only, no rulings, no tests until SocialUs can collect money.",
+    "other_names": [
+      "rebate",
+      "refund",
+      "surplus",
+      "where the money goes"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "idea",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.staff",
+    "kind": "concept",
+    "name": "Staff",
+    "text": "People on the SocialUs team; they see the data their role needs, gated by roles and permissions.",
+    "why": "Rule: rule.two-privacy-levels (2026-10-09).",
+    "other_names": [
+      "operator",
+      "reviewer",
+      "moderator",
+      "team"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.opportunity-tree",
+    "kind": "concept",
+    "name": "Opportunity solution tree",
+    "text": "The why view (Teresa Torres): outcome, then opportunity, then solution, then assumption test.",
+    "why": "practice.how-the-store-is-built (2026-11-29).",
+    "other_names": [
+      "direction tree",
+      "why tree"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.outcome"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "Torres, Continuous Discovery Habits (2021), a video-streaming service: outcome 'more minutes watched per week' → opportunity 'I can't find anything to watch' → solutions compared side by side → a small test for each.",
+    "checks": [
+      "One outcome at the top",
+      "Opportunities in the customer's words",
+      "Several solutions per opportunity, compared",
+      "Each solution's riskiest assumption tested"
+    ]
+  },
+  {
+    "slug": "concept.outcome",
+    "kind": "concept",
+    "name": "Outcome",
+    "text": "A measurable change we want for members or the business; the top of the opportunity tree.",
+    "why": "The PM (2026-11-29): \"we shouldn't create an item called a pillar just because it's my term but instead use Teresa's term\".",
+    "other_names": [
+      "pillar"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.opportunity-tree"
+      },
+      {
+        "rel": "has",
+        "to": "concept.opportunity"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "Increase average minutes watched per week.",
+    "checks": [
+      "Measurable, with a number that can move",
+      "A change in behavior or the business, not something we ship",
+      "One the team can influence"
+    ]
+  },
+  {
+    "slug": "concept.opportunity",
+    "kind": "concept",
+    "name": "Opportunity",
+    "text": "A member need, pain or desire that, met, moves an outcome.",
+    "why": "Torres; the PM's word is need (2026-11-29).",
+    "other_names": [
+      "need"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.outcome"
+      },
+      {
+        "rel": "has",
+        "to": "concept.solution"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "\"I can't find anything to watch\" (under it, smaller: \"I don't know what my friends are watching\").",
+    "checks": [
+      "A need, pain or desire, in the customer's words",
+      "Not a feature in disguise",
+      "Meeting it would move the outcome",
+      "Big ones broken into smaller ones"
+    ]
+  },
+  {
+    "slug": "concept.solution",
+    "kind": "concept",
+    "name": "Solution",
+    "text": "A way to meet an opportunity; a feature serves a solution.",
+    "why": "Torres; the PM's word is idea (2026-11-29).",
+    "other_names": [
+      "idea"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.opportunity"
+      },
+      {
+        "rel": "has",
+        "to": "concept.assumption-test"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "concept (CO- records)"
+    ],
+    "filter": {
+      "name": "Worth building now",
+      "holds": "early-versions",
+      "example": "Business hours: easy to find elsewhere, so we don't post them.",
+      "questions": [
+        "Done well elsewhere? If someone else already does it well, link to them; don't build it.",
+        "Only locals know? What nobody else lists is our edge.",
+        "Brings people together? In person; counts double.",
+        "Better as more join? Grows with the network.",
+        "Fresh on its own? Doesn't go stale or need constant updating.",
+        "Low upkeep? Doesn't need the PM or an owner to keep it current."
+      ]
+    },
+    "sample": "Show a row of what my friends are watching.",
+    "checks": [
+      "Answers one opportunity",
+      "At least two or three compared side by side",
+      "Small enough to test before building"
+    ]
+  },
+  {
+    "slug": "concept.assumption-test",
+    "kind": "concept",
+    "name": "Assumption test",
+    "text": "A small, quick check of the riskiest assumption behind a solution.",
+    "why": "Torres; the PM's word is test (2026-11-29).",
+    "other_names": [
+      "test"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.solution"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "We believe viewers will choose a show because a friend watched it. We watch: picks from a 'friends are watching' row in a prototype. Pass: at least 1 in 5 of 50 testers, set before running.",
+    "checks": [
+      "Names one assumption (desirable, viable, feasible, usable or ethical)",
+      "Watches what people do, not what they say",
+      "Pass line set before it runs",
+      "Small and quick; result is pass, fail or inconclusive"
+    ]
+  },
+  {
+    "slug": "concept.strategic-theme",
+    "kind": "concept",
+    "name": "Strategic theme",
+    "text": "A business objective that groups the epics working toward it.",
+    "why": "SAFe; the PM's word is category (2026-11-29).",
+    "other_names": [
+      "category"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.delivery-hierarchy"
+      },
+      {
+        "rel": "has",
+        "to": "concept.epic"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "theme (TH- records)"
+    ],
+    "sample": "Win the small-business market.",
+    "checks": [
+      "A business objective, not a project",
+      "Few at a time",
+      "Epics trace to it"
+    ]
+  },
+  {
+    "slug": "concept.epic",
+    "kind": "concept",
+    "name": "Epic",
+    "text": "A large body of work under a strategic theme, split into features.",
+    "why": "SAFe. Journeys are story maps, not epics (the PM, #1558, 2026-11-29).",
+    "other_names": [],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.strategic-theme"
+      },
+      {
+        "rel": "has",
+        "to": "concept.feature"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "Epic hypothesis: For small-business owners who run payroll by hand, self-serve payroll is a web service that cuts payroll time. Business outcome: 20% of small-business customers use it within a year. Leading indicator: trial sign-ups.",
+    "checks": [
+      "Written as a hypothesis (for whom, what, why)",
+      "Business outcomes and leading indicators",
+      "A smallest first version to learn from"
+    ]
+  },
+  {
+    "slug": "concept.feature",
+    "kind": "concept",
+    "name": "Feature",
+    "text": "A service that meets a member need, shippable in a release; it serves a solution.",
+    "why": "SAFe (2026-11-29).",
+    "other_names": [],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.epic"
+      },
+      {
+        "rel": "has",
+        "to": "concept.story"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "scenario (F### records)"
+    ],
+    "sample": "Direct deposit setup. Benefit hypothesis: owners finish setup without calling support. Acceptance: an owner adds a bank and runs a test payment.",
+    "checks": [
+      "Name plus benefit hypothesis",
+      "Acceptance criteria",
+      "Fits in one release"
+    ]
+  },
+  {
+    "slug": "concept.story",
+    "kind": "concept",
+    "name": "Story",
+    "text": "A small piece of value for a member; stored once, linked to its feature and to its story-map step.",
+    "why": "The PM (#1558, 2026-11-29): a story is stored once and links to both its feature and its map step.",
+    "other_names": [],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.feature"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.step"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "feature slice (F###-S# records)",
+      "detail (JY-*.D# records)"
+    ],
+    "sample": "As a small-business owner, I want to add an employee's bank account so they're paid on time. Done when: the account is saved and verified with a test deposit.",
+    "checks": [
+      "Who, what, why in the user's voice",
+      "Acceptance criteria",
+      "INVEST: independent, negotiable, valuable, estimable, small, testable"
+    ]
+  },
+  {
+    "slug": "concept.story-map",
+    "kind": "concept",
+    "name": "Story map",
+    "text": "The walk view (Jeff Patton): activities left to right, steps under each, stories beneath, cut by release slices.",
+    "why": "The PM (#1558, 2026-11-29): existing JY- journeys and story_map are this; journeys are not SAFe epics.",
+    "other_names": [],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.activity"
+      },
+      {
+        "rel": "has",
+        "to": "concept.release-slice"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "journey (JY- records)"
+    ],
+    "sample": "Patton, User Story Mapping (2014), a morning routine: activities 'wake up', 'get ready', 'leave' left to right; under 'get ready': shower, dress, make breakfast; a 'running late' slice keeps only what gets you out the door.",
+    "checks": [
+      "Backbone of activities in the order people do them",
+      "Steps as verbs from the person's view",
+      "Stories beneath, most important on top",
+      "Slices are the smallest set that reaches an outcome"
+    ]
+  },
+  {
+    "slug": "concept.activity",
+    "kind": "concept",
+    "name": "Activity",
+    "text": "A big thing a person does, on the story map's backbone; made of steps.",
+    "why": "Patton (2026-11-29).",
+    "other_names": [],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.story-map"
+      },
+      {
+        "rel": "has",
+        "to": "concept.step"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "activity (JY-*.A# records)"
+    ],
+    "sample": "Get ready.",
+    "checks": [
+      "A big thing a person does",
+      "Named from their view",
+      "Sits in time order on the backbone"
+    ]
+  },
+  {
+    "slug": "concept.step",
+    "kind": "concept",
+    "name": "Step",
+    "text": "One thing a person does within an activity; stories hang beneath it.",
+    "why": "Patton (2026-11-29).",
+    "other_names": [],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.activity"
+      },
+      {
+        "rel": "has",
+        "to": "concept.story"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "task (JY-*.A#.T# records)"
+    ],
+    "sample": "Make breakfast.",
+    "checks": [
+      "One thing a person does within an activity",
+      "A verb phrase"
+    ]
+  },
+  {
+    "slug": "concept.release-slice",
+    "kind": "concept",
+    "name": "Release slice",
+    "text": "A line across a story map: the stories that ship together.",
+    "why": "The PM's word is slice (2026-11-29).",
+    "other_names": [
+      "slice"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.story-map"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "journey slice (JY-*-S# records)"
+    ],
+    "sample": "Running late: shower, dress, grab coffee; skip breakfast.",
+    "checks": [
+      "Cuts across every activity",
+      "The smallest set that still reaches the outcome"
+    ]
+  },
+  {
+    "slug": "concept.guide",
+    "kind": "concept",
+    "name": "Guide",
+    "text": "Knowledge outside the views that governs work: a principle, guideline, hard rule, concept or practice.",
+    "why": "practice.how-the-store-is-built (2026-11-29).",
+    "other_names": [],
+    "broader": [],
+    "narrower": [
+      "concept.principle",
+      "concept.rule",
+      "concept.concept",
+      "concept.practice"
+    ],
+    "schema_org": null,
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.principle",
+    "kind": "concept",
+    "name": "Principle",
+    "text": "A lasting belief that shapes every decision.",
+    "why": "2026-11-29.",
+    "other_names": [],
+    "broader": [
+      "concept.guide"
+    ],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.guide"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "philosophy (PH- records)"
+    ]
+  },
+  {
+    "slug": "concept.rule",
+    "kind": "concept",
+    "name": "Rule",
+    "text": "A specific constraint, with the check that enforces it (a test, SQL policy or lint) or none yet.",
+    "why": "The PM (#1558, 2026-11-29): rules carry a named check.",
+    "other_names": [
+      "ruling"
+    ],
+    "broader": [
+      "concept.guide"
+    ],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.guide"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "replaces_note": [
+      "decision (D- records)",
+      "correction (C- records)"
+    ]
+  },
+  {
+    "slug": "concept.concept",
+    "kind": "concept",
+    "name": "Concept",
+    "text": "A named thing in the domain, with other names, broader and narrower terms, a schema.org match and links.",
+    "why": "The PM (#1558, 2026-11-29): SKOS other names and broader/narrower, a schema.org match.",
+    "other_names": [],
+    "broader": [
+      "concept.guide"
+    ],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.guide"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.practice",
+    "kind": "concept",
+    "name": "Practice",
+    "text": "How we work: a repeatable method with its why.",
+    "why": "2026-11-29.",
+    "other_names": [],
+    "broader": [
+      "concept.guide"
+    ],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.guide"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.neighborhood",
+    "kind": "concept",
+    "name": "Hood",
+    "text": "A recognised neighborhood: the finest place band.",
+    "why": "Approved 2026-10-11 (F103 to F106): three rings, hood, town, market.",
+    "other_names": [
+      "hood",
+      "neighbourhood"
+    ],
+    "broader": [
+      "concept.place"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Place",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.place"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.town"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.relationship",
+    "kind": "concept",
+    "text": "A connection both people chose.",
+    "other_names": [
+      "connection"
+    ],
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.member"
+      }
+    ],
+    "schema_org": "schema:knows"
+  },
+  {
+    "slug": "concept.delivery-hierarchy",
+    "kind": "concept",
+    "name": "Delivery hierarchy",
+    "text": "The how view (SAFe): strategic theme, then epic, then feature, then story.",
+    "why": "practice.how-the-store-is-built (2026-11-29).",
+    "other_names": [
+      "delivery tree",
+      "SAFe"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.strategic-theme"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "Scaled Agile Framework (SAFe), a payroll product: theme 'win small businesses' → epic 'self-serve payroll' → feature 'direct deposit setup' → story 'add an employee's bank account'.",
+    "checks": [
+      "Each level breaks the one above into smaller work",
+      "Each level states the value it delivers"
+    ]
+  },
+  {
+    "slug": "concept.item",
+    "kind": "concept",
+    "name": "Item",
+    "text": "Something people can do together in real life: a Product, Service, Event or Project. A member or a Page offers it, asks for it or proposes it; posts point to it.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): items are things; offer, ask and propose are verbs around them.",
+    "other_names": [
+      "thing",
+      "listing"
+    ],
+    "broader": [],
+    "narrower": [
+      "concept.product",
+      "concept.service",
+      "concept.event",
+      "concept.project"
+    ],
+    "schema_org": "schema:Thing",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.offer"
+      },
+      {
+        "rel": "has",
+        "to": "concept.demand"
+      },
+      {
+        "rel": "has",
+        "to": "concept.proposal"
+      },
+      {
+        "rel": "part-of",
+        "to": "concept.offer-model"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.product",
+    "kind": "concept",
+    "name": "Product",
+    "text": "A thing made or sold.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [
+      "goods"
+    ],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Product",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.service",
+    "kind": "concept",
+    "name": "Service",
+    "text": "Something a person or business does for others.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal).",
+    "other_names": [],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Service",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.project",
+    "kind": "concept",
+    "name": "Project",
+    "text": "People gathering to accomplish something together: a build day, a cleanup, a community garden. The thing a Proposal most often grows into. Not built yet.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): the project is people gathering to accomplish something; it is missing from the app today.",
+    "other_names": [
+      "initiative (when it is real)",
+      "cause",
+      "effort"
+    ],
+    "broader": [
+      "concept.item"
+    ],
+    "narrower": [],
+    "schema_org": "schema:Project",
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.offer",
+    "kind": "concept",
+    "name": "Offer",
+    "text": "A verb: a member or Page provides an Item, with its terms (price, free, barter, availability). Free applies to any Item: a service (help paint fences) or a product (extra pavers). A time-limited deal is an Offer with an end date.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): free belongs to products too; this replaces the 2026-09-15 stance that free stays on services only.",
+    "other_names": [
+      "offering",
+      "trade",
+      "barter"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Offer",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.demand",
+    "kind": "concept",
+    "name": "Ask",
+    "text": "The verb for looking for something (schema term: Demand): a member or Page is looking for an Item, the other side of an Offer, e.g. help painting a fence. Making an Ask is a separate process that creates the Item so the Ask can happen. Capital-A Ask is this verb; lowercase ask is everyday speech. Hiring is an Ask for work, with the job as a Service.",
+    "why": "The PM (2026-11-30): adopt schema.org; things are nodes, Offer/Demand/Proposal are connections to a thing; a class is an Event; wonder and initiative are precursors (Proposal). The PM (2026-12-01): Ask is the verb; chat is a Request.",
+    "other_names": [
+      "Demand (schema term)",
+      "wanted",
+      "looking for"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Demand",
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.item"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": []
+  },
+  {
+    "slug": "concept.offer-model",
+    "kind": "concept",
+    "name": "Agent, promise, object (GoodRelations)",
+    "text": "The app view (Martin Hepp, GoodRelations, adopted into schema.org): an agent (a member or Page) makes a promise (Offer, Demand, or our adapted Proposal) about an object (an Item: Product, Service, Event or Project). Things are nodes; promises are connections that carry their own terms. Said plainly: Items are the things; Offer, Ask and Propose are the verbs people take around them. Old kinds product, service, gathering, initiative are Items; ask, wonder and offer are verbs, and volunteering is an Offer or Ask on a free Service. Push verbs (supplying) and pull verbs (seeking) per kind, as member-facing labels on Offer and Ask: Product (sell, give away, lend, swap / buy, borrow, ask for); Service (offer, volunteer / hire, ask for help); Event (host / attend, ask for one); Project (lead, contribute / join, call for helpers); any Item before it is real (propose / back it). Responses are a member acting on someone's edge (attend, buy, back, join). A new verb is a label plus terms, not a new edge.",
+    "why": "The PM (2026-11-30): store it like the SAFe and Torres models; adopt schema.org, adapt what it lacks.",
+    "other_names": [
+      "GoodRelations",
+      "offer model",
+      "things and connections"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": "schema:Offer",
+    "links": [
+      {
+        "rel": "has",
+        "to": "concept.item"
+      },
+      {
+        "rel": "has",
+        "to": "concept.offer"
+      },
+      {
+        "rel": "has",
+        "to": "concept.demand"
+      },
+      {
+        "rel": "has",
+        "to": "concept.proposal"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [],
+    "sample": "GoodRelations / schema.org: a camera shop (agent) offers (promise: $299, in stock, pick up in store) a camera (object: Product).",
+    "checks": [
+      "An agent, a promise and an object",
+      "Terms (price, availability) sit on the promise, not the object",
+      "The same object can carry many offers"
+    ]
+  },
+  {
+    "slug": "concept.local",
+    "kind": "concept",
+    "name": "Local",
+    "text": "Supporting locals: people, businesses and groups rooted in a community, so money, time and effort come back to it. Where something is is its location (near, nearby), not 'local'. For now an owner is local by saying so in words: they name the town where they live and operate, members see that name, nothing is computed.",
+    "why": "The PM (2026-11-30): local is for the purpose of supporting locals; naming where something is isn't special. Principle: principle.local-money-stays-local. / The PM (2026-11-30): self-declared in words for now; save how others determine it.",
+    "other_names": [
+      "support local",
+      "shop local",
+      "locals"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.town"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0311"
+    ],
+    "precedents": [
+      "AMIBA (American Independent Business Alliance): privately, employee, community or co-op owned; at least 50% owned by area residents; decisions made by local owners. https://en.wikipedia.org/wiki/American_Independent_Business_Alliance",
+      "Shop Local Raleigh (adapts AMIBA): adds at most 10 outlets and one home state. https://shoplocalraleigh.org/?p=53",
+      "Minnesota statute 383A.321: not an affiliate of a business dominant in its field (20%+ owned by one). https://revisor.mn.gov/statutes/cite/383A.321/pdf",
+      "Cedar Rapids Buy Local: pays local commercial property tax. https://cedar-rapids.org/local_government/departments_g_-_v/purchasing_services/buy_local.php",
+      "Google Business Profile: verifies the claimant is the owner (video, mail, phone), not local ownership."
+    ]
+  },
+  {
+    "slug": "concept.dormant-page",
+    "kind": "concept",
+    "name": "Dormant Page",
+    "text": "A Page with no activity for 90 days: hidden from discovery and shown as quiet, never deleted for being quiet. Any member or owner can wake it; only its owner closes it.",
+    "why": "The PM (2026-11-30). Precedents: Facebook archived groups, Meetup's notice before closing.",
+    "other_names": [
+      "quiet Page",
+      "archived"
+    ],
+    "broader": [
+      "concept.page"
+    ],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "kind-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0458"
+    ]
+  },
+  {
+    "slug": "concept.visibility",
+    "kind": "concept",
+    "name": "Visibility",
+    "text": "A member with several relationships to a Page sees the union of what each allows, and nothing extra. A transaction, RSVP or one-on-one is visible to its parties, as far as it needs; without a transaction, it can be visible. Who's going to an event shows names and small photos to signed-in members who can see the event; strangers and signed-out visitors see only the count.",
+    "why": "Folded from rule.visibility-is-union and rule.transactions-visible-to-parties (moves_to, approved 2026-11-29). The PM (2026-11-30): show who's going (Meetup, Facebook events).",
+    "other_names": [
+      "who can see",
+      "privacy level"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0032"
+    ]
+  },
+  {
+    "slug": "concept.section",
+    "kind": "concept",
+    "name": "Section",
+    "text": "A building block a Page owner adds to their Page for what they need: products, services, a calendar for recurring meetups or classes, posts, members. Each holds that Page's Items of its kind.",
+    "why": "The PM (2026-11-30): the Page creator adds widgets based on what they need. Precedents: Shopify sections, Squarespace blocks, Facebook Page tabs.",
+    "other_names": [
+      "widget",
+      "block",
+      "tab",
+      "component"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "part-of",
+        "to": "concept.page"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0231"
+    ]
+  },
+  {
+    "slug": "concept.algospeak",
+    "kind": "concept",
+    "name": "Algospeak",
+    "text": "Slang or coded words people use in place of plain ones. Many are harmless new trends worth learning from; some are a way to slip past the rules (drugs, weapons, scams). The same word can be either, so context decides.",
+    "why": "The PM (2026-11-30): unknown words can be used for good things and bad things; figure out which and whether to be concerned; its own item.",
+    "other_names": [
+      "unknown words",
+      "coded language",
+      "slang"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      {
+        "rel": "related",
+        "to": "concept.tag"
+      },
+      {
+        "rel": "related",
+        "to": "guideline.agents-sort-algospeak"
+      }
+    ],
+    "status": "live",
+    "holds": "for-now",
+    "was": [
+      "D-0121"
+    ],
+    "precedents": [
+      "Algospeak (term and practice): https://en.wikipedia.org/wiki/Algospeak",
+      "Discord AutoMod: owner-set keyword lists that evolve, flag for review: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ",
+      "Reddit AutoModerator: community-run word rules, report or hold for moderators: https://www.reddit.com/wiki/automoderator/full-documentation"
+    ]
+  },
+  {
+    "slug": "concept.generative-ui",
+    "kind": "concept",
+    "name": "Generated interface",
+    "text": "The interface SocialUs builds for each request: the agent picks from our own set of components (widgets) and fills them with the answer. We design the components ourselves, so the look stays ours, and our own agents draw on our components and resources. Inside our app no sandbox is needed, since the components are our code; what members write is shown as data, never run as code. Letting other apps show our components is a later option, allowed when it benefits our members, and that is where a sandbox (MCP Apps) matters.",
+    "why": "The PM (2026-12-01): render our own components, design them ourselves rather than have a host draw its own style; others may render them if it benefits members; our app is self-contained, so no sandbox. Builds on the 2026-11-26 ruling (chat and search with a generated interface). Options considered: Google A2UI (host draws), MCP Apps (sandboxed HTML), Vercel AI SDK pattern (tool call rendered as our component; the closest fit).",
+    "other_names": [
+      "generative UI",
+      "generated interface",
+      "widgets",
+      "A2UI (one example)"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      "concept.request",
+      "guideline.design-widgets-not-screens"
+    ],
+    "status": "provisional",
+    "holds": "for-now",
+    "was": [],
+    "precedents": [
+      "Vercel AI SDK",
+      "Google A2UI",
+      "MCP Apps"
+    ]
+  },
+  {
+    "slug": "concept.brand-and-design-system",
+    "kind": "concept",
+    "name": "Brand and design system",
+    "text": "The full design package: a design system (tokens for color, type and spacing, components, patterns, content and voice rules) plus brand guidelines (logo, color, type, imagery, voice). Written so agents can read it; tokens run in code and the store holds the choices and their reasons.",
+    "why": "The PM (2026-12-01): asked what a full design package for the program is called.",
+    "other_names": [
+      "style guide (the narrower term)",
+      "brand book",
+      "design language"
+    ],
+    "broader": [],
+    "narrower": [],
+    "schema_org": null,
+    "links": [
+      "guideline.design-widgets-not-screens"
+    ],
+    "status": "provisional",
+    "holds": "for-now",
+    "was": [],
+    "precedents": [
+      "Material",
+      "Apple HIG",
+      "Shopify Polaris",
+      "Stripe"
+    ]
+  }
+]

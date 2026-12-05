@@ -1,0 +1,1268 @@
+[
+  {
+    "slug": "guideline.owners-reach-without-holding-contacts",
+    "kind": "guideline",
+    "name": "Owners reach people without their contacts",
+    "text": "A Page owner reaches the people who get their updates without holding their contact details; support alone sends no notification.",
+    "why": "The PM (2026-09-17): \"There could be a get updates button. This should be in place of emails from vendors with offers etc.\" / \"Where a support is perhaps a softer signal.\"",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0039",
+      "D-0037",
+      "D-0038"
+    ],
+    "check": null,
+    "principle": "principle.technology-works-for-people",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.disclose-only-to-legal-process",
+    "kind": "rule",
+    "name": "Disclose only to legal process",
+    "text": "Member data is disclosed only in response to valid legal process; we don't take part in disputes between members unless a court orders it.",
+    "why": "The PM said yes (2026-10-01): the law reaches further than a court order, and a promise to refuse a valid subpoena may not be one we can keep. Counsel finalises the wording.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0092",
+      "D-0319"
+    ],
+    "check": null,
+    "hard": true,
+    "domain": "legal"
+  },
+  {
+    "slug": "rule.demand-is-not-a-promise",
+    "kind": "rule",
+    "name": "Demand is not a promise",
+    "text": "Showing unmet demand is not a promise that acting on it pays.",
+    "why": "2026-09-15: forty searches are forty searches, not forty customers; the voice guide forbids promises the product can't back.",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0118"
+    ],
+    "check": null,
+    "moves_to": "copy-tone",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.member-chooses-who-sees-their-values",
+    "kind": "guideline",
+    "name": "Values are private",
+    "text": "Each member chooses whether their values are private, shared or public; values steer what they see and, shared, can encourage others.",
+    "why": "The PM (2026-10-01): \"A persons values are only known to them. This will stay private.\" and \"We probably shouldn't let consumers or producers search on values.\"",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0141",
+      "D-0140"
+    ],
+    "check": null,
+    "principle": "principle.people-organize-to-shape-their-future",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.illegal-content-preserved-and-reported",
+    "kind": "rule",
+    "name": "Child safety is a legal duty",
+    "text": "Illegal content is a legal duty, not a moderation call. Suspected child sexual abuse material is not sent to AI or restored; it is preserved and reported to NCMEC.",
+    "why": "Ruled 2026-10-05/06: a US provider must report apparent CSAM to NCMEC \"as soon as reasonably possible\" and preserve it (18 U.S.C. 2258A). Images are first checked against known-CSAM hashes.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0155",
+      "D-0150"
+    ],
+    "check": null,
+    "hard": true,
+    "domain": "trust-and-safety"
+  },
+  {
+    "slug": "rule.no-hashtags",
+    "kind": "rule",
+    "name": "No hashtags",
+    "text": "Members never type hashtags and no hashtag shows on a card; a '#word' is plain text; search text is plain lowercase words.",
+    "why": "The PM (2026-10-12, #137): it puts no work on posters and keeps cards in plain words. Search box text is plain words, as Google writes it (2026-10-11).",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0173",
+      "D-0127"
+    ],
+    "check": null,
+    "moves_to": "feature: tags",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.tags-match-not-rank",
+    "kind": "rule",
+    "name": "Tags match, they don't rank",
+    "text": "Tags decide what matches, not who comes first.",
+    "why": "The PM asked for the rule to be defined, and doesn't like \"never\" (2026-10-01).",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0227"
+    ],
+    "check": null,
+    "moves_to": "concept.tag",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.transactions-visible-to-parties",
+    "kind": "rule",
+    "name": "Transactions are visible to their parties",
+    "text": "A transaction, RSVP or one-on-one is visible to its parties, as far as it needs; without a transaction, it can be visible.",
+    "why": "The PM (2026-09-30): \"Whoever is party to the rsvp sees it. If it's for a group of folks they all do. If it's for one on one then only the parties.\" / \"If no transaction it can be visible.\"",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0233",
+      "D-0029",
+      "D-0237"
+    ],
+    "check": "socialus-web tests/visibility.test.ts (visibility matrix)",
+    "moves_to": "concept.visibility",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.visibility-is-union",
+    "kind": "rule",
+    "name": "Several relations see the union",
+    "text": "A member with several relationships to a Page sees the union of what each allows, and nothing extra.",
+    "why": "The PM (2026-09-30): \"H yes.\"",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0241"
+    ],
+    "check": "socialus-web tests/visibility.test.ts (visibility matrix)",
+    "moves_to": "concept.visibility",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.one-canonical-page-address",
+    "kind": "rule",
+    "name": "One canonical Page address",
+    "text": "One canonical address per Page, many indexes onto it; the Place in a URL is never part of a Page's identity.",
+    "why": "The PM asked whether a Page can live at two endpoints (2026-09-21): yes to many organisations, no to many addresses.",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0333"
+    ],
+    "check": null,
+    "moves_to": "concept.page",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.staleness-sorts-last",
+    "kind": "rule",
+    "name": "Quiet things sort last",
+    "text": "Anything quiet for 90 days sorts last rather than being hidden; a post's shelf life, when it ends, is separate.",
+    "why": "The PM (2026-09-15): \"We should date these things and not display things that haven't had any interaction in 90 days. Or show them last.\" Sorting last was taken.",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0300",
+      "D-0188",
+      "D-0299"
+    ],
+    "check": null,
+    "moves_to": "feature: explore ranking",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.owner-sets-location-precision",
+    "kind": "guideline",
+    "name": "The owner sets location precision",
+    "text": "A Page's location is the address or neighbourhood its owner chose, never a guess; the platform never snaps, rounds or coarsens it.",
+    "why": "Confirmed 2026-09-12. 2026-11-27: a pin the owner did not choose is a confident wrong answer. The address field says it is public before anyone types (2026-09-09).",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0314",
+      "D-0008",
+      "D-0312",
+      "D-0457"
+    ],
+    "check": null,
+    "principle": "principle.you-choose",
+    "domain": "building"
+  },
+  {
+    "slug": "rule.real-person-claim",
+    "kind": "rule",
+    "name": "The real-person claim",
+    "text": "Say \"Every member is a real person with a real phone.\" It goes in the Terms; we never claim zero bots.",
+    "why": "The PM (2026-11-12): \"we can position this as eliminating Bots\", then \"I like this approach.\" (2026-11-27): \"every member is a person will be in terms and I'll come up with where else.\"",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0364",
+      "D-0460"
+    ],
+    "check": null,
+    "moves_to": "copy-tone",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.signed-out-reads-as-stranger",
+    "kind": "guideline",
+    "name": "Signed out reads as a stranger",
+    "text": "Visitors read what a signed-in stranger to the Page can; every write needs an account; no member's privacy loosens for a visitor.",
+    "why": "The PM, picking A for F134 (2026-11-12). (2026-09-30): \"Signed out and signed in see a front door.\" An account buys continuity, not identity (2026-09-18).",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0373",
+      "D-0239",
+      "D-0348",
+      "D-0374"
+    ],
+    "check": "SQL policies (F134); socialus-web tests/f134-signed-out-explore.test.tsx",
+    "principle": "principle.you-choose",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.producers-see-aggregates-only",
+    "kind": "guideline",
+    "name": "Producers see aggregates only",
+    "text": "Page owners see who did a deliberate, visible act (reacted, RSVP'd, followed, joined); passive acts (viewing, searching) they see only as counts and trends, never who. Search is global, not per Page: owners get it as market intelligence where relevant (trends, timely searches), anonymized and in aggregate. Outliers may come; the PM decides them.",
+    "why": "The PM (2026-11-15): \"We're not gonna tell producers what each individual user search, but it should say such so many people search for this thing in these areas\". (2026-10-01): \"We aren't 'rating' people.\" / The PM (2026-11-30): deliberate vs passive acts; search is business/market intelligence for Page owners.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0398",
+      "D-0120",
+      "D-0254"
+    ],
+    "check": "socialus-web tests/search-demand-db.test.ts",
+    "principle": "principle.local-money-stays-local",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.analytics-in-house",
+    "kind": "guideline",
+    "name": "Analytics stay in house",
+    "text": "Product analytics are counts in our own database, with no member id and nothing sent outside; a member who opts out is never counted.",
+    "why": "The PM, picking A for F133 (2026-11-12).",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0408"
+    ],
+    "check": "socialus-web tests/usage-counts-db.test.ts",
+    "principle": "principle.technology-works-for-people",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.learn-from-deliberate-acts",
+    "kind": "guideline",
+    "name": "Learn from deliberate acts",
+    "text": "Taste is learned from asks and deliberate acts (saves, 'More like this', follows); never from opens, views, time spent or scrolling.",
+    "why": "The PM (2026-11-25): \"I essentially want the likes or \"show me more like this\" button to be something the user doesn't need to manage and perhaps is ephemeral and always evolving.\"",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0426",
+      "D-0298",
+      "D-0425"
+    ],
+    "check": null,
+    "principle": "principle.real-relationships-in-real-life",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.recognition-only",
+    "kind": "guideline",
+    "name": "Recognition only",
+    "text": "Recognition for helping a community grow (points, a rank, a Founder badge) carries no money, perks or promise of future value.",
+    "why": "The PM (2026-11-28): \"We want the people who help us grow gain status and be recognized for helping shape the future.\" Any wording about future value goes to socialus-legal first.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0463",
+      "D-0180"
+    ],
+    "check": null,
+    "principle": "principle.real-relationships-in-real-life",
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.two-privacy-levels",
+    "kind": "guideline",
+    "name": "Two privacy levels",
+    "text": "Privacy has two levels: member to member is strict; staff see the data their role needs, gated by roles and permissions.",
+    "why": "The PM (2026-10-09): small-count suppression on staff metrics is \"too far\". (2026-10-12): \"We are tracking, just not for shareholder benefit.\"",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0451",
+      "D-0170",
+      "D-0452"
+    ],
+    "check": null,
+    "principle": "principle.technology-works-for-people",
+    "domain": "trust-and-safety"
+  },
+  {
+    "slug": "rule.page-ownership-is-membership",
+    "kind": "rule",
+    "name": "Ownership is membership",
+    "text": "Page ownership is a membership row and nothing else: owners are co-equal; adding the row grants access, removing it revokes.",
+    "why": "2026-11-26: so access is auditable; when owners disagree, that is a conversation between people, not platform machinery.",
+    "holds": "always",
+    "status": "live",
+    "was": [
+      "D-0437"
+    ],
+    "check": null,
+    "moves_to": "concept.page-owner",
+    "domain": "building"
+  },
+  {
+    "slug": "practice.copy-voice",
+    "kind": "practice",
+    "name": "Copy voice",
+    "text": "Copy follows the copy tone guide; new user-facing copy is approved by the copywriter (the PM, for now).",
+    "why": "The PM (2026-10-26), after a friend who said it, because the safety paragraph read as policy. Tone approved, option A (2026-10-06).",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0261",
+      "D-0263",
+      "D-0264",
+      "D-0265",
+      "D-0266"
+    ],
+    "check": null,
+    "domain": "communications"
+  },
+  {
+    "slug": "practice.knowledge-in-store-code-by-pr",
+    "kind": "practice",
+    "name": "Knowledge in the store, code by PR",
+    "text": "Code, migrations, CI and agent config change by PR; knowledge changes through the store with propose, not as markdown files.",
+    "why": "2026-11-29: a PR exists so checks catch breakage before production; knowledge has no production to break. The PM (2026-11-11): \"the goal of all of this is to move away from documents as record keeping\".",
+    "holds": "for-now",
+    "status": "live",
+    "was": [
+      "D-0464",
+      "D-0190",
+      "D-0201",
+      "D-0368",
+      "practice.branch-and-pr-always"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "practice.direction-then-options",
+    "kind": "practice",
+    "name": "Direction, then options",
+    "text": "The PM gives direction; for a feature, agents find who has done it before and bring options with a recommendation; the PM decides.",
+    "why": "Don's model for building the app (2026-11-01). The cloud key reaches every department but not the PM's right to decide, until a second person shares deciding (2026-11-10).",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0350"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "practice.no-new-paid-tools",
+    "kind": "practice",
+    "name": "No new paid tools yet",
+    "text": "Keep what we pay for to a minimum: add a paid tool only when it clearly saves the PM's time or the platform needs it.",
+    "why": "Bootstrapped and member-funded. The PM, for F128 (2026-11-10).",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0353"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "practice.park-what-needs-an-expert",
+    "kind": "practice",
+    "holds": "for-now",
+    "status": "draft",
+    "text": "An issue needing knowledge we don't have in-house is not guessed at: it is parked in the store as an open question for that field and the PM is told in one line.",
+    "why": "The PM, 2026-11-29: a catch-all for any department we don't currently have; issues needing special knowledge get deferred and captured.",
+    "was": [
+      "D-0162"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.runs-unattended",
+    "kind": "practice",
+    "text": "Work runs on its own; people are asked only for judgment.",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0158"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.unfinished-work-ships-switched-off",
+    "kind": "practice",
+    "text": "Unfinished work merges switched off behind a flag, each flag with a removal date.",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0352"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.one-part-time-operator",
+    "kind": "practice",
+    "text": "Interruptions batch to the PM's days (Friday to Monday); only severity 1 interrupts midweek.",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0158"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.our-own-flags",
+    "kind": "practice",
+    "text": "Flags live in our own database rather than a paid flag service.",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0352"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.load-test-locally",
+    "kind": "practice",
+    "text": "Load-test locally with free tools, not on production; upgrade a plan only for a proven limit.",
+    "holds": "until-launch",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0369"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.how-the-store-is-built",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "The planning model: three views of one set of stories (opportunity tree, delivery hierarchy, story map) plus the guides, each in its source's own terms; what the app holds follows schema.org and GoodRelations (agent, promise, object); the PM's words are other names. Each model and level carries its source's sample and checks; anything new at that level is compared to them before it goes in. Each record carries a domain (who owns it) beside its kind (what it is); the domain sets who can create and edit. Starting domains: building, finance, telemetry and bugs, communications, trust and safety, legal; a new department is a new value. The PM edits everything for now; legal records stay private to legal.",
+    "was": [
+      "PR-0011",
+      "D-0465",
+      "D-0466",
+      "D-0467"
+    ],
+    "why": "The PM's time is the scarcest resource and the budget is small; agents fill the gaps.",
+    "domain": "building"
+  },
+  {
+    "slug": "practice.record-only-what-agents-reuse",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "Record only what another agent on different work needs; a one-off call goes into the thing it shapes. Records hold what is true now.",
+    "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.adapt-dont-adopt",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "Before adding or changing a practice, check DORA (how code ships) and 12-Factor Agents (how agents work); adapt what fits a one-person team with agents.",
+    "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.pm-sees-only-judgment-calls",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 1,
+    "text": "The reviewer fixes rule breaks itself; every PR says whether the PM needs to look, and where.",
+    "was": [
+      "practice.reviewer-checks-rules-pm-gets-judgement",
+      "practice.pr-review-call"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.roles",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 2,
+    "text": "The PM rules; the planning agent doesn't commit code; the build agent does.",
+    "was": [
+      "practice.roles-and-firewall",
+      "practice.pm-directs-agents-edit"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.every-ask-becomes-an-issue",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 3,
+    "text": "Every PM ask is filed as an Issue, sorted as feature, change, bug, process or chore; only launch blockers jump the line.",
+    "was": [
+      "practice.intake-files-not-acts",
+      "practice.five-kinds-of-work"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.tests-first",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 4,
+    "text": "A failing test for each criterion, and for every bug, before the fix.",
+    "was": [
+      "practice.tests-first-red"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.check-every-deploy",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 5,
+    "text": "Each deploy checks the database, a read-only smoke opens changed screens, a nightly phone speed check runs; red files a bug.",
+    "was": [
+      "practice.deploy-health-check",
+      "practice.live-smoke-read-only",
+      "practice.tap-speed-budgets"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.cheapest-model-that-works",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 6,
+    "text": "A light model for routine work; the top model for design, money, privacy rules and tricky builds.",
+    "was": [
+      "practice.match-model-to-work"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.secrets-out-of-code",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 7,
+    "text": "The code repo is public: secrets only in GitHub and Vercel settings, and no personal names.",
+    "was": [
+      "practice.public-repo-secrets"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.measure-the-method",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "leverage_rank": 8,
+    "text": "Measure the method: Issue to merge time, bugs, and how often the PM had to look.",
+    "was": [
+      "practice.measure-cost-and-learning"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "practice.previews-off",
+    "kind": "practice",
+    "holds": "while-one-person-team",
+    "status": "pm-reviewed",
+    "text": "Only main builds; previews are off so the PM isn't asked to review every PR.",
+    "why": "PM time, not money: one reviewer is the bottleneck.",
+    "was": [
+      "practice.previews-off"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.purpose",
+    "kind": "principle",
+    "name": "Why SocialUs exists",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 0,
+    "text": "SocialUs exists to help people organize what they do together in ways that build relationships, create prosperity close to home, and encourage decency, so we strengthen communities and shape a brighter future.",
+    "why": "The PM, 2026-11-30, workshopped with his copywriter. Every principle serves this line; check any decision against it first.",
+    "other_names": [
+      "purpose",
+      "mission",
+      "why we exist"
+    ],
+    "serves_by": [
+      "principle.people-organize-to-shape-their-future",
+      "principle.real-relationships-in-real-life",
+      "principle.local-money-stays-local",
+      "principle.you-choose",
+      "principle.technology-works-for-people",
+      "principle.grow-without-selling-out",
+      "principle.encourage-dont-police",
+      "principle.community-guidelines"
+    ],
+    "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.community-guidelines",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "needs-copywriter",
+    "text": "Before you post or reply, ask: Is it true? Is it kind? Does it build better relationships?",
+    "why": "The PM, 2026-11-30, chose option B (Buddhist Right Speech and Rotary's Four-Way Test). The spirit line is a footnote shown as a gentle warning, not in the Terms; specifics live in the guidelines under each principle. Copywriter gives final wording.",
+    "order": 8,
+    "footnote": "We go by the spirit of these, not just the wording.",
+    "domain": "building"
+  },
+  {
+    "slug": "principle.people-organize-to-shape-their-future",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 1,
+    "text": "People organize to shape their future: a place to discover, cooperate and vote with their dollars, evolving as members do.",
+    "was": [
+      "PH-0034",
+      "D-0281",
+      "PH-0035"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.real-relationships-in-real-life",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 2,
+    "text": "Real relationships, in real life: we optimize for people meeting and knowing each other, not attention or follower counts. A relationship goes both ways.",
+    "was": [
+      "D-0040",
+      "D-0305"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.local-money-stays-local",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 3,
+    "text": "Local means the money stays local: locals find and support locals, money comes back to where it was made, and we send people to a business's own site.",
+    "was": [
+      "PH-0033",
+      "D-0276",
+      "D-0280",
+      "D-0365",
+      "PH-0044",
+      "D-0165",
+      "D-0289",
+      "D-0137",
+      "PH-0047",
+      "D-0250",
+      "D-0433",
+      "PH-0020",
+      "D-0323"
+    ],
+    "domain": "finance"
+  },
+  {
+    "slug": "principle.you-choose",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 4,
+    "text": "You choose: members decide what they share, who sees it and how they're found, and control how their data is used; defaults follow what people would expect.",
+    "was": [
+      "PH-0030",
+      "D-0238",
+      "PH-0048",
+      "D-0020",
+      "D-0434",
+      "D-0438",
+      "PH-0040",
+      "D-0326",
+      "D-0404",
+      "PH-0013",
+      "D-0168",
+      "D-0334"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.technology-works-for-people",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 5,
+    "text": "Technology works for people, not on them: data is used to benefit members, not to let one party profit from another's; we don't sell member data to data brokers; AI helps people rather than replacing them; the benefit goes to the many.",
+    "was": [
+      "PH-0008",
+      "PH-0027",
+      "PH-0046",
+      "PH-0029",
+      "D-0209",
+      "PH-0039",
+      "D-0171",
+      "D-0252",
+      "PH-0042",
+      "PH-0010",
+      "PH-0032",
+      "PH-0045",
+      "D-0256",
+      "PH-0036",
+      "D-0206",
+      "D-0207",
+      "D-0406"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.grow-without-selling-out",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 6,
+    "text": "Grow without selling out: we grow as fast as we can afford to, so no investor's exit can change what we stand for. Success is communities building a better future, people building better relationships, and SocialUs earning enough to sustain itself: a symbiotic relationship.",
+    "was": [
+      "PH-0043",
+      "PH-0023",
+      "PH-0041"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.encourage-dont-police",
+    "kind": "principle",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "order": 7,
+    "text": "Encourage, don't police: design for the behavior we want, assume the best, let members hold each other accountable, then step back. Prefer guidelines to brittle rules.",
+    "was": [
+      "PH-0028",
+      "PH-0031",
+      "PH-0037",
+      "D-0106",
+      "D-0329"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "rule.records-facts-not-legal-acts",
+    "kind": "rule",
+    "name": "Facts, not legal acts",
+    "text": "The platform records facts; it never performs legal acts or speaks legal language between members.",
+    "why": "PRINCIPLES.md (2026-10-12). The PM (2026-09-30): legal-entity details are asked only at business registration, and only of members who have a legal entity.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "PH-0022",
+      "D-0274"
+    ],
+    "hard": true,
+    "domain": "legal"
+  },
+  {
+    "slug": "rule.technology-not-bank",
+    "kind": "rule",
+    "name": "Technology layer, not the bank",
+    "text": "The platform is the technology layer, never the bank.",
+    "why": "PRINCIPLES.md (2026-10-12): a chartered partner holds member funds; the platform holds none and stores no card numbers.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "PH-0019"
+    ],
+    "hard": true,
+    "domain": "building"
+  },
+  {
+    "slug": "practice.map-is-the-intent",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "The story map and its stories are the intent; each story carries its built status and code area. Map has it, code doesn't: backlog. Code has it, map doesn't: an agent adds it to the map, and brings user-facing ones to the PM. Code does it differently: drift, an Issue; the PM decides which side is right. Checked when a PR names its story and in a weekly sweep.",
+    "why": "The PM (2026-11-30). Precedents: specs as source of truth (HumanLayer), Living Documentation (Martraire).",
+    "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.moderation-grows-with-the-community",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "Moderation grows with the community. Few members (now): agents read, sort and act on routine reports, logged and undoable; the PM sees only the worst and what an agent isn't sure of, at the least cost of his time and money. Many members (later): members moderate their own Pages and towns, SocialUs handles only the worst, agents assist both. The switch point is set when member numbers make it real. With one person, three layers: (1) automatic tools screen first (known child-abuse image matching, a text screen for clear threats); (2) members' reports and agents handle the rest: a first report sends the poster a courtesy notice, a second hides it automatically and goes to agents; new accounts are rate-limited; (3) the PM is alerted at once only for child content (the legal report) and credible threats of harm, and gets one daily digest of everything else. AI moderation runs in the background first and goes live only after a passing test and the PM's sign-off. The PM's review happens in a phone-friendly queue outside the app; the tool is picked when report volume is real.",
+    "why": "The PM (2026-11-30): protect his time and expenses; members as moderators later. Precedents: Reddit, Discord, Nextdoor. / The PM (2026-11-30) chose A: designed around one person's limited availability. Precedents: Cloudflare CSAM Scanning Tool, Thorn Safer, Hacker News and Reddit flag thresholds, Discord verification levels.",
+    "was": [
+      "D-0151",
+      "D-0156"
+    ],
+    "domain": "trust-and-safety"
+  },
+  {
+    "slug": "guideline.keep-only-what-acts-on-bad-faith",
+    "kind": "guideline",
+    "principle": "principle.you-choose",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "SocialUs keeps only what it needs to act on bad faith: the phone number, and the IP address and time on each upload and post. Seen only by SocialUs, used only for abuse and legal requests, disclosed in the privacy policy. How long it's kept is parked for an expert (one year for now).",
+    "why": "The PM (2026-11-30).",
+    "was": [
+      "D-0157",
+      "D-0383",
+      "D-0367"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.public-facts-start-unclaimed-pages",
+    "kind": "guideline",
+    "principle": "principle.you-choose",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "Public business facts may start an unclaimed Page, labeled as a sample and credited to its source; the owner can claim, change or remove it. Anything pulled from a person's own account (their Instagram, their calendar) needs their consent.",
+    "why": "The PM (2026-11-30). Precedents: Yelp, Google Maps listings owners claim. Matches #909's unclaimed-Pages loader.",
+    "was": [
+      "D-0138"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.no-pull-back",
+    "kind": "guideline",
+    "principle": "principle.technology-works-for-people",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "We notify members about what they asked for, not to pull them back in; how much people use SocialUs is not a target to raise.",
+    "why": "The PM (2026-11-30). Precedent: Center for Humane Technology.",
+    "was": [
+      "D-0260"
+    ],
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.names-by-dispute-not-reservation",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "text": "Squatting and impersonation are handled by policy, not by reserving names: Page names implying official status ('official', 'city of') are held for verification, and the real owner can claim a name through a dispute process.",
+    "why": "The PM (2026-11-30). Precedents: Instagram, X and Reddit impersonation and name-dispute policies.",
+    "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.agents-sort-algospeak",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Agents sort algospeak",
+    "text": "When members use words the app doesn't know, agents read them in context and sort each one: a new trend feeds tags and market intelligence; a way around the rules goes to moderation. Nothing is blocked for a word alone.",
+    "why": "The PM (2026-11-30) chose A: unknown words are their own item, judged good or bad by context. Fits guideline.moderation-grows-with-the-community.",
+    "was": [
+      "D-0121"
+    ],
+    "check": null,
+    "domain": "trust-and-safety"
+  },
+  {
+    "slug": "guideline.compete-in-the-open-protect-the-person",
+    "kind": "guideline",
+    "principle": "principle.people-organize-to-shape-their-future",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Compete in the open, protect the person",
+    "text": "Friendly competition is welcome: leaderboards, progress bars, referral and most-requested lists are all allowed. A person appears by name only if they opt in; every other count shown is an anonymized aggregate past the privacy floor.",
+    "why": "The PM (2026-11-30): \"there is no ban remove all bans\"; members may want a leaderboard of how they helped the platform grow; protect individuals and keep aggregates anonymous. No earlier ban had the PM's words behind it.",
+    "was": [],
+    "check": null,
+    "domain": "trust-and-safety"
+  },
+  {
+    "slug": "guideline.link-dont-copy",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Link, don't copy",
+    "text": "Facts that already live elsewhere (hours, phone, menus, booking, reviews) are linked from their source, not re-entered here. A Page points to where the truth is kept.",
+    "why": "The PM (2026-11-30): \"we are trying to not reproduce information easily found elsewhere … simplify what we create so one kind of thing can accommodate many uses … a less is more mentality.\" Precedents: Linktree, Product Hunt, Apple Business Connect.",
+    "was": [],
+    "check": null,
+    "domain": "communications"
+  },
+  {
+    "slug": "guideline.one-thing-many-uses",
+    "kind": "guideline",
+    "principle": "principle.technology-works-for-people",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "One thing, many uses",
+    "text": "Prefer one flexible thing to many near-copies: a Page with sections serves a shop, a band or a park. A new need adds a section, not a new type.",
+    "why": "The PM (2026-11-30): \"we are trying to not reproduce information easily found elsewhere … simplify what we create so one kind of thing can accommodate many uses … a less is more mentality.\" Precedents: Notion blocks, Shopify sections, schema.org Organization.",
+    "was": [],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.less-is-more",
+    "kind": "guideline",
+    "principle": "principle.technology-works-for-people",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Less is more",
+    "text": "Build the least that helps people discover and support locals, then add what members ask for. The minimum: a Page (name, town, short story, links out), posts that point to an offer or event, chat and search, back and follow.",
+    "why": "The PM (2026-11-30): \"we are trying to not reproduce information easily found elsewhere … simplify what we create so one kind of thing can accommodate many uses … a less is more mentality.\" Precedents: Basecamp's Getting Real (build less), the lean MVP. Requests surface through feedback triage and search demand.",
+    "was": [],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.kind-on-top-explicit-underneath",
+    "kind": "guideline",
+    "principle": "principle.encourage-dont-police",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Kind on top, explicit underneath",
+    "text": "Three layers of saying what we expect: the app's design and copy are positive and encourage decent behavior; the (i) explainer says plainly what we will and won't tolerate; the Terms of Service spell it out in full.",
+    "why": "The PM (2026-12-01): copy is positive, the rest is more explicit. Precedents: layered privacy notices (UK ICO); Nextdoor's Kindness Reminder over its Community Guidelines and Member Agreement; Airbnb's Community Standards under its Terms.",
+    "was": [],
+    "check": null,
+    "domain": "trust-and-safety"
+  },
+  {
+    "slug": "practice.feedback-triaged-by-agents",
+    "kind": "practice",
+    "holds": "lasting",
+    "status": "pm-reviewed",
+    "text": "All member feedback is triaged and, where possible, handled by agents without the PM: sort it (bug, can't find it, request, idea, safety), act on the well-worn ones (fix, or open an Issue) and close the loop with the member. A request for something that exists is a findability bug, not a dismissal. The PM sees only new territory, user-facing copy and safety's worst.",
+    "why": "The PM (2026-11-30): save the PM's time. Precedents: Linear Triage, Intercom and Zendesk auto-triage.",
+    "was": [
+      "D-0035"
+    ],
+    "domain": "finance"
+  },
+  {
+    "slug": "guideline.maps-when-where-decides",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "A map appears when where decides",
+    "text": "Chat brings up a map when location is what decides the answer. Primary cases: what's on near me now or soon; where someone will be next (a market seller's stops); comparing by part of town; how active a town is. There may be others. Services that come to you, and online-only businesses, don't need one. An exact address shows as a pin and an area as a soft circle, never a guessed point. Activity maps show only groups past the floor of 10 people, so no individual can be singled out.",
+    "why": "The PM (2026-12-01): \"We need use case data or we need more specific instances for when a map is useful\"; the primary ways, not the only ones. Precedents: Google Maps, Airbnb and Yelp (map when place decides, list when it doesn't); Strava's 2018 heatmap exposed military bases because it had no floor. Neighborhood search and vouching wait until members ask.",
+    "was": [
+      "D-0297",
+      "D-0337",
+      "D-0133",
+      "D-0134",
+      "D-0135",
+      "D-0396"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.a-page-helps-visitors-decide",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "A Page helps a visitor decide it's worth visiting",
+    "text": "Publishing needs a name, a town and a short story. A way to reach the owner is not required, but the app tells the creator when none is added, since visitors look for one. Everything else is a section the owner can add, and the app encourages the ones that win people over: pictures, video and GIFs first. Other sections include who is behind the Page, a locals' tip summary, a patron score, a like score and a follower count. Any section that helps a visitor judge a Page is welcome. Facts that live elsewhere (hours, menu, booking) are linked, not retyped.",
+    "why": "The PM (2026-12-01): media may be the most important thing for converting someone, so encourage it; allow many kinds of sections; contact is encouraged, not required (there can be good reasons to withhold it). Precedents: Google Business Profile (photos drive engagement; name, place, category as the core), Airbnb (photos lead the listing), Linktree (links out), Apple Business Connect. Scores must come from real activity, as Yelp's filtered reviews show.",
+    "was": [
+      "D-0004",
+      "D-0006",
+      "D-0025",
+      "D-0028",
+      "D-0102",
+      "D-0114",
+      "D-0146",
+      "D-0220"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.local-independents-lead",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "Local independents lead",
+    "text": "SocialUs puts locally owned, independent businesses first. Larger companies are welcome but not boosted: a Page is one place, creating one asks whether the business is owned and run locally, and a Page for part of a larger company carries a plain label and gets no extra visibility. There is no hard size line; the details are tuned with real Pages.",
+    "why": "The PM (2026-12-01): friction for large businesses, framed as supporting independent and local-first. Precedents: Faire and BALLE (community defined by independent local ownership); Etsy's 2013 outside-manufacturing change and later tightening of creativity standards (what happens without it).",
+    "was": [
+      "D-0315"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.one-door-in",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "One honest door in",
+    "text": "There is one way in: the join page pitches and leads to sign-up, and its wording doesn't narrow us to one kind of maker. Sign-up is phone first, needs an open town, and has guards against fraud and abuse. It says plainly what the app is for. Creators agree to the rules once before their first Page goes live, and again when the rules change. Visitors from a closed town join its waitlist; their answers stay staff-only.",
+    "why": "The PM (2026-12-01) approved the joining plan. Precedents: Nextdoor (verified, one front door), Meetup, Strava (ask the least that keeps people safe).",
+    "was": [
+      "D-0097",
+      "D-0098",
+      "D-0103",
+      "D-0107",
+      "D-0110",
+      "D-0111",
+      "D-0183",
+      "D-0362",
+      "D-0363",
+      "D-0381",
+      "D-0387",
+      "D-0085"
+    ],
+    "check": null,
+    "domain": "communications"
+  },
+  {
+    "slug": "guideline.posts-point-to-items",
+    "kind": "guideline",
+    "principle": "principle.local-money-stays-local",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "A post announces; the Item holds the details",
+    "text": "A post points to an Item on a Page (a person's own page counts) and announces something about it: a sale, an event, a request, an idea. Price, dates and terms live on the Item's Offer, not in the post. Posts are public or for followers, and owners can edit them. Anyone can offer, ask or propose, and free applies to any Item. A Proposal is how people create something new, so it is a core part of the app, not a later one.",
+    "why": "The PM (2026-12-01) approved the posts, offers and events plan. Precedents: Shopify (product and discount), schema.org (Offer on a Product), Eventbrite (event page plus announcements), Kickstarter and Groupon (proposal with a tipping point).",
+    "was": [
+      "D-0046",
+      "D-0053",
+      "D-0055",
+      "D-0057",
+      "D-0078",
+      "D-0177",
+      "D-0307",
+      "D-0309",
+      "D-0455"
+    ],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.one-store-many-areas",
+    "kind": "guideline",
+    "principle": "principle.you-choose",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "name": "One store, many areas",
+    "text": "Product, design and marketing decisions live in the same knowledge store, each record marked with its domain, so there are no separate documents to maintain. Agents write and read the records; the PM decides. The same shapes serve every area: principles and guidelines for direction, trees for campaigns and experiments, concepts for the words. Values that must run (colors, sizes) stay in code, and the store holds the choice and its reason. Legal stays private and outside it.",
+    "why": "The PM (2026-12-01): the store exists because tracking decisions got unwieldy and the same will be true of design and marketing; one person, and no more documents to manage with agents. Precedents: Notion and Confluence spaces, Backstage catalog owners.",
+    "was": [],
+    "check": null,
+    "domain": "building"
+  },
+  {
+    "slug": "guideline.design-tokens-in-code",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "name": "Design values live in code; the store holds the why",
+    "text": "Colors, type, radius, shadow and motion are written once, as design tokens in the app code. The store keeps the choice and its reason, never a second copy of the values.",
+    "why": "The PM, design-language doc and rulings (2026-09 to 2026-10); provisional until the full design system work (2026-12-01).",
+    "was": [
+      "D-0340"
+    ],
+    "check": null,
+    "domain": "design"
+  },
+  {
+    "slug": "guideline.design-widgets-not-screens",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "name": "Design widgets, not screens",
+    "text": "The interface is built for each request from a small set of well-designed widgets, one for each thing people do here: find, look at a Page or Item, compare, see where, respond (RSVP, I'm in), create (offer, ask, propose), and see how a town is doing. We design the widgets and the rules for combining them, starting from what members do in the story map. Each widget is chosen from good existing examples, not invented.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: Google A2UI, MCP Apps (formerly MCP-UI: a tool returns sandboxed HTML the host renders) and Vercel's AI SDK (the model calls a tool and the app renders a component; its streamUI is experimental, so the pattern matters more than the feature), Material and Apple HIG (components and patterns).",
+    "was": [],
+    "check": null,
+    "domain": "design"
+  },
+  {
+    "slug": "guideline.design-within-reach",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "name": "Everything is within reach of one hand",
+    "text": "On a phone, the main controls sit in a small floating island at the bottom center: the few things you reach for most, with chat and search first. Larger screens put them at the edges. It is an aim with reasons, not a prohibition. Menus and filters give way to the agent doing the work.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: Vercel and Supabase mobile (floating bottom island, not generative), Steven Hoober's thumb-zone research, Apple Maps' bottom sheet.",
+    "was": [
+      "D-0338"
+    ],
+    "check": null,
+    "domain": "design"
+  },
+  {
+    "slug": "guideline.design-talk-or-type",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "name": "Talk or type, however people work",
+    "text": "Anything members can do in the app can be asked for by typing or by voice, and the agent does the steps: no hunting through filters or forms. Forms appear only to confirm or fill in what the agent couldn't. We adapt to how people prefer to work.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedents: ChatGPT and Siri voice. The PM's view is that younger members prefer voice; worth checking with real members.",
+    "was": [],
+    "check": null,
+    "domain": "design"
+  },
+  {
+    "slug": "guideline.design-honest-and-encouraging",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "name": "The interface is honest and encouraging",
+    "text": "It shows what is true, with no stock or fake imagery and no promises about the future. It never makes someone feel they failed on their own work (a zero, an empty state) and invites the next step instead. Owners see what visitors see, with their controls on top.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Echoes the voice guide and kind-on-top-explicit-underneath.",
+    "was": [],
+    "check": null,
+    "domain": "design"
+  },
+  {
+    "slug": "guideline.design-look-from-what-we-have",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "name": "The look is chosen from what we actually have",
+    "text": "The visual identity serves what members really upload, which may not be glossy photography, so it must work with ordinary pictures. Current direction: terracotta and the Aime typeface. The accent exists to show what you can act on, and it may change. The full brand and design system settles the rest. Design runs on phones first and laptops up to about 1440 pixels.",
+    "why": "The PM (2026-12-01): the earlier design principles predate the generated interface, so redo them for it. Replaces the older design-language principles (kept as history in the old store). Precedent: Airbnb works because its imagery is strong; ours may not be.",
+    "was": [
+      "D-0339",
+      "D-0366"
+    ],
+    "check": null,
+    "domain": "design"
+  },
+  {
+    "slug": "guideline.say-only-what-works-today",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "communications",
+    "name": "Say only what works today",
+    "text": "What SocialUs says it can do lists only what is live and proven, by kind of person, with what can't be done yet in plain words: \"not built yet\" or \"built, waiting on its checks\". Never a promise about the future.",
+    "why": "The PM (2026-11, F129), approved in the tools plan (2026-12-04). Precedents: Apple's feature availability lists, Stripe's capability status.",
+    "was": [
+      "D-0354",
+      "D-0370"
+    ],
+    "check": null
+  },
+  {
+    "slug": "guideline.marketing-one-message-per-campaign",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "marketing",
+    "name": "One audience, one message, one goal per campaign",
+    "text": "A campaign has a single goal measured in members and Pages (for a town: the maker mix plus supporters that opens it), one audience and one message. Anything else waits for its own campaign.",
+    "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic. Precedents: Cold Start (Andrew Chen, atomic networks), Nextdoor's neighborhood-by-neighborhood launches.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.marketing-town-by-town",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "marketing",
+    "name": "Grow one town at a time",
+    "text": "Marketing builds a town to the point it opens, then the next. Spend and attention follow the waitlist, and searches in unopened towns show where to go next.",
+    "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic. Consistent with towns waiting so growth pays for itself. Precedents: Nextdoor, Cold Start.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.marketing-test-small-then-spend",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "marketing",
+    "name": "Test small, then spend",
+    "text": "Try a cheap version in one town, measure sign-ups and Pages created, then decide. Agents can't taste the market, so the market decides. Real local makers see drafts before money is spent.",
+    "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.marketing-agents-propose-pm-decides",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "marketing",
+    "name": "Agents propose options; the PM decides goal, audience, message and go",
+    "text": "Agents act as strategist, copywriter, channel specialist and analyst and bring two or three options with cost and evidence. The PM decides the goal, the audience, the one message, and go or no-go. Member-facing words go through the copywriter, and nothing public goes out until the PM says so.",
+    "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic. This is how decisions flow, applied to marketing.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "guideline.marketing-kind-and-honest",
+    "kind": "guideline",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "marketing",
+    "name": "Marketing is warm and plain",
+    "text": "We market the way the app behaves: kind on top, explicit underneath. No hype, no urgency tricks, no named-competitor comparisons, and claims only about what works today.",
+    "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic. Links to the voice guide and say-only-what-works-today.",
+    "was": [],
+    "check": null
+  },
+  {
+    "slug": "practice.design-direction-exercise",
+    "kind": "practice",
+    "principle": "principle.purpose",
+    "holds": "for-now",
+    "status": "provisional",
+    "domain": "design",
+    "name": "Settle design direction by comparing real screens",
+    "text": "The PM states the feeling and names references he loves and hates. Agents return three distinct directions as real screens (sign-up, a Page, an answer in chat), the PM picks or blends, and the winner becomes the brand and design system: tokens plus short do and don't rules, with every screen checked against it. Taste stays with the PM; checking is mechanical.",
+    "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic. Precedents: Material, Apple HIG, Stripe and Polaris design systems.",
+    "was": [],
+    "check": null
+  }
+]

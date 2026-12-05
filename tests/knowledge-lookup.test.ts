@@ -42,7 +42,9 @@ describe('the tool list', () => {
        // F135: run history
        'runs', 'drop_idea',
        // retiring a record a newer one replaces
-       'retire'].sort(),
+       'retire',
+       // #1558: the new store
+       'tree', 'guides', 'concepts', 'put'].sort(),
     )
     for (const t of TOOLS) {
       expect(t.description, t.name).not.toMatch(/\b(claude|anthropic|openai|gpt|gemini|llama|haiku|sonnet|opus|fable|codex)\b/i)
