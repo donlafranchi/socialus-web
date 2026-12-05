@@ -155,17 +155,28 @@ export function planLoad(seed: Seed): Plan {
     calls.push({ fn: 'put_edge', file: 'links', args: [from, to, rel, REASON] })
   }
 
+  const links = (slug: string, r: Json) => {
+    for (const l of (r.links as unknown[]) ?? []) {
+      const to = typeof l === 'string' ? l : ((l as Json).to as string)
+      const rel = typeof l === 'string' ? 'relates' : REL[(l as Json).rel as string]
+      if (!rel) problems.push(`${slug}: link kind ${(l as Json).rel} is not one the store knows`)
+      target(slug, to, 'link')
+      if (rel) edge(slug, to, rel)
+    }
+  }
+
   // Guides.
   for (const r of seed.guides) {
     const h = holdsOf(r, problems)
     const slug = r.slug as string
-    const extra = { ...rest(r, ['slug', 'kind', 'name', 'text', 'why', 'domain', 'status', 'holds', 'was', 'check', 'principle', 'serves_by']), ...(h.holds === null && h.given ? { holds_as_given: h.given } : {}) }
+    const extra = { ...rest(r, ['slug', 'kind', 'name', 'text', 'why', 'domain', 'status', 'holds', 'was', 'check', 'principle', 'serves_by', 'links']), ...(h.holds === null && h.given ? { holds_as_given: h.given } : {}) }
     calls.push({
       fn: 'put_guide', file: 'guides',
       args: [{ ...take(r, ['slug', 'kind', 'name', 'text', 'why', 'was', 'check']), status: statusOf(r), domain: domainOf(r), holds: h.holds, until: h.until, extra }, REASON],
     })
     if (r.principle) { target(slug, r.principle, 'principle'); edge(slug, r.principle as string, 'serves') }
     for (const p of list(r.serves_by)) { target(slug, p, 'serves_by'); edge(p, slug, 'serves') }
+    links(slug, r)
   }
 
   // Concepts.
@@ -178,13 +189,7 @@ export function planLoad(seed: Seed): Plan {
       args: [{ ...take(r, ['slug', 'name', 'text', 'why', 'other_names', 'broader', 'narrower', 'schema_org', 'was']), status: statusOf(r), domain: domainOf(r), holds: h.holds, until: h.until, extra }, REASON],
     })
     for (const b of [...list(r.broader), ...list(r.narrower)]) target(slug, b, 'broader/narrower')
-    for (const l of (r.links as unknown[]) ?? []) {
-      const to = typeof l === 'string' ? l : ((l as Json).to as string)
-      const rel = typeof l === 'string' ? 'relates' : REL[(l as Json).rel as string]
-      if (!rel) problems.push(`${slug}: link kind ${(l as Json).rel} is not one the store knows`)
-      target(slug, to, 'link')
-      if (rel) edge(slug, to, rel)
-    }
+    links(slug, r)
   }
 
   // Trees: parents first.

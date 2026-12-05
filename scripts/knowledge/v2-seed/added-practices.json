@@ -12,5 +12,35 @@
     ],
     "check": null,
     "domain": "communications"
+  },
+  {
+    "slug": "practice.work-with-the-pm",
+    "kind": "practice",
+    "name": "Working with the PM",
+    "text": "Do not draft principles, rules or wording the PM did not ask for; bring options only where the call is his. His words are rough drafts: rephrase them, and keep his words as the why. Say 'X over Y', not 'never' or 'only': a priority, not a prohibition. Give terminal commands (gh and the like) before any web-page step, and use the web page only when no command can do it.",
+    "why": "The PM, 2026-12-05, corrected each of these in one conversation: 'nobody asked you to draft', 'X over Y, not never', 'commands over the web UI'. Reply style is in practice.talk-to-the-pm.",
+    "holds": "for-now",
+    "status": "provisional",
+    "was": [],
+    "check": null,
+    "domain": "communications",
+    "links": [
+      {
+        "to": "practice.talk-to-the-pm",
+        "rel": "relates"
+      }
+    ]
+  },
+  {
+    "slug": "practice.writing-to-the-store",
+    "kind": "practice",
+    "name": "Writing to the store",
+    "text": "Write with put at https://www.socialus.org (the bare domain redirects and drops the call). A guide takes only: slug, kind, name, text, why, domain, status, holds, until, was, check, extra; anything else is refused. A principle has holds null. A link is its own put of type edge, with from, to and rel (kinds so far: serves, relates). Nothing is deleted: retire with status. Every record needs a domain. Keep the seed (scripts/knowledge/v2-seed, edited in a worktree) in step with live, or a loader re-run from a stale seed undoes live changes.",
+    "why": "Learned the hard way on 2026-12-05: each of these was a refusal or a silent loss. Replaces tribal knowledge in the build briefs.",
+    "holds": "for-now",
+    "status": "provisional",
+    "was": [],
+    "check": null,
+    "domain": "building"
   }
 ]

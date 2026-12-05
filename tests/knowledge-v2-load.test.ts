@@ -53,6 +53,17 @@ describe('the v2 loader plans only a seed that holds together', () => {
     expect(p).toContain('parent opportunity.nope')
   })
 
+  it('a guide carries its own links, kept out of extra', () => {
+    const plan = planLoad(tiny({ guides: [
+      { slug: 'practice.a', kind: 'practice', text: 't', status: 'live', holds: 'always', links: [{ to: 'practice.b', rel: 'relates' }] },
+      { slug: 'practice.b', kind: 'practice', text: 't', status: 'live', holds: 'always' },
+    ] }))
+    expect(plan.problems).toEqual([])
+    expect(plan.calls.filter((c) => c.fn === 'put_edge').map((c) => c.args.slice(0, 3))).toEqual([['practice.a', 'practice.b', 'relates']])
+    expect((plan.calls[0].args[0] as { extra: object }).extra).toEqual({})
+    expect(planLoad(tiny({ guides: [{ slug: 'practice.a', kind: 'practice', text: 't', status: 'live', holds: 'always', links: ['practice.nope'] }] })).problems.join()).toContain('link practice.nope')
+  })
+
   it('a repeated slug fails the load', () => {
     const g = { slug: 'principle.p', kind: 'principle', text: 't', status: 'live', holds: 'always' }
     expect(planLoad(tiny({ guides: [g, g] })).problems).toContain('the slug principle.p appears twice')
