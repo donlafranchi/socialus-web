@@ -206,3 +206,23 @@ begin
   assert (select parent from knowledge.node_parents where node = 'opportunity.a') = 'outcome.o2', 'the parent did not change';
   assert (select count(*) from knowledge.v2_history where slug = 'opportunity.a') = 2, 're-parenting left no version';
 end $$;
+
+-- test: (#1612) words match each on its own, in any order, ranked by how many match, slug or name first; one word as before
+do $$
+declare
+  s text[];
+begin
+  perform knowledge.put_guide('{"slug":"guideline.three-strikes","kind":"guideline","name":"Three strikes","text":"Repeat report misuse","why":"w","status":"live","holds":"for-now","domain":"trust-and-safety"}', 'r');
+  perform knowledge.put_guide('{"slug":"guideline.end-time","kind":"guideline","name":"End time","text":"An event can end","why":"three is plenty","status":"live","holds":"for-now","domain":"building"}', 'r');
+  perform knowledge.put_guide('{"slug":"guideline.footer","kind":"guideline","name":"Footer","text":"Links at the bottom","why":"strikes a balance","status":"live","holds":"for-now","domain":"building"}', 'r');
+  perform knowledge.put_guide('{"slug":"guideline.other","kind":"guideline","name":"Other","text":"three strikes is in the text","why":"w","status":"live","holds":"for-now","domain":"building"}', 'r');
+  select array_agg(slug) into s from knowledge.find_guides('three strikes');
+  assert s[1:2] = array['guideline.three-strikes', 'guideline.other'], format('both words, in the name first, did not lead: %s', s);
+  assert s @> array['guideline.end-time', 'guideline.footer'], format('a record with one of the words was missed: %s', s);
+  assert (select array_agg(slug) from knowledge.find_guides('strikes three')) @> s, 'word order changed what was found';
+  assert (select slug from knowledge.find_guides('footer balance') limit 1) = 'guideline.footer', 'words in two fields of one record did not rank it first';
+  assert (select count(*) from knowledge.find_guides('zzzz qqqq')) = 0, 'words found nowhere matched something';
+  assert (select array_agg(slug order by slug) from knowledge.find_guides('plenty')) = array['guideline.end-time'], 'one word stopped matching as before';
+  perform knowledge.put_concept('{"slug":"concept.market-day","name":"Market day","text":"When vendors gather","why":"w","status":"live","domain":"building","other_names":["farmers market"],"broader":[],"narrower":[]}', 'r');
+  assert (select slug from knowledge.find_concepts('vendors farmers') limit 1) = 'concept.market-day', 'concept search by two words in two fields found nothing';
+end $$;

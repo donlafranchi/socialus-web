@@ -40,6 +40,17 @@ describe('the v2 tools', () => {
     for (const n of ['live', 'search', 'get', 'history', 'propose', 'decide', 'retire', 'drop_idea']) expect(TOOLS.map((t) => t.name), n).not.toContain(n)
   })
 
+  it('search shows 25 and says when more exist', async () => {
+    const row = (i: number) => ({ slug: `guideline.g${i}`, kind: 'guideline', status: 'live', holds: 'always', domain: 'building', text: 't', other_names: [] })
+    const db = (n: number) => ({ query: async () => ({ rows: Array.from({ length: n }, (_, i) => row(i)) }) }) as never
+    for (const tool of ['guides', 'concepts']) {
+      const many = (await runTool(db(26), tool, { query: 'a b' })).text
+      expect(many.split('\n').filter((l) => l.startsWith('- '))).toHaveLength(25)
+      expect(many).toMatch(/More match than these 25/)
+      expect((await runTool(db(25), tool, { query: 'a b' })).text).not.toMatch(/More match/)
+    }
+  })
+
   it('refuses a put with an unknown type, in words', async () => {
     const out = await runTool({ query: async () => ({ rows: [] }) } as never, 'put', { type: 'banana', record: {}, reason: 'x' })
     expect(out.isError).toBe(true)
