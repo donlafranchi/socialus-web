@@ -1,20 +1,13 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { resolve } from 'node:path'
 import { Client } from 'pg'
-import { planLoad, readSeed, runPlan, type OldStore, type Seed } from '../scripts/knowledge/v2-load'
-import { enterStore, leaveStore } from '../scripts/knowledge/import'
+import { planLoad, readSeed, runPlan, type Seed } from '../scripts/knowledge/v2-load'
+import { enterStore, leaveStore } from '../scripts/knowledge/store'
 import { requireRunnable } from './support/runnable'
 import { databaseWriteSafety } from './support/write-safe'
 
 const SEED = resolve(__dirname, '..', 'scripts', 'knowledge', 'v2-seed')
 const seed = readSeed(SEED)
-
-/** An old store that holds every id the seed says it replaces. */
-function oldStoreFor(s: Seed): OldStore {
-  const m: OldStore = new Map()
-  for (const r of [...s.guides, ...s.ontology, ...s.trees, ...s.asks]) for (const w of (r.was as string[] | undefined) ?? []) m.set(w, null)
-  return m
-}
 
 const tiny = (over: Partial<Seed> = {}): Seed => ({
   guides: [{ slug: 'principle.p', kind: 'principle', text: 't', status: 'live', holds: 'always', was: ['D-1'] }],
@@ -23,11 +16,10 @@ const tiny = (over: Partial<Seed> = {}): Seed => ({
   asks: [],
   ...over,
 })
-const oldOf = (...ids: string[]): OldStore => new Map(ids.map((i) => [i, null]))
 
 describe('the v2 loader plans only a seed that holds together', () => {
-  it('plans the whole real seed once every was id is in the old store', () => {
-    const plan = planLoad(seed, oldStoreFor(seed))
+  it('plans the whole real seed', () => {
+    const plan = planLoad(seed)
     expect(plan.problems).toEqual([])
     expect(plan.calls.filter((c) => c.file === 'guides')).toHaveLength(seed.guides.length)
     expect(plan.calls.filter((c) => c.file === 'ontology')).toHaveLength(seed.ontology.length)
@@ -44,13 +36,8 @@ describe('the v2 loader plans only a seed that holds together', () => {
   })
 
   it('holds back only solution.direct-messaging (no opportunity is named for it yet)', () => {
-    const plan = planLoad(seed, oldStoreFor(seed))
+    const plan = planLoad(seed)
     expect(plan.held.map((h) => h.split(':')[0])).toEqual(['solution.direct-messaging'])
-  })
-
-  it('a dangling was id fails the load', () => {
-    const plan = planLoad(tiny(), oldOf())
-    expect(plan.problems).toEqual(['principle.p: was D-1 is not a record in the old store'])
   })
 
   it('a link, a parent or a principle that points at no slug fails the load', () => {
@@ -59,7 +46,7 @@ describe('the v2 loader plans only a seed that holds together', () => {
       ontology: [{ slug: 'concept.c', text: 't', status: 'live', links: [{ rel: 'has', to: 'concept.nope' }], broader: ['concept.nope2'] }],
       trees: [{ slug: 'solution.s', level: 'solution', name: 'S', status: 'idea', parent: 'opportunity.nope' }],
     })
-    const p = planLoad(s, oldOf()).problems.join('\n')
+    const p = planLoad(s).problems.join('\n')
     expect(p).toContain('principle principle.nope')
     expect(p).toContain('link concept.nope')
     expect(p).toContain('broader/narrower concept.nope2')
@@ -68,7 +55,7 @@ describe('the v2 loader plans only a seed that holds together', () => {
 
   it('a repeated slug fails the load', () => {
     const g = { slug: 'principle.p', kind: 'principle', text: 't', status: 'live', holds: 'always' }
-    expect(planLoad(tiny({ guides: [g, g] }), oldOf()).problems).toContain('the slug principle.p appears twice')
+    expect(planLoad(tiny({ guides: [g, g] })).problems).toContain('the slug principle.p appears twice')
   })
 
   it('a node with no parent below the top is held with what sits under it, and the rest still loads', () => {
@@ -80,7 +67,7 @@ describe('the v2 loader plans only a seed that holds together', () => {
         { slug: 'outcome.top', level: 'outcome', name: 'T', status: 'approved', parent: null },
       ],
     })
-    const plan = planLoad(s, oldOf())
+    const plan = planLoad(s)
     expect(plan.problems).toEqual([])
     expect(plan.held.map((h) => h.split(':')[0])).toEqual(['solution.orphan', 'assumption-test.under'])
     expect(plan.calls.map((c) => (c.args[0] as { slug: string }).slug)).toEqual(['outcome.top'])
@@ -95,17 +82,22 @@ describe('the v2 loader plans only a seed that holds together', () => {
         { slug: 'assumption-test.skip', level: 'assumption-test', name: 'A', status: 'planned', parent: 'opportunity.p' },
       ],
     })
-    const plan = planLoad(s, oldOf())
+    const plan = planLoad(s)
     expect(plan.held).toHaveLength(1)
     expect(plan.held[0]).toContain('assumption-test.skip')
     expect(plan.calls).toHaveLength(2)
   })
 
-  it('the old store gives a record its domain; with none it is building, and counted', () => {
-    const s = tiny({ guides: [{ slug: 'principle.p', kind: 'principle', text: 't', status: 'live', holds: 'always', was: ['D-1'] }, { slug: 'principle.q', kind: 'principle', text: 't', status: 'live', holds: 'always' }] })
-    const plan = planLoad(s, new Map([['D-1', 'finance']]))
+  it('a record with no domain is building, and counted; one with a domain keeps it', () => {
+    const s = tiny({ guides: [{ slug: 'principle.p', kind: 'principle', text: 't', status: 'live', holds: 'always', domain: 'finance' }, { slug: 'principle.q', kind: 'principle', text: 't', status: 'live', holds: 'always' }] })
+    const plan = planLoad(s)
     expect(plan.calls.map((c) => (c.args[0] as { domain: string }).domain)).toEqual(['finance', 'building'])
     expect(plan.domainsDefaulted).toBe(1)
+  })
+
+  it('the two nodes the old store put outside building carry that domain in the seed', () => {
+    const dom = Object.fromEntries(seed.trees.filter((n) => n.domain).map((n) => [n.slug, n.domain]))
+    expect(dom).toEqual({ 'solution.registration-check': 'trust-and-safety', 'release-slice.sacramento-beta': 'communications' })
   })
 })
 
@@ -128,7 +120,7 @@ describe.skipIf(!RUNNABLE)('the v2 loader against the store', () => {
   })
 
   it('loads the real seed, and loading it again changes nothing', async () => {
-    const plan = planLoad(seed, oldStoreFor(seed))
+    const plan = planLoad(seed)
     await db.query('begin')
     try {
       await enterStore(db, 'v2-load-test', 'the PM')

@@ -6,7 +6,7 @@ import { databaseWriteSafety } from './support/write-safe'
 import { knowledgeDatabaseUrl } from '@/actions/_lib/knowledge-db'
 
 // F125 / T1018 (#1219) — the lookup tool's route: who it lets in, and that it
-// speaks MCP end to end as the store's own login. The end-to-end half sets a
+// speaks MCP end to end as the store's own login (the new store's tools, #1583). The end-to-end half sets a
 // password on that login and keeps an agent, so it runs only on a throwaway
 // database (SUPABASE_TEST_EPHEMERAL=1, which CI's unit job sets).
 
@@ -122,7 +122,7 @@ describe.skipIf(!E2E)('the route, end to end', () => {
     expect(after.status).toBe(401)
   })
 
-  it('lists the tools and answers a search, logging the one it cannot answer as this agent', async () => {
+  it('lists the new store\'s tools only, and answers a search through the store\'s own login', async () => {
     const { POST } = await import('@/app/api/knowledge/[transport]/route')
     const init = await POST(
       mcp(
@@ -137,19 +137,14 @@ describe.skipIf(!E2E)('the route, end to end', () => {
     )
     expect(init.status).toBe(200)
     const list = await payload(await POST(mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, key)))
-    const names = (list.result?.tools as { name: string }[]).map((t) => t.name)
-    expect(names).toContain('live')
-    expect(names).toContain('search')
+    const names = (list.result?.tools as { name: string }[]).map((t) => t.name).sort()
+    expect(names).toEqual(['concepts', 'guides', 'put', 'tree'])
 
-    const question = `Is there a rule about ${agent}?`
     const call = await payload(
       await POST(
-        mcp({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'search', arguments: { question } } }, key),
+        mcp({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'guides', arguments: { query: `nothing-matches-${agent}` } } }, key),
       ),
     )
-    const text = (call.result?.content as { text: string }[])[0].text
-    expect(text).toMatch(/nothing/i)
-    const { rows } = await admin.query(`select agent, person from knowledge.unanswered where question = $1`, [question])
-    expect(rows).toEqual([{ agent, person: 'a tester' }])
+    expect((call.result?.content as { text: string }[])[0].text).toMatch(/no guide matches/i)
   })
 })

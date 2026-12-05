@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { V2_TOOLS, treeText, frozenReply, OLD_WRITE_TOOLS, OLD_STORE_FROZEN } from '@/lib/knowledge/v2'
+import { V2_TOOLS, treeText } from '@/lib/knowledge/v2'
 import { TOOLS, runTool } from '@/lib/knowledge/tools'
 
 const sample = {
@@ -35,14 +35,9 @@ describe('the v2 tools', () => {
     expect(t).toContain('feature.f: no why')
   })
 
-  it('the old store is read-only at the tool: its writes answer with a pointer to the new store', () => {
-    expect(OLD_STORE_FROZEN).toBe(true)
-    for (const n of ['propose', 'decide', 'retire', 'place_on_map', 'propose_map_change', 'decide_map_change', 'drop_idea']) {
-      expect(OLD_WRITE_TOOLS.has(n), n).toBe(true)
-      expect(frozenReply(n)?.isError, n).toBe(true)
-      expect(frozenReply(n)?.text, n).toMatch(/read-only/)
-    }
-    for (const n of ['live', 'search', 'get', 'tree', 'put']) expect(frozenReply(n), n).toBeNull()
+  it('are the only tools: the old store\'s verbs are gone', () => {
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(['concepts', 'guides', 'put', 'tree'])
+    for (const n of ['live', 'search', 'get', 'history', 'propose', 'decide', 'retire', 'drop_idea']) expect(TOOLS.map((t) => t.name), n).not.toContain(n)
   })
 
   it('refuses a put with an unknown type, in words', async () => {

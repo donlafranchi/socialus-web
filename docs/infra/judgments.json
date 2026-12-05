@@ -28,7 +28,5 @@
   "job:staff-roles.yml": { "rec": "keep", "note": "By-hand tool until the staff admin screen exists." },
   "job:signup-hook-readiness.yml": { "rec": "keep", "note": "By-hand check of the sign-up hook; run it after any auth change." },
   "job:problem-reports-selftest.yml": { "rec": "keep", "note": "By-hand end-to-end test of Report a problem; run it after changing that flow." },
-  "job:tap-speed.yml": { "rec": "keep", "note": "Red nightly since 11-18 because taps really are over budget (open bugs: slow taps, slow signed-in Explore); the job is doing its work." },
-  "job:knowledge-answers.yml": { "rec": "keep", "note": "Failing since 11-24; tied to the knowledge import fix in progress (#1446)." },
-  "job:knowledge-import.yml": { "rec": "keep", "note": "Failing since 11-24; a fix is open (#1446)." }
+  "job:tap-speed.yml": { "rec": "keep", "note": "Red nightly since 11-18 because taps really are over budget (open bugs: slow taps, slow signed-in Explore); the job is doing its work." }
 }

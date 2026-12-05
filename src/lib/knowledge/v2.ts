@@ -1,24 +1,12 @@
 // #1558 — the new knowledge store's tools: the planning trees, guides,
 // concepts, and one write verb. They read through row-level security as the
 // caller's key (legal-domain records need legal access) and write only through
-// the store's put_* functions. The old store stays beside them, read-only.
+// the store's put_* functions. The old store is gone (#1583).
 
 import { z } from 'zod'
-import type { KnowledgeTool, ToolResult } from './tools'
+import type { KnowledgeTool } from './tools'
 
 const define = <S extends import('zod').ZodRawShape>(t: KnowledgeTool<S>) => t as unknown as KnowledgeTool
-
-/** The old store's write verbs are refused here once the new store is the one agents use (#1558; deleted in #1583). */
-export const OLD_STORE_FROZEN = true
-export const OLD_WRITE_TOOLS = new Set(['propose', 'decide', 'retire', 'place_on_map', 'propose_map_change', 'decide_map_change', 'drop_idea'])
-
-export function frozenReply(name: string): ToolResult | null {
-  if (!OLD_STORE_FROZEN || !OLD_WRITE_TOOLS.has(name)) return null
-  return {
-    text: `The old store is read-only: ${name} writes to it. Write to the new store with put (guides, concepts, nodes, links) and read it with tree, guides and concepts.`,
-    isError: true,
-  }
-}
 
 interface TreeNode {
   slug: string

@@ -3,13 +3,13 @@
 // transaction, written only through the store's put_* functions as the store's
 // own login with a key minted for this run.
 //
-// It refuses the whole load, writing nothing, when any `was` id is not an
-// old-store record, any slug or link points nowhere, or a slug repeats. A node
+// It refuses the whole load, writing nothing, when any slug or link points
+// nowhere, or a slug repeats. (The old store is gone, #1583: a `was` id is
+// history, kept as written and no longer checked.) A node
 // the store itself would refuse (below the top of its framework with no
 // parent) is not loaded and is reported, with whatever hangs off it.
 //
-// A record with no `domain` takes the department of the old record it
-// replaces (its concern's department), else `building`; the report counts them.
+// A record with no `domain` is `building`; the report counts them.
 //
 // Run: tsx scripts/knowledge/v2-load.ts [--commit] [--seed <dir>]  (DATABASE_URL, admin)
 // Without --commit it does everything and rolls back.
@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { Client, type ClientBase } from 'pg'
-import { enterStore, leaveStore } from './import'
+import { enterStore, leaveStore } from './store'
 
 type Json = Record<string, unknown>
 export interface Seed {
@@ -26,8 +26,6 @@ export interface Seed {
   trees: Json[]
   asks: Json[]
 }
-/** What the old store holds: record id to its department (null when it has none). */
-export type OldStore = Map<string, string | null>
 
 export interface Call {
   fn: 'put_guide' | 'put_concept' | 'put_node' | 'put_ask' | 'put_edge'
@@ -87,7 +85,7 @@ function holdsOf(r: Json, problems: string[]): { holds: string | null; until: st
   return { holds: m[0], until: m[1], given }
 }
 
-export function planLoad(seed: Seed, old: OldStore): Plan {
+export function planLoad(seed: Seed): Plan {
   const problems: string[] = []
   const held: string[] = []
   const calls: Call[] = []
@@ -141,10 +139,6 @@ export function planLoad(seed: Seed, old: OldStore): Plan {
 
   const domainOf = (r: Json): string => {
     if (r.domain) return r.domain as string
-    for (const w of list(r.was)) {
-      const d = old.get(w)
-      if (d) return d
-    }
     domainsDefaulted++
     return DEFAULT_DOMAIN
   }
@@ -152,9 +146,6 @@ export function planLoad(seed: Seed, old: OldStore): Plan {
     if (r.status) return r.status as string
     statusDefaulted.push(r.slug as string)
     return 'proposed'
-  }
-  const checkWas = (r: Json) => {
-    for (const w of list(r.was)) if (!old.has(w)) problems.push(`${r.slug}: was ${w} is not a record in the old store`)
   }
   const target = (from: string, to: unknown, what: string) => {
     if (typeof to !== 'string' || !slugs.has(to)) problems.push(`${from}: ${what} ${String(to)} is not a slug in the seed`)
@@ -166,7 +157,6 @@ export function planLoad(seed: Seed, old: OldStore): Plan {
 
   // Guides.
   for (const r of seed.guides) {
-    checkWas(r)
     const h = holdsOf(r, problems)
     const slug = r.slug as string
     const extra = { ...rest(r, ['slug', 'kind', 'name', 'text', 'why', 'domain', 'status', 'holds', 'was', 'check', 'principle', 'serves_by']), ...(h.holds === null && h.given ? { holds_as_given: h.given } : {}) }
@@ -180,7 +170,6 @@ export function planLoad(seed: Seed, old: OldStore): Plan {
 
   // Concepts.
   for (const r of seed.ontology) {
-    checkWas(r)
     const h = holdsOf(r, problems)
     const slug = r.slug as string
     const extra = rest(r, ['slug', 'name', 'text', 'why', 'domain', 'status', 'holds', 'other_names', 'broader', 'narrower', 'schema_org', 'was', 'links'])
@@ -209,7 +198,6 @@ export function planLoad(seed: Seed, old: OldStore): Plan {
   for (const n of ordered) {
     const slug = n.slug as string
     const level = n.level as string
-    checkWas(n)
     if (!FRAMEWORK_OF[level]) problems.push(`${slug}: level ${level} is in no framework`)
     if (!slug.startsWith(`${level}.`)) problems.push(`${slug}: the slug does not start with its level ${level}`)
     for (const k of ['parent', 'serves', 'map_step', 'release_slice', 'story_map', 'principle']) if (n[k]) for (const t of list(n[k])) target(slug, t, k)
@@ -266,13 +254,6 @@ export function readSeed(dir: string): Seed {
   return { guides: [...read('guides.json'), ...moved, ...read('added-practices.json')], ontology: read('ontology.json'), trees: read('trees.json'), asks: read('asks.json') }
 }
 
-export async function readOldStore(db: ClientBase): Promise<OldStore> {
-  const { rows } = await db.query<{ id: string; department: string | null }>(
-    `select r.id, c.department from knowledge.records r left join knowledge.concerns c on c.slug = r.concern`,
-  )
-  return new Map(rows.map((r) => [r.id, r.department]))
-}
-
 export interface LoadReport {
   perFile: Record<string, { created: number; changed: number; same: number }>
   held: string[]
@@ -297,7 +278,7 @@ export function reportOf(r: LoadReport, commit: boolean): string {
     `## Knowledge v2 load ${commit ? '' : '(dry run, rolled back)'}`,
     '',
     ...Object.entries(r.perFile).map(([f, c]) => `- ${f}: ${c.created} created, ${c.changed} changed, ${c.same} unchanged`),
-    `- Records with no domain of their own and none from an old record, put in ${DEFAULT_DOMAIN}: ${r.domainsDefaulted}`,
+    `- Records with no domain of their own, put in ${DEFAULT_DOMAIN}: ${r.domainsDefaulted}`,
     ...(r.statusDefaulted.length ? [`- No status given, loaded as proposed: ${r.statusDefaulted.join(', ')}`] : []),
     ...(r.held.length ? ['', 'Not loaded (the store refuses them):', ...r.held.map((h) => `- ${h}`)] : []),
   ].join('\n')
@@ -314,7 +295,7 @@ async function main(): Promise<void> {
   await db.connect()
   try {
     await db.query('begin')
-    const plan = planLoad(readSeed(dir), await readOldStore(db))
+    const plan = planLoad(readSeed(dir))
     if (plan.problems.length) throw new Error(`Nothing was written. The seed does not hold together:\n- ${plan.problems.join('\n- ')}`)
     await enterStore(db, agent, 'the PM')
     const report = await runPlan(db, plan)

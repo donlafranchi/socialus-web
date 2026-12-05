@@ -1,4 +1,4 @@
-// F125 / T1018 (#1219) — the knowledge store's lookup tool: a remote MCP
+// F125 / T1018 (#1219), #1558 — the knowledge store's tools: a remote MCP
 // server at /api/knowledge/mcp, built on Vercel's MCP adapter.
 //
 // It writes nothing in the app's tables. Its only writes are to the
@@ -15,11 +15,10 @@
 //
 // NO MODEL RUNS HERE. Every verb is a lookup or a call to the store's
 // functions; the calling agent writes its own answer from what comes back.
-// Every verb is listed in src/lib/knowledge/tools.ts.
+// Every verb is listed in src/lib/knowledge/tools.ts (tree, guides, concepts, put).
 
 import { createMcpHandler, withMcpAuth } from 'mcp-handler'
 import { TOOLS, runTool } from '@/lib/knowledge/tools'
-import { frozenReply } from '@/lib/knowledge/v2'
 import { agentFor, withKey } from '@/actions/_lib/knowledge-db'
 
 export const dynamic = 'force-dynamic'
@@ -29,9 +28,6 @@ const handler = createMcpHandler(
   (server) => {
     for (const tool of TOOLS) {
       server.tool(tool.name, tool.description, tool.input, async (args, extra) => {
-        // #1558: the old store is read-only; its write verbs point at the new store.
-        const frozen = frozenReply(tool.name)
-        if (frozen) return { content: [{ type: 'text' as const, text: frozen.text }], isError: true }
         const key = extra.authInfo?.token ?? ''
         const out = await withKey(key, (db) => runTool(db, tool.name, args as Record<string, unknown>))
         return { content: [{ type: 'text' as const, text: out.text }], isError: out.isError ?? false }
