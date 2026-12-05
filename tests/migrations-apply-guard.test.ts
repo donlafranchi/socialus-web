@@ -144,8 +144,10 @@ describe('the workflow runs the guard before applying anything, and proves it ea
     expect(wfRaw).toMatch(/allow_multiple:[\s\S]*?type: boolean[\s\S]*?default: false/)
   })
 
-  it('can read the branch’s pull requests and comment on a failed automatic apply, and nothing more', () => {
-    expect(wfRaw).toMatch(/\npermissions:\s*\n\s*contents: read\s*\n\s*pull-requests: write\s*\n\s*actions: read\s*\n\s*\n/)
+  it('can read the branch’s pull requests, and only the failure comment writes', () => {
+    expect(wfRaw).toMatch(/\npermissions:\s*\n\s*contents: read\s*\n\s*pull-requests: read\s*\n/)
+    expect(wfRaw.match(/pull-requests: write/g)).toHaveLength(1)
+    expect(wfRaw).toMatch(/tell-on-failure:[\s\S]*?permissions:\s*\n\s*pull-requests: write/)
   })
 
   // Option A (the PM, 2026-12-05, #1648): by hand, or by itself after CI; never on a push, a schedule or a PR event.
@@ -162,7 +164,16 @@ describe('the workflow runs the guard before applying anything, and proves it ea
   })
 
   it('takes only the migration files from the branch on the automatic path', () => {
-    expect(wfRaw).toMatch(/git checkout "\$SHA" -- supabase\/migrations\n/)
+    expect(wfRaw).toMatch(/git checkout "\$SHA" -- 'supabase\/migrations\/\*\.sql'\n/)
+  })
+
+  it('finishes quietly when a second CI run finds the migration already applied', () => {
+    expect(wfRaw).toMatch(/echo "done=true" >> "\$GITHUB_OUTPUT"/)
+    expect(wfRaw).toMatch(/name: Push migrations\s*\n\s*if: steps\.pending\.outputs\.done != 'true'/)
+  })
+
+  it('comments only on a real failure, not a cancelled run', () => {
+    expect(wfRaw).toMatch(/needs\.apply\.result == 'failure'/)
   })
 
   it('still asks the PM to type "apply" when run by hand', () => {

@@ -55,7 +55,7 @@ const REF = String.raw`(?:[\w.-]+\/[\w.-]+)?#\d+`
 const CLEANUP_OK = new RegExp(String.raw`^(none|done|(deferred|needed)?[\s:(]*${REF}\)?)(\b|$)`, 'i')
 const FRICTION_OK = new RegExp(String.raw`^(none\b|${REF}(\s*,\s*${REF})*)`, 'i')
 // A real second reviewer: anything but empty, "none…" or the template's placeholder.
-const REVIEWED_OK = /^(?!none\b)(?!<)\S/i
+const REVIEWED_OK = /^(?!none\b)(?!pending\b)(?!tbd\b)(?!<)\S/i
 
 // One regular expression per line; `#` starts a comment.
 function parsePatterns(text) {
@@ -286,6 +286,7 @@ function selfTest() {
     // second review for CI and deploy files
     ['CI file needs a second reviewer', j({ body: ok, files: [M('.github/workflows/ci.yml')] }).problems.length, 1],
     ['"none" is not a second reviewer', j({ body: ok + 'Reviewed by: none: CI only', files: [M('.github/workflows/ci.yml')] }).problems.length, 1],
+    ['"pending" is not a second reviewer', j({ body: ok + 'Reviewed by: pending, a session will review', files: [M('.github/workflows/ci.yml')] }).problems.length, 1],
     ['placeholder is not a second reviewer', j({ body: ok + 'Reviewed by: <a second session>', files: [M('.github/workflows/ci.yml')] }).problems.length, 1],
     ['named second reviewer passes, two-way', JSON.stringify((({ problems, oneWay }) => [problems.length, oneWay])(j({ body: ok + 'Reviewed by: review session "CI review"', files: [M('.github/workflows/ci.yml')] }))), '[0,false]'],
     // pattern files

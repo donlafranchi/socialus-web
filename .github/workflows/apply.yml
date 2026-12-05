@@ -33,11 +33,10 @@ on:
     workflows: [CI]
     types: [completed]
 
-# The guard reads the branch's pull requests; the only write is a PR comment when an automatic apply fails.
+# The guard reads the branch's pull requests; nothing here writes to GitHub except the jobs that say so.
 permissions:
   contents: read
-  pull-requests: write
-  actions: read
+  pull-requests: read
 
 jobs:
   # Automatic path only. Reads the decision script from main, never from the branch.
@@ -46,6 +45,10 @@ jobs:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
     outputs:
       apply: ${{ steps.d.outputs.apply }}
       branch: ${{ steps.d.outputs.branch }}
@@ -58,6 +61,7 @@ jobs:
           sparse-checkout: |
             scripts
             .github
+            supabase/migrations
       - name: Self-tests
         run: |
           node scripts/check-door.cjs --self-test
@@ -67,7 +71,8 @@ jobs:
         with:
           script: |
             const ws = process.env.GITHUB_WORKSPACE;
-            const { decide } = require(`${ws}/scripts/migrations-auto-apply.cjs`);
+            const fs = require('fs');
+            const { decide, existingNames } = require(`${ws}/scripts/migrations-auto-apply.cjs`);
             const { readPatterns, MIGRATION } = require(`${ws}/scripts/check-door.cjs`);
             const { owner, repo } = context.repo;
             const run = context.payload.workflow_run;
@@ -83,7 +88,18 @@ jobs:
                 migrationTexts[f.filename] = Buffer.from(c.data.content, 'base64').toString('utf8');
               }
             }
+            // What main's migrations already created; anything else in the PR is new.
+            const dir = `${ws}/supabase/migrations`;
+            const existing = existingNames(fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).map((f) => fs.readFileSync(`${dir}/${f}`, 'utf8')));
+            // Never queue behind, or displace, another apply: the PM's own run wins and CI tries again later.
+            const busy = (await Promise.all(['queued', 'in_progress', 'waiting', 'pending'].map((status) =>
+              github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: 'apply.yml', status, per_page: 20 }))))
+              .flatMap((x) => x.data.workflow_runs).some((w) => w.id !== context.runId);
+            // A posted second review lets code that runs later through (raised rights, replaced functions, triggers).
+            const reviewed = p ? (await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: p.number, per_page: 100 }))
+              .some((rv) => rv.state !== 'PENDING' && rv.commit_id === p.head.sha) : false;
             const r = decide({
+              existing, busy, reviewed,
               run: { event: run.event, head_sha: run.head_sha, head_repository: run.head_repository?.full_name, repository: run.repository?.full_name },
               jobs: jobs.map((j) => ({ name: j.name, conclusion: j.conclusion })),
               pr: p && { base: p.base.ref, draft: p.draft, head_sha: p.head.sha, body: p.body },
@@ -142,7 +158,7 @@ jobs:
           SHA: ${{ needs.decide.outputs.sha }}
         run: |
           git fetch --no-tags origin "$SHA"
-          git checkout "$SHA" -- supabase/migrations
+          git checkout "$SHA" -- 'supabase/migrations/*.sql'
           git status --short supabase/migrations
 
       # PINNED, not `latest`. Issue #164, and it has now cost an outage.
@@ -203,10 +219,22 @@ jobs:
       # It also prints what it is about to apply BEFORE applying it, so the log
       # says what changed rather than only that something did.
       - name: What would this apply?
+        id: pending
         env:
           SUPABASE_DB_URL: ${{ steps.dburl.outputs.url }}
           PENDING_OUT: ${{ runner.temp }}/pending.txt
-        run: bash scripts/migrations-pending.sh
+          AUTO: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          # By hand, nothing pending is the wrong-ref mistake and fails. On the automatic path it means a second CI
+          # run on the same commit got here after the first applied it: finish quietly, nothing to do.
+          code=0
+          bash scripts/migrations-pending.sh || code=$?
+          if [ "$code" != 0 ] && [ "$AUTO" = true ] && [ -f "$PENDING_OUT" ] && ! grep -q . "$PENDING_OUT"; then
+            echo "Already applied; nothing to do."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$code"
 
       # THE AHEAD-OF-ITS-CODE GUARD (#264). On 2026-09-30 three stacked
       # migration PRs were applied before any of their code merged, and every
@@ -217,6 +245,7 @@ jobs:
       # [guard-proves-itself]: it is first run against a stacked fixture and
       # must refuse it, in this job, on every run, before it is trusted.
       - name: The guard refuses a stacked branch (self-test)
+        if: steps.pending.outputs.done != 'true'
         env:
           BRANCH: guard-self-test
           PR_BASES: some-other-branch
@@ -229,6 +258,7 @@ jobs:
           echo "Self-test: the guard refused the stacked fixture, as it must."
 
       - name: Refuse what would run ahead of its code
+        if: steps.pending.outputs.done != 'true'
         env:
           BRANCH: ${{ needs.decide.outputs.branch || github.ref_name }}
           PENDING_FILE: ${{ runner.temp }}/pending.txt
@@ -239,14 +269,17 @@ jobs:
       # Idempotent: applies only what the remote history lacks. Re-running
       # after a success is a no-op, not a second application.
       - name: Push migrations
+        if: steps.pending.outputs.done != 'true'
         run: supabase db push --db-url "${{ steps.dburl.outputs.url }}"
 
       - name: History after
+        if: steps.pending.outputs.done != 'true'
         run: supabase migration list --db-url "${{ steps.dburl.outputs.url }}"
 
       # Nothing pending and nothing undocumented: the repo and the database
       # agree in both directions before this job is allowed to go green.
       - name: Confirm repo and database now agree
+        if: steps.pending.outputs.done != 'true'
         env:
           SUPABASE_DB_URL: ${{ steps.dburl.outputs.url }}
         run: bash scripts/check-migration-drift.sh --strict
@@ -287,9 +320,11 @@ jobs:
   tell-on-failure:
     name: Comment on the PR when an automatic apply fails
     needs: [decide, apply]
-    if: ${{ always() && github.event_name == 'workflow_run' && needs.decide.outputs.apply == 'true' && needs.apply.result != 'success' }}
+    if: ${{ always() && github.event_name == 'workflow_run' && needs.decide.outputs.apply == 'true' && needs.apply.result == 'failure' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      pull-requests: write
     steps:
       - uses: actions/github-script@v8
         env:
