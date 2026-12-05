@@ -11,8 +11,9 @@
 //
 // A record with no `domain` is `building`; the report counts them.
 //
-// Run: tsx scripts/knowledge/v2-load.ts [--commit] [--seed <dir>]  (DATABASE_URL, admin)
-// Without --commit it does everything and rolls back.
+// Run: tsx scripts/knowledge/v2-load.ts [--commit] [--force] [--seed <dir>]  (DATABASE_URL, admin)
+// Without --commit it does everything and rolls back. A record changed live since
+// the last load is left as live is and listed, unless --force (#1639).
 
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -44,7 +45,7 @@ export interface Plan {
 }
 
 export const DEFAULT_DOMAIN = 'building'
-const REASON = 'Knowledge v2 seed (#1558), reviewed section by section with the PM'
+export const REASON = 'Knowledge v2 seed (#1558), reviewed section by section with the PM'
 
 const HOLDS: Record<string, [string | null, string | null]> = {
   'for-now': ['for-now', null],
@@ -264,18 +265,37 @@ export interface LoadReport {
   held: string[]
   domainsDefaulted: number
   statusDefaulted: string[]
+  /** #1639: records last changed live (not by a load) that this seed would overwrite; left as live is. */
+  keptLive: string[]
 }
 
-/** Runs the plan inside the caller's transaction, already acting as the store's login. */
-export async function runPlan(db: ClientBase, plan: Plan): Promise<LoadReport> {
+/**
+ * Runs the plan inside the caller's transaction, already acting as the store's login.
+ * A record whose last write was not a load was changed live; if the seed would change it, the
+ * live record stays and is listed, unless `force` (#1639). Links only add, so they always load.
+ */
+export async function runPlan(db: ClientBase, plan: Plan, opts: { force?: boolean } = {}): Promise<LoadReport> {
   const perFile: LoadReport['perFile'] = {}
+  const keptLive: string[] = []
   for (const c of plan.calls) {
+    const slug = c.fn === 'put_edge' ? null : ((c.args[0] as Json).slug as string)
+    const last = slug && !opts.force
+      ? (await db.query<{ reason: string }>('select reason from knowledge.v2_history where slug = $1 order by version desc limit 1', [slug])).rows[0]?.reason
+      : undefined
+    const guard = last !== undefined && last !== REASON
+    if (guard) await db.query('savepoint keep_live')
     const sql = `select knowledge.${c.fn}(${c.args.map((_, i) => `$${i + 1}`).join(', ')}) as r`
     const { rows } = await db.query<{ r: { result: 'created' | 'changed' | 'same' } }>(sql, c.args.map((a) => (typeof a === 'object' ? JSON.stringify(a) : a)))
+    if (guard && rows[0].r.result === 'changed') {
+      await db.query('rollback to savepoint keep_live')
+      keptLive.push(slug as string)
+      continue
+    }
+    if (guard) await db.query('release savepoint keep_live')
     const f = (perFile[c.file] ??= { created: 0, changed: 0, same: 0 })
     f[rows[0].r.result]++
   }
-  return { perFile, held: plan.held, domainsDefaulted: plan.domainsDefaulted, statusDefaulted: plan.statusDefaulted }
+  return { perFile, held: plan.held, domainsDefaulted: plan.domainsDefaulted, statusDefaulted: plan.statusDefaulted, keptLive }
 }
 
 export function reportOf(r: LoadReport, commit: boolean): string {
@@ -286,6 +306,7 @@ export function reportOf(r: LoadReport, commit: boolean): string {
     `- Records with no domain of their own, put in ${DEFAULT_DOMAIN}: ${r.domainsDefaulted}`,
     ...(r.statusDefaulted.length ? [`- No status given, loaded as proposed: ${r.statusDefaulted.join(', ')}`] : []),
     ...(r.held.length ? ['', 'Not loaded (the store refuses them):', ...r.held.map((h) => `- ${h}`)] : []),
+    ...(r.keptLive.length ? ['', 'Not loaded: live is newer than the seed (copy live into the seed, or load with --force to overwrite):', ...r.keptLive.map((s) => `- live is newer: ${s}`)] : []),
   ].join('\n')
 }
 
@@ -295,6 +316,7 @@ async function main(): Promise<void> {
   const i = process.argv.indexOf('--seed')
   const dir = i === -1 ? resolve(__dirname, 'v2-seed') : resolve(process.argv[i + 1])
   const commit = process.argv.includes('--commit')
+  const force = process.argv.includes('--force')
   const agent = `v2-load-${new Date().toISOString().slice(0, 10)}-${process.env.GITHUB_RUN_ID ?? 'local'}`
   const db = new Client({ connectionString: url })
   await db.connect()
@@ -303,7 +325,7 @@ async function main(): Promise<void> {
     const plan = planLoad(readSeed(dir))
     if (plan.problems.length) throw new Error(`Nothing was written. The seed does not hold together:\n- ${plan.problems.join('\n- ')}`)
     await enterStore(db, agent, 'the PM')
-    const report = await runPlan(db, plan)
+    const report = await runPlan(db, plan, { force })
     await leaveStore(db, agent)
     const text = reportOf(report, commit)
     console.log(text)
