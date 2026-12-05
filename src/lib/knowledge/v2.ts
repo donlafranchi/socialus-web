@@ -75,7 +75,8 @@ const CHECKS: Record<string, string> = {
 export async function explainRefusal(db: ClientBase, type: string, e: unknown): Promise<string> {
   const err = e as { message?: string; code?: string; constraint?: string }
   const said = err.message ?? String(e)
-  const list = async (table: string) => (await db.query(`select slug from knowledge.${table} order by slug`)).rows.map((r) => r.slug).join(', ')
+  const LISTS = { domains: 'select slug from knowledge.domains order by slug', edge_kinds: 'select slug from knowledge.edge_kinds order by slug' }
+  const list = async (table: keyof typeof LISTS) => (await db.query(LISTS[table])).rows.map((r) => r.slug).join(', ')
   if (err.code === '42703' && FIELDS[type]) return `${said} A ${type} takes only: ${FIELDS[type].join(', ')}. Anything else goes in extra.`
   if (err.constraint && CHECKS[err.constraint]) return `Refused: ${CHECKS[err.constraint]}`
   if (err.constraint?.endsWith('_text_check')) return 'Refused: text is required and cannot be blank.'
