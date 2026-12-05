@@ -90,6 +90,10 @@ function migrationReason(sql) {
   grab(new RegExp(String.raw`^create (?:or replace )?(?:unlogged )?(?:table|view|materialized view|function|type|sequence)(?: if not exists)? ${NAME}`), made)
   for (const st of list) for (const m of st.matchAll(/add constraint "?(\w+)"?/g)) constraints.add(m[1])
   const isNew = (n) => made.has(bare(n))
+  const locked = new Set()
+  grab(new RegExp(String.raw`^alter table (?:if exists )?(?:only )?${NAME} enable row level security`), locked)
+  // Reads rows from a table this file did not create (a table, not a function such as unnest(...)).
+  const readsExisting = (st) => [...st.matchAll(new RegExp(String.raw`\b(?:from|join) ${NAME}(?!\s*\()`, 'g'))].some((m) => !isNew(m[1]))
   const rules = [
     [/^(?:alter|update|delete from|insert into|truncate|drop \w+(?: if exists)?|grant .* on|create (?:or replace )?trigger .* on|(?:create|alter) policy .* on) (?:table )?(?:only )?"?auth"?\./, () => true, 'changes sign-in tables'],
     [/^truncate\b/, () => true, 'empties a table'],
@@ -105,11 +109,21 @@ function migrationReason(sql) {
     [new RegExp(String.raw`^(?:create|alter) policy "?[\w ]+?"? on ${NAME}`), (m) => !isNew(m[1]), 'changes who can see or do what'],
     [new RegExp(String.raw`^grant .* on (?:table |function |all tables in schema |schema )?${NAME}`), (m) => !isNew(m[1]), 'widens who can see or do what'],
     [/\bdisable row level security\b/, () => true, 'turns off row-level security'],
+    // Copies existing rows into a new table: one-way unless the same file turns on row-level security for it
+    // (the PM, 2026-12-05, #1648).
+    [new RegExp(String.raw`^create (?:unlogged )?table(?: if not exists)? ${NAME}.* as (?:select|with|table|values)\b`), (m, st) => readsExisting(st) && !locked.has(bare(m[1])), 'copies existing data into a table without row-level security'],
+    [new RegExp(String.raw`^insert into ${NAME}.*\bselect\b`), (m, st) => isNew(m[1]) && readsExisting(st) && !locked.has(bare(m[1])), 'copies existing data into a table without row-level security'],
+    [/^select\b.*\binto (?!strict\b)/, () => true, 'copies existing data into a new table'],
+    [/^copy\b/, () => true, 'loads or copies data in bulk'],
+    // Runs a function on the spot: its body is set aside above, so calling it here could change anything
+    // (the PM, 2026-12-05, #1648).
+    [/^(?:select|perform|call|execute)\b/, () => true, 'runs a function on the spot'],
+    [/^with\b/, () => true, 'runs a query that can change existing data'],
   ]
   for (const st of list) {
     for (const [re, applies, why] of rules) {
       const m = st.match(re)
-      if (m && applies(m)) return why
+      if (m && applies(m, st)) return why
     }
   }
   return null
@@ -243,6 +257,18 @@ function selfTest() {
     ['changing sign-in tables is one-way', migrationReason('alter table auth.users add column x int;'), 'changes sign-in tables'],
     ['a do block is one-way', migrationReason('do $$ begin update x set a = 1; end $$;'), 'runs a script that can change existing data'],
     ['policy change is one-way', migrationReason('create policy p on t for select using (true);'), 'changes who can see or do what'],
+    // #1648: the two gaps the PM agreed to close on 2026-12-05
+    ['calling a function on the spot is one-way', migrationReason('create function f() returns void language sql as $$ delete from public.x; $$; select f();'), 'runs a function on the spot'],
+    ['call of a procedure is one-way', migrationReason('call public.purge();'), 'runs a function on the spot'],
+    ['copy of member data into an open new table is one-way', migrationReason('create table public.t as select * from public.members;'), 'copies existing data into a table without row-level security'],
+    ['insert-select from an existing table into an open new table is one-way', migrationReason('create table public.t (id uuid); insert into public.t select id from public.members;'), 'copies existing data into a table without row-level security'],
+    ['select into a new table is one-way', migrationReason('select * into public.t from public.members;'), 'copies existing data into a new table'],
+    ['a with-query is one-way', migrationReason('with x as (select id from public.a) delete from public.b using x where b.id = x.id;'), 'runs a query that can change existing data'],
+    ['bulk copy is one-way', migrationReason("copy public.t from '/tmp/x.csv';"), 'loads or copies data in bulk'],
+    ['copy into a locked-down new table is add-only', migrationReason('create table public.t (id uuid); alter table public.t enable row level security; insert into public.t (id) select id from public.counties;'), null],
+    ['new-table backfill from a function is add-only', migrationReason('create table public.t (x int); alter table public.t enable row level security; insert into public.t select g from generate_series(1, 3) g;'), null],
+    ['seed rows into a new open table are add-only', migrationReason("create table public.t (x int); insert into public.t (x) values (1), (2);"), null],
+    ['insert-select into an existing table stays as before', migrationReason('insert into public.market_members (m) select id from public.markets;'), null],
     ['editing an applied migration is one-way', j({ body: one, files: [M(mig)] }).oneWay, true],
     ['PM apply approves a destructive migration', j({ body: one, files: [A(mig)], migrationTexts: { [mig]: 'drop table t;' }, applyRuns: [{ by: 'o', ok: true, at: T1 }], commits: [{ at: T0, files: [mig] }] }).waiting, null],
     ['apply by someone else does not', j({ body: one, files: [A(mig)], migrationTexts: { [mig]: 'drop table t;' }, applyRuns: [{ by: 'bot', ok: true, at: T1 }] }).waiting !== null, true],
