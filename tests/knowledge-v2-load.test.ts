@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { resolve } from 'node:path'
 import { Client } from 'pg'
-import { planLoad, readSeed, runPlan, type Seed } from '../scripts/knowledge/v2-load'
+import { planLoad, readSeed, reportOf, runPlan, type Seed } from '../scripts/knowledge/v2-load'
 import { enterStore, leaveStore } from '../scripts/knowledge/store'
 import { requireRunnable } from './support/runnable'
 import { databaseWriteSafety } from './support/write-safe'
@@ -144,6 +144,28 @@ describe.skipIf(!RUNNABLE)('the v2 loader against the store', () => {
       expect(rows[0].n).toBe(seed.guides.length)
       const tree = await db.query(`select knowledge.tree('F076') as t`)
       expect(Object.keys(tree.rows[0].t.frameworks).sort()).toEqual(['delivery', 'opportunity-tree', 'story-map'])
+      await leaveStore(db, 'v2-load-test')
+    } finally {
+      await db.query('rollback')
+    }
+  }, 60_000)
+  it('a record changed live since the last load is kept and named, unless forced', async () => {
+    const plan = planLoad(seed)
+    const slug = 'principle.purpose'
+    await db.query('begin')
+    try {
+      await enterStore(db, 'v2-load-test', 'the PM')
+      await runPlan(db, plan)
+      const g = (await db.query(`select knowledge.guide($1) as g`, [slug])).rows[0].g.guide
+      const live = Object.fromEntries(['slug', 'kind', 'name', 'why', 'domain', 'status', 'holds', 'until', 'was', 'extra'].map((k) => [k, g[k]]))
+      await db.query(`select knowledge.put_guide($1::jsonb, 'changed live')`, [JSON.stringify({ ...live, check: g.check_by, text: 'Changed live.' })])
+      const stale = await runPlan(db, plan)
+      expect(stale.keptLive).toEqual([slug])
+      expect(reportOf(stale, false)).toContain(`live is newer: ${slug}`)
+      expect((await db.query(`select text from knowledge.guides where slug = $1`, [slug])).rows[0].text).toBe('Changed live.')
+      const forced = await runPlan(db, plan, { force: true })
+      expect(forced.keptLive).toEqual([])
+      expect((await db.query(`select text from knowledge.guides where slug = $1`, [slug])).rows[0].text).not.toBe('Changed live.')
       await leaveStore(db, 'v2-load-test')
     } finally {
       await db.query('rollback')
