@@ -1282,5 +1282,44 @@
     "why": "The PM (2026-12-04): sets direction by topic; agents draft the whole topic. Precedents: Material, Apple HIG, Stripe and Polaris design systems.",
     "was": [],
     "check": null
+  },
+  {
+    "slug": "guideline.urgent-report-alerts-by-email",
+    "kind": "guideline",
+    "name": "Urgent reports alert the PM by email",
+    "text": "An urgent report alerts the PM by email for now; by text once SocialUs has a number of its own to text from.",
+    "why": "The PM, 2026-11-12 (#707): a text needs a number of our own, and sign-in codes use Twilio Verify, which gives us none. Path: well-worn.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0359"
+    ],
+    "domain": "trust-and-safety",
+    "links": [
+      {
+        "to": "guideline.moderation-grows-with-the-community",
+        "rel": "relates"
+      }
+    ]
+  },
+  {
+    "slug": "guideline.contact-details-everyone-or-members",
+    "kind": "guideline",
+    "name": "Each contact detail is for everyone or for members",
+    "text": "Each Page contact detail shows to everyone or to members only: website, hours and area to everyone; phone and email to members.",
+    "why": "The PM, 2026-10-07, option B (#450): phones and emails shown to signed-out visitors get scraped by spam bots, while a website helps everyone. The owner flips one field with a small globe or lock icon beside it; each field exists once, with no big toggles and no second section. Signed-out visitors count as everyone, signed-in members as members. Free text on a Page is not scanned for email addresses. Path: well-worn (Airbnb, Google Business Profile).",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [
+      "D-0003"
+    ],
+    "domain": "building",
+    "principle": "principle.you-choose",
+    "links": [
+      {
+        "to": "guideline.signed-out-reads-as-stranger",
+        "rel": "relates"
+      }
+    ]
   }
 ]
