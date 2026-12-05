@@ -4,6 +4,7 @@
 // the store's put_* functions. The old store is gone (#1583).
 
 import { z } from 'zod'
+import type { ClientBase } from 'pg'
 import type { KnowledgeTool } from './tools'
 
 const define = <S extends import('zod').ZodRawShape>(t: KnowledgeTool<S>) => t as unknown as KnowledgeTool
@@ -48,6 +49,39 @@ export function treeText(ref: string, t: Tree): string {
   if (t.serves.length) out.push('Serves:', ...t.serves.map((s) => `  ${s.from} serves ${s.to}`))
   out.push(t.gaps.length ? `Gaps: ${t.gaps.map((g) => `${g.slug}: ${GAP_WORDS[g.gap] ?? g.gap}`).join('; ')}` : 'Gaps: none')
   return out.join('\n')
+}
+
+/** What each put takes and allows, as the store's checks state it (#1640). */
+export const FIELDS: Record<string, string[]> = {
+  guide: ['slug', 'kind', 'name', 'text', 'why', 'domain', 'status', 'holds', 'until', 'was', 'check', 'extra'],
+  concept: ['slug', 'name', 'text', 'why', 'domain', 'status', 'holds', 'until', 'other_names', 'broader', 'narrower', 'schema_org', 'was', 'extra'],
+  node: ['slug', 'level', 'name', 'text', 'why', 'domain', 'status', 'built', 'was', 'code_area', 'extra', 'placements'],
+  ask: ['slug', 'text', 'about', 'domain', 'status', 'extra'],
+}
+const CHECKS: Record<string, string> = {
+  guides_kind_check: 'kind is one of: principle, guideline, rule, practice.',
+  guides_status_check: 'status is one of: live, pm-reviewed, provisional, draft, needs-copywriter, proposed, retired. Nothing is deleted: retire with status.',
+  concepts_status_check: 'status is one of: live, under-review, not-built, deferred, idea, provisional, proposed, retired.',
+  nodes_status_check: 'status is one of: idea, planned, ruled, approved, live, building, built, later, dropped.',
+  nodes_built_check: 'built is one of: built, part-built, not-built, or left out.',
+  asks_status_check: 'status is open or answered.',
+  guides_holds_check: 'holds is "always" or "for-now"; a principle takes none, so leave holds out.',
+  concepts_holds_check: 'holds is "always" or "for-now", or left out.',
+  guides_until_only_for_now: 'until goes only with holds "for-now".',
+  slugs_slug_check: 'a slug is lowercase <kind or level>.<name>: letters, digits and dashes, e.g. guideline.owners-choose.',
+}
+
+/** A refusal in words that say what is allowed and the nearest fix. */
+export async function explainRefusal(db: ClientBase, type: string, e: unknown): Promise<string> {
+  const err = e as { message?: string; code?: string; constraint?: string }
+  const said = err.message ?? String(e)
+  const list = async (table: string) => (await db.query(`select slug from knowledge.${table} order by slug`)).rows.map((r) => r.slug).join(', ')
+  if (err.code === '42703' && FIELDS[type]) return `${said} A ${type} takes only: ${FIELDS[type].join(', ')}. Anything else goes in extra.`
+  if (err.constraint && CHECKS[err.constraint]) return `Refused: ${CHECKS[err.constraint]}`
+  if (err.constraint?.endsWith('_text_check')) return 'Refused: text is required and cannot be blank.'
+  if (/^No such link kind/.test(said)) return `${said} Kinds now: ${await list('edge_kinds')}.`
+  if (/^No such domain/.test(said)) return `${said} Domains now: ${await list('domains')}.`
+  return said
 }
 
 const one = (r: Record<string, unknown>): string => {
@@ -114,26 +148,38 @@ export const V2_TOOLS: KnowledgeTool[] = [
     description:
       'Internal. Write to the new store: a guide, concept, node (with its placements) or ask, or a link between two slugs (type edge: from, to, rel). ' +
       'Every record carries a domain; a node sits under a parent exactly one level up in its framework. The PM\'s key edits every domain; a department key only its own. ' +
-      'Answers created, changed or same; a refusal says which rule.',
+      'Answers created, changed or same; a refusal names the field, what is allowed and the nearest fix.',
     input: {
       type: z.enum(['guide', 'concept', 'node', 'ask', 'edge']),
       record: z.record(z.unknown()).describe('The record as in the seed; for an edge: {from, to, rel}.'),
       reason: z.string().min(1),
     },
-    run: async (db, { type, record, reason }) => {
-      if (type === 'edge') {
-        const { from, to, rel } = record as { from?: string; to?: string; rel?: string }
-        const { rows } = await db.query('select knowledge.put_edge($1, $2, $3, $4) as r', [from, to, rel, reason])
-        return { text: JSON.stringify(rows[0].r) }
+    run: async (db, args) => {
+      await db.query('savepoint knowledge_put')
+      try {
+        const out = await put(db, args)
+        await db.query('release savepoint knowledge_put')
+        return out
+      } catch (e) {
+        await db.query('rollback to savepoint knowledge_put')
+        return { text: await explainRefusal(db, args.type, e), isError: true }
       }
-      const sql = {
-        guide: 'select knowledge.put_guide($1::jsonb, $2) as r',
-        concept: 'select knowledge.put_concept($1::jsonb, $2) as r',
-        node: 'select knowledge.put_node($1::jsonb, $2) as r',
-        ask: 'select knowledge.put_ask($1::jsonb, $2) as r',
-      }[type]
-      const { rows } = await db.query(sql, [JSON.stringify(record), reason])
-      return { text: JSON.stringify(rows[0].r) }
     },
   }),
 ]
+
+async function put(db: ClientBase, { type, record, reason }: { type: string; record: Record<string, unknown>; reason: string }) {
+  if (type === 'edge') {
+    const { from, to, rel } = record as { from?: string; to?: string; rel?: string }
+    const { rows } = await db.query('select knowledge.put_edge($1, $2, $3, $4) as r', [from, to, rel, reason])
+    return { text: JSON.stringify(rows[0].r) }
+  }
+  const sql = {
+    guide: 'select knowledge.put_guide($1::jsonb, $2) as r',
+    concept: 'select knowledge.put_concept($1::jsonb, $2) as r',
+    node: 'select knowledge.put_node($1::jsonb, $2) as r',
+    ask: 'select knowledge.put_ask($1::jsonb, $2) as r',
+  }[type as 'guide' | 'concept' | 'node' | 'ask']
+  const { rows } = await db.query(sql, [JSON.stringify(record), reason])
+  return { text: JSON.stringify(rows[0].r) }
+}
