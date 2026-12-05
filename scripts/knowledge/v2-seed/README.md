@@ -21,5 +21,8 @@
 - Epic was ["CO-0070","D-0412"] and solution.waitlist keeps CO-0002's "deferred" though its waitlist part is built. The "by December 4" date for the PM's walk came from the task, not a record.
 - concept.tag touches open ASKs D-0047, D-0229, D-0443; concept.page vs D-0208/D-0454 (Items) and D-0231 (components) is open too. principle.find-and-discover may be overtaken by concept.ask (noted).
 
+## Keeping the seed and live in step
+The store is edited live with `put`; the seed must follow in the same day, or a loader re-run undoes the live change. `npx tsx scripts/knowledge/v2-diff.ts` (with `KNOWLEDGE_KEY`) lists every guide, concept and link where they differ and exits 1; tree nodes are not compared yet.
+
 ## Domains
 Every record has a domain (PM-approved 2026-11-30, #1558): building, finance, telemetry-and-bugs, communications, trust-and-safety, legal. Design and marketing are new values, added when their first record arrives (guideline.one-store-many-areas).

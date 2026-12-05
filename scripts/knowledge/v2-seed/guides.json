@@ -622,7 +622,8 @@
       "principle.technology-works-for-people",
       "principle.grow-without-selling-out",
       "principle.encourage-dont-police",
-      "principle.community-guidelines"
+      "principle.community-guidelines",
+      "principle.encourage-decency"
     ],
     "was": [],
     "domain": "building"
@@ -717,8 +718,7 @@
     "kind": "principle",
     "holds": "guideline",
     "status": "pm-reviewed",
-    "order": 5,
-    "text": "Technology works for people, not on them: data is used to benefit members, not to let one party profit from another's; we don't sell member data to data brokers; AI helps people rather than replacing them; the benefit goes to the many.",
+    "text": "People and humanness come first. SocialUs serves people. We use technology and efficiency to make room for more humanness, never the other way round. That is why we favor real people, real relationships and real life over online life and attention. In practice: data is used to benefit members, not to let one party profit from another's; we don't sell member data to data brokers; AI helps people rather than replacing them; the benefit goes to the many.",
     "was": [
       "PH-0008",
       "PH-0027",
@@ -738,21 +738,39 @@
       "D-0207",
       "D-0406"
     ],
-    "domain": "building"
+    "domain": "building",
+    "name": "People and humanness come first",
+    "why": "The PM, 2026-12-05: the app serves people and humanness, and machines and efficiency exist to allow more of it. Everything else serves this. Informed by Chinese relational thought (xin, ren; guard the space between people, not the border with machines)."
   },
   {
     "slug": "principle.grow-without-selling-out",
     "kind": "principle",
     "holds": "guideline",
     "status": "pm-reviewed",
-    "order": 6,
-    "text": "Grow without selling out: we grow as fast as we can afford to, so no investor's exit can change what we stand for. Success is communities building a better future, people building better relationships, and SocialUs earning enough to sustain itself: a symbiotic relationship.",
+    "text": "Grow without selling out: we grow only in ways that keep us true to the mission, as fast as we can afford to, so no investor's exit can change what we stand for. Growth is a means, not the goal. We turn down growth that pulls us from the mission. Success is communities building a better future, people building better relationships, and SocialUs earning enough to sustain itself: a symbiotic relationship.",
     "was": [
       "PH-0043",
       "PH-0023",
       "PH-0041"
     ],
-    "domain": "building"
+    "domain": "building",
+    "name": "Grow without selling out",
+    "why": "The PM, 2026-12-05: growing in a way that remains true to the mission."
+  },
+  {
+    "slug": "principle.encourage-decency",
+    "kind": "principle",
+    "name": "Encourage decency",
+    "holds": "guideline",
+    "status": "pm-reviewed",
+    "text": "We encourage decency and discourage its opposite. Decent means true, kind, and building better relationships.",
+    "why": "The PM, 2026-12-05: the purpose says 'encourage decency'; this states what it means. The three questions come from community-guidelines (Buddhist Right Speech, Rotary Four-Way Test). Encourage-dont-police is how we pursue it in design; community-guidelines is the member-facing wording, which the copywriter finalizes.",
+    "was": [],
+    "domain": "building",
+    "serves_by": [
+      "principle.encourage-dont-police",
+      "principle.community-guidelines"
+    ]
   },
   {
     "slug": "principle.encourage-dont-police",
