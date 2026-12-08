@@ -42,5 +42,17 @@
     "was": [],
     "check": null,
     "domain": "building"
+  },
+  {
+    "slug": "practice.sorting-docs-into-the-store",
+    "kind": "practice",
+    "name": "Sorting docs into the store",
+    "text": "When moving doc and old-store items into the store: a doc line whose rule already lives in a store record is not copied again; the doc line goes, and git keeps its wording. Script-built pages, lists the code already holds (action names, allowlists), retired old-store records, old run records and explanatory headings are not carried forward. Old-store records stay only in the private December backup. Doc lines are removed a whole doc at a time, once every line in it is settled, because some docs feed lists agents read.",
+    "why": "The PM, 2026-12-08: approved step 1 (419 items already in the store, 30 sampled, none wrong) and said yes to all five delete piles (453 items). One copy only: 'We don't need two copies do we?'",
+    "holds": "for-now",
+    "status": "provisional",
+    "was": [],
+    "check": null,
+    "domain": "building"
   }
 ]
