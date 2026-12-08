@@ -1,44 +1,44 @@
 {
-  "at": "2026-12-06T19:08:54.400Z",
+  "at": "2026-12-08T00:24:25.225Z",
   "sha": "7545296d113cba2af40e17697345b4008580ae9e",
   "red": true,
-  "redCount": 9,
+  "redCount": 10,
   "amberCount": 1,
   "rebenchmarkDue": null,
   "slowest": [
     {
       "screen": "Header → Explore [settled]",
       "kind": "consumer",
-      "readyMs": 1418,
+      "readyMs": 1572,
       "feedbackMs": 45,
       "status": "amber"
     },
     {
       "screen": "Creator: own Page → edit [settled]",
       "kind": "creator",
-      "readyMs": 912,
-      "feedbackMs": 71,
-      "status": "green"
+      "readyMs": 1344,
+      "feedbackMs": 72,
+      "status": "red"
+    },
+    {
+      "screen": "Explore card → Page (member) [settled]",
+      "kind": "consumer",
+      "readyMs": 875,
+      "feedbackMs": 68,
+      "status": "red"
     },
     {
       "screen": "You → Following list [settled]",
       "kind": "consumer",
-      "readyMs": 461,
-      "feedbackMs": 51,
+      "readyMs": 427,
+      "feedbackMs": 50,
       "status": "green"
     },
     {
       "screen": "Header → You (signed out) [settled]",
       "kind": "consumer",
-      "readyMs": 328,
-      "feedbackMs": 45,
-      "status": "green"
-    },
-    {
-      "screen": "Explore card → Page (member) [quick]",
-      "kind": "consumer",
-      "readyMs": 277,
-      "feedbackMs": 60,
+      "readyMs": 377,
+      "feedbackMs": 47,
       "status": "green"
     }
   ],
@@ -70,18 +70,18 @@
     {
       "screen": "Explore: search pill opens [quick]",
       "kind": "consumer",
-      "feedbackMs": 84,
+      "feedbackMs": 79,
       "urlMs": null,
-      "readyMs": 133,
+      "readyMs": 128,
       "status": "green",
       "flags": []
     },
     {
       "screen": "Explore: search pill opens [settled]",
       "kind": "consumer",
-      "feedbackMs": 83,
+      "feedbackMs": 84,
       "urlMs": null,
-      "readyMs": 122,
+      "readyMs": 120,
       "status": "green",
       "flags": []
     },
@@ -102,25 +102,25 @@
       "kind": "consumer",
       "feedbackMs": 57,
       "urlMs": null,
-      "readyMs": 99,
+      "readyMs": 96,
       "status": "green",
       "flags": []
     },
     {
       "screen": "Header → You (signed out) [settled]",
       "kind": "consumer",
-      "feedbackMs": 45,
-      "urlMs": 305,
-      "readyMs": 328,
+      "feedbackMs": 47,
+      "urlMs": 365,
+      "readyMs": 377,
       "status": "green",
       "flags": []
     },
     {
       "screen": "Waitlist: open from the area picker [settled]",
       "kind": "consumer",
-      "feedbackMs": 64,
+      "feedbackMs": 66,
       "urlMs": null,
-      "readyMs": 102,
+      "readyMs": 100,
       "status": "green",
       "flags": []
     },
@@ -151,30 +151,27 @@
     {
       "screen": "Explore card → Page (member) [quick]",
       "kind": "consumer",
-      "feedbackMs": 60,
-      "urlMs": 240,
-      "readyMs": 277,
+      "feedbackMs": 59,
+      "urlMs": 227,
+      "readyMs": 261,
       "status": "green",
       "flags": []
     },
     {
       "screen": "Explore card → Page (member) [settled]",
       "kind": "consumer",
-      "feedbackMs": null,
-      "urlMs": null,
-      "readyMs": null,
+      "feedbackMs": 68,
+      "urlMs": 544,
+      "readyMs": 875,
       "status": "red",
-      "flags": [
-        "no-feedback",
-        "never-ready"
-      ]
+      "flags": []
     },
     {
       "screen": "You → Following list [settled]",
       "kind": "consumer",
-      "feedbackMs": 51,
-      "urlMs": 428,
-      "readyMs": 461,
+      "feedbackMs": 50,
+      "urlMs": 397,
+      "readyMs": 427,
       "status": "green",
       "flags": []
     },
@@ -195,7 +192,7 @@
       "kind": "consumer",
       "feedbackMs": 45,
       "urlMs": 111,
-      "readyMs": 1418,
+      "readyMs": 1572,
       "status": "amber",
       "flags": [
         "slow-content"
@@ -204,19 +201,19 @@
     {
       "screen": "Page: overflow menu → report (member) [settled]",
       "kind": "consumer",
-      "feedbackMs": 65,
+      "feedbackMs": 63,
       "urlMs": null,
-      "readyMs": 66,
+      "readyMs": 63,
       "status": "green",
       "flags": []
     },
     {
       "screen": "Creator: own Page → edit [settled]",
       "kind": "creator",
-      "feedbackMs": 71,
-      "urlMs": 549,
-      "readyMs": 912,
-      "status": "green",
+      "feedbackMs": 72,
+      "urlMs": 642,
+      "readyMs": 1344,
+      "status": "red",
       "flags": []
     },
     {
@@ -246,9 +243,9 @@
     {
       "screen": "Creator: ➕ offers Propose something [settled]",
       "kind": "creator",
-      "feedbackMs": 54,
+      "feedbackMs": 59,
       "urlMs": null,
-      "readyMs": 95,
+      "readyMs": 112,
       "status": "green",
       "flags": []
     }
