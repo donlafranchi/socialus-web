@@ -17,17 +17,24 @@ describe('normalizeUsPhone', () => {
   })
 })
 
-describe('needsPhoneVerification', () => {
+describe('needsPhoneVerification — blocks writes only', () => {
   const on = { PHONE_VERIFICATION_REQUIRED: '1' }
   const member = { phone_confirmed_at: null, app_metadata: {} }
   const ask = (over: Partial<Parameters<typeof needsPhoneVerification>[0]> = {}) =>
-    needsPhoneVerification({ user: member, pathname: '/explore', method: 'GET', env: on, ...over })
+    needsPhoneVerification({ user: member, pathname: '/explore', method: 'POST', isAction: true, env: on, ...over })
 
   // [guards F081.1 partial: the gate only; sending and checking the code is Supabase's]
-  it('sends a signed-in member with no verified phone to verify it', () => {
+  it('refuses a write by a login with no verified phone', () => {
     expect(ask()).toBe(true)
   })
-  it('lets a verified member through', () => {
+  it('never blocks reading: a page load goes through', () => {
+    expect(ask({ method: 'GET', isAction: false })).toBe(false)
+    expect(ask({ method: 'HEAD', isAction: false })).toBe(false)
+  })
+  it('only server actions count as writes', () => {
+    expect(ask({ isAction: false })).toBe(false)
+  })
+  it('lets a verified member write', () => {
     expect(ask({ user: { phone_confirmed_at: '2026-10-01T00:00:00Z', app_metadata: {} } })).toBe(false)
   })
   it('never asks a builder', () => {
@@ -36,13 +43,10 @@ describe('needsPhoneVerification', () => {
   it('never asks someone signed out', () => {
     expect(ask({ user: null })).toBe(false)
   })
-  it('leaves onboarding, sign-in and the API reachable', () => {
-    for (const pathname of ['/onboarding', '/auth/login', '/auth/callback', '/api/health/db']) {
+  it('leaves the chat window (where the phone is added), sign-in and the API open', () => {
+    for (const pathname of ['/', '/onboarding', '/auth/login', '/auth/callback', '/api/health/db']) {
       expect(ask({ pathname })).toBe(false)
     }
-  })
-  it('only redirects page loads, never a form post', () => {
-    expect(ask({ method: 'POST' })).toBe(false)
   })
   it('is off until the SMS provider is switched on', () => {
     expect(ask({ env: {} })).toBe(false)

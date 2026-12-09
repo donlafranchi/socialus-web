@@ -5,8 +5,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const { getUser, blocked } = vi.hoisted(() => ({ getUser: vi.fn(), blocked: vi.fn() }))
 vi.mock('@/lib/supabase-server', () => ({ createClient: vi.fn(async () => ({ auth: { getUser } })) }))
 vi.mock('@/lib/auth/line-type', () => ({ phoneIsBlocked: blocked }))
+vi.mock('@/app/explore/load', () => ({ loadBrowse: vi.fn() }))
 
-import { checkPhoneAction } from './phone-actions'
+import { checkPhoneAction } from './actions'
 
 beforeEach(() => {
   getUser.mockReset()
@@ -27,9 +28,9 @@ describe('checkPhoneAction', () => {
     expect(await checkPhoneAction('+19165550134')).toEqual({ ok: true })
   })
 
-  it('needs a signed-in member, and looks nothing up for anyone else', async () => {
+  it('runs signed out, because the texted code is the sign-in', async () => {
     getUser.mockResolvedValue({ data: { user: null }, error: null })
-    await expect(checkPhoneAction('+19165550134')).rejects.toThrow(/signed in/i)
-    expect(blocked).not.toHaveBeenCalled()
+    blocked.mockResolvedValue(false)
+    expect(await checkPhoneAction('+19165550134')).toEqual({ ok: true })
   })
 })

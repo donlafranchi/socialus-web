@@ -1,0 +1,147 @@
+// The chat window front door (guideline.onboarding-in-the-chat-window, proposed 2026-12-09): steps 1–4 and 6.
+// Sign-up (step 5) is walked in signup-screens.test.tsx.
+
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { render, screen, fireEvent, cleanup, within, waitFor } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { ChatFrontDoor, type FrontDoorDeps } from './ChatFrontDoor'
+import { FORK_LINE, INTRO_PROMPTS, VISITOR_PROMPT_POOL, visitorPrompts, searchHref } from '@/lib/onboarding/front-door'
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
+vi.mock('@/app/onboarding/actions', () => ({ completeOnboardingAction: vi.fn(), checkPhoneAction: vi.fn(), introPagesAction: vi.fn(async () => []), markWelcomedAction: vi.fn() }))
+vi.mock('@/app/_actions/metro-waitlist-actions', () => ({ joinMetroWaitlistAction: vi.fn() }))
+
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+})
+
+const PROMPTS = VISITOR_PROMPT_POOL.slice(0, 3)
+const input = () => screen.getByTestId('chat-input') as HTMLInputElement
+
+function visitor(deps: FrontDoorDeps = {}) {
+  return render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} deps={{ navigate: vi.fn(), loadPages: vi.fn(async () => []), ...deps }} />)
+}
+
+describe('step 1 — everyone opens on the chat bar with the intro prompts, typing not on yet', () => {
+  it('shows the four intro prompts and a bar that cannot be typed in', () => {
+    visitor()
+    for (const p of INTRO_PROMPTS) expect(screen.getByRole('button', { name: p.prompt })).toBeInTheDocument()
+    expect(input()).toBeDisabled()
+    expect(screen.queryByTestId('fork')).toBeNull()
+  })
+
+  it('has no map', () => {
+    const { container } = visitor()
+    expect(container.querySelector('.mapboxgl-map, [data-testid*="map"]')).toBeNull()
+  })
+})
+
+describe('step 2 — a tap answers in fixed words, with at most one widget', () => {
+  it('"What is SocialUs?" answers in words alone, and its chip goes', () => {
+    visitor()
+    fireEvent.click(screen.getByRole('button', { name: 'What is SocialUs?' }))
+    expect(screen.getByText(INTRO_PROMPTS[0]!.answer)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'What is SocialUs?' })).toBeNull()
+    expect(screen.queryByTestId('intro-search')).toBeNull()
+  })
+
+  it('"How do I use it?" shows a search box, and a search goes to Explore', () => {
+    const navigate = vi.fn()
+    visitor({ navigate })
+    fireEvent.click(screen.getByRole('button', { name: 'How do I use it?' }))
+    fireEvent.change(screen.getByTestId('intro-search'), { target: { value: 'pottery class' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
+    expect(navigate).toHaveBeenCalledWith('/explore?q=pottery%20class')
+  })
+
+  it('"Who’s it for?" loads three Page cards, and says so plainly when there are none', async () => {
+    const loadPages = vi.fn(async () => [])
+    visitor({ loadPages })
+    fireEvent.click(screen.getByRole('button', { name: 'Who’s it for?' }))
+    await waitFor(() => expect(loadPages).toHaveBeenCalledOnce())
+    expect(await screen.findByText(/once your town opens/)).toBeInTheDocument()
+  })
+})
+
+describe('step 3 — the fork', () => {
+  it('appears after the first answer: Sign up, or Keep looking', () => {
+    visitor()
+    fireEvent.click(screen.getByRole('button', { name: 'Who’s on here?' }))
+    const fork = screen.getByTestId('fork')
+    expect(within(fork).getByText(FORK_LINE)).toBeInTheDocument()
+    expect(within(fork).getByRole('button', { name: 'Sign up' })).toBeInTheDocument()
+    expect(within(fork).getByRole('button', { name: 'Keep looking' })).toBeInTheDocument()
+  })
+
+  it('Sign up opens the phone step in the same window', () => {
+    visitor()
+    fireEvent.click(screen.getByRole('button', { name: 'What is SocialUs?' }))
+    fireEvent.click(screen.getByTestId('fork-sign-up'))
+    expect(screen.getByLabelText(/phone number/i)).toBeInTheDocument()
+  })
+
+  it('a "sign in first" link opens straight on the phone step', () => {
+    render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp />)
+    expect(screen.getByLabelText(/phone number/i)).toBeInTheDocument()
+  })
+})
+
+describe('step 4 — keep looking: searches, never chat', () => {
+  it('turns the bar on as a search, and visitor prompts are links to Explore', () => {
+    const navigate = vi.fn()
+    visitor({ navigate })
+    fireEvent.click(screen.getByRole('button', { name: 'What is SocialUs?' }))
+    fireEvent.click(screen.getByTestId('fork-keep-looking'))
+    expect(input()).toBeEnabled()
+    fireEvent.change(input(), { target: { value: 'tamales' } })
+    fireEvent.submit(screen.getByTestId('chat-bar'))
+    expect(navigate).toHaveBeenCalledWith('/explore?q=tamales')
+    const links = screen.getAllByTestId('visitor-prompt')
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(PROMPTS.map((p) => searchHref(p.q)))
+    expect(screen.getByTestId('fork-sign-up')).toBeInTheDocument()
+  })
+})
+
+describe('step 6 — back at the bar', () => {
+  it('an open town: chat is on, and the window names the town', () => {
+    render(<ChatFrontDoor viewer={{ kind: 'member-open', town: 'Sacramento' }} visitorPrompts={PROMPTS} />)
+    expect(screen.getByTestId('member-open')).toHaveTextContent('You’re in Sacramento')
+    expect(input()).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'What is SocialUs?' })).toBeNull()
+  })
+
+  it('a closed town: how close it is, the waitlist, and search still works', () => {
+    render(
+      <ChatFrontDoor
+        viewer={{ kind: 'member-closed', market: { id: 'm-yuba', name: 'Yuba County, CA' }, standing: { combined: 120, target: 300 } }}
+        visitorPrompts={PROMPTS}
+        deps={{ onJoinWaitlist: vi.fn() }}
+      />,
+    )
+    expect(screen.getByTestId('waitlist-market')).toHaveTextContent('Yuba County, CA')
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '120')
+    expect(screen.getAllByRole('radio').length).toBeGreaterThan(0)
+    expect(input()).toBeEnabled()
+    expect(screen.getAllByTestId('visitor-prompt').length).toBe(PROMPTS.length)
+  })
+
+  it('a closed town with no count yet shows no number rather than a confident zero', () => {
+    render(<ChatFrontDoor viewer={{ kind: 'member-closed', market: { id: 'm', name: 'Yuba County, CA' }, standing: null }} visitorPrompts={PROMPTS} deps={{ onJoinWaitlist: vi.fn() }} />)
+    expect(screen.queryByRole('progressbar')).toBeNull()
+  })
+})
+
+describe('visitor prompts', () => {
+  it('about six show at once, from the pool, turning over by the day', () => {
+    const today = visitorPrompts(new Date('2026-12-09T12:00:00Z'))
+    const tomorrow = visitorPrompts(new Date('2026-12-10T12:00:00Z'))
+    expect(today).toHaveLength(6)
+    for (const p of today) expect(VISITOR_PROMPT_POOL).toContain(p)
+    expect(today).not.toEqual(tomorrow)
+  })
+
+  it('Christmas tree farms nearby is in the December pool, as a plain search', () => {
+    expect(VISITOR_PROMPT_POOL.find((p) => p.label === 'Christmas tree farms nearby')).toMatchObject({ q: 'christmas tree farm' })
+  })
+})

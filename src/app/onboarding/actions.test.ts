@@ -4,7 +4,8 @@
 //      at the profile step, not silently succeed.
 //   2. #205 / F081 criterion 7 — onboarding writes no place for anyone; a member's
 //      home is the metro their zip decided, or nothing.
-//   3. #222 — four fields and the 18+ box; the zip decides the metro.
+//   3. Two fields and the 18+ box (no legal name); the zip decides the metro; the card is the last
+//      step, so it marks the login onboarded (no welcome page, no interests step).
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { OPEN_YOUR_TOWN } from '@/lib/features'
@@ -38,13 +39,14 @@ vi.mock('next/navigation', () => ({
   },
 }))
 vi.mock('@/actions/_lib/errors', () => ({ NotFoundError: class NotFoundError extends Error {} }))
+vi.mock('@/app/explore/load', () => ({ loadBrowse: vi.fn() }))
 
-import { finishOnboardingAction, completeOnboardingAction } from './actions'
+import { completeOnboardingAction } from './actions'
 import { NotFoundError } from '@/actions/_lib/errors'
 
 const MEMBER = '11111111-1111-1111-1111-111111111111'
 const SAC = { key: 'sacramento', name: 'Sacramento', open: true, metroId: '22222222-2222-2222-2222-222222222222' }
-const INPUT = { legalName: 'Maya Rivera', displayName: 'Maya', zip: '95819', adultConfirmed: true }
+const INPUT = { displayName: 'Maya', zip: '95819', adultConfirmed: true }
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -55,17 +57,16 @@ beforeEach(() => {
 })
 
 describe('completeOnboardingAction', () => {
-  it('saves the four fields and the market the zip decided, and says which', async () => {
+  it('saves the two fields and the market the zip decided, says which, and marks the login onboarded', async () => {
     const res = await completeOnboardingAction(INPUT)
     expect(res).toEqual({ ok: true, metro: { name: SAC.name }, waiting: null })
     expect(marketForZip).toHaveBeenCalledWith(expect.anything(), '95819')
-    // #1090 — not marked onboarded yet: that refreshes the page, whose gate sends an onboarded
-    // member home before the market, interests or waiting screens can show.
-    expect(updateUser).not.toHaveBeenCalled()
     expect(signupProfileSet).toHaveBeenCalledWith(
       { actingMemberId: MEMBER },
-      { legalName: 'Maya Rivera', displayName: 'Maya', zip: '95819', adultConfirmed: true, metroId: SAC.metroId },
+      { displayName: 'Maya', zip: '95819', adultConfirmed: true, metroId: SAC.metroId },
     )
+    // The card is the last step: the chat window takes over from here.
+    expect(updateUser).toHaveBeenCalledWith({ data: { onboarded: true } })
   })
 
   // [guards F103.2 partial: an unknown zip is refused with the exact words and nothing is saved]
@@ -115,9 +116,9 @@ describe('completeOnboardingAction', () => {
     expect(updateUser).not.toHaveBeenCalled()
   })
 
-  it('refuses a bad zip and an empty legal name, naming the field', async () => {
+  it('refuses a bad zip and an empty display name, naming the field', async () => {
     expect(await completeOnboardingAction({ ...INPUT, zip: '958' })).toMatchObject({ ok: false, field: 'zip' })
-    expect(await completeOnboardingAction({ ...INPUT, legalName: '' })).toMatchObject({ ok: false, field: 'legalName' })
+    expect(await completeOnboardingAction({ ...INPUT, displayName: '' })).toMatchObject({ ok: false, field: 'displayName' })
     expect(signupProfileSet).not.toHaveBeenCalled()
   })
 
@@ -131,16 +132,5 @@ describe('completeOnboardingAction', () => {
   it('needs a signed-in member', async () => {
     getUser.mockResolvedValue({ data: { user: null }, error: null })
     await expect(completeOnboardingAction(INPUT)).rejects.toThrow('signed in')
-  })
-})
-
-describe('#1090 — finishOnboardingAction', () => {
-  it('marks the login onboarded, then the one-time welcome, which carries on to where the flow ends', async () => {
-    await expect(finishOnboardingAction('/explore')).rejects.toThrow('REDIRECT:/welcome?next=%2Fexplore')
-    expect(updateUser).toHaveBeenCalledWith({ data: { onboarded: true } })
-  })
-
-  it('never leaves the site', async () => {
-    await expect(finishOnboardingAction('https://evil.example')).rejects.toThrow('REDIRECT:/welcome?next=%2F')
   })
 })

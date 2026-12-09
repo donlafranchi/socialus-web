@@ -2,7 +2,6 @@ import { createServerClient } from '@supabase/ssr'
 import { authCookieOptions } from '@/lib/auth/cookie-options'
 import { NextResponse, type NextRequest } from 'next/server'
 import { needsPhoneVerification } from '@/lib/auth/phone'
-import { NAMED_COOKIE, NAMED_COOKIE_MAX_AGE, needsLegalNameCheck } from '@/lib/auth/legal-name'
 import { resolveSeedCookie, SEED_COOKIE } from '@/lib/browse/session-shuffle'
 import { nextVisitCookie, VISIT_COOKIE, VISIT_COOKIE_MAX_AGE } from '@/lib/browse/visits'
 import { oldAddress, forwardPath, type AddressRow } from '@/lib/addresses/forward'
@@ -72,7 +71,8 @@ export async function proxy(request: NextRequest) {
     const { data, error } = await supabase.auth.getClaims()
     const claims = data?.claims
     user = claims?.sub ? { id: claims.sub, app_metadata: claims.app_metadata ?? {} } : null
-    if (user && process.env.PHONE_VERIFICATION_REQUIRED === '1') {
+    // Only a write is gated, so only a write pays for the full read.
+    if (user && process.env.PHONE_VERIFICATION_REQUIRED === '1' && request.headers.has('next-action')) {
       user = (await supabase.auth.getUser()).data?.user ?? null
     }
     if (error && !isStaleSession(error.message)) {
@@ -107,52 +107,23 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // F081 — a signed-in member verifies a phone before anything else.
+  // F081 — a login with no confirmed phone may read everything, and writes nothing until it adds one
+  // (guideline.onboarding-in-the-chat-window: the phone check blocks only writes). Every login made
+  // by phone sign-in already has one; this is for the logins made before. Off until the SMS provider.
   if (
     needsPhoneVerification({
       user,
       pathname: request.nextUrl.pathname,
       method: request.method,
+      isAction: request.headers.has('next-action'),
       env: process.env,
     })
   ) {
-    const redirect = NextResponse.redirect(new URL('/onboarding', request.url))
-    response.cookies.getAll().forEach((c) => redirect.cookies.set(c))
-    return redirect
+    return NextResponse.json({ error: 'Add your phone first.' }, { status: 403 })
   }
 
-  // F077.1 — a signed-in member with no legal name is sent to give one, before
-  // any other page, whatever the phone flag says. A failed lookup never locks a
-  // member out.
-  if (
-    needsLegalNameCheck({
-      user,
-      pathname: request.nextUrl.pathname,
-      method: request.method,
-      namedCookie: request.cookies.get(NAMED_COOKIE)?.value,
-    })
-  ) {
-    try {
-      const { data, error } = await supabase.from('members').select('legal_name').eq('id', user!.id).maybeSingle()
-      if (!error && data) {
-        if (!(data as { legal_name: string | null }).legal_name?.trim()) {
-          const redirect = NextResponse.redirect(new URL('/onboarding', request.url))
-          response.cookies.getAll().forEach((c) => redirect.cookies.set(c))
-          return redirect
-        }
-        response.cookies.set(NAMED_COOKIE, user!.id, { path: '/', sameSite: 'lax', httpOnly: true, maxAge: NAMED_COOKIE_MAX_AGE })
-      }
-    } catch (err) {
-      console.warn('[proxy] legal-name lookup failed:', err instanceof Error ? err.message : String(err))
-    }
-  }
-
-  // The front door is for people who aren't members yet; a member goes straight to Explore.
-  if (user && request.nextUrl.pathname === '/') {
-    const redirect = NextResponse.redirect(new URL('/explore', request.url))
-    response.cookies.getAll().forEach((c) => redirect.cookies.set(c))
-    return redirect
-  }
+  // The front door is the chat window for members too (no redirect to Explore), and the legal-name
+  // gate is gone: sign-up no longer asks for one (concept.member, proposed 2026-12-09).
 
   // #557 — the session seed behind Explore's order. A session cookie (no max-age):
   // it dies with the browser session, holds no personal data, and is re-minted when

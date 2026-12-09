@@ -3,14 +3,18 @@
 // F081 — a member is verified as a person by a text-message code to their
 // phone, at signup (Don, 2026-10-01). The phone goes on the login only
 // (auth.users), which no member or visitor can read.
+//
+// The texted code is now the sign-in itself (rule.sign-in-phone-and-code-only,
+// proposed 2026-12-09), shown inline in the chat window: 'sign-in' signs a
+// visitor in by phone; 'add-phone' is for a login made before that (an email
+// one), which adds and confirms a phone on the account it already has.
 
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
 import { normalizeUsPhone } from '@/lib/auth/phone'
-import { checkPhoneAction } from '@/app/onboarding/phone-actions'
+import { checkPhoneAction } from '@/app/onboarding/actions'
 import { COPY } from '@/lib/copy'
-import { AuthCard } from '@/components/shell/AuthCard'
 
 type Result = { ok: true } | { ok: false; message?: string; reason?: 'voip' }
 
@@ -19,9 +23,24 @@ export interface PhoneAuth {
   verifyCode: (phone: string, code: string) => Promise<Result>
 }
 
-const supabaseAuth: PhoneAuth = {
+/** A visitor signs in (or up: one door) with a phone and the code texted to it. */
+export const phoneSignIn: PhoneAuth = {
   async sendCode(phone) {
     // F081.9: a VoIP number is refused before any code goes out.
+    const checked = await checkPhoneAction(phone)
+    if (!checked.ok) return checked
+    const { error } = await createClient().auth.signInWithOtp({ phone, options: { shouldCreateUser: true } })
+    return error ? { ok: false, message: error.message } : { ok: true }
+  },
+  async verifyCode(phone, token) {
+    const { error } = await createClient().auth.verifyOtp({ phone, token, type: 'sms' })
+    return error ? { ok: false, message: error.message } : { ok: true }
+  },
+}
+
+/** A login made before phone sign-in adds a phone to the account it already has. */
+export const phoneAdd: PhoneAuth = {
+  async sendCode(phone) {
     const checked = await checkPhoneAction(phone)
     if (!checked.ok) return checked
     const { error } = await createClient().auth.updateUser({ phone })
@@ -33,7 +52,17 @@ const supabaseAuth: PhoneAuth = {
   },
 }
 
-export function PhoneVerifyStep({ auth = supabaseAuth, onVerified }: { auth?: PhoneAuth; onVerified: () => void }) {
+export function PhoneVerifyStep({
+  auth = phoneSignIn,
+  onVerified,
+  title = COPY.phoneTitle,
+  why = COPY.phoneWhy,
+}: {
+  auth?: PhoneAuth
+  onVerified: () => void
+  title?: string
+  why?: string
+}) {
   const [raw, setRaw] = useState('')
   const [phone, setPhone] = useState<string | null>(null)
   const [code, setCode] = useState('')
@@ -80,12 +109,12 @@ export function PhoneVerifyStep({ auth = supabaseAuth, onVerified }: { auth?: Ph
   )
 
   return (
-    <AuthCard>
+    <div data-testid="phone-step">
       {phone === null ? (
         <form data-testid="phone-form" onSubmit={send} className="space-y-4">
           <div className="space-y-1">
-            <h1 className="text-title-1 text-[var(--color-fg)]">{COPY.phoneTitle}</h1>
-            <p className="text-body-sm text-[var(--color-fg-muted)]">{COPY.phoneWhy}</p>
+            <h2 className="text-title-2 text-[var(--color-fg)]">{title}</h2>
+            <p className="text-body-sm text-[var(--color-fg-muted)]">{why}</p>
           </div>
           <div className="space-y-2">
             <label htmlFor="phone-number" className="text-sm font-medium">
@@ -120,7 +149,7 @@ export function PhoneVerifyStep({ auth = supabaseAuth, onVerified }: { auth?: Ph
       ) : (
         <form data-testid="code-form" onSubmit={verify} className="space-y-4">
           <div className="space-y-1">
-            <h1 className="text-title-1 text-[var(--color-fg)]">{COPY.phoneCodeTitle}</h1>
+            <h2 className="text-title-2 text-[var(--color-fg)]">{COPY.phoneCodeTitle}</h2>
             <p className="text-body-sm text-[var(--color-fg-muted)]">{COPY.phoneCodeSent}</p>
           </div>
           <div className="space-y-2">
@@ -164,6 +193,6 @@ export function PhoneVerifyStep({ auth = supabaseAuth, onVerified }: { auth?: Ph
           </button>
         </form>
       )}
-    </AuthCard>
+    </div>
   )
 }
