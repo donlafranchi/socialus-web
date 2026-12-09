@@ -21,18 +21,19 @@ describe('needsPhoneVerification — blocks writes only', () => {
   const on = { PHONE_VERIFICATION_REQUIRED: '1' }
   const member = { phone_confirmed_at: null, app_metadata: {} }
   const ask = (over: Partial<Parameters<typeof needsPhoneVerification>[0]> = {}) =>
-    needsPhoneVerification({ user: member, pathname: '/explore', method: 'POST', isAction: true, env: on, ...over })
+    needsPhoneVerification({ user: member, pathname: '/explore', method: 'POST', env: on, ...over })
 
   // [guards F081.1 partial: the gate only; sending and checking the code is Supabase's]
-  it('refuses a write by a login with no verified phone', () => {
+  it('refuses a write by a login with no verified phone, with or without the server-action header', () => {
     expect(ask()).toBe(true)
+    expect(ask({ method: 'PUT' })).toBe(true)
   })
   it('never blocks reading: a page load goes through', () => {
-    expect(ask({ method: 'GET', isAction: false })).toBe(false)
-    expect(ask({ method: 'HEAD', isAction: false })).toBe(false)
+    expect(ask({ method: 'GET' })).toBe(false)
+    expect(ask({ method: 'HEAD' })).toBe(false)
   })
-  it('only server actions count as writes', () => {
-    expect(ask({ isAction: false })).toBe(false)
+  it('exempts no page, the front door included: Next runs an action posted to any page', () => {
+    for (const pathname of ['/', '/onboarding', '/you']) expect(ask({ pathname })).toBe(true)
   })
   it('lets a verified member write', () => {
     expect(ask({ user: { phone_confirmed_at: '2026-10-01T00:00:00Z', app_metadata: {} } })).toBe(false)
@@ -43,8 +44,8 @@ describe('needsPhoneVerification — blocks writes only', () => {
   it('never asks someone signed out', () => {
     expect(ask({ user: null })).toBe(false)
   })
-  it('leaves the chat window (where the phone is added), sign-in and the API open', () => {
-    for (const pathname of ['/', '/onboarding', '/auth/login', '/auth/callback', '/api/health/db']) {
+  it('leaves sign-in and the API open (the number is checked at /api/phone-check)', () => {
+    for (const pathname of ['/auth/login', '/auth/callback', '/api/phone-check', '/api/health/db']) {
       expect(ask({ pathname })).toBe(false)
     }
   })

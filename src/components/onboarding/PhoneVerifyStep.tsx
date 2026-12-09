@@ -41,7 +41,9 @@ export const phoneSignIn: PhoneAuth = {
 /** A login made before phone sign-in adds a phone to the account it already has. */
 export const phoneAdd: PhoneAuth = {
   async sendCode(phone) {
-    const checked = await checkPhoneAction(phone)
+    // Not the server action: the phone gate refuses this login's writes until the phone is in.
+    const res = await fetch('/api/phone-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone }) })
+    const checked = (await res.json().catch(() => ({ ok: true }))) as { ok: true } | { ok: false; reason: 'voip' }
     if (!checked.ok) return checked
     const { error } = await createClient().auth.updateUser({ phone })
     return error ? { ok: false, message: error.message } : { ok: true }

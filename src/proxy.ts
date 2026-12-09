@@ -72,7 +72,7 @@ export async function proxy(request: NextRequest) {
     const claims = data?.claims
     user = claims?.sub ? { id: claims.sub, app_metadata: claims.app_metadata ?? {} } : null
     // Only a write is gated, so only a write pays for the full read.
-    if (user && process.env.PHONE_VERIFICATION_REQUIRED === '1' && request.headers.has('next-action')) {
+    if (user && process.env.PHONE_VERIFICATION_REQUIRED === '1' && !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
       user = (await supabase.auth.getUser()).data?.user ?? null
     }
     if (error && !isStaleSession(error.message)) {
@@ -115,7 +115,6 @@ export async function proxy(request: NextRequest) {
       user,
       pathname: request.nextUrl.pathname,
       method: request.method,
-      isAction: request.headers.has('next-action'),
       env: process.env,
     })
   ) {

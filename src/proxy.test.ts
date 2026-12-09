@@ -173,10 +173,18 @@ describe('proxy — F081, a login with no phone reads everything and writes noth
     delete process.env.PHONE_VERIFICATION_REQUIRED
   })
 
-  it('lets them add the phone in the chat window', async () => {
+  it('refuses a write posted to the front door, or with no action header', async () => {
     process.env.PHONE_VERIFICATION_REQUIRED = '1'
     getUser.mockResolvedValue({ data: { user: unverified }, error: null })
-    expect((await proxy(request('/', 'POST', action))).status).toBe(200)
+    expect((await proxy(request('/', 'POST', action))).status).toBe(403)
+    expect((await proxy(request('/you', 'POST'))).status).toBe(403)
+    delete process.env.PHONE_VERIFICATION_REQUIRED
+  })
+
+  it('lets them check the number they are adding', async () => {
+    process.env.PHONE_VERIFICATION_REQUIRED = '1'
+    getUser.mockResolvedValue({ data: { user: unverified }, error: null })
+    expect((await proxy(request('/api/phone-check', 'POST'))).status).toBe(200)
     delete process.env.PHONE_VERIFICATION_REQUIRED
   })
 

@@ -145,3 +145,21 @@ describe('visitor prompts', () => {
     expect(VISITOR_PROMPT_POOL.find((p) => p.label === 'Christmas tree farms nearby')).toMatchObject({ q: 'christmas tree farm' })
   })
 })
+
+describe('F103.4 — the window never says MSA, CSA or metro', () => {
+  // [guards F103.4 partial: the chat window's visitor, sign-up card, open and closed-town states; the waitlist role question included]
+  it.each([
+    ['the intro', { kind: 'visitor' as const }],
+    ['the sign-up card', { kind: 'needs-profile' as const, displayName: '' }],
+    ['an open town', { kind: 'member-open' as const, town: 'Sacramento' }],
+    ['a closed town', { kind: 'member-closed' as const, market: { id: 'm', name: 'Yuba County, CA' }, standing: { combined: 3, target: 300 } }],
+  ])('%s', (_name, viewer) => {
+    const { container } = render(<ChatFrontDoor viewer={viewer} visitorPrompts={VISITOR_PROMPT_POOL.slice()} deps={{ onJoinWaitlist: vi.fn() }} />)
+    if (viewer.kind === 'visitor') for (const p of INTRO_PROMPTS) fireEvent.click(screen.getByRole('button', { name: p.prompt }))
+    expect(container.textContent).not.toMatch(/\b(MSA|CSA|metros?)\b/i)
+  })
+
+  it('the pattern sees the word', () => {
+    expect(/\b(MSA|CSA|metros?)\b/i.test('your metro')).toBe(true)
+  })
+})

@@ -12,27 +12,26 @@ interface GateUser {
   app_metadata?: Record<string, unknown>
 }
 
-// `/` is the chat window, where the phone is added and the sign-up card is sent.
-const OPEN_PATHS = [/^\/$/, /^\/onboarding(\/|$)/, /^\/auth(\/|$)/, /^\/api(\/|$)/]
+// Sign-in and the API stay open: adding a phone checks the number at /api/phone-check and
+// confirms it with Supabase directly. Every other write is refused, on any path: Next will run a
+// server action posted to any page, with or without its header, so no page can be exempt.
+const OPEN_PATHS = [/^\/auth(\/|$)/, /^\/api(\/|$)/]
 
-/** True when this request is a write (a server action) by a login with no confirmed phone, which is
- *  refused. Reading is never blocked. Off until PHONE_VERIFICATION_REQUIRED is set (the SMS provider). */
+/** True when this request is a write (anything but a read) by a login with no confirmed phone, which
+ *  is refused. Reading is never blocked. Off until PHONE_VERIFICATION_REQUIRED is set (the SMS provider). */
 export function needsPhoneVerification({
   user,
   pathname,
   method,
-  isAction,
   env,
 }: {
   user: GateUser | null
   pathname: string
   method: string
-  /** The request carries Next's `Next-Action` header: a server action, which is how every write is made. */
-  isAction: boolean
   env: Record<string, string | undefined>
 }): boolean {
   if (env.PHONE_VERIFICATION_REQUIRED !== '1') return false
-  if (!user || method === 'GET' || method === 'HEAD' || !isAction) return false
+  if (!user || method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false
   if (user.app_metadata?.builder === true) return false
   if (user.phone_confirmed_at) return false
   return !OPEN_PATHS.some((p) => p.test(pathname))
