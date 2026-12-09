@@ -1321,5 +1321,144 @@
         "rel": "relates"
       }
     ]
+  },
+  {
+    "slug": "guideline.design-only-account-holders-create",
+    "kind": "guideline",
+    "name": "Only account holders create or message",
+    "text": "Filed in error; see rule.post-needs-verified-phone.",
+    "why": "The PM (2026-12-07) meant the generative UI item, not this one.",
+    "holds": "for-now",
+    "status": "retired",
+    "was": [],
+    "domain": "design",
+    "principle": "guideline.keep-only-what-acts-on-bad-faith"
+  },
+  {
+    "slug": "guideline.design-pill-and-single-category-shelves",
+    "kind": "guideline",
+    "name": "A bottom pill, default views, and shelves of one category each",
+    "text": "On a phone, the main controls are one wide floating pill at the bottom with three buttons, which hides while scrolling and returns when needed: chat/search (one button, since they are the same thing), Home (the member's own profile) and Explore (the one shelves view; Discover is the same thing and is dropped). The member can rearrange the default views. Explore is made of shelves, YouTube-style, but each shelf holds one category, so a member can find a category without hunting through mixed shelves.",
+    "why": "The PM (2026-12-07): he likes a single wide bottom pill he saw on a site (reference not yet named) and YouTube's shelves, but not YouTube mixing categories in one shelf. Chat and search are one thing; Explore and Discover are the same, so one word stays (Explore recommended); no fourth button for now. Narrows guideline.design-within-reach. Precedents: iOS Safari and Instagram (bar hides on scroll down, returns on scroll up), YouTube home shelves.",
+    "holds": "for-now",
+    "status": "provisional",
+    "was": [],
+    "domain": "design",
+    "links": [
+      {
+        "to": "guideline.design-within-reach",
+        "rel": "relates"
+      },
+      {
+        "to": "concept.scroll",
+        "rel": "relates"
+      }
+    ]
+  },
+  {
+    "slug": "guideline.onboarding-in-the-chat-window",
+    "kind": "guideline",
+    "name": "Onboarding happens in the chat window",
+    "text": "Everyone starts at the chat-search bar, the same for all. (1) A few intro prompts show; typing to the agent is not on yet. (2) Each prompt answers in two lines with at most one widget. (3) Then a fork: Sign up, or Keep looking. (4) Keep looking: type a search or tap visitor prompts; these are plain searches, not chat. (5) Sign up, in the same window: mobile number, texted code, then one inline card with display name, zip and the 18+ and Terms box. There is no separate sign-up page or form. (6) Back at the chat bar: in an open town chat turns on; in a closed town the answer shows how close the town is to opening and offers the waitlist, search still works and chat stays off. No map unless asked.",
+    "why": "The PM, 2026-12-08: people start with the chat search bar, prompts walk them briefly through how the app works, then if they choose to sign in they answer the basic questions, come back, and can chat if their market is open. The PM, 2026-12-09: do we need a form if we're doing chat with generated UI? Answer: no page, one inline card, because forms appear only to confirm or fill in what the agent couldn't (guideline.design-talk-or-type), and one card is fewer taps than asking three questions in turn. Precedents: ChatGPT and Perplexity open signed out on a chat box with suggested prompts; Signal and WhatsApp sign in by phone and code, then ask a profile name inline. Rests on rule.post-needs-verified-phone, guideline.one-door-in, concept.member (phone and display name, no legal name, no password), guideline.maps-when-where-decides.",
+    "holds": "for-now",
+    "status": "proposed",
+    "was": [],
+    "domain": "design",
+    "links": [
+      {
+        "to": "guideline.onboarding-intro-prompts",
+        "rel": "relates"
+      },
+      {
+        "to": "guideline.visitor-prompts",
+        "rel": "relates"
+      },
+      {
+        "to": "rule.sign-in-phone-and-code-only",
+        "rel": "relates"
+      }
+    ]
+  },
+  {
+    "slug": "guideline.onboarding-intro-prompts",
+    "kind": "guideline",
+    "name": "The four intro prompts",
+    "text": "Draft wording, the same for everyone. (1) \"What is SocialUs?\" A place to find and support locals: the people, businesses and groups in your town. What you spend here comes back to where you live. No widget. (2) \"Who's it for?\" Anyone who makes, sells, teaches or gathers people here: a farm, a shop, a band, a run club, and the neighbors who want to find them. Widget: three Page cards. (3) \"How do I use it?\" Ask for what you're after, like a pottery class or help painting a fence. You get an answer built for it, and the point is to meet in real life. Widget: the search box. (4) \"Who's on here?\" Every member is a real person with a real phone. You choose what you share and who sees it. No widget. After them, the fork line: \"Sign up with your phone to ask me anything, or keep looking around. Searching is always open.\"",
+    "why": "The PM, 2026-12-08: use the knowledge store for the prompts: what we are trying to do, who we serve, how people can use this app. Sources: (1) principle.purpose, principle.local-money-stays-local, concept.local; (2) concept.page, concept.page-supporter; (3) guideline.design-talk-or-type, principle.real-relationships-in-real-life, concept.demand; (4) rule.real-person-claim, principle.you-choose. Answers are fixed text, so no AI call per tap. Replaces the three how-to prompts drafted earlier that day.",
+    "holds": "for-now",
+    "status": "proposed",
+    "was": [],
+    "domain": "communications"
+  },
+  {
+    "slug": "guideline.visitor-prompts",
+    "kind": "guideline",
+    "name": "Visitor prompts are searches",
+    "text": "People without an account get tappable prompts that run as plain searches, never a chat with the agent. They come from a pool that changes with the season, day and time; about six show at once. Draft pool for Sacramento in December: Show me what's around me; What's on this weekend; Farmers markets this week; Christmas tree farms nearby; Holiday makers' markets; Live music tonight; Free things to do with kids; Run clubs and walking groups. Answers come from search or a saved answer refreshed hourly, so a tap costs no AI call. No map unless the prompt is about where.",
+    "why": "The PM, 2026-12-08: not signing up gives default prompts like 'show me what's around' or 'what Christmas tree farms are nearby', which are plain search, not chat. Typing to the agent needs an account (rule.post-needs-verified-phone). The rotating pool follows the front door ruling that it is a pool of many ideas that come and go (2026-11-15). Cost: an open live AI call per tap has no cap; search or saved answers cost about the same at any volume (assumed, not priced).",
+    "holds": "for-now",
+    "status": "proposed",
+    "was": [],
+    "domain": "communications"
+  },
+  {
+    "slug": "practice.sorting-docs-into-the-store",
+    "kind": "practice",
+    "name": "Sorting docs into the store",
+    "text": "When moving doc and old-store items into the store: a doc line whose rule already lives in a store record is not copied again; the doc line goes, and git keeps its wording. Script-built pages, lists the code already holds (action names, allowlists), retired old-store records, old run records and explanatory headings are not carried forward. Old-store records stay only in the private December backup. Doc lines are removed a whole doc at a time, once every line in it is settled, because some docs feed lists agents read.",
+    "why": "Filed 2026-12-08 without the PM's request and withdrawn the same day; never in force.",
+    "holds": "for-now",
+    "status": "retired",
+    "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.engine-for-cooperation",
+    "kind": "principle",
+    "name": "An engine for cooperation",
+    "text": "An engine for cooperation: people creating together, economically and socially.",
+    "why": "The PM, 2026-12-08: the why behind what we build and where it is headed, kept apart from how collaboration is built (forkable businesses stay feature requests). Replaces the plan's never-moved 'two things' line (local discovery, and an engine for cooperation, collaboration and community development).",
+    "holds": null,
+    "status": "provisional",
+    "was": [],
+    "domain": "building",
+    "awaiting": "PM approval with operator key",
+    "other_names": [
+      "economic engine",
+      "social engine",
+      "two halves",
+      "engine for cooperation"
+    ],
+    "principle": "principle.purpose"
+  },
+  {
+    "slug": "rule.post-needs-verified-phone",
+    "kind": "rule",
+    "name": "Only account holders create or message",
+    "text": "Only account holders create anything or message others; everyone can view. An account is a verified mobile number; there is no email sign-up.",
+    "why": "The PM (2026-12-05): a person hiding behind an email could post illegal, harmful or nasty things with no recourse; a verified phone gives recourse (a banned number stays banned), so he avoids having to police anyone. 'Account holders have permission to post text and media (including messaging other account holders).' Email sign-up is dropped as 'a pain'. The PM (2026-12-07): 'that is a rule'. Precedents: Craigslist, Nextdoor, WhatsApp and Signal.",
+    "holds": "for-now",
+    "status": "pm-reviewed",
+    "was": [],
+    "domain": "trust-and-safety",
+    "principle": "guideline.keep-only-what-acts-on-bad-faith"
+  },
+  {
+    "slug": "rule.sign-in-phone-and-code-only",
+    "kind": "rule",
+    "name": "Sign in with a phone number and a texted code, nothing else",
+    "text": "The only way to sign up or sign in is a US mobile number and a code texted to it (Twilio Verify). No email, no password, no Google or Apple sign-in.",
+    "why": "The PM, 2026-12-08, picking from A) phone and code only, B) Google or Apple first then a phone code, C) phone now, Google or Apple after beta: \"A for sign in\". Narrows rule.post-needs-verified-phone (an account is a verified mobile number, no email sign-up) and supersedes the 2026-11-12 sign-up line that started with Google or Apple (scenario F081 criterion 1) and the email-first sign-in in scenario F030. Precedents: Signal, WhatsApp.",
+    "holds": "for-now",
+    "status": "proposed",
+    "was": [],
+    "domain": "trust-and-safety",
+    "links": [
+      {
+        "to": "rule.post-needs-verified-phone",
+        "rel": "relates"
+      }
+    ]
   }
 ]
