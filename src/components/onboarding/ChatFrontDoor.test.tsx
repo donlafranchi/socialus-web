@@ -8,7 +8,7 @@ import { ChatFrontDoor, type FrontDoorDeps } from './ChatFrontDoor'
 import { FORK_LINE, INTRO_PROMPTS, VISITOR_PROMPT_POOL, visitorPrompts, searchHref } from '@/lib/onboarding/front-door'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
-vi.mock('@/app/onboarding/actions', () => ({ completeOnboardingAction: vi.fn(), checkPhoneAction: vi.fn(), introPagesAction: vi.fn(async () => []), markWelcomedAction: vi.fn() }))
+vi.mock('@/app/onboarding/actions', () => ({ completeOnboardingAction: vi.fn(), checkPhoneAction: vi.fn(), introPagesAction: vi.fn(async () => []), markWelcomedAction: vi.fn(), checkSignupZipAction: vi.fn(), joinWaitlistByPhoneAction: vi.fn() }))
 vi.mock('@/app/_actions/metro-waitlist-actions', () => ({ joinMetroWaitlistAction: vi.fn() }))
 
 afterEach(() => {
@@ -74,16 +74,69 @@ describe('step 3 — the fork', () => {
     expect(within(fork).getByRole('button', { name: 'Keep looking' })).toBeInTheDocument()
   })
 
-  it('Sign up opens the phone step in the same window', () => {
+  it('Sign up asks the zip first, in the same window', () => {
     visitor()
     fireEvent.click(screen.getByRole('button', { name: 'What is SocialUs?' }))
     fireEvent.click(screen.getByTestId('fork-sign-up'))
-    expect(screen.getByLabelText(/phone number/i)).toBeInTheDocument()
+    expect(screen.getByTestId('signup-zip')).toBeInTheDocument()
+    expect(screen.queryByLabelText(/phone number/i)).toBeNull()
   })
 
-  it('a "sign in first" link opens straight on the phone step', () => {
+  it('a "sign in first" link opens on the zip, with a way straight to the phone for a member', () => {
     render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp />)
+    expect(screen.getByTestId('signup-zip')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /already a member/i }))
     expect(screen.getByLabelText(/phone number/i)).toBeInTheDocument()
+  })
+})
+
+describe('step 5 — the zip decides: an open town signs up, any other waits by phone (the PM, 2026-12-09)', () => {
+  const zipTo = (zip: string) => {
+    fireEvent.change(screen.getByTestId('signup-zip'), { target: { value: zip } })
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+  }
+
+  it('an open town goes on to the phone and its code, carrying the zip', async () => {
+    sessionStorage.clear()
+    const checkZip = vi.fn(async () => ({ ok: true as const, open: true as const, name: 'Sacramento' }))
+    render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp deps={{ checkZip }} />)
+    zipTo('95819')
+    expect(await screen.findByLabelText(/phone number/i)).toBeInTheDocument()
+    expect(checkZip).toHaveBeenCalledWith('95819')
+    expect(sessionStorage.getItem('su_signup_zip')).toBe('95819')
+  })
+
+  it('any other town offers the waitlist by phone: no account, no code sent', async () => {
+    const phoneAuth = { sendCode: vi.fn(), verifyCode: vi.fn() }
+    const waitByPhone = vi.fn(async () => ({ ok: true as const, name: 'Yuba County, CA' }))
+    const checkZip = vi.fn(async () => ({ ok: true as const, open: false as const, name: 'Yuba County, CA' }))
+    render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp deps={{ checkZip, waitByPhone, phoneAuth }} />)
+    zipTo('95901')
+    expect(await screen.findByTestId('waitlist-market')).toHaveTextContent('Yuba County, CA')
+    expect(screen.queryByLabelText(/phone number/i)).toBeNull()
+    fireEvent.change(screen.getByTestId('wait-phone'), { target: { value: '(530) 555-0134' } })
+    fireEvent.click(screen.getByRole('radio', { name: /find and support/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add me to the waitlist' }))
+    expect(await screen.findByTestId('waited')).toHaveTextContent('Yuba County, CA')
+    expect(waitByPhone).toHaveBeenCalledWith({ zip: '95901', phone: '(530) 555-0134', role: 'patron' })
+    expect(phoneAuth.sendCode).not.toHaveBeenCalled()
+    expect(input()).toBeEnabled()
+  })
+
+  it('nothing is pre-picked on the waitlist: neither side is ticked', async () => {
+    const checkZip = vi.fn(async () => ({ ok: true as const, open: false as const, name: 'Yuba County, CA' }))
+    render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp deps={{ checkZip }} />)
+    zipTo('95901')
+    await screen.findByTestId('wait-by-phone')
+    for (const r of screen.getAllByRole('radio')) expect(r).not.toBeChecked()
+  })
+
+  it('an unknown zip says so and stays on the zip', async () => {
+    const checkZip = vi.fn(async () => ({ ok: false as const, message: "We don't recognize that zip, try again." }))
+    render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp deps={{ checkZip }} />)
+    zipTo('00000')
+    expect(await screen.findByTestId('zip-error')).toHaveTextContent("We don't recognize that zip")
+    expect(screen.getByTestId('signup-zip')).toBeInTheDocument()
   })
 })
 

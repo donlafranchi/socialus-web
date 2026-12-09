@@ -184,4 +184,5 @@ export const MIGRATION_VERSIONS: readonly string[] = [
   '20261204120000',
   '20261205120000',
   '20261205190000',
+  '20261209210000',
 ]

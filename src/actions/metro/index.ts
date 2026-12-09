@@ -19,3 +19,9 @@ export {
   type MetroWaitlistJourneyJoinInput,
   type MetroWaitlistJourneyJoinResult,
 } from './waitlist-journey-join'
+export {
+  metroWaitlistPhoneJoin,
+  metroWaitlistPhoneJoinInput,
+  type MetroWaitlistPhoneJoinInput,
+  type MetroWaitlistPhoneJoinResult,
+} from './waitlist-phone-join'

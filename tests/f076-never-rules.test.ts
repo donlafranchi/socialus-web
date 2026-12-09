@@ -120,6 +120,7 @@ describe('F076 c3 — no role is stored on the member', () => {
       'src/actions/metro/waitlist-join.ts',
       'src/actions/metro/waitlist-join-anonymous.ts',
       'src/actions/metro/waitlist-journey-join.ts',
+      'src/actions/metro/waitlist-phone-join.ts',
       OPENER,
     ])
     expect({ adds, creates, copied }).toEqual({ adds: [], creates: [], copied: [] })

@@ -1,6 +1,7 @@
 // #570 (F081.9) — the VoIP check for a login adding a phone (one made before phone sign-in). A route,
 // not a server action, because the phone gate refuses every write by a login with no phone except
 // sign-in and the API. With no Twilio keys it blocks nothing.
+// action-layer:exempt — POST performs no writes; a number is looked up and allowed or refused.
 import { NextResponse, type NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
 import { phoneIsBlocked } from '@/lib/auth/line-type'

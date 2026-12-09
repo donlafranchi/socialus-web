@@ -11,13 +11,14 @@
 
 import { createClient } from '@/lib/supabase-server'
 import { OPEN_YOUR_TOWN } from '@/lib/features'
-import { resolveActionContext } from '@/lib/action-context'
-import { memberSignupProfileSet } from '@/actions'
+import { resolveActionContext, resolveAnonymousActionContext } from '@/lib/action-context'
+import { memberSignupProfileSet, metroWaitlistPhoneJoin, ActionError, type WaitlistRole } from '@/actions'
 import { NotFoundError } from '@/actions/_lib/errors'
 import { validateSignupProfile, type SignupProfileInput, type SignupProfileField } from '@/lib/signup/profile'
 import { marketForZip } from '@/lib/signup/zip-market'
 import { countUse } from '@/lib/usage/count-use'
 import { phoneIsBlocked } from '@/lib/auth/line-type'
+import { normalizeUsPhone } from '@/lib/phone'
 import { loadBrowse } from '@/app/explore/load'
 import type { BrowseResult } from '@/lib/feed/browse-feed'
 
@@ -108,4 +109,34 @@ export async function introPagesAction(): Promise<BrowseResult[]> {
 export async function markWelcomedAction(): Promise<void> {
   const supabase = await createClient()
   await supabase.auth.updateUser({ data: { welcomed: true } })
+}
+
+export type SignupZipResult = { ok: true; open: true; name: string } | { ok: true; open: false; name: string } | { ok: false; message: string }
+
+/**
+ * Sign-up asks the zip first (the PM, 2026-12-09). An open market goes on to the phone and its code; any other
+ * waits by phone, with no account and no code. The zip alone decides: no IP, no position, no default (F103.3).
+ */
+export async function checkSignupZipAction(zip: string): Promise<SignupZipResult> {
+  const z = (zip ?? '').trim()
+  if (!/^\d{5}$/.test(z)) return { ok: false, message: 'Enter a 5-digit zip code.' }
+  const market = await marketForZip(await createClient(), z)
+  if (!market) return { ok: false, message: "We don't recognize that zip, try again." }
+  return { ok: true, open: market.open, name: market.name }
+}
+
+export type WaitByPhoneResult = { ok: true; name: string } | { ok: false; field: 'phone' | 'role' | 'zip'; message: string }
+
+/** Outside an open market: the number and the side, kept on the waitlist. No account, no code (F081 waits for the opening). */
+export async function joinWaitlistByPhoneAction(input: { zip: string; phone: string; role: WaitlistRole | '' }): Promise<WaitByPhoneResult> {
+  const phone = normalizeUsPhone(input.phone ?? '')
+  if (!phone) return { ok: false, field: 'phone', message: 'Enter a US mobile number, like (916) 555-0134.' }
+  if (input.role !== 'creator' && input.role !== 'patron') return { ok: false, field: 'role', message: 'Pick one.' }
+  try {
+    const res = await metroWaitlistPhoneJoin(resolveAnonymousActionContext(), { zip: input.zip, phone, role: input.role })
+    return { ok: true, name: res.marketName }
+  } catch (err) {
+    if (err instanceof ActionError) return { ok: false, field: 'zip', message: err.message }
+    throw err
+  }
 }

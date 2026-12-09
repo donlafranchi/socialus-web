@@ -57,6 +57,11 @@ export const FRONT_DOOR_COPY = {
   closedHello: (town: string) => `We’re not open in ${town} yet. Search still works, and chat turns on when your town opens.`,
   closedProgress: 'How close your town is to opening',
   pagesEmpty: 'Local Pages show here once your town opens.',
+  zipAsk: 'First, what’s your zip code? It finds your town and is never shown to anyone.',
+  haveAccount: 'Already a member? Sign in with your phone',
+  waitAsk: 'Leave your mobile number and we’ll text you when it opens. No account yet, and no code.',
+  waitButton: 'Add me to the waitlist',
+  waited: (town: string) => `You’re on the list for ${town}. We’ll text you when it opens. Searching is open now.`,
 } as const
 
 /** A visitor prompt is a plain search: `q` goes to Explore, never to the agent. */
@@ -89,3 +94,6 @@ export function visitorPrompts(now: Date = new Date(), pool: readonly VisitorPro
 
 /** Where a typed or tapped search goes: Explore, which searches the whole town server-side. */
 export const searchHref = (q: string) => (q.trim() ? `/explore?q=${encodeURIComponent(q.trim())}` : '/explore')
+
+/** The zip asked before the phone, carried across the sign-in on this device (sessionStorage). */
+export const SIGNUP_ZIP_KEY = 'su_signup_zip'

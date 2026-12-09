@@ -1,6 +1,6 @@
 // F081 criteria 1 and 5 across every step of the live sign-up, in order, as it now runs in the chat window
-// (guideline.onboarding-in-the-chat-window, proposed 2026-12-09): the phone, the texted 6-digit code, the one
-// inline card, and the window after it (open or closed town). The password screen at /auth/password is
+// (guideline.onboarding-in-the-chat-window, proposed 2026-12-09): the zip first (the PM, 2026-12-09), then in an
+// open town the phone, the texted 6-digit code, the one inline card, and the window after it. The password screen at /auth/password is
 // builder accounts only and is not walked here.
 
 import { describe, it, expect, vi, afterEach } from 'vitest'
@@ -11,7 +11,7 @@ import { ChatFrontDoor, type FrontDoorViewer, type FrontDoorDeps } from './ChatF
 import type { SaveProfileResult } from '@/app/onboarding/actions'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
-vi.mock('@/app/onboarding/actions', () => ({ completeOnboardingAction: vi.fn(), checkPhoneAction: vi.fn(), introPagesAction: vi.fn(async () => []), markWelcomedAction: vi.fn() }))
+vi.mock('@/app/onboarding/actions', () => ({ completeOnboardingAction: vi.fn(), checkPhoneAction: vi.fn(), introPagesAction: vi.fn(async () => []), markWelcomedAction: vi.fn(), checkSignupZipAction: vi.fn(), joinWaitlistByPhoneAction: vi.fn() }))
 vi.mock('@/app/_actions/metro-waitlist-actions', () => ({ joinMetroWaitlistAction: vi.fn() }))
 
 afterEach(() => {
@@ -40,11 +40,17 @@ async function walk(res: Done) {
   const phoneAuth = { sendCode: vi.fn(async () => ({ ok: true as const })), verifyCode: vi.fn(async () => ({ ok: true as const })) }
   const saveProfile = vi.fn(async (): Promise<SaveProfileResult> => res)
   let refreshed = 0
-  const deps: FrontDoorDeps = { phoneAuth, saveProfile, refresh: () => void refreshed++, navigate: vi.fn() }
+  const checkZip = vi.fn(async () => ({ ok: true as const, open: true as const, name: 'Sacramento' }))
+  const deps: FrontDoorDeps = { phoneAuth, saveProfile, checkZip, refresh: () => void refreshed++, navigate: vi.fn() }
+  sessionStorage.clear()
   const prompts = [{ label: 'Live music tonight', q: 'live music' }]
 
   const view = render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={prompts} startWithSignUp deps={deps} />)
   const snap = (name: string) => seen.push({ name, fields: fields(view.container), text: view.container.querySelector('main')?.textContent ?? '' })
+  snap('zip')
+  fireEvent.change(screen.getByTestId('signup-zip'), { target: { value: '95819' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+  await screen.findByTestId('phone-form')
   snap('phone')
   fireEvent.change(screen.getByLabelText(/phone number/i), { target: { value: '(916) 555-0134' } })
   fireEvent.click(screen.getByRole('button', { name: /text me a code/i }))
@@ -60,8 +66,8 @@ async function walk(res: Done) {
   seen.push({ name: 'profile', fields: fields(card.container), text: card.container.querySelector('main')?.textContent ?? '' })
   const label = screen.getByTestId('onboarding-adult-label')
   const boxStartedUnticked = !(screen.getByTestId('onboarding-adult') as HTMLInputElement).checked
+  await screen.findByTestId('onboarding-zip-known')
   fireEvent.change(screen.getByTestId('onboarding-name'), { target: { value: 'Maya' } })
-  fireEvent.change(screen.getByTestId('onboarding-zip'), { target: { value: '95819' } })
   fireEvent.click(screen.getByTestId('onboarding-adult'))
   fireEvent.click(screen.getByTestId('onboarding-continue'))
   await waitFor(() => expect(refreshed).toBe(2))
@@ -75,14 +81,15 @@ async function walk(res: Done) {
   return { seen, saveProfile, labelText, termsHref, boxStartedUnticked }
 }
 
-describe('F081.1 — sign-up is a phone, its texted code, then one card: display name, zip and the 18+ box', () => {
+describe('F081.1 — sign-up is the zip, then in an open town a phone, its texted code, and one card: display name and the 18+ box', () => {
   // [guards F081.1 partial: the texted code is sent and checked by Supabase's phone provider (Twilio), switched on in its dashboard outside the repo]
-  it('asks for the phone, then its texted code, then display name and zip with an unticked 18+ box beside the Terms; asks nothing else', async () => {
+  it('asks the zip, then the phone, then its texted code, then display name with an unticked 18+ box beside the Terms; asks nothing else', async () => {
     const { seen, saveProfile, labelText, termsHref, boxStartedUnticked } = await walk(OPEN)
     expect(seen.map((s) => [s.name, s.fields])).toEqual([
+      ['zip', ['signup-zip']],
       ['phone', ['phone-number']],
       ['code', ['phone-code']],
-      ['profile', ['onboarding-name', 'onboarding-zip', 'checkbox']],
+      ['profile', ['onboarding-name', 'checkbox']],
       ['open', []],
     ])
     expect(boxStartedUnticked).toBe(true)

@@ -5,7 +5,8 @@
 //   2. a tap answers in two lines with at most one widget (fixed text, no AI call);
 //   3. the fork: Sign up, or Keep looking;
 //   4. keep looking: a typed search or a visitor prompt, each a plain search, never chat;
-//   5. sign up, in this window: phone, texted code, then one inline card;
+//   5. sign up, in this window: the zip first (the PM, 2026-12-09). An open town goes on to the phone,
+//      its texted code, then one inline card; any other town waits by phone, with no account and no code;
 //   6. back at the bar: an open town turns the bar on; a closed town shows how close it is to
 //      opening and the waitlist, and search still works.
 // No map unless asked. Every word is a draft until the PM approves the store proposals.
@@ -17,15 +18,15 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowUp } from 'lucide-react'
-import { FORK_LINE, FRONT_DOOR_COPY as C, INTRO_PROMPTS, searchHref, type IntroPrompt, type VisitorPrompt } from '@/lib/onboarding/front-door'
-import { introPagesAction, markWelcomedAction } from '@/app/onboarding/actions'
+import { FORK_LINE, FRONT_DOOR_COPY as C, INTRO_PROMPTS, SIGNUP_ZIP_KEY, searchHref, type IntroPrompt, type VisitorPrompt } from '@/lib/onboarding/front-door'
+import { checkSignupZipAction, introPagesAction, joinWaitlistByPhoneAction, markWelcomedAction, type SignupZipResult, type WaitByPhoneResult } from '@/app/onboarding/actions'
 import { joinMetroWaitlistAction } from '@/app/_actions/metro-waitlist-actions'
 import { PhoneVerifyStep, phoneAdd, phoneSignIn, type PhoneAuth } from './PhoneVerifyStep'
 import { ProfileCard } from './ProfileCard'
 import { BrowseResultCard } from '@/components/browse/BrowseResultCard'
 import { MetroWaitlistStep, type MetroOption } from '@/components/metro/MetroWaitlistStep'
 import { GoalBar } from '@/components/open/GoalBar'
-import { WAITING_COPY } from '@/lib/signup/waiting-copy'
+import { SIGNUP_ROLE_COPY, WAITING_COPY } from '@/lib/signup/waiting-copy'
 import type { BrowseResult } from '@/lib/feed/browse-feed'
 import type { SaveProfileInput, SaveProfileResult } from '@/app/onboarding/actions'
 
@@ -42,13 +43,15 @@ export interface FrontDoorDeps {
   saveProfile?: (input: SaveProfileInput) => Promise<SaveProfileResult>
   loadPages?: () => Promise<BrowseResult[]>
   onJoinWaitlist?: typeof joinMetroWaitlistAction
+  checkZip?: (zip: string) => Promise<SignupZipResult>
+  waitByPhone?: typeof joinWaitlistByPhoneAction
   /** Tests: where a search or the end of sign-up goes. */
   navigate?: (url: string) => void
   refresh?: () => void
 }
 
 type Turn = { id: string; you: string; answer: string; widget: IntroPrompt['widget'] }
-type Stage = 'intro' | 'looking' | 'phone'
+type Stage = 'intro' | 'looking' | 'zip' | 'phone' | 'wait'
 
 export function ChatFrontDoor({
   viewer,
@@ -76,8 +79,9 @@ export function ChatFrontDoor({
   const navigate = deps.navigate ?? ((url: string) => router.push(url))
   const refresh = deps.refresh ?? (() => router.refresh())
 
-  const [stage, setStage] = useState<Stage>(startWithSignUp ? 'phone' : 'intro')
+  const [stage, setStage] = useState<Stage>(startWithSignUp ? 'zip' : 'intro')
   const [turns, setTurns] = useState<Turn[]>([])
+  const [waiting, setWaiting] = useState<{ zip: string; name: string } | null>(null)
 
   const asked = new Set(turns.map((t) => t.id))
   const ask = (p: IntroPrompt) => setTurns((ts) => [...ts, { id: p.id, you: p.prompt, answer: p.answer, widget: p.widget }])
@@ -123,7 +127,7 @@ export function ChatFrontDoor({
                     </PromptRow>
                   ))}
                 </PromptList>
-                {turns.length > 0 && <Fork onSignUp={() => setStage('phone')} onLook={() => setStage('looking')} />}
+                {turns.length > 0 && <Fork onSignUp={() => setStage('zip')} onLook={() => setStage('looking')} />}
               </>
             )}
 
@@ -131,12 +135,37 @@ export function ChatFrontDoor({
               <>
                 <UsBubble>
                   <p>{FORK_LINE}</p>
-                  <button type="button" data-testid="fork-sign-up" onClick={() => setStage('phone')} className="btn-primary mt-3">
+                  <button type="button" data-testid="fork-sign-up" onClick={() => setStage('zip')} className="btn-primary mt-3">
                     {C.signUp}
                   </button>
                 </UsBubble>
                 <VisitorPrompts prompts={visitorPrompts} />
               </>
+            )}
+
+            {stage === 'zip' && (
+              <UsBubble>
+                <ZipStep
+                  check={deps.checkZip ?? checkSignupZipAction}
+                  onOpen={(zip) => {
+                    try {
+                      sessionStorage.setItem(SIGNUP_ZIP_KEY, zip)
+                    } catch {}
+                    setStage('phone')
+                  }}
+                  onClosed={(zip, name) => {
+                    setWaiting({ zip, name })
+                    setStage('wait')
+                  }}
+                  onHaveAccount={() => setStage('phone')}
+                />
+              </UsBubble>
+            )}
+
+            {stage === 'wait' && waiting && (
+              <UsBubble testId="wait-by-phone">
+                <WaitByPhone zip={waiting.zip} name={waiting.name} join={deps.waitByPhone ?? joinWaitlistByPhoneAction} />
+              </UsBubble>
             )}
 
             {stage === 'phone' && (
@@ -200,6 +229,141 @@ export function ChatFrontDoor({
         <Link href="/privacy">Privacy</Link>
       </footer>
     </div>
+  )
+}
+
+/** Sign-up's first question: the zip, which alone decides whether the person signs up or waits (F103.3). */
+function ZipStep({
+  check,
+  onOpen,
+  onClosed,
+  onHaveAccount,
+}: {
+  check: (zip: string) => Promise<SignupZipResult>
+  onOpen: (zip: string) => void
+  onClosed: (zip: string, name: string) => void
+  onHaveAccount: () => void
+}) {
+  const [zip, setZip] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  return (
+    <form
+      data-testid="zip-step"
+      className="space-y-3"
+      noValidate
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (busy) return
+        setBusy(true)
+        setError(null)
+        try {
+          const res = await check(zip.trim())
+          if (!res.ok) return setError(res.message)
+          if (res.open) onOpen(zip.trim())
+          else onClosed(zip.trim(), res.name)
+        } catch {
+          setError('Something went wrong. Try again.')
+        } finally {
+          setBusy(false)
+        }
+      }}
+    >
+      <h2 className="text-title-2 text-[var(--color-fg)]">{C.signUp}</h2>
+      <p className="text-body-sm text-[var(--color-fg-muted)]">{C.zipAsk}</p>
+      <div>
+        <label htmlFor="signup-zip" className="text-body-sm text-[var(--color-fg)]">
+          Zip code
+        </label>
+        <input
+          id="signup-zip"
+          data-testid="signup-zip"
+          className="input"
+          inputMode="numeric"
+          autoComplete="postal-code"
+          maxLength={5}
+          value={zip}
+          onChange={(e) => {
+            setZip(e.target.value.replace(/\D/g, ''))
+            setError(null)
+          }}
+        />
+      </div>
+      {error && (
+        <p role="alert" data-testid="zip-error" className="text-body-sm text-[var(--color-danger,#b00)]">
+          {error}
+        </p>
+      )}
+      <button type="submit" disabled={busy || zip.length < 5} className="btn-primary w-full disabled:opacity-75">
+        Continue
+      </button>
+      <button type="button" onClick={onHaveAccount} className="press inline-flex min-h-11 w-full items-center justify-center text-body-sm text-[var(--color-fg-muted)] underline">
+        {C.haveAccount}
+      </button>
+    </form>
+  )
+}
+
+/** Outside an open town: a mobile number and a side, on the waitlist. No account and no code. */
+function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (input: { zip: string; phone: string; role: 'creator' | 'patron' | '' }) => Promise<WaitByPhoneResult> }) {
+  const [phone, setPhone] = useState('')
+  const [role, setRole] = useState<'creator' | 'patron' | ''>('')
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState<string | null>(null)
+  if (done) return <p data-testid="waited">{C.waited(done)}</p>
+  return (
+    <form
+      className="space-y-3"
+      noValidate
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (busy) return
+        setBusy(true)
+        setError(null)
+        try {
+          const res = await join({ zip, phone, role })
+          if (res.ok) setDone(res.name)
+          else setError(res.message)
+        } catch {
+          setError('Something went wrong. Try again.')
+        } finally {
+          setBusy(false)
+        }
+      }}
+    >
+      <p data-testid="waitlist-market" className="font-semibold">
+        {WAITING_COPY.notOpen(name)}
+      </p>
+      <p className="text-body-sm text-[var(--color-fg-muted)]">
+        {WAITING_COPY.notOpenBody} {C.waitAsk}
+      </p>
+      <div>
+        <label htmlFor="wait-phone" className="text-body-sm text-[var(--color-fg)]">
+          Mobile number
+        </label>
+        <input id="wait-phone" data-testid="wait-phone" type="tel" inputMode="tel" autoComplete="tel-national" className="input" placeholder="(916) 555-0134" value={phone} onChange={(e) => setPhone(e.target.value)} />
+      </div>
+      <fieldset className="space-y-2">
+        <legend className="text-body-sm text-[var(--color-fg)]">{SIGNUP_ROLE_COPY.legend}</legend>
+        <label className="flex min-h-11 items-center gap-3 text-body-sm">
+          <input type="radio" name="wait-role" checked={role === 'creator'} onChange={() => setRole('creator')} />
+          {SIGNUP_ROLE_COPY.maker}
+        </label>
+        <label className="flex min-h-11 items-center gap-3 text-body-sm">
+          <input type="radio" name="wait-role" checked={role === 'patron'} onChange={() => setRole('patron')} />
+          {SIGNUP_ROLE_COPY.supporter}
+        </label>
+      </fieldset>
+      {error && (
+        <p role="alert" className="text-body-sm text-[var(--color-danger,#b00)]">
+          {error}
+        </p>
+      )}
+      <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-75">
+        {C.waitButton}
+      </button>
+    </form>
   )
 }
 

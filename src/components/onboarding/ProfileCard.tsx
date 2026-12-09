@@ -1,15 +1,17 @@
 // The one inline sign-up card (guideline.onboarding-in-the-chat-window, proposed 2026-12-09): after
-// the texted code, display name, zip and the 18+ box beside the Terms, in the chat window. No legal
+// the texted code, display name and the 18+ box beside the Terms, in the chat window. The zip was asked
+// first, before the phone (the PM, 2026-12-09), so it is carried here and only asked again if it was lost. No legal
 // name, no email, no password, no separate page. The zip decides the market (F103); nobody picks one.
 // All copy is a placeholder ([public-is-draft]) except the signup line, Don's words (F081.5).
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { completeOnboardingAction, type SaveProfileInput, type SaveProfileResult } from '@/app/onboarding/actions'
 import { COPY } from '@/lib/copy'
 import { validateSignupProfile, type SignupProfileField } from '@/lib/signup/profile'
+import { SIGNUP_ZIP_KEY } from '@/lib/onboarding/front-door'
 
 export function ProfileCard({
   initialDisplayName = '',
@@ -22,6 +24,19 @@ export function ProfileCard({
 }) {
   const [displayName, setDisplayName] = useState(initialDisplayName)
   const [zip, setZip] = useState('')
+  // The zip asked before the phone, carried across the sign-in on this device.
+  const [zipKnown, setZipKnown] = useState(false)
+  useEffect(() => {
+    try {
+      const kept = sessionStorage.getItem(SIGNUP_ZIP_KEY)
+      if (kept && /^\d{5}$/.test(kept)) {
+        setZip(kept)
+        setZipKnown(true)
+      }
+    } catch {
+      // No storage: the card asks for the zip again.
+    }
+  }, [])
   const [adult, setAdult] = useState(false)
   const [error, setError] = useState<{ field: SignupProfileField; message: string } | null>(null)
   const [busy, setBusy] = useState(false)
@@ -42,6 +57,9 @@ export function ProfileCard({
         setError({ field: res.field, message: res.message })
         return
       }
+      try {
+        sessionStorage.removeItem(SIGNUP_ZIP_KEY)
+      } catch {}
       onDone(res)
     } catch (err) {
       setError({ field: 'displayName', message: err instanceof Error ? err.message : 'Something went wrong. Try again.' })
@@ -72,6 +90,14 @@ export function ProfileCard({
         />
         <p className="mt-1 text-caption text-[var(--color-fg-muted)]">This is the name your neighbors will see.</p>
       </div>
+      {zipKnown && error?.field !== 'zip' ? (
+        <p data-testid="onboarding-zip-known" className="text-body-sm text-[var(--color-fg-muted)]">
+          Zip code {zip}.{' '}
+          <button type="button" className="underline" onClick={() => setZipKnown(false)}>
+            Change
+          </button>
+        </p>
+      ) : (
       <div>
         <label htmlFor="onboarding-zip" className="text-body-sm text-[var(--color-fg)]">
           Zip code
@@ -89,6 +115,7 @@ export function ProfileCard({
         />
         <p className="mt-1 text-caption text-[var(--color-fg-muted)]">Your zip finds your town. It is never shown to anyone.</p>
       </div>
+      )}
       <label data-testid="onboarding-adult-label" className="flex min-h-11 items-start gap-3 text-body-sm text-[var(--color-fg)]">
         <input
           type="checkbox"

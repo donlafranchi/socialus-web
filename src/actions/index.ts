@@ -72,7 +72,7 @@ import { originRecord } from './origin'
 import { problemReport } from './problem'
 import { reportCreate, reportDecide, reportReverse, reportAnswer, reportPurgeTarget, reportPurge, reportNcmecRecord } from './report'
 export { originRecord, originRecordInput, type OriginRecordInput } from './origin'
-import { metroWaitlistJoin, metroWaitlistJoinAnonymous, metroWaitlistJourneyJoin } from './metro'
+import { metroWaitlistJoin, metroWaitlistJoinAnonymous, metroWaitlistJourneyJoin, metroWaitlistPhoneJoin } from './metro'
 import { townMakerAdd, townCreditSet } from './town'
 import { builderContentSetVisible, builderContentDeleteAll } from './builder'
 import type { NamedActionHandler } from './_lib/handler'
@@ -172,6 +172,8 @@ const REGISTRY: Record<string, NamedActionHandler<unknown, unknown>> = {
   'metro.waitlist_join_anonymous': metroWaitlistJoinAnonymous as unknown as NamedActionHandler<unknown, unknown>,
   // #1299 — F076.3: the end of the one-question-per-screen waitlist journey. No account.
   'metro.waitlist_journey_join': metroWaitlistJourneyJoin as unknown as NamedActionHandler<unknown, unknown>,
+  // #1662 — the chat window's sign-up outside an open market: a phone and a side, no account, no code.
+  'metro.waitlist_phone_join': metroWaitlistPhoneJoin as unknown as NamedActionHandler<unknown, unknown>,
   // #388 — builder content, all at once. Operator-only, checked in the handlers.
   'builder.content_set_visible': builderContentSetVisible as unknown as NamedActionHandler<unknown, unknown>,
   'builder.content_delete_all': builderContentDeleteAll as unknown as NamedActionHandler<unknown, unknown>,
@@ -287,6 +289,8 @@ export {
 export {
   metroWaitlistJourneyJoin,
   metroWaitlistJourneyJoinInput,
+  metroWaitlistPhoneJoin,
+  metroWaitlistPhoneJoinInput,
   type MetroWaitlistJourneyJoinInput,
   type MetroWaitlistJourneyJoinResult,
 } from './metro'
