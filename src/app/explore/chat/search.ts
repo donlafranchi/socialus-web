@@ -11,7 +11,7 @@ import { tomorrowIn, type TruthQuery } from '@/lib/chat-agent/eval'
 export async function exploreReader() {
   const seed = await readSessionSeed()
   const remembered = (await cookies()).get(METRO_COOKIE)?.value || null
-  return async ({ words, category, when, postKinds = [] }: TruthQuery) => {
+  return async ({ words, category, when, kind, postKinds = kind ? [kind] : [] }: TruthQuery) => {
     const filters: BrowseFilters = {
       ...DEFAULT_BROWSE_FILTERS,
       ...(postKinds.length ? { type: 'posts' as const, postKinds } : {}),

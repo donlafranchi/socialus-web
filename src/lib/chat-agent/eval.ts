@@ -31,7 +31,7 @@ export interface EvalRow {
   answer: string
 }
 
-const q = (o: Partial<TruthQuery>): TruthQuery => ({ words: null, category: null, when: 'any', ...o })
+const q = (o: Partial<TruthQuery>): TruthQuery => ({ words: null, category: null, when: 'any', kind: null, ...o })
 
 const KIND_ASK: Record<PostKind, string> = {
   event: 'What events are coming up?',
@@ -88,7 +88,7 @@ export async function kindCases(read: Read): Promise<EvalCase[]> {
 }
 
 function describeQuery(s: ChatQuery): string {
-  return [s.words && `"${s.words}"`, s.category, s.when !== 'any' && s.when].filter(Boolean).join(' + ') || '(nothing)'
+  return [s.words && `"${s.words}"`, s.category, s.when !== 'any' && s.when, s.kind && `kind ${s.kind}`].filter(Boolean).join(' + ') || '(nothing)'
 }
 
 export async function runCase(c: EvalCase, read: Read, ask: Ask): Promise<EvalRow> {

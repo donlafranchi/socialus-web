@@ -25,7 +25,7 @@ describe('runChatAgent', () => {
       say('Two pottery spots in Midtown.'),
     )
     const reply = await runChatAgent([{ role: 'user', text: 'pottery class?' }], { search, fetch: f as never, env: ENV })
-    expect(search).toHaveBeenCalledWith({ words: 'pottery', category: null, when: 'any' })
+    expect(search).toHaveBeenCalledWith({ words: 'pottery', category: null, when: 'any', kind: null })
     expect(reply.text).toBe('Two pottery spots in Midtown.')
     expect(reply.widget?.kind).toBe('cards')
     expect(reply.widget?.results.map((r) => r.resultId)).toEqual(['b'])
@@ -114,11 +114,15 @@ describe('trimHistory', () => {
 
 describe('chatQuery', () => {
   it('turns "live music tonight" into Explore\'s category and date, not words that must all match', () => {
-    expect(chatQuery({ category: 'live music', when: 'today' })).toEqual({ words: null, category: 'Live music', when: 'today' })
+    expect(chatQuery({ category: 'live music', when: 'today' })).toEqual({ words: null, category: 'Live music', when: 'today', kind: null })
   })
 
   it('drops a category or a when Explore does not have', () => {
-    expect(chatQuery({ words: ' jazz ', category: 'Nightlife', when: 'tonight' })).toEqual({ words: 'jazz', category: null, when: 'any' })
+    expect(chatQuery({ words: ' jazz ', category: 'Nightlife', when: 'tonight', kind: 'gig' })).toEqual({ words: 'jazz', category: null, when: 'any', kind: null })
+  })
+
+  it('turns "any deals?" into Explore\'s kind filter', () => {
+    expect(chatQuery({ kind: 'sale' })).toEqual({ words: null, category: null, when: 'any', kind: 'sale' })
   })
 
   it('runs no search when nothing narrows it', async () => {

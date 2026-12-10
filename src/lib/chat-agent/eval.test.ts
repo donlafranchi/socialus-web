@@ -7,9 +7,9 @@ const post = (id: string, kind = 'event'): BrowseResult => ({ resultKind: 'post'
 const reply = (ids: string[], shown: string[] = []): AgentReply => ({
   text: 'ok',
   widget: shown.length ? { kind: 'cards', results: shown.map((id) => post(id)) } : null,
-  searches: [{ query: { words: null, category: 'Live music', when: 'today' }, ids }],
+  searches: [{ query: { words: null, category: 'Live music', when: 'today', kind: null }, ids }],
 })
-const breakCase: EvalCase = { name: 'gigs', group: 'break', asks: ['any gigs tonight?'], truth: { words: null, category: 'Live music', when: 'today' } }
+const breakCase: EvalCase = { name: 'gigs', group: 'break', asks: ['any gigs tonight?'], truth: { words: null, category: 'Live music', when: 'today', kind: null } }
 
 describe('runCase', () => {
   it('passes when the agent searched its way to what Explore has', async () => {
