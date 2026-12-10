@@ -4,6 +4,7 @@
 // only when where decides the answer). It searches with Explore's own search, so it sees only what the
 // member could see there, and it can show only results it found.
 import type { BrowseResult } from '@/lib/feed/browse-feed'
+import { INTEREST_VOCAB } from '@/lib/onboarding/interest-vocab'
 import { CHAT_AGENT_HISTORY, CHAT_AGENT_MAX_INPUT, CHAT_AGENT_MAX_ROUNDS, CHAT_AGENT_MAX_TOKENS, chatAgentEndpoint, chatAgentModel } from './config'
 
 export type ChatTurn = { role: 'user' | 'assistant'; text: string }
@@ -12,7 +13,23 @@ export interface AgentReply {
   text: string
   widget: { kind: WidgetKind; results: BrowseResult[] } | null
 }
-export type ChatSearch = (query: string) => Promise<{ town: string | null; results: BrowseResult[] }>
+export const SEARCH_WHEN = ['any', 'today', 'weekend', 'week'] as const
+export const SEARCH_CATEGORIES = INTEREST_VOCAB.map((t) => t.label)
+/** Explore's own three narrowings: its search box, one Category, and its Date filter. */
+export interface ChatQuery {
+  words: string | null
+  category: string | null
+  when: (typeof SEARCH_WHEN)[number]
+}
+export type ChatSearch = (query: ChatQuery) => Promise<{ town: string | null; results: BrowseResult[] }>
+
+/** The model's tool input, held to what Explore accepts; anything else is dropped. */
+export function chatQuery(input: Record<string, unknown>): ChatQuery {
+  const words = typeof input.words === 'string' ? input.words.trim().slice(0, 100) : ''
+  const category = SEARCH_CATEGORIES.find((c) => c.toLowerCase() === String(input.category ?? '').trim().toLowerCase()) ?? null
+  const when = SEARCH_WHEN.find((w) => w === input.when) ?? 'any'
+  return { words: words || null, category, when }
+}
 
 interface Deps {
   search: ChatSearch
@@ -27,7 +44,7 @@ const MAX_LISTED = 10
 export const SYSTEM_PROMPT = `You are the SocialUs agent. SocialUs helps people find and support locals: the people, businesses and groups in their town. The point is to meet in real life.
 
 How you answer:
-- Search before you answer anything about what is in town. Never invent a place, event, time or detail; say only what the search results say.
+- Search before you answer anything about what is in town. Use category and when for broad asks ("live music tonight" is category Live music, when today) and words only for specifics like a name or a craft. Every word must match, so keep words few and never put times or dates in them. If a search finds nothing, try again with fewer words or only a category before saying nothing matches. Never invent a place, event, time or detail; say only what the search results say.
 - Answer in at most two short lines, plain and kind. No hype, no promises about the future.
 - Show at most one widget per answer, with the show tool, using only result ids from your searches.
 - Widgets: "cards" for things to look at (the default). "map" only when location decides the answer: what's on near me now or soon, where someone will be next, comparing parts of town. Never a map otherwise.
@@ -38,11 +55,14 @@ How you answer:
 const TOOLS = [
   {
     name: 'search',
-    description: "Search the member's town: Pages (makers, shops, groups) and posts (events, offers, asks). Returns up to 10 results.",
+    description: "Search the member's town, like Explore: Pages (makers, shops, groups) and posts (events, offers, asks). Give at least one of words or category. Returns up to 10 results.",
     input_schema: {
       type: 'object',
-      properties: { query: { type: 'string', description: 'A few plain words, e.g. "pottery class" or "live music"' } },
-      required: ['query'],
+      properties: {
+        words: { type: 'string', description: 'Optional. One to three specific words, e.g. "pottery" or "Ace of Spades". Every word must match. No times or dates.' },
+        category: { type: 'string', enum: SEARCH_CATEGORIES, description: 'Optional. One category.' },
+        when: { type: 'string', enum: SEARCH_WHEN, description: 'today covers tonight. Default any.' },
+      },
     },
   },
   {
@@ -57,7 +77,7 @@ const TOOLS = [
       required: ['widget', 'ids'],
     },
   },
-] as const
+]
 
 type Block =
   | { type: 'text'; text: string }
@@ -132,12 +152,16 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
     const ordered = [...uses].sort((a, b) => Number(b.name === 'search') - Number(a.name === 'search'))
     for (const use of ordered) {
       if (use.name === 'search') {
-        const query = String(use.input.query ?? '').slice(0, 100)
+        const query = chatQuery(use.input)
+        if (!query.words && !query.category && query.when === 'any') {
+          results.push({ type: 'tool_result', tool_use_id: use.id, content: 'Give words, a category or a when.', is_error: true })
+          continue
+        }
         const out = await search(query)
         town = out.town ?? town
         const listed = out.results.slice(0, MAX_LISTED)
         for (const r of listed) found.set(r.resultId, r)
-        results.push({ type: 'tool_result', tool_use_id: use.id, content: JSON.stringify({ town: out.town, results: listed.map(describeResult) }) })
+        results.push({ type: 'tool_result', tool_use_id: use.id, content: JSON.stringify({ town: out.town ?? 'none chosen: ask the member to pick their town on Explore', results: listed.map(describeResult) }) })
       } else if (use.name === 'show' && !widget) {
         const kind: WidgetKind = use.input.widget === 'map' ? 'map' : 'cards'
         const ids = Array.isArray(use.input.ids) ? use.input.ids.map(String) : []
