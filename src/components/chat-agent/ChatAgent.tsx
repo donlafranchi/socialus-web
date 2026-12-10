@@ -8,7 +8,7 @@ import { CardGrid } from '@/components/cards/CardGrid'
 import { BrowseResultCard } from '@/components/browse/BrowseResultCard'
 import { Button } from '@/components/ui/Button'
 import type { AgentReply, ChatTurn } from '@/lib/chat-agent/agent'
-import { chatAgentAction } from '@/app/chat/actions'
+import { chatAgentAction } from '@/app/explore/chat/actions'
 
 const BrowseMap = dynamic(() => import('@/components/browse/BrowseMap').then((m) => m.BrowseMap), { ssr: false })
 
