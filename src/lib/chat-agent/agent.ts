@@ -12,8 +12,10 @@ export type WidgetKind = 'cards' | 'map'
 export interface AgentReply {
   text: string
   widget: { kind: WidgetKind; results: BrowseResult[] } | null
+  /** What it searched and the ids each search returned, for the test runner and the log. */
+  searches: { query: ChatQuery; ids: string[] }[]
 }
-export const SEARCH_WHEN = ['any', 'today', 'weekend', 'week'] as const
+export const SEARCH_WHEN = ['any', 'today', 'tomorrow', 'weekend', 'week'] as const
 export const SEARCH_CATEGORIES = INTEREST_VOCAB.map((t) => t.label)
 /** Explore's own three narrowings: its search box, one Category, and its Date filter. */
 export interface ChatQuery {
@@ -61,7 +63,7 @@ const TOOLS = [
       properties: {
         words: { type: 'string', description: 'Optional. One to three specific words, e.g. "pottery" or "Ace of Spades". Every word must match. No times or dates.' },
         category: { type: 'string', enum: SEARCH_CATEGORIES, description: 'Optional. One category.' },
-        when: { type: 'string', enum: SEARCH_WHEN, description: 'today covers tonight. Default any.' },
+        when: { type: 'string', enum: SEARCH_WHEN, description: 'today covers tonight; a weekday name this week is weekend or week. Default any.' },
       },
     },
   },
@@ -121,6 +123,7 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
   const found = new Map<string, BrowseResult>()
   let widget: AgentReply['widget'] = null
   let town: string | null = null
+  const searches: AgentReply['searches'] = []
 
   for (let round = 0; round < CHAT_AGENT_MAX_ROUNDS; round++) {
     const last = round === CHAT_AGENT_MAX_ROUNDS - 1
@@ -140,10 +143,10 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
     if (!res.ok) throw new ChatAgentError(`The model call failed (${res.status}): ${(await res.text()).slice(0, 200)}`)
     const data = (await res.json()) as { content: Block[]; stop_reason: string }
     const uses = data.content.filter((b): b is Extract<Block, { type: 'tool_use' }> => b.type === 'tool_use')
-    if (data.stop_reason === 'refusal') return { text: "I can't help with that one.", widget: null }
+    if (data.stop_reason === 'refusal') return { text: "I can't help with that one.", widget: null, searches }
     if (data.stop_reason !== 'tool_use' || !uses.length) {
       const text = data.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('\n').trim()
-      return { text: text || "I couldn't find an answer to that.", widget }
+      return { text: text || "I couldn't find an answer to that.", widget, searches }
     }
 
     messages.push({ role: 'assistant', content: data.content })
@@ -160,6 +163,7 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
         const out = await search(query)
         town = out.town ?? town
         const listed = out.results.slice(0, MAX_LISTED)
+        searches.push({ query, ids: listed.map((r) => r.resultId) })
         for (const r of listed) found.set(r.resultId, r)
         results.push({ type: 'tool_result', tool_use_id: use.id, content: JSON.stringify({ town: out.town ?? 'none chosen: ask the member to pick their town on Explore', results: listed.map(describeResult) }) })
       } else if (use.name === 'show' && !widget) {
@@ -176,5 +180,5 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
     }
     messages.push({ role: 'user', content: results })
   }
-  return { text: "I couldn't find an answer to that.", widget }
+  return { text: "I couldn't find an answer to that.", widget, searches }
 }
