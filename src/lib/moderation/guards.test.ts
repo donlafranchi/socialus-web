@@ -99,9 +99,11 @@ describe('F100.6 — in shadow mode an assessment changes nothing', () => {
 
 describe('F100.12 — suspected severity-1 content never reaches a provider', () => {
   // [guards F100.12 partial: the provider's address is written in one moderation file; the others are named]
-  it('api.anthropic.com is named only by the call itself, the key check and problem-report triage', () => {
-    const files = SRC.filter((p) => /api\.anthropic\.com/.test(read(rel(p)))).map(rel).sort()
-    expect(files).toEqual(['scripts/problem-reports.ts', 'src/lib/moderation/assess.ts', 'src/lib/moderation/key-check.ts'])
+  // #1666 The chat agent (builders only, behind its flag) sends what the member typed and what Explore shows them. A
+  // reported item that is not yet hidden can still be in that; #1668 filters it out before the flag widens.
+  it('a provider address is named only by the call itself, the key check, problem-report triage and the chat agent', () => {
+    const files = SRC.filter((p) => /api\.anthropic\.com|openrouter\.ai/.test(read(rel(p)))).map(rel).sort()
+    expect(files).toEqual(['scripts/problem-reports.ts', 'src/lib/chat-agent/config.ts', 'src/lib/moderation/assess.ts', 'src/lib/moderation/key-check.ts'])
   })
 
   it('assessContent is called only by runAssessment and the harness', () => {
