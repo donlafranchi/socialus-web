@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { runChatAgent, trimHistory, ChatAgentError } from './agent'
+import { runChatAgent, trimHistory, chatQuery, ChatAgentError } from './agent'
 import { chatAgentModel, chatAgentEndpoint, chatAgentProvider } from './config'
 import type { BrowseResult } from '@/lib/feed/browse-feed'
 
@@ -20,12 +20,12 @@ describe('runChatAgent', () => {
   it('searches, shows cards from what it found, and answers', async () => {
     const search = vi.fn(async () => ({ town: 'Sacramento', results: [result('a'), result('b')] }))
     const f = model(
-      { content: [tool('t1', 'search', { query: 'pottery' })], stop_reason: 'tool_use' },
+      { content: [tool('t1', 'search', { words: 'pottery' })], stop_reason: 'tool_use' },
       { content: [tool('t2', 'show', { widget: 'cards', ids: ['b', 'zzz'] })], stop_reason: 'tool_use' },
       say('Two pottery spots in Midtown.'),
     )
     const reply = await runChatAgent([{ role: 'user', text: 'pottery class?' }], { search, fetch: f as never, env: ENV })
-    expect(search).toHaveBeenCalledWith('pottery')
+    expect(search).toHaveBeenCalledWith({ words: 'pottery', category: null, when: 'any' })
     expect(reply.text).toBe('Two pottery spots in Midtown.')
     expect(reply.widget?.kind).toBe('cards')
     expect(reply.widget?.results.map((r) => r.resultId)).toEqual(['b'])
@@ -37,7 +37,7 @@ describe('runChatAgent', () => {
   it('drops results with no pin from a map, and shows nothing if none are left', async () => {
     const search = vi.fn(async () => ({ town: null, results: [result('a', false)] }))
     const f = model(
-      { content: [tool('t1', 'search', { query: 'x' }), tool('t2', 'show', { widget: 'map', ids: ['a'] })], stop_reason: 'tool_use' },
+      { content: [tool('t1', 'search', { words: 'x' }), tool('t2', 'show', { widget: 'map', ids: ['a'] })], stop_reason: 'tool_use' },
       say('Nothing with a place on the map.'),
     )
     const reply = await runChatAgent([{ role: 'user', text: 'where?' }], { search, fetch: f as never, env: ENV })
@@ -47,7 +47,7 @@ describe('runChatAgent', () => {
   it('keeps one widget: a second show is refused', async () => {
     const search = vi.fn(async () => ({ town: null, results: [result('a'), result('b')] }))
     const f = model(
-      { content: [tool('t1', 'search', { query: 'x' })], stop_reason: 'tool_use' },
+      { content: [tool('t1', 'search', { words: 'x' })], stop_reason: 'tool_use' },
       { content: [tool('t2', 'show', { widget: 'cards', ids: ['a'] }), tool('t3', 'show', { widget: 'map', ids: ['b'] })], stop_reason: 'tool_use' },
       say('Here.'),
     )
@@ -57,7 +57,7 @@ describe('runChatAgent', () => {
   })
 
   it('stops calling tools on its last round', async () => {
-    const loop = { content: [tool('t', 'search', { query: 'x' })], stop_reason: 'tool_use' }
+    const loop = { content: [tool('t', 'search', { words: 'x' })], stop_reason: 'tool_use' }
     const f = model(loop, loop, loop, say('Done.'))
     const reply = await runChatAgent([{ role: 'user', text: 'x' }], { search: async () => ({ town: null, results: [] }), fetch: f as never, env: ENV })
     expect(f).toHaveBeenCalledTimes(4)
@@ -109,5 +109,22 @@ describe('trimHistory', () => {
     const kept = trimHistory(turns)
     expect(kept).toHaveLength(1)
     expect(kept[0]!.text).toHaveLength(500)
+  })
+})
+
+describe('chatQuery', () => {
+  it('turns "live music tonight" into Explore\'s category and date, not words that must all match', () => {
+    expect(chatQuery({ category: 'live music', when: 'today' })).toEqual({ words: null, category: 'Live music', when: 'today' })
+  })
+
+  it('drops a category or a when Explore does not have', () => {
+    expect(chatQuery({ words: ' jazz ', category: 'Nightlife', when: 'tonight' })).toEqual({ words: 'jazz', category: null, when: 'any' })
+  })
+
+  it('runs no search when nothing narrows it', async () => {
+    const search = vi.fn(async () => ({ town: null, results: [] }))
+    const f = model({ content: [tool('t1', 'search', {})], stop_reason: 'tool_use' }, say('Tell me more.'))
+    await runChatAgent([{ role: 'user', text: 'hi' }], { search, fetch: f as never, env: ENV })
+    expect(search).not.toHaveBeenCalled()
   })
 })
