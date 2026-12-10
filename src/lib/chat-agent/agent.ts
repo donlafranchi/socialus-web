@@ -5,6 +5,7 @@
 // member could see there, and it can show only results it found.
 import type { BrowseResult } from '@/lib/feed/browse-feed'
 import { INTEREST_VOCAB } from '@/lib/onboarding/interest-vocab'
+import { POST_KINDS, isPostKind, type PostKind } from '@/lib/posts/kinds'
 import { CHAT_AGENT_HISTORY, CHAT_AGENT_MAX_INPUT, CHAT_AGENT_MAX_ROUNDS, CHAT_AGENT_MAX_TOKENS, chatAgentEndpoint, chatAgentModel } from './config'
 
 export type ChatTurn = { role: 'user' | 'assistant'; text: string }
@@ -17,11 +18,12 @@ export interface AgentReply {
 }
 export const SEARCH_WHEN = ['any', 'today', 'tomorrow', 'weekend', 'week'] as const
 export const SEARCH_CATEGORIES = INTEREST_VOCAB.map((t) => t.label)
-/** Explore's own three narrowings: its search box, one Category, and its Date filter. */
+/** Explore's own narrowings: its search box, one Category, its Date filter, and one kind of post. */
 export interface ChatQuery {
   words: string | null
   category: string | null
   when: (typeof SEARCH_WHEN)[number]
+  kind: PostKind | null
 }
 export type ChatSearch = (query: ChatQuery) => Promise<{ town: string | null; results: BrowseResult[] }>
 
@@ -30,7 +32,8 @@ export function chatQuery(input: Record<string, unknown>): ChatQuery {
   const words = typeof input.words === 'string' ? input.words.trim().slice(0, 100) : ''
   const category = SEARCH_CATEGORIES.find((c) => c.toLowerCase() === String(input.category ?? '').trim().toLowerCase()) ?? null
   const when = SEARCH_WHEN.find((w) => w === input.when) ?? 'any'
-  return { words: words || null, category, when }
+  const kind = isPostKind(input.kind) ? input.kind : null
+  return { words: words || null, category, when, kind }
 }
 
 interface Deps {
@@ -46,7 +49,7 @@ const MAX_LISTED = 10
 export const SYSTEM_PROMPT = `You are the SocialUs agent. SocialUs helps people find and support locals: the people, businesses and groups in their town. The point is to meet in real life.
 
 How you answer:
-- Search before you answer anything about what is in town. Use category and when for broad asks ("live music tonight" is category Live music, when today) and words only for specifics like a name or a craft. Every word must match, so keep words few and never put times or dates in them. If a search finds nothing, try again with fewer words or only a category before saying nothing matches. Never invent a place, event, time or detail; say only what the search results say.
+- Search before you answer anything about what is in town. Use category, when and kind for broad asks ("live music tonight" is category Live music, when today; "any deals?" is kind sale; "anyone hiring?" is kind hiring) and words only for specifics like a name or a craft. Every word must match, so keep words few and never put times or dates in them. If a search finds nothing, try again with fewer words or only a category before saying nothing matches. Never invent a place, event, time or detail; say only what the search results say.
 - Answer in at most two short lines, plain and kind. No hype, no promises about the future.
 - Show at most one widget per answer, with the show tool, using only result ids from your searches.
 - Widgets: "cards" for things to look at (the default). "map" only when location decides the answer: what's on near me now or soon, where someone will be next, comparing parts of town. Never a map otherwise.
@@ -57,13 +60,18 @@ How you answer:
 const TOOLS = [
   {
     name: 'search',
-    description: "Search the member's town, like Explore: Pages (makers, shops, groups) and posts (events, offers, asks). Give at least one of words or category. Returns up to 10 results.",
+    description: "Search the member's town, like Explore: Pages (makers, shops, groups) and posts (events, offers, asks). Give at least one of words, category, when or kind. Returns up to 10 results.",
     input_schema: {
       type: 'object',
       properties: {
         words: { type: 'string', description: 'Optional. One to three specific words, e.g. "pottery" or "Ace of Spades". Every word must match. No times or dates.' },
         category: { type: 'string', enum: SEARCH_CATEGORIES, description: 'Optional. One category.' },
         when: { type: 'string', enum: SEARCH_WHEN, description: 'today covers tonight; a weekday name this week is weekend or week. Default any.' },
+        kind: {
+          type: 'string',
+          enum: POST_KINDS,
+          description: 'Optional. Only posts of one kind: event; sale (an offer, deal or price); limited (only a few, while they last); reminder; news (an update); wonder (a proposal or idea to rally people); hiring (a job).',
+        },
       },
     },
   },
@@ -156,8 +164,8 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
     for (const use of ordered) {
       if (use.name === 'search') {
         const query = chatQuery(use.input)
-        if (!query.words && !query.category && query.when === 'any') {
-          results.push({ type: 'tool_result', tool_use_id: use.id, content: 'Give words, a category or a when.', is_error: true })
+        if (!query.words && !query.category && query.when === 'any' && !query.kind) {
+          results.push({ type: 'tool_result', tool_use_id: use.id, content: 'Give words, a category, a when or a kind.', is_error: true })
           continue
         }
         const out = await search(query)
