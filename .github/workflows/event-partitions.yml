@@ -1,0 +1,38 @@
+# bug #1676 Keeps the five event logs' monthly partitions ahead of the calendar. pg_cron is not
+# installed, so this runs the rotate functions weekly and fails if next month has no partition.
+name: Event log partitions
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: event-partitions
+  cancel-in-progress: false
+
+jobs:
+  rotate:
+    name: Rotate event log partitions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the database connection string
+        id: dburl
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          url="$(bash scripts/supabase-db-url.sh)"
+          echo "::add-mask::$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Rotate and check
+        env:
+          DATABASE_URL: ${{ steps.dburl.outputs.url }}
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/event-partitions.sql | tee -a "$GITHUB_STEP_SUMMARY"
