@@ -4,6 +4,7 @@
 // reusing Explore's cards and map so a result looks the same wherever it shows.
 import { useRef, useState, useTransition, type FormEvent } from 'react'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { CardGrid } from '@/components/cards/CardGrid'
 import { BrowseResultCard } from '@/components/browse/BrowseResultCard'
 import { Button } from '@/components/ui/Button'
@@ -37,7 +38,12 @@ export function ChatAgent({ model }: { model: string }) {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-6" data-testid="chat-agent">
-      <p className="text-micro text-muted">Test chat for builders · {model}</p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="m-0 text-micro text-muted">Test chat for builders · {model}</p>
+        <Link href="/explore/chat/eval" className="inline-flex min-h-11 items-center px-2 text-micro font-semibold">
+          Run tests
+        </Link>
+      </div>
       {entries.length === 0 && <p className="text-muted">Ask for what you&apos;re after, like a pottery class or live music tonight.</p>}
       <ol className="m-0 flex list-none flex-col gap-4 p-0" aria-live="polite">
         {entries.map((x, i) => (
