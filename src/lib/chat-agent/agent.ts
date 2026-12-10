@@ -120,6 +120,7 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
     if (!res.ok) throw new ChatAgentError(`The model call failed (${res.status}): ${(await res.text()).slice(0, 200)}`)
     const data = (await res.json()) as { content: Block[]; stop_reason: string }
     const uses = data.content.filter((b): b is Extract<Block, { type: 'tool_use' }> => b.type === 'tool_use')
+    if (data.stop_reason === 'refusal') return { text: "I can't help with that one.", widget: null }
     if (data.stop_reason !== 'tool_use' || !uses.length) {
       const text = data.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('\n').trim()
       return { text: text || "I couldn't find an answer to that.", widget }
@@ -127,7 +128,9 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
 
     messages.push({ role: 'assistant', content: data.content })
     const results: unknown[] = []
-    for (const use of uses) {
+    // Searches first, so a show in the same round can use what they found.
+    const ordered = [...uses].sort((a, b) => Number(b.name === 'search') - Number(a.name === 'search'))
+    for (const use of ordered) {
       if (use.name === 'search') {
         const query = String(use.input.query ?? '').slice(0, 100)
         const out = await search(query)
@@ -143,7 +146,8 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
         if (picked.length) widget = { kind, results: picked }
         results.push({ type: 'tool_result', tool_use_id: use.id, content: picked.length ? `Shown: ${picked.length}` : 'Nothing shown: no matching ids from search.' })
       } else {
-        results.push({ type: 'tool_result', tool_use_id: use.id, content: 'Only one widget per answer.', is_error: true })
+        const why = use.name === 'show' ? 'Only one widget per answer.' : `There is no tool named ${use.name}.`
+        results.push({ type: 'tool_result', tool_use_id: use.id, content: why, is_error: true })
       }
     }
     messages.push({ role: 'user', content: results })

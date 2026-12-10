@@ -40,7 +40,8 @@ export function chatAgentEndpoint(env: Env = process.env): ChatAgentEndpoint | n
   return key ? { url: 'https://api.anthropic.com/v1/messages', headers: { ...json, 'x-api-key': key } } : null
 }
 
-export const CHAT_AGENT_MAX_TOKENS = 500
+/** Room for any thinking the model does before it answers; the answer itself stays two lines by the prompt. */
+export const CHAT_AGENT_MAX_TOKENS = 2000
 /** Model calls per answer: search, maybe search again, show, answer. */
 export const CHAT_AGENT_MAX_ROUNDS = 4
 /** Turns of the conversation sent back each time. */
