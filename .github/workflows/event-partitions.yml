@@ -35,4 +35,5 @@ jobs:
       - name: Rotate and check
         env:
           DATABASE_URL: ${{ steps.dburl.outputs.url }}
+        shell: bash
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/event-partitions.sql | tee -a "$GITHUB_STEP_SUMMARY"
