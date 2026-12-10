@@ -125,15 +125,16 @@ export async function checkSignupZipAction(zip: string): Promise<SignupZipResult
   return { ok: true, open: market.open, name: market.name }
 }
 
-export type WaitByPhoneResult = { ok: true; name: string } | { ok: false; field: 'phone' | 'role' | 'zip'; message: string }
+export type WaitByPhoneResult = { ok: true; name: string } | { ok: false; field: 'phone' | 'role' | 'visits' | 'zip'; message: string }
 
 /** Outside an open market: the number and the side, kept on the waitlist. No account, no code (F081 waits for the opening). */
-export async function joinWaitlistByPhoneAction(input: { zip: string; phone: string; role: WaitlistRole | '' }): Promise<WaitByPhoneResult> {
+export async function joinWaitlistByPhoneAction(input: { zip: string; phone: string; role: WaitlistRole | ''; visits: 'yes' | 'no' | '' }): Promise<WaitByPhoneResult> {
   const phone = normalizeUsPhone(input.phone ?? '')
   if (!phone) return { ok: false, field: 'phone', message: 'Enter a US mobile number, like (916) 555-0134.' }
   if (input.role !== 'creator' && input.role !== 'patron') return { ok: false, field: 'role', message: 'Pick one.' }
+  if (input.visits !== 'yes' && input.visits !== 'no') return { ok: false, field: 'visits', message: 'Pick yes or no.' }
   try {
-    const res = await metroWaitlistPhoneJoin(resolveAnonymousActionContext(), { zip: input.zip, phone, role: input.role })
+    const res = await metroWaitlistPhoneJoin(resolveAnonymousActionContext(), { zip: input.zip, phone, role: input.role, visitsOpenMarket: input.visits === 'yes' })
     return { ok: true, name: res.marketName }
   } catch (err) {
     if (err instanceof ActionError) return { ok: false, field: 'zip', message: err.message }

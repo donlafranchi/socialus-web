@@ -304,10 +304,11 @@ function ZipStep({
   )
 }
 
-/** Outside an open town: a mobile number and a side, on the waitlist. No account and no code. */
-function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (input: { zip: string; phone: string; role: 'creator' | 'patron' | '' }) => Promise<WaitByPhoneResult> }) {
+/** Outside an open town: a mobile number, a side and whether they visit Sacramento often, on the waitlist. No account and no code. */
+function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (input: { zip: string; phone: string; role: 'creator' | 'patron' | ''; visits: 'yes' | 'no' | '' }) => Promise<WaitByPhoneResult> }) {
   const [phone, setPhone] = useState('')
   const [role, setRole] = useState<'creator' | 'patron' | ''>('')
+  const [visits, setVisits] = useState<'yes' | 'no' | ''>('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState<string | null>(null)
@@ -322,7 +323,7 @@ function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (in
         setBusy(true)
         setError(null)
         try {
-          const res = await join({ zip, phone, role })
+          const res = await join({ zip, phone, role, visits })
           if (res.ok) setDone(res.name)
           else setError(res.message)
         } catch {
@@ -353,6 +354,17 @@ function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (in
         <label className="flex min-h-11 items-center gap-3 text-body-sm">
           <input type="radio" name="wait-role" checked={role === 'patron'} onChange={() => setRole('patron')} />
           {SIGNUP_ROLE_COPY.supporter}
+        </label>
+      </fieldset>
+      <fieldset className="space-y-2">
+        <legend className="text-body-sm text-[var(--color-fg)]">{C.visitsAsk}</legend>
+        <label className="flex min-h-11 items-center gap-3 text-body-sm">
+          <input type="radio" name="wait-visits" checked={visits === 'yes'} onChange={() => setVisits('yes')} />
+          Yes
+        </label>
+        <label className="flex min-h-11 items-center gap-3 text-body-sm">
+          <input type="radio" name="wait-visits" checked={visits === 'no'} onChange={() => setVisits('no')} />
+          No
         </label>
       </fieldset>
       {error && (
