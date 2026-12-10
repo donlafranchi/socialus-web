@@ -1,0 +1,152 @@
+// #1666 The chat agent: one member's question in, a short answer and at most one widget out.
+// Behaviour comes from the store: guideline.onboarding-in-the-chat-window (two lines, at most one widget),
+// guideline.design-widgets-not-screens (a small set of widgets), guideline.maps-when-where-decides (a map
+// only when where decides the answer). It searches with Explore's own search, so it sees only what the
+// member could see there, and it can show only results it found.
+import type { BrowseResult } from '@/lib/feed/browse-feed'
+import { CHAT_AGENT_HISTORY, CHAT_AGENT_MAX_INPUT, CHAT_AGENT_MAX_ROUNDS, CHAT_AGENT_MAX_TOKENS, chatAgentEndpoint, chatAgentModel } from './config'
+
+export type ChatTurn = { role: 'user' | 'assistant'; text: string }
+export type WidgetKind = 'cards' | 'map'
+export interface AgentReply {
+  text: string
+  widget: { kind: WidgetKind; results: BrowseResult[] } | null
+}
+export type ChatSearch = (query: string) => Promise<{ town: string | null; results: BrowseResult[] }>
+
+interface Deps {
+  search: ChatSearch
+  fetch?: typeof fetch
+  env?: Record<string, string | undefined>
+  now?: Date
+}
+
+const MAX_SHOWN = 6
+const MAX_LISTED = 10
+
+export const SYSTEM_PROMPT = `You are the SocialUs agent. SocialUs helps people find and support locals: the people, businesses and groups in their town. The point is to meet in real life.
+
+How you answer:
+- Search before you answer anything about what is in town. Never invent a place, event, time or detail; say only what the search results say.
+- Answer in at most two short lines, plain and kind. No hype, no promises about the future.
+- Show at most one widget per answer, with the show tool, using only result ids from your searches.
+- Widgets: "cards" for things to look at (the default). "map" only when location decides the answer: what's on near me now or soon, where someone will be next, comparing parts of town. Never a map otherwise.
+- If nothing matches, say so plainly and suggest one other thing to try. Never make someone feel they did something wrong.
+- You can only search and show. If asked to do something else (post, RSVP, message, change settings), say you can't do that yet.
+- Never ask for or repeat phone numbers, emails or addresses of people.`
+
+const TOOLS = [
+  {
+    name: 'search',
+    description: "Search the member's town: Pages (makers, shops, groups) and posts (events, offers, asks). Returns up to 10 results.",
+    input_schema: {
+      type: 'object',
+      properties: { query: { type: 'string', description: 'A few plain words, e.g. "pottery class" or "live music"' } },
+      required: ['query'],
+    },
+  },
+  {
+    name: 'show',
+    description: 'Show one widget under your answer. Call at most once.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        widget: { type: 'string', enum: ['cards', 'map'] },
+        ids: { type: 'array', items: { type: 'string' }, description: 'Result ids from search, best first, at most 6' },
+      },
+      required: ['widget', 'ids'],
+    },
+  },
+] as const
+
+type Block =
+  | { type: 'text'; text: string }
+  | { type: 'tool_use'; id: string; name: string; input: Record<string, unknown> }
+type Message = { role: 'user' | 'assistant'; content: string | unknown[] }
+
+/** What the model reads about a result: enough to choose and describe, nothing private. */
+export function describeResult(r: BrowseResult): Record<string, unknown> {
+  const words = (r.headline ?? r.body ?? r.description ?? '').replace(/\s+/g, ' ').slice(0, 160)
+  return {
+    id: r.resultId,
+    type: r.resultKind === 'post' ? (r.postKind ?? 'post') : `page (${r.groupKind})`,
+    name: r.name,
+    ...(words ? { about: words } : {}),
+    ...(r.tags.length ? { tags: r.tags.slice(0, 5) } : {}),
+    ...(r.startsAt ? { starts: r.startsAt } : {}),
+    ...(r.locationLabel ? { where: r.locationLabel } : {}),
+    on_map: r.latitude !== null && r.longitude !== null,
+    ...(r.sampleKind ? { sample: true } : {}),
+  }
+}
+
+export function trimHistory(turns: readonly ChatTurn[]): ChatTurn[] {
+  const kept = turns
+    .filter((t) => (t.role === 'user' || t.role === 'assistant') && typeof t.text === 'string' && t.text.trim())
+    .map((t) => ({ role: t.role, text: t.text.trim().slice(0, CHAT_AGENT_MAX_INPUT) }))
+    .slice(-CHAT_AGENT_HISTORY)
+  while (kept.length && kept[0]!.role !== 'user') kept.shift()
+  return kept
+}
+
+export class ChatAgentError extends Error {}
+
+export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: send = fetch, env = process.env, now = new Date() }: Deps): Promise<AgentReply> {
+  const endpoint = chatAgentEndpoint(env)
+  if (!endpoint) throw new ChatAgentError('No key is set for the chat agent.')
+  const history = trimHistory(turns)
+  if (!history.length || history.at(-1)!.role !== 'user') throw new ChatAgentError('Nothing to answer.')
+
+  const messages: Message[] = history.map((t) => ({ role: t.role, content: t.text }))
+  const found = new Map<string, BrowseResult>()
+  let widget: AgentReply['widget'] = null
+  let town: string | null = null
+
+  for (let round = 0; round < CHAT_AGENT_MAX_ROUNDS; round++) {
+    const last = round === CHAT_AGENT_MAX_ROUNDS - 1
+    const res = await send(endpoint.url, {
+      method: 'POST',
+      headers: endpoint.headers,
+      body: JSON.stringify({
+        model: chatAgentModel(env),
+        max_tokens: CHAT_AGENT_MAX_TOKENS,
+        system: `${SYSTEM_PROMPT}\n\nToday is ${now.toISOString().slice(0, 10)}.${town ? ` The member's town: ${town}.` : ''}`,
+        tools: TOOLS,
+        ...(last ? { tool_choice: { type: 'none' } } : {}),
+        messages,
+      }),
+      signal: AbortSignal.timeout(25_000),
+    })
+    if (!res.ok) throw new ChatAgentError(`The model call failed (${res.status}): ${(await res.text()).slice(0, 200)}`)
+    const data = (await res.json()) as { content: Block[]; stop_reason: string }
+    const uses = data.content.filter((b): b is Extract<Block, { type: 'tool_use' }> => b.type === 'tool_use')
+    if (data.stop_reason !== 'tool_use' || !uses.length) {
+      const text = data.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('\n').trim()
+      return { text: text || "I couldn't find an answer to that.", widget }
+    }
+
+    messages.push({ role: 'assistant', content: data.content })
+    const results: unknown[] = []
+    for (const use of uses) {
+      if (use.name === 'search') {
+        const query = String(use.input.query ?? '').slice(0, 100)
+        const out = await search(query)
+        town = out.town ?? town
+        const listed = out.results.slice(0, MAX_LISTED)
+        for (const r of listed) found.set(r.resultId, r)
+        results.push({ type: 'tool_result', tool_use_id: use.id, content: JSON.stringify({ town: out.town, results: listed.map(describeResult) }) })
+      } else if (use.name === 'show' && !widget) {
+        const kind: WidgetKind = use.input.widget === 'map' ? 'map' : 'cards'
+        const ids = Array.isArray(use.input.ids) ? use.input.ids.map(String) : []
+        let picked = ids.flatMap((id) => found.get(id) ?? []).slice(0, MAX_SHOWN)
+        if (kind === 'map') picked = picked.filter((r) => r.latitude !== null && r.longitude !== null)
+        if (picked.length) widget = { kind, results: picked }
+        results.push({ type: 'tool_result', tool_use_id: use.id, content: picked.length ? `Shown: ${picked.length}` : 'Nothing shown: no matching ids from search.' })
+      } else {
+        results.push({ type: 'tool_result', tool_use_id: use.id, content: 'Only one widget per answer.', is_error: true })
+      }
+    }
+    messages.push({ role: 'user', content: results })
+  }
+  return { text: "I couldn't find an answer to that.", widget }
+}
