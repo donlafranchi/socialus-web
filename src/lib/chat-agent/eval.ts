@@ -68,6 +68,11 @@ export function breakCases(now = new Date()): EvalCase[] {
     c('volunteering', 'where can I volunteer?', q({ category: 'Volunteering' })),
     c('season', 'holiday markets', q({ words: 'holiday market' })),
     c('shorthand', 'xmas trees', q({ words: 'christmas tree' })),
+    c('a price', 'mugs under $30', q({ words: 'mugs' })),
+    c('a job title', 'any barista jobs?', q({ kind: 'hiring' })),
+    c('a neighborhood, by name', 'anything going on in Land Park?', q({ words: 'land park' })),
+    c('free, one thing', 'free yoga tomorrow', q({ words: 'yoga', when: tomorrowIn(undefined, now) })),
+    c('a deal, loosely', 'any good deals?', q({ kind: 'sale' })),
   ]
 }
 
