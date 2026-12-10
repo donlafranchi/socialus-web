@@ -15,14 +15,16 @@ export async function chatAgentAction(turns: ChatTurn[]): Promise<{ ok: true; re
   const supabase = await createClient()
   if (!(await supabase.auth.getUser()).data.user) return { ok: false, error: 'Sign in to chat.' }
   const seed = await readSessionSeed()
-  // The town Explore last showed on this device, the way Explore asks for it; else the member's own.
-  const metroSlug = (await cookies()).get(METRO_COOKIE)?.value || null
+  // The member's own town, as Explore picks it; only a member with none falls back to the town this device last browsed.
+  const remembered = (await cookies()).get(METRO_COOKIE)?.value || null
   try {
     const reply = await runChatAgent(Array.isArray(turns) ? turns : [], {
       // The same read as Explore with its search box, Category and Date filters set.
       search: async ({ words, category, when }) => {
         const filters = { ...DEFAULT_BROWSE_FILTERS, tags: category ? [normalizeTag(category)] : [], date: when }
-        const snap = await loadBrowse(metroSlug, null, { withMap: false, seed, search: words, filters })
+        const read = (slug: string | null) => loadBrowse(slug, null, { withMap: false, seed, search: words, filters })
+        let snap = await read(null)
+        if (!snap.metro && remembered) snap = await read(remembered)
         console.info('[chatAgentAction] search', JSON.stringify({ words, category, when, town: snap.metro?.slug ?? null, found: snap.results.length }))
         return { town: snap.metro?.name ?? null, results: snap.results }
       },

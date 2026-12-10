@@ -153,7 +153,11 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
     for (const use of ordered) {
       if (use.name === 'search') {
         const query = chatQuery(use.input)
-        const out: Awaited<ReturnType<ChatSearch>> = query.words || query.category || query.when !== 'any' ? await search(query) : { town, results: [] }
+        if (!query.words && !query.category && query.when === 'any') {
+          results.push({ type: 'tool_result', tool_use_id: use.id, content: 'Give words, a category or a when.', is_error: true })
+          continue
+        }
+        const out = await search(query)
         town = out.town ?? town
         const listed = out.results.slice(0, MAX_LISTED)
         for (const r of listed) found.set(r.resultId, r)
