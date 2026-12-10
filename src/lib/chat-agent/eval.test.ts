@@ -56,4 +56,8 @@ describe('tomorrowIn', () => {
   it('is the next day in the town, not in UTC', () => {
     expect(tomorrowIn('America/Los_Angeles', new Date('2026-12-11T06:30:00Z'))).toBe('2026-12-11')
   })
+
+  it('is a calendar day, not 24 hours, on the night the clocks go back', () => {
+    expect(tomorrowIn('America/Los_Angeles', new Date('2026-11-01T07:30:00Z'))).toBe('2026-11-02')
+  })
 })

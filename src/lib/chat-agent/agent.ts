@@ -163,7 +163,7 @@ export async function runChatAgent(turns: readonly ChatTurn[], { search, fetch: 
         const out = await search(query)
         town = out.town ?? town
         const listed = out.results.slice(0, MAX_LISTED)
-        searches.push({ query, ids: out.results.map((r) => r.resultId) })
+        searches.push({ query, ids: listed.map((r) => r.resultId) })
         for (const r of listed) found.set(r.resultId, r)
         results.push({ type: 'tool_result', tool_use_id: use.id, content: JSON.stringify({ town: out.town ?? 'none chosen: ask the member to pick their town on Explore', results: listed.map(describeResult) }) })
       } else if (use.name === 'show' && !widget) {

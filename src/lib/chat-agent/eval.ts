@@ -3,6 +3,8 @@
 // the agent's searches reached at least one of those results. A case whose truth is empty has no data to test.
 import type { BrowseResult } from '@/lib/feed/browse-feed'
 import { POST_KINDS, type PostKind } from '@/lib/posts/kinds'
+import { METRO_TIME_ZONE } from '@/lib/metro/metro-time'
+import { shiftDays } from '@/lib/metro/metro-week'
 import type { AgentReply, ChatQuery, ChatTurn } from './agent'
 
 export type TruthQuery = Omit<ChatQuery, 'when'> & { when: string; postKinds?: PostKind[] }
@@ -41,9 +43,9 @@ const KIND_ASK: Record<PostKind, string> = {
   hiring: 'Is anyone hiring?',
 }
 
-/** YYYY-MM-DD for tomorrow in the town's time zone (Sacramento for now). */
-export function tomorrowIn(tz = 'America/Los_Angeles', now = new Date()): string {
-  return new Date(now.getTime() + 86_400_000).toLocaleDateString('en-CA', { timeZone: tz })
+/** YYYY-MM-DD for tomorrow in the town's time zone: today's date there, plus one calendar day. */
+export function tomorrowIn(tz = METRO_TIME_ZONE, now = new Date()): string {
+  return shiftDays(now.toLocaleDateString('en-CA', { timeZone: tz }), 1)
 }
 
 export function breakCases(now = new Date()): EvalCase[] {

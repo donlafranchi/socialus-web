@@ -14,6 +14,6 @@ export async function runChatEvalAction(): Promise<{ ok: true; rows: EvalRow[] }
   const read = await exploreReader()
   const search = await chatSearch()
   const rows = await runEval(read, (turns) => runChatAgent(turns, { search }))
-  console.info('[chat] eval', JSON.stringify(rows))
+  for (const row of rows) console.info('[chat] eval', JSON.stringify(row))
   return { ok: true, rows }
 }
