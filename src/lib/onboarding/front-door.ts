@@ -59,8 +59,10 @@ export const FRONT_DOOR_COPY = {
   pagesEmpty: 'Local Pages show here once your town opens.',
   zipAsk: 'First, what’s your zip code? It finds your town and is never shown to anyone.',
   haveAccount: 'Already a member? Sign in with your phone',
-  waitAsk: 'Leave your mobile number and we’ll text you when it opens. No account yet, and no code.',
-  visitsAsk: 'Do you visit Sacramento often?',
+  // The outside-Sacramento card, to the PM's direction (2026-12-10).
+  waitAsk: 'Leave your mobile number and we’ll text you when we open in your city. No account yet, and no code.',
+  visitsAsk: 'Do you find yourself in Sacramento often, and want local places to shop and visit there?',
+  makersNote: 'Make or sell things? We open a new city as soon as enough people there sign up, so signing up now brings us to you sooner.',
   visitsSignUp: 'Sign up with your phone',
   waitButton: 'Add me to the waitlist',
   waited: (town: string) => `You’re on the list for ${town}. We’ll text you when it opens. Searching is open now.`,

@@ -361,6 +361,9 @@ function WaitByPhone({
       <p className="text-body-sm text-[var(--color-fg-muted)]">
         {WAITING_COPY.notOpenBody}
       </p>
+      <p data-testid="makers-note" className="text-body-sm text-[var(--color-fg-muted)]">
+        {C.makersNote}
+      </p>
       <fieldset className="space-y-2">
         <legend className="text-body-sm text-[var(--color-fg)]">{C.visitsAsk}</legend>
         <label className="flex min-h-11 items-center gap-3 text-body-sm">
