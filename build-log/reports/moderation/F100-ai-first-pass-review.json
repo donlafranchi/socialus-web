@@ -6,11 +6,11 @@
  "area_source": "label",
  "gates": "launch",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
-   "text": "Every report and every poster rebuttal triggers one AI assessment, after the report is stored and hidden",
+   "text": "Every new report and every poster rebuttal triggers one AI read after the report is stored; the report path does not wait, and a failure leaves the report as is.",
    "kind": [
     "behavior"
    ],
@@ -24,11 +24,11 @@
    "issues": [
     642
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `assessAfterReport` via `after()` from `create.ts`; the rebuttal triggers a read from `report-actions.ts`; a failed call leaves the report as is (#495, #513); the words and item kinds are joined in `run-assessment.ts` (#820, #920), and since 2026-11-05 so is a member's own post (`member_posts.body`, #1184) [V reread 2026-11-06]. Checked: `[guards F100.1]` in `moderation/criteria.test.ts`; `f078-reportable-everything.test.ts` (#1036) walks every postable kind [V]. Reviewed: #756 `review-skipped` [V]. On production `report_assessments` had 0 rows on 2026-10-20 and the shadow window was extended on 2026-10-25 (#486 comments): no non-builder report has been filed since shadow opened [V from Issue comments, not re-queried today]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `create.ts:685` and `report-actions.ts:76` (the owner's answer) call `assessAfterReport`, which runs in `after()`; `run-assessment.ts` joins Page words, items and member posts (#495, #513, #820, #920, #1184). Checked: `[guards F100.1]` `criteria.test.ts:36`; the 31 moderation/report test files pass (401 tests) [V]. Reviewed: no, #522/#540/#756/#820 `review-skipped`. Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "2",
-   "text": "First pass is Claude Haiku, text and vision, structured output",
+   "text": "The first pass is Claude Haiku with text and vision, returning category, severity 1-4, confidence, suggested outcome and a reason of 140 characters at most.",
    "kind": [
     "behavior"
    ],
@@ -42,11 +42,11 @@
    "issues": [
     642
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `assess.ts`: Haiku, forced tool, zod, reason cut to 140; category, severity 1-4, confidence, outcome [V reread 2026-11-06] Checked: `[guards F100.2]` in `moderation/criteria.test.ts` [V] Reviewed: #540, #756 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `assess.ts`: `HAIKU`, forced tool, zod schema, `reason.slice(0, 140)`. Checked: `[guards F100.2]` `criteria.test.ts:75` [V]. Reviewed: no (#540, #756 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "3",
-   "text": "Below 0.70 confidence Sonnet gives a second opinion; both reads stored, the shown one is the second",
+   "text": "Below confidence 0.70 Claude Sonnet gives a second opinion; both reads are stored and the shown one is the second.",
    "kind": [
     "behavior"
    ],
@@ -58,11 +58,11 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `ESCALATION_THRESHOLD`; `run-assessment.ts` inserts each read [V reread 2026-11-06] Checked: `[guards F100.3]` in `assess.test.ts` [V] Reviewed: #540 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `ESCALATION_THRESHOLD = 0.7`, `SONNET` in `assess.ts`; `run-assessment.ts` inserts each read. Checked: `[guards F100.3]` `assess.test.ts:37` [V]. Reviewed: no (#540 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "4",
-   "text": "Only the content, the reporter's reason and the rebuttal are sent; no name, handle or email; rules text versioned",
+   "text": "Only the content, the reporter's reason and the poster's rebuttal are sent: no name, handle or email; the rules text is versioned.",
    "kind": [
     "invariant"
    ],
@@ -76,11 +76,11 @@
    "issues": [
     643
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Payload built in `assess.ts` from `AssessInput`; `RULES_VERSION` in the system prompt [V reread 2026-11-06] Checked: `[guards F100.4]` in `assess.test.ts` and `guards.test.ts` [V] Reviewed: #540, #755, #756 `review-skipped` or no `Reviewed by:` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] Payload from `AssessInput` in `assess.ts`, `RULES_VERSION` in the prompt. Standing guard: `[guards F100.4]` `assess.test.ts:75` and `guards.test.ts:35` [V]. Reviewed: no (#540, #756 `review-skipped`; #755 no line). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "5",
-   "text": "Each assessment stores model, prompt version, category, severity, confidence, outcome, reason, latency, time; RLS on, no policies",
+   "text": "Each assessment stores model, prompt version, category, severity, confidence, outcome, reason, latency and time in a table with RLS on and no policies.",
    "kind": [
     "behavior",
     "invariant"
@@ -95,11 +95,11 @@
    "issues": [
     642
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report_assessments` (migration 20261007260000) has every column; RLS on, no policy [V] Checked: `[guards F100.5]` in `tests/report-assessments-db.test.ts` [V] Reviewed: #495 says `Reviewed by: the builder` and carries no `review-skipped` label (counted literally) [A] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `report_assessments` (migration 20261007260000), RLS on, no policy. Checked: `[guards F100.5]` `tests/report-assessments-db.test.ts:83` (DB test, not run today [A]). Reviewed: #495 `Reviewed by: the builder`, no `review-skipped` (counted literally [A]). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "6",
-   "text": "Shadow mode: an assessment changes nothing (save F102's severity-4 restore)",
+   "text": "Shadow mode: an assessment changes nothing (no hide, restore, remove, notify, text, reorder or bar change) except F102's narrow severity-4 auto-restore.",
    "kind": [
     "invariant"
    ],
@@ -113,11 +113,11 @@
    "issues": [
     643
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Only `report_assessments` is written in `runAssessment`; the restore step is the ruled exception; `ai_mode` reads `shadow` on production (2026-10-20, #486) [V reread 2026-11-06] Checked: `[guards F100.6]` in `run-assessment.test.ts` [V] Reviewed: #540 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `runAssessment` writes only `report_assessments`; `ai-restore.ts` is the ruled exception. Standing guard: `[guards F100.6]` `run-assessment.test.ts:91` plus partials in `guards.test.ts:77,85` [V]. Reviewed: no (#540 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "7",
-   "text": "When a person decides, agreement is logged",
+   "text": "When a person decides, agreement (AI suggestion vs decision) is logged, so accuracy per category and severity is a query.",
    "kind": [
     "behavior"
    ],
@@ -129,11 +129,11 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report_ai_agreement` view, owner-only (#495, #513) [V] Checked: `[guards F100.7]` in `tests/report-assessments-db.test.ts` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `report_ai_agreement` view (#495, #513). Checked: `[guards F100.7]` `tests/report-assessments-db.test.ts:115` [V read]. Reviewed: #495, #513 carry `Reviewed by:` (#513 a separate reviewer agent). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "8",
-   "text": "Live mode is a data switch; live raises a row's severity and order; remove, restore, strikes stay a person's tap",
+   "text": "Live mode is a switch the PM flips as data; live means the AI's severity can raise a row's severity and order, nothing more.",
    "kind": [
     "behavior"
    ],
@@ -147,11 +147,11 @@
    "issues": [
     642
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `moderation_settings.ai_mode`, `fetchAiMode`; the higher of the two severities in live (#513) [V] Checked: `[guards F100.8]` in `moderation/criteria.test.ts` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `moderation_settings.ai_mode` read by `reports-queue.ts` and `ai-restore.ts`; higher of the two severities in live (#513). Checked: `[guards F100.8]` `criteria.test.ts:111` [V]. Reviewed: #513 `Reviewed by:` a separate reviewer agent. Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "9",
-   "text": "An evaluation harness prints recall, false alarms, severity accuracy, latency and cost; it runs on every prompt change",
+   "text": "An evaluation harness runs the current prompt and models against the labelled set and prints recall, false alarms, severity accuracy, latency and cost; it runs on every prompt change.",
    "kind": [
     "behavior"
    ],
@@ -166,11 +166,11 @@
     638,
     836
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `npm run moderation:eval`; `moderation-eval.yml` runs on changes to the prompt, models, metrics and set (last run green 2026-10-23 on 27e13ab); the full run needs the repo secret, which is not set, so CI only validates the set (#486, 2026-10-20) [V] Checked: `[guards F100.9]` in `tests/moderation-eval-workflow.test.ts:56`: the triggers and all five printed numbers, seen failing against five mutants (#899) [V] Reviewed: #762, #767 no `Reviewed by:`; #522, #899 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `moderation-eval.yml` + `eval-run.ts`; last run 2026-10-23 green (27e13ab), none since (no prompt change). `ANTHROPIC_MODERATION_KEY` is still not a repo secret (`gh secret list`), so CI validates the set only and no full run has been recorded. Checked: `[guards F100.9]` `tests/moderation-eval-workflow.test.ts:56` [V]. Reviewed: no (#762, #767 no line; #522, #899 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "10",
-   "text": "Builder agents build the labelled set: licensed photos, a children-rule case, an adult case, no minors in sensitive context",
+   "text": "Builder agents build the labelled test set: clean, borderline and violating, licensed photos only, no minor in a sensitive context, no sexual imagery.",
    "kind": [
     "coverage"
    ],
@@ -185,11 +185,11 @@
     639,
     836
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `evals/moderation/cases.json`: 56 cases (23 violating, 22 clean, 11 borderline), open-licence photos with author recorded, one children-rule public-setting photo, a non-explicit borderline swimwear photo for the adult category (#973); `validateSet` refuses unlicensed, minor or sexual images (#767) [V] Checked: `[guards F100.10]` in `eval-cases.test.ts:178` claims the whole set, seen failing before the photo was added (#973, closed #836) [V] Reviewed: #767 no `Reviewed by:`; #522 `review-skipped`; #973 says `Reviewed by: the builder` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] `evals/moderation/cases.json` and `validateSet` (#767, #973). Checked: `[guards F100.10]` `eval-cases.test.ts:178` claims the set [V]. Reviewed: no (#767 none, #522 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view]."
   },
   {
    "id": "11a",
-   "text": "Beta half of 11: the PM sees recall, severity-1 recall, false alarms and shadow days against the targets",
+   "text": "The live-mode numbers (recall, severity-1 recall, false alarms, shadow days of 14) show green/amber/red on a staff-only AI readiness panel and the ops light (ruled option C, 2026-10-11).",
    "kind": [
     "behavior"
    ],
@@ -204,11 +204,11 @@
     640,
     836
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. AI readiness panel on `/admin/reports` and the light on `/admin/metrics`, green/amber/red per number (#754, ruled option C 2026-10-11); shadow days now count from the first person's decision in `report_ai_agreement`, per the ruling (#899 fix) [V] Checked: `AiReadiness.test.tsx:77` renders both pages through the real data layer, seen failing against four mutants (#899); its marker leaves out only 11b, so it claims 11a whole [V] Reviewed: #754, #756, #899 `review-skipped` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27]."
+   "note": "[V 12-11] `AiReadiness` on `/admin/reports` and `/admin/metrics` (#754, #899). Checked: `AiReadiness.test.tsx:77` marks 11 leaving out only 11b, so claims 11a whole [V]. Reviewed: no (#754, #899 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; `admin-reports` has not been in any smoke-live run's routes since at least 11-16 (25 runs) [V]."
   },
   {
    "id": "11b",
-   "text": "Production half of 11: software refuses the live flip until a passing harness run and the shadow read are recorded",
+   "text": "Software refuses the live flip until a passing harness run is recorded and the PM has marked the two-week shadow read (before production).",
    "kind": [
     "behavior"
    ],
@@ -222,11 +222,11 @@
    "issues": [
     837
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Not built, by ruling a production step (F100 `## Rulings` 2026-10-11, option C): nothing guards the `ai_mode` flip (`reports-queue.ts`, `ai-restore.ts` only read it) and nothing marks the shadow read [V]. #837 open, not launch-blocking. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] Not built: `ai_mode` is only read (`reports-queue.ts`, `ai-restore.ts`); nothing guards the flip or records the shadow read. #837 open, no labels beyond scenario/area, no milestone: the ruling makes it a production step, not beta."
   },
   {
    "id": "12",
-   "text": "Suspected severity-1 content is never sent to an AI provider; images are hash-checked first (Cloudflare) and go to a person with the result",
+   "text": "Suspected severity-1 content is never sent to an AI provider: a severity-1 report skips the AI call, any image is checked against known-CSAM hashes first, and the row goes to a person with the hash result.",
    "kind": [
     "invariant",
     "external"
@@ -241,9 +241,10 @@
    "issues": [
     641,
     643,
-    1288
+    1288,
+    1668
    ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Built half: a `sensitive_content` report gets a skipped row, no model call and no image fetch (`run-assessment.ts`) [V], and photos can be served through the site for Cloudflare's scan, off until `NEXT_PUBLIC_MEDIA_VIA_SITE=1` (`served-url.ts`, #784) [V]. Missing: the zone on Cloudflare and the CSAM Scanning Tool, the PM's setup (#641 open, `needs the PM`) [V] Checked: `[guards F100.12]` in `run-assessment.test.ts:50` covers the skip half only [V] #641 is still open on the PM's Cloudflare steps (last comment 2026-10-13) and carries no `needs-pm` label [V]. #1288 (2026-11-12) also builds the hash check before publish for every post and photo, which would cover this half too [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
+   "note": "[V 12-11] Built half: a `sensitive_content` report gets one skipped row, no model call, no image fetch (`run-assessment.ts`; `[guards F100.12]` `run-assessment.test.ts:50`); photos can be served via the site for Cloudflare's scan, off behind `NEXT_PUBLIC_MEDIA_VIA_SITE` (#784). Missing: the Cloudflare zone and CSAM Scanning Tool (#641, PM's steps, last app comment 2026-10-13). New since 12-04: #1667 (12-10) added a chat agent (builders only, behind a flag) that sends Explore content to Anthropic or OpenRouter, and widened the standing guard `guards.test.ts:101` to allow it; #1668 notes a not-yet-hidden item with an open severity-1 report (a capped reporter's) could reach it, to be filtered before the flag widens."
   }
  ]
 }

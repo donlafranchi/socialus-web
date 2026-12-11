@@ -6915,7 +6915,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "moderation/F058-report-and-remove-a-photo.md",
    "n": 6,
    "totals": {
@@ -6940,8 +6940,8 @@
      "unknown": 1
     },
     "smoked": {
-     "yes": 0,
-     "no": 2,
+     "yes": 2,
+     "no": 0,
      "unknown": 4
     },
     "pm_looked": {
@@ -6963,19 +6963,18 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       578
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Smoked: no. The 11-29 run was red on `page` for the member (and ownerBusiness, operator), after the last merge; it was the member's green `page` on 11-26 that made this yes. `ReportControl` on the Page and post cards, its entries labelled \"Report this Page\", \"Report this Page's photo\", \"Report this post\" (#938, 647eccb); `sendReportAction` refuses signed-out callers (#81, #82); #1184 added a third subject, a member's own post, to the same control (`subjectKind` `member_post`) [V reread 2026-11-20]; since then `sendReportAction` reads the member from the verified token (`viewerId`, #1269), still refusing signed-out callers, and its test still passes [V]. Checked: `[guards F058.1]` in `f058-criteria.test.tsx` [V]. Reviewed: #81, #82 carry no `Reviewed by:`; #938 does [V]. Shipped: deploy-health began 2026-09-16, after #81 and #82 merged on 14 Sep, so no run exists for them; #938 green [V]. Smoked: yes. `smoke-live` on `main` 2026-11-19 (05178ea, the current head) was green on `page` for the signed-out and signed-in personas, after every merge that touched it; the run opens the screen and sends no report [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: `smoke-live` on `main` 2026-11-26 (71107bc) was green on `page` for the signed-out, stranger, member and business-owner personas and red for the operator (\"the page did not open in time\", #1166); the member is this criterion's actor, so it stays yes [V gh run view 2026-11-27].",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `sendReportAction` refuses signed-out callers and passes the member's words through for a Page and a post; the shop page and its posts carry the report control (#81, #82; #938 relabelled; #1184 added member posts) [V]. Checked: `[guards F058.1]` in `src/actions/report/f058-criteria.test.tsx` [V]. Reviewed: #81 and #82 carry no `Reviewed by:` [V]. Shipped: #81 and #82 (0007a1a, c2b1ce1) merged 2026-09-14, before the first deploy-health run (2026-09-16), so no run exists; #938 and #1184 green [V]. Smoked: yes, `smoke-live` 2026-12-06 on `main` 7545296 (and 12-05, 3cc7ce2) was green on `page` for member, stranger, ownerBusiness and operator, after the last building merge (#1184, 11-05); it loads the page, it sends no report [V]. Was no last week (11-29 run red on `page`).",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -6992,7 +6991,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: Back to active with new text: socialus-plan #458 (2026-11-27, after the last report) amended criterion 2 to the newer D-0076 ruling, which is word for word F078 criterion 2. Built: `create.ts` `shouldHide` needs a prior report from another member; the first report writes a courtesy notice (#706) [V]. Checked: the named check `[guards F078.2]` in `f078-criteria.test.ts` asserts exactly this (seen failing against four mutants, #901); no `[guards F058.2]` marker exists, so the link is by identical text, not by marker [V grep]. Reviewed: #706 `review-skipped`. Shipped: green on #494, #499, #506, #706. Smoked: no live address sends a report; unknown.",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `create.ts` counts prior reports by other members (`priorByOthers`) before `shouldHide`; the first report writes a courtesy notice (#706) [V]. Checked: `[guards F078.2]` in `src/actions/report/f078-criteria.test.ts` asserts exactly this text (F058.2 was amended 2026-11-27 to F078.2's words); no `[guards F058.2]` marker exists, the link is by identical text [V grep]. Reviewed: #706 `review-skipped`, #494 and #499 `review-skipped` [V]. Shipped: deploy-health green on #494, #499, #506, #706 [V]. Smoked: no live run sends a report; unknown.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7017,7 +7016,7 @@
      "issues": [
       578
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report.remove` and `report.reverse` refuse a member, an owner and an unset operator before the database; `/admin/reports` is 404 to others [V] reread 2026-11-06. Checked: `[guards F058.3]` in `f058-criteria.test.tsx` [V] Reviewed: #151 no `Reviewed by:` [V] Shipped: deploy-health green on #151 (311a373, 2026-09-17) [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `reportDecide` and `reportReverse` refuse a member, a Page owner and everyone when no operator is set, before any query; `/admin/reports` requires `reports.review` [V]. Checked: `[guards F058.3]` in `f058-criteria.test.tsx`, a standing guard on every decision handler [V]. Reviewed: #151 carries no `Reviewed by:` [V]. Shipped: deploy-health green on #151 (311a373) [V]. Smoked: unknown. `admin-reports` is in no `smoke-live` run's routes back to 2026-11-16 (25 runs) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7037,19 +7036,18 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       577,
       833
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Smoked stays no: `page` red for the operator again on 11-29. `report.remove` sets `photo_removed_at`, keeps the URL, writes `report_decisions`; Page, share cards, Browse and the map read it (#779) [V] reread 2026-11-06. Checked: `[guards F058.4]` in `tests/f058-remove-every-surface-db.test.ts`, seen failing against five mutants (#912, closed #833); the map marker in `useMapPages.test.ts:82` stays partial [V] Reviewed: #151, #152, #779 carry no `Reviewed by:`; #912 does [V] Shipped: deploy-health green on #151 (311a373), #152 (1c1b0c9), #779 (a265d7c) and #912 (99c10e5) [V] Smoked: yes. `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore` and `page`, after #1172 and #1181 changed both; the smoke removes no photo, it opens the screens that read the projection [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: now no. The latest run covering `page`, `main` 2026-11-26 (71107bc), was red on it for the operator (\"the page did not open in time\", #1166), though green on `explore` (11-25, 11-26) and on `page` for the other personas; a removal is seen by every viewer [V gh run view 2026-11-27].",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: removal sets `photo_removed_at`, keeps `photo_url`, writes `report_decisions`; Page, share cards, Browse and the map read it (#151, #152, #779) [V grep]. Checked: `[guards F058.4]` in `tests/f058-remove-every-surface-db.test.ts` (DB test, not run locally today [A] it runs in CI; seen failing against five mutants in #912); the map marker in `useMapPages.test.ts` is partial [V]. Reviewed: #151, #152, #779 carry no `Reviewed by:`; #912 does [V]. Shipped: deploy-health green on 311a373, 1c1b0c9, a265d7c, 99c10e5 [V]. Smoked: yes, `page` and `explore` green on `main` 2026-12-06 (7545296) and `explore-map` green 2026-12-11 (ae6f491), all after the last building merge; the smoke removes no photo, it opens the screens that read the projection [V]. Was no last week (11-29 `page` red).",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -7069,7 +7067,7 @@
      "issues": [
       578
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Every report lands in the `/admin/reports` queue; urgent categories also alert the operator, by email through Resend until Twilio exists (#751), by SMS only if Twilio values are ever set; the 2026-11-12 ruling makes email the way for now (#707 stays open for sign-in codes) [V] reread 2026-11-06. Checked: `[guards F058.5]` in `f058-criteria.test.tsx` [V] Reviewed: #151 no `Reviewed by:` [V] Shipped: deploy-health green on #151 (311a373) and #751 (ebce891) [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: every report is inserted into `public.reports`, which `/admin/reports` reads; urgent categories also email the operator through Resend (#751; email for now per the 2026-11-12 ruling) [V]. Checked: `[guards F058.5]` in `f058-criteria.test.tsx` [V]. Reviewed: #151 carries no `Reviewed by:`; #751 none either [V]. Shipped: deploy-health green on #151 (311a373) and #751 (ebce891) [V]. Smoked: unknown. `admin-reports` is in no `smoke-live` run's routes back to 2026-11-16 (25 runs) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7094,7 +7092,7 @@
      "issues": [
       578
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report_decisions` append-only, `reverses_decision_id`, history on the card, one reversal per decision [V] reread 2026-11-06. Checked: `[guards F058.6]` in `f058-criteria.test.tsx` [V] Reviewed: #152 no `Reviewed by:` [V] Shipped: deploy-health green on #152 (1c1b0c9, 2026-09-18) [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `report_decisions` append-only, an undo inserts a row with `reverses_decision_id`, one reversal per decision, history on the card (#152) [V]. Checked: `[guards F058.6]` in `f058-criteria.test.tsx` [V]. Reviewed: #152 carries no `Reviewed by:` [V]. Shipped: deploy-health green on #152 (1c1b0c9) [V]. Smoked: unknown. `admin-reports` is in no `smoke-live` run's routes back to 2026-11-16 (25 runs) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7112,7 +7110,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-11",
    "path": "moderation/F078-flagged-content-hides-itself.md",
    "n": 12,
    "totals": {
@@ -7151,7 +7149,7 @@
    "criteria": [
     {
      "id": "1",
-     "text": "Anything a member can post is reportable (photos, Pages, announcements, posts); a report triggers agent classification",
+     "text": "Anything a member can post is reportable (photos, Pages, announcements, posts), and a report triggers agent classification by category and score",
      "kind": [
       "behavior"
      ],
@@ -7166,7 +7164,7 @@
       625,
       1005
      ],
-     "note": "Six subject kinds go through `report.create`: Page photo, Page picture, post, post photo, the Page's own words (`page_words`, #820, closed #625) and a featured product or service (`page_item`, #920); the checks on `reports`, `member_notices` and `legal_holds` carry all six (migration 20261019013909); `run-assessment.ts` joins each kind's text and photo for the shadow read [V] Checked: `[guards F078.1]` in `f078-reportable-everything.test.ts:163` (#1036, closed #1005): every registered action is classified as a poster or as posting nothing, every poster's kind is accepted and stored and queued for the AI read, and no other kind is accepted; seen failing against eight mutants; F117 (#1081) and F118 (#1093) added their new actions to its classification [V] Reviewed: #820 `review-skipped`; #499, #513 clean; #920 carries `Reviewed by:` [V] Shipped: deploy-health green on #820 (e82442f), #920 (0aa3c68) and #1036 (3e5020d) [V] Smoked: yes. `smoke-live` on `main` 2026-11-19 (05178ea, the current head) was green on `page` for the signed-out and signed-in personas, after every merge that touched it; the run opens the screen and sends no report; the menu entries render [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: `smoke-live` on `main` 2026-11-26 (71107bc) was green on `page` for the signed-out, stranger, member and business-owner personas and red for the operator (\"the page did not open in time\", #1166); the member is this criterion's actor, so it stays yes [V gh run view 2026-11-27].",
+     "note": "Built: `report.create` takes Page photo, Page picture, post, post photo, a Page's own words (#820) and a featured product or service (#920); the shadow AI read classifies (F100) [V]. Checked: `[guards F078.1]` `f078-reportable-everything.test.ts:174` (#1036) [V]. Reviewed: no; #494, #499, #820 `review-skipped` [V]. Shipped: deploy-health green on every building merge [V]. Smoked: yes; `smoke-live` 2026-12-06 (7545296d, after the last building merge) green on `page` for all five personas, where the Report entries sit [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-LOOKED"
@@ -7176,7 +7174,7 @@
     },
     {
      "id": "2",
-     "text": "A first report leaves the post up and sends a courtesy notice; a second report from a different member hides it and sends it to a person",
+     "text": "A first report leaves the post up and sends its owner a courtesy notice; a second report from a different member hides it and sends it to a person on our team",
      "kind": [
       "behavior"
      ],
@@ -7190,7 +7188,7 @@
      "issues": [
       834
      ],
-     "note": "`create.ts`: `shouldHide` needs `priorByOthers > 0`; the first report writes a courtesy notice (#706) [V] Checked: `[guards F078.2]` in `f078-criteria.test.ts:241`, seen failing against four mutants (#901, closed #834) [V] Reviewed: #706 `review-skipped` [V] Shipped: green on #494, #499, #506, #706 [V] Smoked: the `report-sent` route exists in `evals/screens/routes.ts` but `smoke-live` has no live address for it (`LIVE_PATHS` in `evals/smoke/live.spec.ts`), so no run sends a report [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `create.ts:609-623` hides only when `priorByOthers > 0`; a first report writes a `member_notices` courtesy row (#706) [V]. Checked: `[guards F078.2]` `f078-criteria.test.ts:241` [V]. Reviewed: #706 `review-skipped`, no `Reviewed by:` line [V]. Shipped: green [V]. Smoked: unknown; `smoke-live` has no live address for `report-sheet`/`report-sent` (`LIVE_PATHS`, `evals/smoke/live.spec.ts`), so no run sends a report [V]. Open spec #1588 (needs-pm) asks whether 'a person on our team' still holds; no live ruling in the scenario changes this yet [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7201,7 +7199,7 @@
     },
     {
      "id": "3",
-     "text": "Poster told at once, in-app (never email), with the category, the reporter's reason and a plain explanation",
+     "text": "The poster is told at once, in-app and never by email, with the category, the reporter's reason and a plain explanation: a courtesy notice on a first report, a takedown notice when it hides",
      "kind": [
       "behavior",
       "invariant"
@@ -7217,7 +7215,7 @@
       628,
       629
      ],
-     "note": "`member_notices` row written in the hide transaction; `YouNotices` on `/you`; child content sends none by ruling (F078 criterion 8) [V] Checked: `[guards F078.3]` in `f078-criteria.test.ts:72`; the never-email guard in `f078-guards.test.ts:21` is partial on purpose (the in-app write is the handler's check) [V] Reviewed: #494, #706 `review-skipped` [V] Shipped: green [V] Smoked: yes. `smoke-live` on `main` 2026-11-19 (05178ea) was green on `you`, after #1172 changed it; the notices list renders and none is seeded, so no answer is tapped [A]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: no run since 11-19 covered `you` and nothing changed it, so the 11-19 green run still stands [V gh run view 2026-11-27].",
+     "note": "Built: `member_notices` row in the report transaction; `YouNotices` on `/you`; child content sends none by criterion 8 [V]. Checked: `[guards F078.3]` `f078-criteria.test.ts:72`; standing never-email guard `src/lib/reports/f078-guards.test.ts:21` (partial by design, the in-app half is the handler's test) [V]. Reviewed: #494, #706 `review-skipped`; #776 has no `Reviewed by:` [V]. Shipped: green [V]. Smoked: yes; `smoke-live` 2026-12-06 (7545296d) green on `you` for all personas; no notice is seeded, so none is opened [A]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-LOOKED"
@@ -7227,7 +7225,7 @@
     },
     {
      "id": "4a",
-     "text": "The poster can submit one explanation; an unanswered takedown stays hidden and closes itself",
+     "text": "The poster can submit one explanation rebutting the reason; an unanswered takedown stays hidden and closes itself",
      "kind": [
       "behavior"
      ],
@@ -7244,7 +7242,7 @@
       834,
       1020
      ],
-     "note": "`report.answer` one per hide, a single \"This is a mistake\" button (#706); an unanswered hide closes after 14 days (#773) [V] Checked: `f078-criteria.test.ts:300` (the #834 check, seen failing against three mutants in #901) now carries `[guards F078.4 partial: ...]` since #1035 (closed #1020: the scenario has no 4a, so the marker cites 4); its only exclusion is the retired 4b clause, so it claims all of 4a [V] Reviewed: #706, #773 `review-skipped` [V] Shipped: #1035 (c3845a8) green [V] Smoked: the answer button lives on `/you` behind a seeded notice; no run has one [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `report.answer` takes one answer per hide (#706); an unanswered hide lapses after 14 days (#773) [V]. Checked: `f078-criteria.test.ts:300` `[guards F078.4 partial: ...]` excludes only the retired clause (4b), so it claims all of 4a [V]. Reviewed: #706, #773 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; the answer lives on `/you` behind a seeded notice and no run has one [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7269,14 +7267,14 @@
      "issues": [
       626
      ],
-     "note": "RETIRED. Overtaken by the 2026-10-11 courtesy-notice ruling in F078 `## Rulings` (and criterion 6): a second report now sends the item to a person. The partial markers at `f078-criteria.test.ts:169` and `:300` say so. The scenario still carries the old clause in criterion 4; `sync-roadmap` amends it [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "RETIRED: overtaken by the 2026-10-11 ruling in F078 `## Rulings` (courtesy notice first): a second report from a different member also sends the item to a person. The markers at `f078-criteria.test.ts:169`, `:300` and `f078-guards.test.ts:39` say so; `sync-roadmap` amends the scenario [V].",
      "gaps": [],
      "score": 0,
      "red": false
     },
     {
      "id": "5",
-     "text": "Threat-of-harm or children-category flags alert the PM at once by email (2026-11-12); everything else queues in a mobile review view",
+     "text": "Threat-of-harm or children flags alert the PM at once by email (2026-11-12); everything else queues for review",
      "kind": [
       "behavior",
       "external"
@@ -7291,7 +7289,7 @@
      "issues": [
       628
      ],
-     "note": "`alertOperator` after commit: email through Resend, which is what the 2026-11-12 ruling in F078 `## Rulings` settles for now (\"the urgent-report alert reaches the PM by email for now\", [for now]); it sends SMS instead when Twilio values exist [V reread 2026-11-20, `src/actions/report/create.ts:691`, `src/lib/notify/email.ts`]. The mobile queue is `/admin/reports`. #707 (Twilio) stays open for sign-in codes and no longer gates this criterion. The alert text says \"hid a Page photo\" for a picture, post photo, words or item too (#901's note) [V] Checked: `[guards F078.5]` in `f078-criteria.test.ts:95`, which carries `partial` notes only about SMS once Twilio exists [V] Reviewed: #483 `review-skipped`; #751 no `Reviewed by:` [V] Shipped: green on #483 and #751 [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `alertOperator` after commit (`create.ts`), email through Resend to ADMIN_EMAILS, SMS only once Twilio values exist (`src/lib/notify/operator-alert.ts`), as the 2026-11-12 ruling settles [V]. Checked: `[guards F078.5]` `f078-criteria.test.ts:95`; partials in `operator-alert.test.ts:17,42` [V]. Reviewed: #483 `review-skipped`; #751 no `Reviewed by:` [V]. Shipped: green [V]. Smoked: unknown; no run sends an urgent report, and Resend delivery is not observed [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7302,7 +7300,7 @@
     },
     {
      "id": "6",
-     "text": "Every report lands in the same queue, whether or not it hid anything",
+     "text": "Every report lands in the same queue for an unhurried look, whether or not it hid anything",
      "kind": [
       "behavior"
      ],
@@ -7316,7 +7314,7 @@
      "issues": [
       628
      ],
-     "note": "A report is always stored and queued; hiding is separate (`create.ts`) [V] Checked: `[guards F078.6]` in `f078-criteria.test.ts:120` [V] Reviewed: #706 `review-skipped` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: every report is stored and its subject queued (`create.ts:549-580`); hiding is a separate decision [V]. Checked: `[guards F078.6]` `f078-criteria.test.ts:120` [V]. Reviewed: #706 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no `smoke-live` run in the last 25 (back to 11-16) has had `admin-reports` in its routes [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7327,7 +7325,7 @@
     },
     {
      "id": "7",
-     "text": "The hide bar stays per-metro data, no migration or deploy; zero at launch; unresolved metro uses zero",
+     "text": "The hide bar is per-metro data changed without a migration or deploy; it sits at zero at launch with the AI in shadow; unresolved metro uses zero",
      "kind": [
       "behavior"
      ],
@@ -7341,7 +7339,7 @@
      "issues": [
       628
      ],
-     "note": "`metro_polygons.hide_bar` coalesces to 0, min() on overlap; the AI stays in shadow so no score drives hiding, as ruled (#626) [V] Checked: `[guards F078.7]` in `f078-criteria.test.ts:136` [V] Reviewed: #494 `review-skipped` [V] Smoked: a data value, no screen shows it [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `BAR_OF_LOCATION` in `create.ts:160` reads `metro_polygons.hide_bar`, `coalesce(min(...), 0)`; no score drives hiding (#626 option A) [V]. Checked: `[guards F078.7]` `f078-criteria.test.ts:136` [V]. Reviewed: #494 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; a data value no screen shows [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7352,7 +7350,7 @@
     },
     {
      "id": "8",
-     "text": "A Threat of harm or Sensitive content report hides at once, on the first report, at any bar",
+     "text": "Threat of harm or Sensitive content hides at once on the first report, whatever the bar; child content does not go back to the poster",
      "kind": [
       "invariant"
      ],
@@ -7364,7 +7362,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`URGENT_CATEGORIES` bypass the bar, the courtesy step and the reporter limits (`create.ts`) [V] Checked: `[guards F078.8]` in `create.test.ts:561` [V] Reviewed: #483 `review-skipped` [V] Smoked: no run sends a report [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `URGENT_CATEGORIES` (`src/lib/reports/categories`) bypass the bar, the courtesy step and the reporter limits (`create.ts:601-620`) [V]. Checked: standing guard `[guards F078.8]` `create.test.ts:561` [V]. Reviewed: #483 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; `smoke-live` has no live address for `report-sheet`/`report-sent` (`LIVE_PATHS`, `evals/smoke/live.spec.ts`), so no run sends a report [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7387,7 +7385,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Handler and sheet both refuse [V] Checked: `[guards F078.9]` in `create.test.ts:453` and `ReportControl.test.tsx:159` [V] Reviewed: #706, #705 `review-skipped` [V] Smoked: the `report-sheet` route exists but `smoke-live` has no live address for it [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: the handler refuses a report without a category and the sheet's Send stays off until one is picked [V]. Checked: `[guards F078.9]` `create.test.ts:453` and `ReportControl.test.tsx:159` [V]. Reviewed: #706, #705 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; `smoke-live` has no live address for `report-sheet`/`report-sent` (`LIVE_PATHS`, `evals/smoke/live.spec.ts`), so no run sends a report [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7398,7 +7396,7 @@
     },
     {
      "id": "10",
-     "text": "Before sending, the reporter is told misuse has consequences; rejected reports are strikes and after three stop hiding",
+     "text": "Before sending, the reporter is told misusing reports has consequences; rejected reports are strikes and after three that person's reports stop hiding",
      "kind": [
       "behavior"
      ],
@@ -7412,7 +7410,7 @@
      "issues": [
       834
      ],
-     "note": "Sheet lines `reportCourtesy` and `reportUrgentSkip` end \"Please don't misuse reports.\" (no numbers, per the 2026-10-11 copy ruling; untouched by #1087) [V]; strikes counted at report time in `create.ts` [V] Checked: `[guards F078.10]` in `f078-criteria.test.ts:335` claims the line before Send and the strikes together, seen failing against three mutants (#901); the strikes-only marker in `create.test.ts:793` is partial [V] Reviewed: #706 `review-skipped` [V] Smoked: no run opens the sheet [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `copy.ts:16,18` end \"Please don't misuse reports.\" (no numbers, per the 2026-10-11 copy ruling), shown before Send (`ReportSheet.tsx:109`); strikes counted in `create.ts` [V]. Checked: `[guards F078.10]` `f078-criteria.test.ts:335`; strikes partial `create.test.ts:793` [V]. Reviewed: #706 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; `smoke-live` has no live address for `report-sheet`/`report-sent` (`LIVE_PATHS`, `evals/smoke/live.spec.ts`), so no run sends a report [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7423,7 +7421,7 @@
     },
     {
      "id": "11",
-     "text": "Every string in the report path is kind and gracious; wording is Don's",
+     "text": "Every string in the report path, to reporter and poster, is kind and gracious; wording is the PM's",
      "kind": [
       "behavior"
      ],
@@ -7438,7 +7436,7 @@
       627,
       834
      ],
-     "note": "Strings from the PM's recorded copy calls (#706; `copy.ts`, `notices.ts`, `ReportSheet.tsx`); #938 relabelled the menu entries [V]. #1087 (2026-10-26, under #1078: ship under the voice rules, the PM edits live) rewrote the two after-send lines (\"The Page owner gets a courtesy notice first. Thanks for being decent.\" / \"It's being sent to a person from our team. Thanks for being decent.\") and the 911 line; the sheet's intro, the misuse lines and the poster notices are unchanged [V] Checked: `report-path-copy.test.tsx:62` asserts every reporter and poster string against the PM's rules (no numbers in the warning, \"a person from our team\", no developer string), seen failing against four mutants (#901), green on main after #1087; its marker leaves out only the PM's storyboard approval, which is a look, not a test, so it counts here [V] Reviewed: #706 `review-skipped`; #1087 carries `Reviewed by:` and a posted review [V] Shipped: #706 (b628e62) and #1087 (8b313b0) green [V] Smoked: no run opens the sheet [V] PM looked: #1087 opened with a Review block for his look on socialus.org; nothing ticked; the storyboard (socialus-plan #94) is still open [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: report-path strings in `copy.ts`, `notices.ts`, `ReportSheet.tsx`, after-send lines rewritten by #1087 under the voice rules [V]. Checked: yes; `report-path-copy.test.tsx:62` asserts every reporter and poster string against the PM's copy rulings; its partial excludes only the PM's own approval of the storyboard (socialus-plan #94, still open), which is the PM-looked cell, not a test [V]. Reviewed: #706 `review-skipped`; #1087 carries a posted second-session review [V]. Shipped: green [V]. Smoked: unknown; `smoke-live` has no live address for `report-sheet`/`report-sent` (`LIVE_PATHS`, `evals/smoke/live.spec.ts`), so no run sends a report [V]. #1679 (12-10) added a copy inventory and voice check; no report-path string changed [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7463,7 +7461,7 @@
      "issues": [
       834
      ],
-     "note": "`create.ts` counts `priorByOthers`; one member filing twice hides nothing (#706, ruled 2026-10-11) [V] Checked: `[guards F078.12]` in `f078-criteria.test.ts:271`, seen failing against two mutants (#901) [V] Reviewed: #706 `review-skipped` [V] Smoked: no run sends a report [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `create.ts:507-525` counts `priorByOthers`; `priorBySameMember` never hides (#706) [V]. Checked: `[guards F078.12]` `f078-criteria.test.ts:271` [V]. Reviewed: #706 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; `smoke-live` has no live address for `report-sheet`/`report-sent` (`LIVE_PATHS`, `evals/smoke/live.spec.ts`), so no run sends a report [V]. Reread 2026-12-11: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-12-04 (git log, ae6f491); the 15 report-path test files pass (232 tests) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7481,7 +7479,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "moderation/F080-no-sensitive-photos.md",
    "n": 7,
    "totals": {
@@ -7520,7 +7518,7 @@
    "criteria": [
     {
      "id": "1a",
-     "text": "No image of a child, animal or pet, or anyone who can't fend for themselves; the uploader confirms a photo shows no children",
+     "text": "No image of a child, an animal or pet, or anyone who can't fend for themselves is permitted; the uploader confirms a photo shows no children",
      "kind": [
       "behavior"
      ],
@@ -7534,7 +7532,7 @@
      "issues": [
       835
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Smoked corrected from yes to unknown: the 11-26 'green on page-edit' was a skipped row (no live address); no run has opened a photo picker. `PagePhotoPicker` waits for the tick and clears it after every upload; Page photo, Page picture and post photo all use it; the tick is client-side as ruled (#483); its label is now \"No kids in this photo.\" (#1087) [V reread 2026-11-20]. Unclaimed-Page photos are staff-loaded under the stock-only rule, not a member upload; the daily seeds keep applying it (#1001 this week: youth programs go stock-only) [V] Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx:179`: every member photo surface goes through the one picker and the upload path imports no classifier, seen failing against four mutants (#901, closed #835) [V] Reviewed: #483 `review-skipped` [V] Shipped: #483 (0b26c0d) and #1087 (8b313b0) green [V] Smoked: unknown. The last green run covering `page-edit` is `smoke-live` 2026-11-01 (3df9260); #1172 and #1181 (2026-11-02, 11-05) changed the editor after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: now yes. `smoke-live` on `main` 2026-11-26 (71107bc) was green on `page-edit` for every persona, after #1172 and #1181; nothing changed the editor since [V gh run view 2026-11-27].",
+     "note": "Built: `PagePhotoPicker` disables the file input until 'No kids in this photo.' (`COPY.photoConfirm`) is ticked and clears it after each upload; the Page photo, Page picture and post photo all go through it, and it is the only caller of `upload-image` (#483, #1087) [V read]. Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx:179` asserts all three surfaces and the single upload path; passes today [V vitest]. Reviewed: #483 carries `review-skipped` [V]. Shipped: deploy-health green on 0b26c0d (#483) and 8b313b0 (#1087) [V]. Smoked: no live run opens a photo picker; `page-edit` has no live address in `evals/smoke/live.spec.ts` [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7560,7 +7558,7 @@
      "issues": [
       1288
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built. The AI read runs only after a report (`src/lib/moderation/run-assessment.ts`, `after-report.ts`); nothing screens a post or photo before it is visible, and no hash check exists (grep `hash` over `src/lib/moderation`: none). Cloudflare scanning waits on #641 (F100 criterion 12). #1288 carries the build (hash first, then the Haiku read, shadow first; Path: well-worn, Beta milestone, no `scenario` label because it was filed as a change on 2026-11-12). The scenario's `[replaces 2026-10-06]` ruling overtook \"nothing is pre-screened\", so this is new work, not a regression. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Half the hash route exists, switched off: #784 can serve member photos through the site so Cloudflare's CSAM Scanning Tool sees them (`src/lib/media/served-url.ts`, off until `NEXT_PUBLIC_MEDIA_VIA_SITE=1`, set only after the PM enables the tool on the zone, #641) [V read]. Today www.socialus.org/explore serves all 135 photo URLs from the Supabase storage host, so nothing is scanned [V curl]. No pre-publish screen of text or images: the AI read in `src/lib/moderation` runs only after a report (`after-report.ts`) [V]. #1288 (open, `one-way`) carries the build.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -7569,7 +7567,7 @@
     },
     {
      "id": "2",
-     "text": "Text is not in scope; only images are restricted",
+     "text": "Text is not in scope; a Page, post or description about a children's activity publishes normally; only an image is not permitted",
      "kind": [
       "invariant"
      ],
@@ -7583,7 +7581,7 @@
      "issues": [
       637
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Standing guard that no text or topic rule exists in `src` (#781) [V] Checked: `[guards F080.2]` in `f080-guards.test.ts:34` [V] Reviewed: #781 no `Reviewed by:` [V] Shipped: #781 (55e23a2) green [V] Smoked: an absence, no screen shows it [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Standing guard `[guards F080.2]` in `src/actions/group/f080-guards.test.ts:34`: a kids' craft-table post writes live and no write path names a child word; passes today [V vitest]. Reviewed: #781 carries no `Reviewed by:` [V]. Shipped: deploy-health green on 55e23a2 (#781) [V]. Smoked: an absence; no route shows it [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7594,7 +7592,7 @@
     },
     {
      "id": "3",
-     "text": "No toggle, setting, tier, request or workaround allows it",
+     "text": "No toggle, setting, tier, request or workaround allows it, for any member",
      "kind": [
       "invariant"
      ],
@@ -7608,7 +7606,7 @@
      "issues": [
       637
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Standing guard that nothing lifts the photo rule (#781) [V] Checked: `[guards F080.3]` in `f080-guards.test.ts:57` [V] Reviewed: #781 no `Reviewed by:` [V] Smoked: an absence, no screen shows it [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Standing guard `[guards F080.3]` in `f080-guards.test.ts:57`: every member image comes through the one picker, no flag or setting is read there, and the storing handlers accept only its uploads; passes today [V vitest]. Reviewed: #781 carries no `Reviewed by:` [V]. Shipped: 55e23a2 green [V]. Smoked: an absence; no route shows it [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7619,7 +7617,7 @@
     },
     {
      "id": "4",
-     "text": "A reported image is caught by F078: a sensitive-content flag hides at any bar and texts the operator",
+     "text": "A published image reported as containing a child is caught by F078: a sensitive-content flag hides at any bar and alerts the operator, pending review",
      "kind": [
       "behavior",
       "external"
@@ -7634,7 +7632,7 @@
      "issues": [
       835
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Sensitive content hides a Page picture or post photo past the limits and alerts the operator (#483); email through Resend, which is the ruled way for now (2026-11-12; #751) [V] Checked: `[guards F080.4]` in `f078-criteria.test.ts:358`: hides on the first report at a 0.99 bar from a struck-out reporter, alerts by email without Twilio and by SMS with it, seen failing against three mutants (#901) [V] Reviewed: #483 `review-skipped` [V] Smoked: unknown. No run sends a report [V]. Since 2026-11-05 (#1184) a member's own post (#1184) is reportable on the same path and a sensitive-content report hides it at once (`create.ts` `member_post`, `hideBar: 0`) [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: a `sensitive_content` report hides a Page picture or post photo on the first report and alerts the operator (#483); by email through Resend until Twilio exists, the ruled way for now (F078 2026-11-12; #751) [V]. Checked: `[guards F080.4]` in `src/actions/report/f078-criteria.test.ts:358` hides at a 0.99 bar from a struck-out reporter and asserts the email, then the text once Twilio is set; passes today [V vitest]. Reviewed: #483 `review-skipped`; #751 no `Reviewed by:` [V]. Shipped: 0b26c0d and ebce891 green [V]. Smoked: no live run files a report [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7657,7 +7655,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Restated 12-04 from the 2026-11-27 criterion 5: the tick half. `PagePhotoPicker` waits for the tick ('No kids in this photo.') on the Page photo, Page picture and post photo (#483, #1087) [V]. Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx` asserts the confirmation is asked and cleared after each upload [V]. The scenario holds an open question for the PM (raised 11-27): does the tick stay? It stays until answered. Reviewed: #483 `review-skipped`. Shipped: green on #483 and #1087. Smoked: unknown (no run opens a picker; the 11-27 'green on page-edit' was a skipped row).",
+     "note": "Same picker as 1a: the tick gates every photo (#483, #1087) [V]. Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx:179` asserts the ask on all three surfaces and that it clears after each upload (the line-66 marker is partial) [V]. Reviewed: #483 `review-skipped` [V]. Shipped: green [V]. Smoked: no run opens a picker [V]. The scenario holds an open question (owner don, 2026-11-27): does this tick stay? It stays until he says.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7682,7 +7680,7 @@
      "issues": [
       1207
      ],
-     "note": "Reread 2026-12-04 [V]: Restated from the 2026-11-27 ruling (F080 `## Rulings`; socialus-plan #469). Not built: `COPY.postingSafety` still reads 'Be cool, don't be a jerk. Leave out kids, pets and anyone who can't speak up for themselves.' on the Page composers, Page editor and announce, and `MemberPostComposer.tsx` shows no line [V grep]; `[guards F080.5]` in `posting-safety.test.tsx` pins the old line. #1207 carries the build (retitled 11-27, `needs-pm` removed, draft words marked [public-is-draft]); it has neither `needs-pm` nor `launch-blocking`.",
+     "note": "Not built: `COPY.postingSafety` in `src/lib/copy.ts` still reads 'Be cool, don't be a jerk. Leave out kids, pets and anyone who can't speak up for themselves.' on the Page, product, service, gathering and announce composers and the Page editor; `MemberPostComposer.tsx` renders no `PostingSafetyNote` [V grep]. `[guards F080.5]` in `posting-safety.test.tsx:73` pins the old line. #1207 (open) carries the build; the draft words are in the scenario ([public-is-draft]).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -7691,7 +7689,7 @@
     },
     {
      "id": "6",
-     "text": "Where a member posts, one short line encourages good, decent content: a positive reminder, not a list of don'ts; a marked placeholder until the PM's words",
+     "text": "Where a member posts, one short line encourages good, decent content (a positive reminder)",
      "kind": [
       "behavior"
      ],
@@ -7705,26 +7703,7 @@
      "issues": [
       1294
      ],
-     "note": "Retired: F080 `## Rulings` 2026-11-27 and criterion 6 in the scenario ('Retired 2026-11-27: the positive reminder; the one line in criterion 5 is the only posting line'). #1294 closed 11-27 with the PM's answer. Shown, not counted.",
-     "gaps": [],
-     "score": 0,
-     "red": false
-    },
-    {
-     "id": "5b",
-     "text": "The ask at posting says why",
-     "kind": [
-      "behavior"
-     ],
-     "status": "retired",
-     "built": "no",
-     "checked": "no",
-     "reviewed": "no",
-     "shipped": "no",
-     "smoked": "no",
-     "pm_looked": "no",
-     "issues": [],
-     "note": "RETIRED. Overtaken by the PM's call of 2026-10-27 (recorded in #1096's body, not yet in F080 `## Rulings`): only what is absolutely necessary at posting; the reasons stay in the publish step's agreement (F082), which is the attestation. Until #1087 the line carried \"We rely on each other to keep this place kind and decent.\"; it no longer says why. `sync-roadmap` amends criterion 5 [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Retired: F080 `## Rulings` 2026-11-27 and criterion 6 in the scenario ('the one line in criterion 5 is the only posting line'); #1294 closed 2026-11-27 [V]. Shown, not counted.",
      "gaps": [],
      "score": 0,
      "red": false
@@ -7738,7 +7717,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "moderation/F100-ai-first-pass-review.md",
    "n": 13,
    "totals": {
@@ -7777,7 +7756,7 @@
    "criteria": [
     {
      "id": "1",
-     "text": "Every report and every poster rebuttal triggers one AI assessment, after the report is stored and hidden",
+     "text": "Every new report and every poster rebuttal triggers one AI read after the report is stored; the report path does not wait, and a failure leaves the report as is.",
      "kind": [
       "behavior"
      ],
@@ -7791,7 +7770,7 @@
      "issues": [
       642
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `assessAfterReport` via `after()` from `create.ts`; the rebuttal triggers a read from `report-actions.ts`; a failed call leaves the report as is (#495, #513); the words and item kinds are joined in `run-assessment.ts` (#820, #920), and since 2026-11-05 so is a member's own post (`member_posts.body`, #1184) [V reread 2026-11-06]. Checked: `[guards F100.1]` in `moderation/criteria.test.ts`; `f078-reportable-everything.test.ts` (#1036) walks every postable kind [V]. Reviewed: #756 `review-skipped` [V]. On production `report_assessments` had 0 rows on 2026-10-20 and the shadow window was extended on 2026-10-25 (#486 comments): no non-builder report has been filed since shadow opened [V from Issue comments, not re-queried today]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `create.ts:685` and `report-actions.ts:76` (the owner's answer) call `assessAfterReport`, which runs in `after()`; `run-assessment.ts` joins Page words, items and member posts (#495, #513, #820, #920, #1184). Checked: `[guards F100.1]` `criteria.test.ts:36`; the 31 moderation/report test files pass (401 tests) [V]. Reviewed: no, #522/#540/#756/#820 `review-skipped`. Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7802,7 +7781,7 @@
     },
     {
      "id": "2",
-     "text": "First pass is Claude Haiku, text and vision, structured output",
+     "text": "The first pass is Claude Haiku with text and vision, returning category, severity 1-4, confidence, suggested outcome and a reason of 140 characters at most.",
      "kind": [
       "behavior"
      ],
@@ -7816,7 +7795,7 @@
      "issues": [
       642
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `assess.ts`: Haiku, forced tool, zod, reason cut to 140; category, severity 1-4, confidence, outcome [V reread 2026-11-06] Checked: `[guards F100.2]` in `moderation/criteria.test.ts` [V] Reviewed: #540, #756 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `assess.ts`: `HAIKU`, forced tool, zod schema, `reason.slice(0, 140)`. Checked: `[guards F100.2]` `criteria.test.ts:75` [V]. Reviewed: no (#540, #756 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7827,7 +7806,7 @@
     },
     {
      "id": "3",
-     "text": "Below 0.70 confidence Sonnet gives a second opinion; both reads stored, the shown one is the second",
+     "text": "Below confidence 0.70 Claude Sonnet gives a second opinion; both reads are stored and the shown one is the second.",
      "kind": [
       "behavior"
      ],
@@ -7839,7 +7818,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `ESCALATION_THRESHOLD`; `run-assessment.ts` inserts each read [V reread 2026-11-06] Checked: `[guards F100.3]` in `assess.test.ts` [V] Reviewed: #540 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `ESCALATION_THRESHOLD = 0.7`, `SONNET` in `assess.ts`; `run-assessment.ts` inserts each read. Checked: `[guards F100.3]` `assess.test.ts:37` [V]. Reviewed: no (#540 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7850,7 +7829,7 @@
     },
     {
      "id": "4",
-     "text": "Only the content, the reporter's reason and the rebuttal are sent; no name, handle or email; rules text versioned",
+     "text": "Only the content, the reporter's reason and the poster's rebuttal are sent: no name, handle or email; the rules text is versioned.",
      "kind": [
       "invariant"
      ],
@@ -7864,7 +7843,7 @@
      "issues": [
       643
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Payload built in `assess.ts` from `AssessInput`; `RULES_VERSION` in the system prompt [V reread 2026-11-06] Checked: `[guards F100.4]` in `assess.test.ts` and `guards.test.ts` [V] Reviewed: #540, #755, #756 `review-skipped` or no `Reviewed by:` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] Payload from `AssessInput` in `assess.ts`, `RULES_VERSION` in the prompt. Standing guard: `[guards F100.4]` `assess.test.ts:75` and `guards.test.ts:35` [V]. Reviewed: no (#540, #756 `review-skipped`; #755 no line). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7875,7 +7854,7 @@
     },
     {
      "id": "5",
-     "text": "Each assessment stores model, prompt version, category, severity, confidence, outcome, reason, latency, time; RLS on, no policies",
+     "text": "Each assessment stores model, prompt version, category, severity, confidence, outcome, reason, latency and time in a table with RLS on and no policies.",
      "kind": [
       "behavior",
       "invariant"
@@ -7890,7 +7869,7 @@
      "issues": [
       642
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report_assessments` (migration 20261007260000) has every column; RLS on, no policy [V] Checked: `[guards F100.5]` in `tests/report-assessments-db.test.ts` [V] Reviewed: #495 says `Reviewed by: the builder` and carries no `review-skipped` label (counted literally) [A] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `report_assessments` (migration 20261007260000), RLS on, no policy. Checked: `[guards F100.5]` `tests/report-assessments-db.test.ts:83` (DB test, not run today [A]). Reviewed: #495 `Reviewed by: the builder`, no `review-skipped` (counted literally [A]). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -7900,7 +7879,7 @@
     },
     {
      "id": "6",
-     "text": "Shadow mode: an assessment changes nothing (save F102's severity-4 restore)",
+     "text": "Shadow mode: an assessment changes nothing (no hide, restore, remove, notify, text, reorder or bar change) except F102's narrow severity-4 auto-restore.",
      "kind": [
       "invariant"
      ],
@@ -7914,7 +7893,7 @@
      "issues": [
       643
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Only `report_assessments` is written in `runAssessment`; the restore step is the ruled exception; `ai_mode` reads `shadow` on production (2026-10-20, #486) [V reread 2026-11-06] Checked: `[guards F100.6]` in `run-assessment.test.ts` [V] Reviewed: #540 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `runAssessment` writes only `report_assessments`; `ai-restore.ts` is the ruled exception. Standing guard: `[guards F100.6]` `run-assessment.test.ts:91` plus partials in `guards.test.ts:77,85` [V]. Reviewed: no (#540 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7925,7 +7904,7 @@
     },
     {
      "id": "7",
-     "text": "When a person decides, agreement is logged",
+     "text": "When a person decides, agreement (AI suggestion vs decision) is logged, so accuracy per category and severity is a query.",
      "kind": [
       "behavior"
      ],
@@ -7937,7 +7916,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report_ai_agreement` view, owner-only (#495, #513) [V] Checked: `[guards F100.7]` in `tests/report-assessments-db.test.ts` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `report_ai_agreement` view (#495, #513). Checked: `[guards F100.7]` `tests/report-assessments-db.test.ts:115` [V read]. Reviewed: #495, #513 carry `Reviewed by:` (#513 a separate reviewer agent). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -7947,7 +7926,7 @@
     },
     {
      "id": "8",
-     "text": "Live mode is a data switch; live raises a row's severity and order; remove, restore, strikes stay a person's tap",
+     "text": "Live mode is a switch the PM flips as data; live means the AI's severity can raise a row's severity and order, nothing more.",
      "kind": [
       "behavior"
      ],
@@ -7961,7 +7940,7 @@
      "issues": [
       642
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `moderation_settings.ai_mode`, `fetchAiMode`; the higher of the two severities in live (#513) [V] Checked: `[guards F100.8]` in `moderation/criteria.test.ts` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `moderation_settings.ai_mode` read by `reports-queue.ts` and `ai-restore.ts`; higher of the two severities in live (#513). Checked: `[guards F100.8]` `criteria.test.ts:111` [V]. Reviewed: #513 `Reviewed by:` a separate reviewer agent. Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -7971,7 +7950,7 @@
     },
     {
      "id": "9",
-     "text": "An evaluation harness prints recall, false alarms, severity accuracy, latency and cost; it runs on every prompt change",
+     "text": "An evaluation harness runs the current prompt and models against the labelled set and prints recall, false alarms, severity accuracy, latency and cost; it runs on every prompt change.",
      "kind": [
       "behavior"
      ],
@@ -7986,7 +7965,7 @@
       638,
       836
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `npm run moderation:eval`; `moderation-eval.yml` runs on changes to the prompt, models, metrics and set (last run green 2026-10-23 on 27e13ab); the full run needs the repo secret, which is not set, so CI only validates the set (#486, 2026-10-20) [V] Checked: `[guards F100.9]` in `tests/moderation-eval-workflow.test.ts:56`: the triggers and all five printed numbers, seen failing against five mutants (#899) [V] Reviewed: #762, #767 no `Reviewed by:`; #522, #899 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `moderation-eval.yml` + `eval-run.ts`; last run 2026-10-23 green (27e13ab), none since (no prompt change). `ANTHROPIC_MODERATION_KEY` is still not a repo secret (`gh secret list`), so CI validates the set only and no full run has been recorded. Checked: `[guards F100.9]` `tests/moderation-eval-workflow.test.ts:56` [V]. Reviewed: no (#762, #767 no line; #522, #899 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -7997,7 +7976,7 @@
     },
     {
      "id": "10",
-     "text": "Builder agents build the labelled set: licensed photos, a children-rule case, an adult case, no minors in sensitive context",
+     "text": "Builder agents build the labelled test set: clean, borderline and violating, licensed photos only, no minor in a sensitive context, no sexual imagery.",
      "kind": [
       "coverage"
      ],
@@ -8012,7 +7991,7 @@
       639,
       836
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `evals/moderation/cases.json`: 56 cases (23 violating, 22 clean, 11 borderline), open-licence photos with author recorded, one children-rule public-setting photo, a non-explicit borderline swimwear photo for the adult category (#973); `validateSet` refuses unlicensed, minor or sexual images (#767) [V] Checked: `[guards F100.10]` in `eval-cases.test.ts:178` claims the whole set, seen failing before the photo was added (#973, closed #836) [V] Reviewed: #767 no `Reviewed by:`; #522 `review-skipped`; #973 says `Reviewed by: the builder` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] `evals/moderation/cases.json` and `validateSet` (#767, #973). Checked: `[guards F100.10]` `eval-cases.test.ts:178` claims the set [V]. Reviewed: no (#767 none, #522 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; no smoke-live route opens a report or the AI read (backend), latest page run 12-06 (7545296d) green only loads the page [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8023,7 +8002,7 @@
     },
     {
      "id": "11a",
-     "text": "Beta half of 11: the PM sees recall, severity-1 recall, false alarms and shadow days against the targets",
+     "text": "The live-mode numbers (recall, severity-1 recall, false alarms, shadow days of 14) show green/amber/red on a staff-only AI readiness panel and the ops light (ruled option C, 2026-10-11).",
      "kind": [
       "behavior"
      ],
@@ -8038,7 +8017,7 @@
       640,
       836
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. AI readiness panel on `/admin/reports` and the light on `/admin/metrics`, green/amber/red per number (#754, ruled option C 2026-10-11); shadow days now count from the first person's decision in `report_ai_agreement`, per the ruling (#899 fix) [V] Checked: `AiReadiness.test.tsx:77` renders both pages through the real data layer, seen failing against four mutants (#899); its marker leaves out only 11b, so it claims 11a whole [V] Reviewed: #754, #756, #899 `review-skipped` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "[V 12-11] `AiReadiness` on `/admin/reports` and `/admin/metrics` (#754, #899). Checked: `AiReadiness.test.tsx:77` marks 11 leaving out only 11b, so claims 11a whole [V]. Reviewed: no (#754, #899 `review-skipped`). Shipped: deploy-health green on every building merge commit [V deployhealth runs]. Smoked: unknown; `admin-reports` has not been in any smoke-live run's routes since at least 11-16 (25 runs) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8049,7 +8028,7 @@
     },
     {
      "id": "11b",
-     "text": "Production half of 11: software refuses the live flip until a passing harness run and the shadow read are recorded",
+     "text": "Software refuses the live flip until a passing harness run is recorded and the PM has marked the two-week shadow read (before production).",
      "kind": [
       "behavior"
      ],
@@ -8063,7 +8042,7 @@
      "issues": [
       837
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Not built, by ruling a production step (F100 `## Rulings` 2026-10-11, option C): nothing guards the `ai_mode` flip (`reports-queue.ts`, `ai-restore.ts` only read it) and nothing marks the shadow read [V]. #837 open, not launch-blocking. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] Not built: `ai_mode` is only read (`reports-queue.ts`, `ai-restore.ts`); nothing guards the flip or records the shadow read. #837 open, no labels beyond scenario/area, no milestone: the ruling makes it a production step, not beta.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -8072,7 +8051,7 @@
     },
     {
      "id": "12",
-     "text": "Suspected severity-1 content is never sent to an AI provider; images are hash-checked first (Cloudflare) and go to a person with the result",
+     "text": "Suspected severity-1 content is never sent to an AI provider: a severity-1 report skips the AI call, any image is checked against known-CSAM hashes first, and the row goes to a person with the hash result.",
      "kind": [
       "invariant",
       "external"
@@ -8087,9 +8066,10 @@
      "issues": [
       641,
       643,
-      1288
+      1288,
+      1668
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Built half: a `sensitive_content` report gets a skipped row, no model call and no image fetch (`run-assessment.ts`) [V], and photos can be served through the site for Cloudflare's scan, off until `NEXT_PUBLIC_MEDIA_VIA_SITE=1` (`served-url.ts`, #784) [V]. Missing: the zone on Cloudflare and the CSAM Scanning Tool, the PM's setup (#641 open, `needs the PM`) [V] Checked: `[guards F100.12]` in `run-assessment.test.ts:50` covers the skip half only [V] #641 is still open on the PM's Cloudflare steps (last comment 2026-10-13) and carries no `needs-pm` label [V]. #1288 (2026-11-12) also builds the hash check before publish for every post and photo, which would cover this half too [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "[V 12-11] Built half: a `sensitive_content` report gets one skipped row, no model call, no image fetch (`run-assessment.ts`; `[guards F100.12]` `run-assessment.test.ts:50`); photos can be served via the site for Cloudflare's scan, off behind `NEXT_PUBLIC_MEDIA_VIA_SITE` (#784). Missing: the Cloudflare zone and CSAM Scanning Tool (#641, PM's steps, last app comment 2026-10-13). New since 12-04: #1667 (12-10) added a chat agent (builders only, behind a flag) that sends Explore content to Anthropic or OpenRouter, and widened the standing guard `guards.test.ts:101` to allow it; #1668 notes a not-yet-hidden item with an open severity-1 report (a capped reporter's) could reach it, to be filtered before the flag widens.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -8105,7 +8085,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-11",
    "path": "moderation/F101-one-page-of-flagged-posts.md",
    "n": 15,
    "totals": {
@@ -8144,10 +8124,9 @@
    "criteria": [
     {
      "id": "1",
-     "text": "Operator-only Posts page, one row per reported subject; non-operators get 404",
+     "text": "an operator-only Posts page lists every reported subject one row each; non-operators get 404",
      "kind": [
-      "behavior",
-      "invariant"
+      "behavior"
      ],
      "status": "active",
      "built": "yes",
@@ -8159,7 +8138,7 @@
      "issues": [
       636
      ],
-     "note": "`page.tsx` gates on `reports.review`; `groupBySubject` rolls reports per subject (Post, Page, Page picture, post photo, Page words, featured item: `reports-queue.ts`, #820, #920) [V] Checked: `[guards F101.1]` in `criteria.test.tsx:51` [V] Reviewed: #771, #785 `review-skipped`; #380 no `Reviewed by:` [V] Shipped: #380 (66a346a) deploy-health was cancelled and cannot be rerun against that commit; every merge since, #820, #920 and #691 (cd70380) included, is green [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `page.tsx` gates on `reports.review`; `groupBySubject` (`reports-queue.ts`, `review-subjects.ts`) rolls reports per subject: Post, Page, Page picture, post photo, Page words (#820), featured item (#920) [V]. Checked: `[guards F101.1]` `src/app/admin/reports/criteria.test.tsx:51` asserts NEXT_NOT_FOUND and no read for a non-operator; Unit tests green on main ae6f491 [V]. Kind changed from behavior+invariant to behavior: the 404 is one page's gate, not an absence everywhere. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8171,7 +8150,7 @@
     },
     {
      "id": "2",
-     "text": "Each row shows thumbnail, excerpt, severity, reasons, AI read, rebuttal, reporter record, coordinated flag, status and age",
+     "text": "each row shows thumbnail, excerpt, severity, reasons and count, AI suggestion, rebuttal, reporter counters and coordinated flag, status, age",
      "kind": [
       "behavior"
      ],
@@ -8185,7 +8164,7 @@
      "issues": [
       636
      ],
-     "note": "Every field renders, including \"Under appeal\" for a hidden subject whose poster answered [V]; #691 (2026-10-26) dropped the em dash from the AI line and reworded the error line [V] Checked: `[guards F101.2]` in `criteria.test.tsx:62`, green on main after #691 [V] Reviewed: #380 none, #771 and #691 `review-skipped` [V] Shipped: #380 cancelled; #691 (cd70380) green [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: every field renders in `ReviewQueue.tsx`, wording reworked by #691 (cd70380, green) [V]. Checked: `[guards F101.2]` `criteria.test.tsx:62` asserts all ten fields on one row [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V]. #691 also `review-skipped` [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8197,7 +8176,7 @@
     },
     {
      "id": "3",
-     "text": "Severity 1-4, the highest open tier; shadow = reporter's category, live = the higher of the two",
+     "text": "severity 1-4 is the highest open tier; shadow uses the reporter's category with the AI beside it, live uses the higher",
      "kind": [
       "behavior"
      ],
@@ -8211,7 +8190,7 @@
      "issues": [
       636
      ],
-     "note": "`review-subjects.ts` tier map; `ai_mode` data flag (#513) [V] Checked: `[guards F101.3]` in `ReviewQueue.test.tsx:249` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: tier map in `review-subjects.ts`, `ai_mode` data flag (#513) [V]. Checked: `[guards F101.3]` `ReviewQueue.test.tsx:249` (shadow); the live case is the next test in the same block, unmarked [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8223,7 +8202,7 @@
     },
     {
      "id": "4",
-     "text": "Order severity then oldest hidden; sort by severity, age, count; filter by status; header counts",
+     "text": "default order severity then oldest; sortable by severity, age, count; filter by status; header counts by severity",
      "kind": [
       "behavior"
      ],
@@ -8237,7 +8216,7 @@
      "issues": [
       636
      ],
-     "note": "Sort has all three; filter has waiting, hidden, appeal, restored, removed; header counts by severity [V] Checked: `[guards F101.4]` in `criteria.test.tsx:102` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: sort and filter controls and the waiting header in `ReviewQueue.tsx` [V]. Checked: `[guards F101.4]` `criteria.test.tsx:102` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8249,7 +8228,7 @@
     },
     {
      "id": "5",
-     "text": "Approve and Remove as full-width buttons, at least 48 px, in the bottom half of every waiting row",
+     "text": "Approve and Remove as full-width 48px buttons on every waiting row, lower half; each closes the row's reports",
      "kind": [
       "behavior"
      ],
@@ -8263,7 +8242,7 @@
      "issues": [
       636
      ],
-     "note": "`min-h-12` buttons in the row footer; the words Approve and Remove are untouched by #691 [V] Checked: `[guards F101.5]` in `criteria.test.tsx:131` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `min-h-12` two-column footer below the excerpt [V]. Checked: `[guards F101.5]` `criteria.test.tsx:131` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8275,7 +8254,7 @@
     },
     {
      "id": "6",
-     "text": "Swipe right approves, swipe left removes, with the action's colour and word revealed",
+     "text": "swipe right approves, swipe left removes, revealing the action's colour and word",
      "kind": [
       "behavior"
      ],
@@ -8289,7 +8268,7 @@
      "issues": [
       636
      ],
-     "note": "Pointer handlers with a green and red reveal in `ReviewQueue.tsx` [V] Checked: `[guards F101.6]` in `criteria.test.tsx:165` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: pointer handlers with success/danger reveal in `ReviewQueue.tsx` [V]. Checked: `[guards F101.6]` `criteria.test.tsx:165` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8301,7 +8280,7 @@
     },
     {
      "id": "7",
-     "text": "One decision is one tap or one swipe; severity-1 Approve takes one extra confirm",
+     "text": "one tap or swipe per decision; severity-1 Approve alone takes one extra confirm",
      "kind": [
       "behavior"
      ],
@@ -8315,7 +8294,7 @@
      "issues": [
       636
      ],
-     "note": "Severity-1 confirm in the row [V] Checked: `[guards F101.7]` in `criteria.test.tsx:195` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: in-row severity-1 confirm [V]. Checked: `[guards F101.7]` `criteria.test.tsx:195` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8327,10 +8306,9 @@
     },
     {
      "id": "8",
-     "text": "No confirm dialog otherwise; five-second Undo; an undone decision writes no row and tells the member nothing",
+     "text": "no confirm dialog; five-second Undo toast; an undone decision writes nothing and tells nobody",
      "kind": [
-      "behavior",
-      "invariant"
+      "behavior"
      ],
      "status": "active",
      "built": "yes",
@@ -8342,7 +8320,7 @@
      "issues": [
       636
      ],
-     "note": "Decision held client-side five seconds before the server call [V] Checked: `[guards F101.8]` in `criteria.test.tsx:215` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: the decision is held client-side five seconds before the server call [V]. Checked: `[guards F101.8]` `criteria.test.tsx:215` asserts no dialog and no decide/reverse call after Undo [V]. Kind changed from behavior+invariant to behavior: a clause about this one page. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8354,7 +8332,7 @@
     },
     {
      "id": "9",
-     "text": "The next waiting row moves into place after each decision",
+     "text": "the next waiting row moves into place after each decision",
      "kind": [
       "behavior"
      ],
@@ -8368,7 +8346,7 @@
      "issues": [
       636
      ],
-     "note": "The decided row leaves the list [V] Checked: `[guards F101.9]` in `criteria.test.tsx:239` [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: decided row leaves, next row gets `aria-current` [V]. Checked: `[guards F101.9]` `criteria.test.tsx:239` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8380,7 +8358,7 @@
     },
     {
      "id": "10",
-     "text": "A one-tap decision records a default reason, changeable afterwards",
+     "text": "a one-tap decision records a default reason, changeable later from the detail",
      "kind": [
       "behavior"
      ],
@@ -8394,7 +8372,7 @@
      "issues": [
       636
      ],
-     "note": "`DEFAULT_REASON` and category reason codes (#513, migration 20261008005836); the reason pickers' titles read \"Approve. Why?\" / \"Reject. Why?\" since #691 [V] Checked: `[guards F101.10]` in `criteria.test.tsx:250` [V] Reviewed: #380 none; #691 `review-skipped` [V] Shipped: #380 cancelled; #691 green [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `DEFAULT_REASON` and category remove codes (`reason-codes.ts`, #513) [V]. Checked: `[guards F101.10]` `criteria.test.tsx:250` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V]. #691 `review-skipped` [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8406,7 +8384,7 @@
     },
     {
      "id": "11",
-     "text": "A decision writes one `report_decisions` row per open report it closes",
+     "text": "a decision writes one attributed, reversible report_decisions row per open report it closes",
      "kind": [
       "behavior"
      ],
@@ -8420,7 +8398,7 @@
      "issues": [
       636
      ],
-     "note": "`decideReportAction` per open report id [V] Checked: `[guards F101.11]` in `tests/f101-decisions-db.test.ts:80` (database rows) [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `decideReportAction` per open report id (`actions.ts`) [V]. Checked: `[guards F101.11]` `tests/f101-decisions-db.test.ts:80` against database rows [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8432,7 +8410,7 @@
     },
     {
      "id": "12",
-     "text": "Tapping a row opens the subject with its full history, newest first, with Undo on any decision",
+     "text": "tapping a row opens the subject's full history, newest first, with Undo on any decision",
      "kind": [
       "behavior"
      ],
@@ -8446,7 +8424,7 @@
      "issues": [
       634
      ],
-     "note": "`SubjectTimeline` lists every report, assessment, rebuttal and decision (#771) [V] Checked: `[guards F101.12]` in `ReviewQueue.test.tsx:422`; the order is also checked in `review-subjects.test.ts:64` (partial) [V] Reviewed: #771 `review-skipped` [V] Shipped: #771 (d7cea3a) green [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `SubjectTimeline.tsx` (#771) [V]. Checked: `[guards F101.12]` `ReviewQueue.test.tsx:422`; order also in `review-subjects.test.ts:64` (partial) [V]. Reviewed: #771 carries `review-skipped` [V]. Shipped: #771 (d7cea3a) deploy-health green [V]. Smoked: `admin-reports` never smoked since #1184 (2026-11-05) [V]. PM looked: no `uat` Issue [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8457,7 +8435,7 @@
     },
     {
      "id": "13",
-     "text": "Severity 1-3 thumbnails are blurred until pressed and held; severity 4 shows plain",
+     "text": "severity 1-3 thumbnails blurred until pressed and held; severity 4 plain",
      "kind": [
       "behavior"
      ],
@@ -8471,7 +8449,7 @@
      "issues": [
       635
      ],
-     "note": "Press-and-hold reveal (#771) [V] Checked: `[guards F101.13]` in `ReviewQueue.test.tsx:179` [V] Reviewed: #771 `review-skipped` [V] Shipped: #771 green [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: press-and-hold reveal (#771) [V]. Checked: `[guards F101.13]` `ReviewQueue.test.tsx:179` [V]. Reviewed: #771 carries `review-skipped` [V]. Shipped: #771 (d7cea3a) deploy-health green [V]. Smoked: `admin-reports` never smoked since #1184 (2026-11-05) [V]. PM looked: no `uat` Issue [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8482,7 +8460,7 @@
     },
     {
      "id": "14",
-     "text": "Desktop keys: A approves, R removes, J and K move, U undoes",
+     "text": "on desktop A approves, R removes, J/K move, U undoes",
      "kind": [
       "behavior"
      ],
@@ -8496,7 +8474,7 @@
      "issues": [
       636
      ],
-     "note": "Key handler in `ReviewQueue.tsx` [V] Checked: `[guards F101.14]` in `criteria.test.tsx:276`; its focus wait was lengthened in #900 after a timing flake [V] Reviewed: #380 none [V] Shipped: #380 cancelled [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: key handler in `ReviewQueue.tsx`, keys only inside the list (#399) [V]. Checked: `[guards F101.14]` `criteria.test.tsx:276` [V]. Reviewed: #380 built it with no `Reviewed by:` line [V]. Shipped: #380's deploy-health (66a346a) was cancelled; no green run on that commit [V]. Smoked: `admin-reports` has not been in any `smoke-live` route list since #1184 (2026-11-05) changed the queue; the 25 runs 11-16 to 12-11 never opened it [V]. PM looked: no `uat` Issue, nothing on #519 [V]. #399 `review-skipped` [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8508,7 +8486,7 @@
     },
     {
      "id": "15",
-     "text": "A batch of 50 waiting rows is clearable in under 10 minutes on a phone, measured at 375 px",
+     "text": "50 waiting rows clearable in under 10 minutes on a phone, measured at 375px",
      "kind": [
       "coverage"
      ],
@@ -8519,8 +8497,10 @@
      "shipped": "yes",
      "smoked": "unknown",
      "pm_looked": "no",
-     "issues": [],
-     "note": "`evals/features/F101-report-decisions-at-375.spec.ts`: 50 decisions in 23.7 s (#538) [V] Checked: `[guards F101.15]` in that spec, run by the CI Browser job (`mobile-chrome`); it was red on main on 2026-10-24 after #1032 sent the persona members with no legal name to onboarding, fixed the same day by #1041 (the QA persona seeds carry one); main's Browser job is green 2026-10-29 and 10-30 [V] Reviewed: #538 no `Reviewed by:` [V] Shipped: #538 (ab7691d) green [V] Smoked: a timing in CI, not a live route [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "issues": [
+      487
+     ],
+     "note": "Built: `evals/features/F101-report-decisions-at-375.spec.ts` (#538) [V]. Checked: `[guards F101.15]` in that spec, run by CI's Browser job, green on main ae6f491 2026-12-11 [V]. Reviewed: #538 has no `Reviewed by:` line [V]. Shipped: #538 (ab7691d) deploy-health green; the page itself rests on #380 (cancelled) but the timing test is what #538 built [V]. Smoked: `admin-reports` never smoked since 2026-11-05 [V]. PM looked: no `uat` Issue [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8538,7 +8518,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "moderation/F102-poster-answers-first.md",
    "n": 22,
    "totals": {
@@ -8591,7 +8571,7 @@
      "issues": [
       649
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Smoked stays yes: `you` was green for every persona on 11-29 (0f356a0), after the last merge. `member_notices` row on the hide; `YouNotices` on `/you` (#506, #706); the words and item kinds have their own notice text (#820, #920); a member's own post has its own notice text (#1184) [V reread 2026-11-06] Checked: `[guards F102.1]` in `f102-criteria.test.tsx` [V] Reviewed: #706 `review-skipped` [V] Smoked: yes. `smoke-live` on `main` 2026-11-19 (05178ea) was green on `you`, after #1172 changed it; the notices list renders and none is seeded, so no answer is tapped [A]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: no run since 11-19 covered `you` and nothing changed it, so the 11-19 green run still stands [V gh run view 2026-11-27].",
+     "note": "Built: a `member_notices` row on the hide, shown by `YouNotices` on `/you` with category and reason (#506, #706; words and items #820, #920; own posts #1184) [V]. Checked: `[guards F102.1]` in `src/lib/reports/f102-criteria.test.tsx`, passes today [V]. Reviewed: no, #706 `review-skipped` [V]. Shipped: deploy-health green on every merge commit [V]. Smoked: `you` green for all five personas on 2026-12-06 (7545296d), after the last merge; no notice is seeded, so nothing is tapped [V run 47687595545; A on coverage].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-LOOKED"
@@ -8615,7 +8595,7 @@
      "issues": [
       649
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `page_posts.repost_used`; severity 1 never reposts (#506, #773); an owner's edit of hidden Page words or an item clears that hide too (#820, #920) [V] Checked: `[guards F102.2]` in `tests/f102-fix-and-repost-db.test.ts` [V] Reviewed: #773 `review-skipped` [V] A member's own post (#1184) cannot be edited, only taken down and posted again, and its courtesy notice says so [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `page_posts.repost_used`, severity 1 never reposts (#506, #773); an owner's edit of hidden Page words or an item clears the hide (#820, #920); a member's own post (#1184) is taken down and posted again, and its notice says so [V]. Checked: `[guards F102.2]` in `tests/f102-fix-and-repost-db.test.ts:71` (DB test, not run today [A]) [V marker]. Reviewed: no, #773 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no run opens an edit of a hidden post (`page-edit` has no live address) [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8641,7 +8621,7 @@
       649,
       838
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `report_answers` unique per notice; the rebuttal reaches `run-assessment`; one \"This is a mistake\" button (#506, #513, #706) [V] Checked: `[guards F102.3]` in `tests/f102-answer-db.test.ts:76` through the real action against the local database, seen failing against four mutants (#912, closed #838) [V] Reviewed: #706 `review-skipped` [V] Smoked: unknown. `smoke-live` on `main` 2026-11-19 (05178ea) was green on `you`, but the answer button sits behind a seeded notice and no run has one [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `report_answers` one per notice; the answer reaches `run-assessment` and the row; one \"This is a mistake\" button in `YouNotices.tsx` (#506, #513, #706) [V]. Checked: `[guards F102.3]` in `tests/f102-answer-db.test.ts:76` [V marker; DB test not run today, A]. Reviewed: no, #706 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no notice is seeded on `/you`, so the answer button never renders in a smoke [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8666,7 +8646,7 @@
      "issues": [
       627
      ],
-     "note": "RETIRED. Overtaken by the PM's copy call of 2026-10-11 on #627 and #626 (\"one button only; remove the three answer choices\"); F102 `## Rulings` still has no dated line for it and criterion 3 still lists the three answers, so `sync-roadmap` should record it and amend the scenario [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "RETIRED: the PM's copy call of 2026-10-11 on #627 (\"One button only; remove the three answer choices\") overtakes the three answers [V gh issue view 627]. F102 `## Rulings` still has no dated line for it and criterion 3 still lists the three answers: `sync-roadmap` should record it [V].",
      "gaps": [],
      "score": 0,
      "red": false
@@ -8688,7 +8668,7 @@
       645,
       649
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `ANSWER_WINDOW_DAYS = 14`; a lapsed hide leaves the batch unless severity 1 (#773) [V] Checked: `[guards F102.4]` in `ReviewQueue.test.tsx`; its clock is pinned since #900, after the fixtures crossed the 14-day window on 17 Oct and went red [V] Reviewed: #773 `review-skipped` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `ANSWER_WINDOW_DAYS = 14` (`src/lib/reports/answer-window`); a lapsed hide leaves the batch unless severity 1 (#773) [V]. Checked: `[guards F102.4]` in `ReviewQueue.test.tsx`, passes today [V]. Reviewed: no, #773 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no smoke-live run has opened `admin-reports` (absent from SMOKE_ROUTES in every run back to 11-16) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8713,7 +8693,7 @@
      "issues": [
       650
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Counters in `reports-queue.ts`, shown on the row (#506); the \"never a score on a person\" comment was dropped after the 2026-10-16 ruling, the counters unchanged (#819) [V] Checked: `[guards F102.5]` in `f102-criteria.test.tsx` [V] Reviewed: #506 carries `Reviewed by:` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: per-reporter counters in `reports-queue.ts`, shown on the operator row (#506) [V]. Checked: standing guard `[guards F102.5]` in `f102-criteria.test.tsx`, passes today [V]. Reviewed: #506 carries `Reviewed by:`; #819 (`review-skipped`) only removed a comment [V]. Shipped: green [V]. Smoked: unknown; no smoke-live run has opened `admin-reports` (absent from SMOKE_ROUTES in every run back to 11-16) [V gh run view].",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -8735,7 +8715,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `CAP_AFTER_A_DISMISSAL = 1` in `create.ts` (#506) [V] Checked: `[guards F102.6]` in `create.test.ts` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `CAP_AFTER_A_DISMISSAL = 1` and the 5 cap in `src/actions/report/create.ts` (#506) [V]. Checked: `[guards F102.6]` in `create.test.ts`, passes today [V]. Reviewed: #506 [V]. Shipped: green [V]. Smoked: unknown; a server rule no route exercises [V].",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -8757,7 +8737,7 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. SPEC-CONFLICT. Cool-down and three strikes are built (`create.ts`: `COOL_DOWN_DAYS = 14`), but urgent categories (sensitive content, threat of harm) still hide during one (\"Ruled 2026-10-08, Dispatch\" in the code) while the criterion says hide nothing; F102 `## Rulings` still carries no such line [V]. Test: `[guards F102.7]` in `create.test.ts:780` asserts the built reading. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "SPEC-CONFLICT: cool-down and three strikes are built (`create.ts`: `COOL_DOWN_DAYS = 14`, `STRIKES_BEFORE_NO_HIDING = 3`), but urgent categories still hide during one (`create.ts:614`, \"Ruled 2026-10-08 (Dispatch, for the PM)\") while the criterion says hide nothing; F102 `## Rulings` carries no such line [V]. `[guards F102.7]` in `create.test.ts` asserts the built reading [V]. Routed to `scope-scenario`.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -8780,7 +8760,7 @@
      "issues": [
       838
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `coordinatedPosters` and the sort tier in `review-subjects.ts`; the flag in `ReviewQueue.tsx` (#506) [V] Checked: `[guards F102.8]` in `f102-whole-criteria.test.tsx:39`: both thresholds each side, the flag, the one-tier lift, seen failing against three mutants (#912) [V] Reviewed: #506 carries `Reviewed by:` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `coordinatedPosters` and the sort tier in `src/lib/admin/review-subjects.ts`; the flag on the row in `ReviewQueue.tsx` (#506) [V]. Checked: `[guards F102.8]` in `f102-whole-criteria.test.tsx`, passes today [V]. Reviewed: #506 [V]. Shipped: green [V]. Smoked: unknown; no smoke-live run has opened `admin-reports` (absent from SMOKE_ROUTES in every run back to 11-16) [V gh run view].",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -8804,7 +8784,7 @@
      "issues": [
       649
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Nothing schedules a person step; urgent reports alert the operator (`create.ts`), by email, the ruled way for now (2026-11-12; #707) [V] Checked: `[guards F102.9]` in `f102-criteria.test.tsx` [V] Reviewed: #773 `review-skipped` [V] Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: nothing schedules a person step; severity 1 alerts the operator by email from `create.ts`, the ruled way for now (F078, 2026-11-12, #707) [V]. Checked: `[guards F102.9]` in `f102-criteria.test.tsx`, passes today [V]. Reviewed: no, #773 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no route [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8830,7 +8810,7 @@
       627,
       649
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `COPY.report911` shown in `ReportSheet` before sending (placeholder copy, #627) [V] Checked: `[guards F102.10]` in `ReportControl.test.tsx` [V] Reviewed: #706, #705 `review-skipped` [V] Smoked: unknown. The `report-sheet-threat` route exists in `evals/screens/routes.ts` but no run has included it; `page` alone does not open the sheet [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: `COPY.report911` in `ReportSheet.tsx` before sending (placeholder copy, #627) [V]. Checked: `[guards F102.10]` in `ReportControl.test.tsx`, passes today [V]. Reviewed: no, #705 and #706 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; `page` was green 2026-12-06 but no run opens the report sheet [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8856,7 +8836,7 @@
       646,
       649
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `ReviewQueue.tsx` shows the summary on Fridays in the metro time zone (#773) [V] Checked: `[guards F102.11]` in `ReviewQueue.test.tsx` [V] Reviewed: #773 `review-skipped` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `ReviewQueue.tsx` shows the summary on Fridays in the metro time zone (#773) [V]. Checked: `[guards F102.11]` in `ReviewQueue.test.tsx`, passes today [V]. Reviewed: no, #773 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no smoke-live run has opened `admin-reports` (absent from SMOKE_ROUTES in every run back to 11-16) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8881,7 +8861,7 @@
      "issues": [
       838
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. `restore-gate.ts`, `ai-restore.ts`, \"Restored by AI\" on the row (#540); dormant until the harness clears the slice and `ai_mode` is live [V] Checked: `[guards F102.12]` in `f102-whole-criteria.test.tsx:96`: every condition, the log, the AI attribution, Confirm and Undo, severities 1-3 never, seen failing against four mutants (#912) [V] Reviewed: #540 `review-skipped` [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: `restore-gate.ts`, `ai-restore.ts`, \"Restored by AI\" on the row (#540); dormant until the harness clears the slice and AI mode is live [V]. Checked: `[guards F102.12]` in `f102-whole-criteria.test.tsx`, passes today [V]. Reviewed: no, #540 `review-skipped` [V]. Shipped: green [V]. Smoked: unknown; no smoke-live run has opened `admin-reports` (absent from SMOKE_ROUTES in every run back to 11-16) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8909,7 +8889,7 @@
       650,
       838
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Every member upload and Page post path calls the recorder (`recordOrigin` in `page-post-actions.ts`, `recordUploadAction` in `PagePhotoPicker`); `content_origins` has RLS on and no policy (#509, #774) [V reread 2026-11-20]. The daily purge workflow still skips itself each day (runs 2026-11-02 to 11-05 `skipped`) until the repository variable `CONTENT_ORIGINS_PURGE_ENABLED` is set (the variable list does not hold it); nothing is due before October 2027 [V]. Checked: standing guard `[guards F102.13]` in `tests/content-origins-db.test.ts:120`, seen failing against three mutants (#912); it walks `page_posts` and upload writers only [V]. Reviewed: #509 `review-skipped`; #774 no `Reviewed by:` [V]. Shipped: green on #509 and #774 [V]. Smoked: an absence, no screen shows it [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Built: Page posts and uploads call `recordOrigin` (`page-post-actions.ts`, `origin-actions.ts`, `PagePhotoPicker.tsx`); `content_origins` RLS on, no policy (#509, #774) [V]. The daily purge still skips itself (12-08 to 12-11 `skipped`): the repository variable `CONTENT_ORIGINS_PURGE_ENABLED` is not set; nothing is due before October 2027 [V]. Checked: standing guard `[guards F102.13]` in `tests/content-origins-db.test.ts:120` [V marker]. Reviewed: no, #509 `review-skipped`, #774 no `Reviewed by:` [V]. Shipped: green on both [V]. Smoked: unknown; an absence no screen shows [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -8935,7 +8915,7 @@
      "issues": [
       1206
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-06, reread 2026-11-20: unchanged, `recordOrigin` is still called only from `page-post-actions.ts` and `origin-actions.ts`] Posts from members without a Page (#1183, merged 2026-11-05 in #1184) are a new post path: `memberPostCreate` inserts into `public.member_posts` and neither it nor `createMemberPostAction` calls `recordOrigin`; no migration records an origin either (grep `recordOrigin|content_origins` across src and supabase). The standing guard names the `page_posts` writers only, so it stays green while this path records nothing. Filed as #1206, launch-blocking. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Not built: `src/actions/member/posts.ts` (member posts without a Page, #1184) never calls `recordOrigin`; it is called only from `page-post-actions.ts`, `origin-actions.ts` and `PagePhotoPicker.tsx` [V grep]. #1206 open, launch-blocking.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -8960,7 +8940,7 @@
       650,
       838
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. #648 closed 2026-12-04 as done (preservation #783, NCMEC number #785, runbook link). No poster notice, the AI skips it, the restore gate is severity 4 only; a one-year legal hold (#783) and a field for NCMEC's report number after the manual CyberTipline form (#785), runbook link (#782); `legal_holds` takes the words and item kinds too (#820, #920) [V]. #648 stays open for the PM's member-facing statement and the parked phone check [V reread 2026-11-06] Checked: standing guard `[guards F102.14]` in `tests/legal-holds-db.test.ts:151`: no notice, no AI, no restore, no repost, the year's hold and the NCMEC number, seen failing against six mutants (#912) [V] Reviewed: #785 `review-skipped`; #783 carries `Reviewed by:` [V] Shipped: #783 (0272c62) has no deploy-health run; #785 green [V] Smoked: unknown. The last green run covering `admin-reports` is `smoke-live` 2026-11-01 (3df9260); #1184 (2026-11-05) changed the review queue after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: no poster notice; `run-assessment.ts` skips suspected severity 1; the restore gate is severity 4 only; one-year `legal_holds` (#783), NCMEC report number on the held row (`report.ncmec_record`, #785), runbook link on `/admin/reports` (#782). #648 closed 2026-12-04 as done: confirmed in code [V]. Checked: standing guard `[guards F102.14]` in `tests/legal-holds-db.test.ts:151` [V marker]. Reviewed: no, #785 `review-skipped` (#783 carries `Reviewed by:`) [V]. Shipped: unknown, #783 (0272c62) has no deploy-health run; #785 green [V]. Smoked: unknown; no smoke-live run has opened `admin-reports` (absent from SMOKE_ROUTES in every run back to 11-16) [V gh run view].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -8986,7 +8966,7 @@
      "issues": [
       1292
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built: no per-account daily post or first-message limit and no account-age gate exists (grep over `src` and `supabase/migrations`: only the F102.8 coordinated-reporting check reads account age). #1292 carries it (Path: well-worn, Beta milestone, split from #1280). The limit line is [public-is-draft] copy for the PM. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Not built: no per-account daily post or first-message limit and no account-age gate (grep `src`, `supabase/migrations`) [V]. #1292 open.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9010,7 +8990,7 @@
      "issues": [
       1295
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built: sign-up is still by email; the phone sign-up it depends on is #1280 (F081, open), so no number is stored and no ban exists. Carried by #1295 (Path: well-worn). Banning stays a person's act. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Not built: phone sign-up is a stub (`PhoneVerifyStep`, #749) until #1280; no number or number hash is stored and no ban exists [V grep migrations]. #1295 open. Banning stays a person's act.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9033,7 +9013,7 @@
      "issues": [
       1295
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built: `report.decide` hides or removes content and records the decision; it bans no number or account. Waits on 16 and #1280. Carried by #1295. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Not built: `report.decide` removes content and records the decision; it bans no number. Waits on 16 and #1280. #1295 open [V].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9057,7 +9037,7 @@
      "issues": [
       648
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. #648 closed 2026-12-04 as done (preservation #783, NCMEC number #785, runbook link). [V reread 2026-11-20] The same duty as the NCMEC clause of 14: severity 1 is held for a year (`legal_holds`, #783), and the operator files the CyberTipline form by hand and records NCMEC's report number in the app (`report.ncmec_record`, #785; runbook link on `/admin/reports`, #782). The filing itself is a person's act, as the scenario says (duty on actual knowledge). Checked: the whole `[guards F102.14]` in `tests/legal-holds-db.test.ts:151` asserts the year's hold and the NCMEC number, seen failing against six mutants (#912); it is the one guard for 14 and 18 [V] Reviewed: #785 `review-skipped`; #783 carries `Reviewed by:` [V] Shipped: #783 (0272c62) has no deploy-health run; #785 green [V] Smoked: unknown, a backend duty with no route; `admin-reports` is not covered since #1184 (see 14) [V]. #648 stays open for the PM's member-facing statement. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: still unknown; the runs of 11-20 to 11-24 smoked no route, 11-25 `explore` and `explore-map`, 11-26 `root`, `explore`, `explore-map`, `onboarding`, `page`, `page-business`, `page-private`, `page-edit`; none opened `admin-reports` [V gh run view 2026-11-27].",
+     "note": "Built: severity 1 is held a year (`legal_holds`, #783); the operator files the CyberTipline form by hand and records NCMEC's number (`report.ncmec_record`, #785), runbook linked (#782); the filing is a person's act, as ruled [V]. Checked: the same standing guard `[guards F102.14]` in `tests/legal-holds-db.test.ts:151` asserts the hold and the number [V marker]. Reviewed: no, #785 `review-skipped` [V]. Shipped: unknown, #783 has no deploy-health run [V]. Smoked: unknown; backend duty, `admin-reports` never smoked [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
@@ -9083,7 +9063,7 @@
      "issues": [
       1295
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built: threat of harm hides at once and alerts the operator by email (F078 criterion 8), and `/admin/reports` links the staff safety runbook (#667), but the app stores no poster number to hand over and no code or in-app step mentions police (grep `police` over `src`: none). Carried by #1295; the number arrives with #1280. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Not built: threat of harm hides at once and emails the operator, and the runbook is linked, but no poster number is stored to hand over (#1280) [V]. #1295 open.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9107,7 +9087,7 @@
       1295,
       1206
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Half built, so no: the content is held a year for severity 1 (`legal_holds`, #783) and the IP and time are recorded for uploads and Page posts (13a), but no number exists to keep (#1280) and posts without a Page record no origin (13b, #1206). The one-year purge of origins is switched off until `CONTENT_ORIGINS_PURGE_ENABLED` is set, which only matters after October 2027. Carried by #1295 and #1206. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Half built, so no: content held a year for severity 1 (#783), IP and time for uploads and Page posts (13a); no number exists (#1280) and member posts record no IP (13b) [V]. #1295, #1206 open.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -9131,7 +9111,7 @@
      "issues": [
       1296
      ],
-     "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built, and not buildable yet: the scenario's open question (owner: code) asks which signal marks a fresh prepaid line (Telesign subscriber status on enterprise accounts only, Twilio SIM Swap in private beta, or none at our size). #1296 holds the place, Path: new territory, no build until the signal is chosen. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V].",
+     "note": "Not built and not buildable yet: the scenario's open question (owner: code) on which signal marks a fresh prepaid line is unanswered; `line-type.ts` checks VoIP only [V]. #1296 open.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -14201,8 +14181,8 @@
      "unknown": 15
     },
     "smoked": {
-     "yes": 3,
-     "no": 14,
+     "yes": 5,
+     "no": 12,
      "unknown": 58
     },
     "pm_looked": {
@@ -14350,8 +14330,8 @@
     "unknown": 33
    },
    "smoked": {
-    "yes": 52,
-    "no": 215,
+    "yes": 54,
+    "no": 213,
     "unknown": 168
    },
    "pm_looked": {
@@ -14914,10 +14894,8 @@
    "F134.6",
    "F134.7",
    "F134.10",
-   "F058.1",
    "F058.2",
    "F058.3",
-   "F058.4",
    "F058.5",
    "F058.6",
    "F078.2",
