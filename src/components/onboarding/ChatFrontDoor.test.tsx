@@ -106,23 +106,37 @@ describe('step 5 — the zip decides: an open town signs up, any other waits by 
     expect(sessionStorage.getItem('su_signup_zip')).toBe('95819')
   })
 
-  it('any other town offers the waitlist by phone: no account, no code sent', async () => {
+  it('any other town asks if they visit Sacramento often; a no offers the waitlist by phone: no account, no code sent', async () => {
     const phoneAuth = { sendCode: vi.fn(), verifyCode: vi.fn() }
     const waitByPhone = vi.fn(async () => ({ ok: true as const, name: 'Yuba County, CA' }))
     const checkZip = vi.fn(async () => ({ ok: true as const, open: false as const, name: 'Yuba County, CA' }))
     render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp deps={{ checkZip, waitByPhone, phoneAuth }} />)
     zipTo('95901')
     expect(await screen.findByTestId('waitlist-market')).toHaveTextContent('Yuba County, CA')
+    expect(screen.getByText('Do you visit Sacramento often?')).toBeInTheDocument()
+    expect(screen.queryByTestId('wait-phone')).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: 'No' }))
     expect(screen.queryByLabelText(/phone number/i)).toBeNull()
     fireEvent.change(screen.getByTestId('wait-phone'), { target: { value: '(530) 555-0134' } })
     fireEvent.click(screen.getByRole('radio', { name: /find and support/i }))
-    expect(screen.getByText('Do you visit Sacramento often?')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('radio', { name: 'Yes' }))
     fireEvent.click(screen.getByRole('button', { name: 'Add me to the waitlist' }))
     expect(await screen.findByTestId('waited')).toHaveTextContent('Yuba County, CA')
-    expect(waitByPhone).toHaveBeenCalledWith({ zip: '95901', phone: '(530) 555-0134', role: 'patron', visits: 'yes' })
+    expect(waitByPhone).toHaveBeenCalledWith({ zip: '95901', phone: '(530) 555-0134', role: 'patron' })
     expect(phoneAuth.sendCode).not.toHaveBeenCalled()
     expect(input()).toBeEnabled()
+  })
+
+  it('a yes to visiting Sacramento signs up with the phone and keeps their own zip (the PM, 2026-12-10)', async () => {
+    const waitByPhone = vi.fn()
+    const checkZip = vi.fn(async () => ({ ok: true as const, open: false as const, name: 'Yuba County, CA' }))
+    render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={PROMPTS} startWithSignUp deps={{ checkZip, waitByPhone }} />)
+    zipTo('95901')
+    await screen.findByTestId('wait-by-phone')
+    fireEvent.click(screen.getByRole('radio', { name: 'Yes' }))
+    fireEvent.click(screen.getByTestId('visits-sign-up'))
+    expect(await screen.findByLabelText(/phone number/i)).toBeInTheDocument()
+    expect(sessionStorage.getItem('su_signup_zip')).toBe('95901')
+    expect(waitByPhone).not.toHaveBeenCalled()
   })
 
   it('nothing is pre-picked on the waitlist: neither side is ticked', async () => {

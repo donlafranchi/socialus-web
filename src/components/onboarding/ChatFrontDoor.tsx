@@ -164,7 +164,17 @@ export function ChatFrontDoor({
 
             {stage === 'wait' && waiting && (
               <UsBubble testId="wait-by-phone">
-                <WaitByPhone zip={waiting.zip} name={waiting.name} join={deps.waitByPhone ?? joinWaitlistByPhoneAction} />
+                <WaitByPhone
+                  zip={waiting.zip}
+                  name={waiting.name}
+                  join={deps.waitByPhone ?? joinWaitlistByPhoneAction}
+                  onSignUp={() => {
+                    try {
+                      sessionStorage.setItem(SIGNUP_ZIP_KEY, waiting.zip)
+                    } catch {}
+                    setStage('phone')
+                  }}
+                />
               </UsBubble>
             )}
 
@@ -304,8 +314,20 @@ function ZipStep({
   )
 }
 
-/** Outside an open town: a mobile number, a side and whether they visit Sacramento often, on the waitlist. No account and no code. */
-function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (input: { zip: string; phone: string; role: 'creator' | 'patron' | ''; visits: 'yes' | 'no' | '' }) => Promise<WaitByPhoneResult> }) {
+/**
+ * Outside an open town: first, do they visit Sacramento often? A yes signs up like an open town, keeping their own
+ * zip (the PM, 2026-12-10). A no leaves a mobile number and a side, on the waitlist. No account and no code. */
+function WaitByPhone({
+  zip,
+  name,
+  join,
+  onSignUp,
+}: {
+  zip: string
+  name: string
+  join: (input: { zip: string; phone: string; role: 'creator' | 'patron' | '' }) => Promise<WaitByPhoneResult>
+  onSignUp: () => void
+}) {
   const [phone, setPhone] = useState('')
   const [role, setRole] = useState<'creator' | 'patron' | ''>('')
   const [visits, setVisits] = useState<'yes' | 'no' | ''>('')
@@ -323,7 +345,7 @@ function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (in
         setBusy(true)
         setError(null)
         try {
-          const res = await join({ zip, phone, role, visits })
+          const res = await join({ zip, phone, role })
           if (res.ok) setDone(res.name)
           else setError(res.message)
         } catch {
@@ -337,8 +359,27 @@ function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (in
         {WAITING_COPY.notOpen(name)}
       </p>
       <p className="text-body-sm text-[var(--color-fg-muted)]">
-        {WAITING_COPY.notOpenBody} {C.waitAsk}
+        {WAITING_COPY.notOpenBody}
       </p>
+      <fieldset className="space-y-2">
+        <legend className="text-body-sm text-[var(--color-fg)]">{C.visitsAsk}</legend>
+        <label className="flex min-h-11 items-center gap-3 text-body-sm">
+          <input type="radio" name="wait-visits" checked={visits === 'yes'} onChange={() => setVisits('yes')} />
+          Yes
+        </label>
+        <label className="flex min-h-11 items-center gap-3 text-body-sm">
+          <input type="radio" name="wait-visits" checked={visits === 'no'} onChange={() => setVisits('no')} />
+          No
+        </label>
+      </fieldset>
+      {visits === 'yes' && (
+        <button type="button" data-testid="visits-sign-up" onClick={onSignUp} className="btn-primary w-full">
+          {C.visitsSignUp}
+        </button>
+      )}
+      {visits === 'no' && (
+        <>
+          <p className="text-body-sm text-[var(--color-fg-muted)]">{C.waitAsk}</p>
       <div>
         <label htmlFor="wait-phone" className="text-body-sm text-[var(--color-fg)]">
           Mobile number
@@ -356,17 +397,6 @@ function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (in
           {SIGNUP_ROLE_COPY.supporter}
         </label>
       </fieldset>
-      <fieldset className="space-y-2">
-        <legend className="text-body-sm text-[var(--color-fg)]">{C.visitsAsk}</legend>
-        <label className="flex min-h-11 items-center gap-3 text-body-sm">
-          <input type="radio" name="wait-visits" checked={visits === 'yes'} onChange={() => setVisits('yes')} />
-          Yes
-        </label>
-        <label className="flex min-h-11 items-center gap-3 text-body-sm">
-          <input type="radio" name="wait-visits" checked={visits === 'no'} onChange={() => setVisits('no')} />
-          No
-        </label>
-      </fieldset>
       {error && (
         <p role="alert" className="text-body-sm text-[var(--color-danger,#b00)]">
           {error}
@@ -375,6 +405,8 @@ function WaitByPhone({ zip, name, join }: { zip: string; name: string; join: (in
       <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-75">
         {C.waitButton}
       </button>
+        </>
+      )}
     </form>
   )
 }

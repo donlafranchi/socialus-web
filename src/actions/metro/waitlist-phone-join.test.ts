@@ -9,7 +9,7 @@ import { metroWaitlistPhoneJoin } from './waitlist-phone-join'
 
 const ctx = { actingMemberId: 'anonymous', now: () => new Date('2026-12-09T00:00:00Z') } as never
 const YUBA = { metro_id: '33333333-3333-3333-3333-333333333333', name: 'Yuba County, CA', is_open: false }
-const input = { zip: '95901', phone: '+15305550134', role: 'patron' as const, visitsOpenMarket: true }
+const input = { zip: '95901', phone: '+15305550134', role: 'patron' as const }
 
 /** Answers the handler's queries in order: the market, the existing row, then the writes. */
 function db(market: object | null, existing: object | null, insertCount = 1) {
@@ -29,9 +29,9 @@ describe('metroWaitlistPhoneJoin', () => {
     db(YUBA, null)
     await expect(metroWaitlistPhoneJoin(ctx, input)).resolves.toEqual({ metroId: YUBA.metro_id, marketName: 'Yuba County, CA' })
     const ins = query.mock.calls.find((c) => /insert into public\.metro_waitlist/.test(c[0]))!
-    expect(ins[0]).toMatch(/\(metro_id, phone, role, zip, visits_open_market,/)
+    expect(ins[0]).toMatch(/\(metro_id, phone, role, zip,/)
     expect(ins[0].split('values')[0]).not.toMatch(/member_id|email/)
-    expect(ins[1]).toEqual([YUBA.metro_id, '+15305550134', 'patron', '95901', expect.any(Date), true])
+    expect(ins[1]).toEqual([YUBA.metro_id, '+15305550134', 'patron', '95901', expect.any(Date)])
     expect(sqls().filter((s) => /patron_count = patron_count \+ 1/.test(s))).toHaveLength(1)
   })
 
@@ -65,7 +65,6 @@ describe('metroWaitlistPhoneJoin', () => {
   it('refuses a number that is not a US mobile in E.164, and a side that is not one of the two', async () => {
     await expect(metroWaitlistPhoneJoin(ctx, { ...input, phone: '5305550134' })).rejects.toThrow()
     await expect(metroWaitlistPhoneJoin(ctx, { ...input, role: 'both' as never })).rejects.toThrow()
-    await expect(metroWaitlistPhoneJoin(ctx, { ...input, visitsOpenMarket: undefined as never })).rejects.toThrow()
     expect(query).not.toHaveBeenCalled()
   })
 })

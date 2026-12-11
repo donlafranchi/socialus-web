@@ -2,7 +2,7 @@
 // came first and named a market that is not open, so no account is made and no code is sent: the person leaves a
 // mobile number and whether they are here to make things or find them, and waits. One row per number across every
 // market: a re-join is an update, a new zip or side moves the count (F076.4, F076.5). The result carries no count and
-// no "already listed" (F076.14). It also keeps whether they visit Sacramento often, in their own words (the PM, 2026-12-10). An open market's zip is refused: that person signs up instead.
+// no "already listed" (F076.14). An open market's zip is refused: that person signs up instead.
 
 import { z } from 'zod'
 import { defineHandler } from '../_lib/handler'
@@ -15,7 +15,6 @@ export const metroWaitlistPhoneJoinInput = z.object({
   zip: z.string().regex(/^\d{5}$/),
   phone: z.string().regex(/^\+1[2-9]\d{2}[2-9]\d{6}$/),
   role: z.enum(WAITLIST_ROLES),
-  visitsOpenMarket: z.boolean(),
 })
 
 export type MetroWaitlistPhoneJoinInput = z.infer<typeof metroWaitlistPhoneJoinInput>
@@ -64,20 +63,20 @@ export const metroWaitlistPhoneJoin = defineHandler(
 
       if (existing) {
         if (existing.metro_id === result.metroId && existing.role === input.role) {
-          await client.query(`update public.metro_waitlist set zip = $2, visits_open_market = $4, updated_at = $3 where id = $1`, [existing.id, input.zip, ctx.now(), input.visitsOpenMarket])
+          await client.query(`update public.metro_waitlist set zip = $2, updated_at = $3 where id = $1`, [existing.id, input.zip, ctx.now()])
           return result
         }
         await client.query(
-          `update public.metro_waitlist set metro_id = $2, role = $3, zip = $4, visits_open_market = $6, updated_at = $5 where id = $1`,
-          [existing.id, result.metroId, input.role, input.zip, ctx.now(), input.visitsOpenMarket],
+          `update public.metro_waitlist set metro_id = $2, role = $3, zip = $4, updated_at = $5 where id = $1`,
+          [existing.id, result.metroId, input.role, input.zip, ctx.now()],
         )
         await bump(existing.metro_id, existing.role, -1)
       } else {
         const ins = await client.query(
-          `insert into public.metro_waitlist (metro_id, phone, role, zip, visits_open_market, created_at, updated_at)
-           values ($1, $2, $3, $4, $6, $5, $5)
+          `insert into public.metro_waitlist (metro_id, phone, role, zip, created_at, updated_at)
+           values ($1, $2, $3, $4, $5, $5)
            on conflict (phone) where member_id is null and email is null do nothing`,
-          [result.metroId, input.phone, input.role, input.zip, ctx.now(), input.visitsOpenMarket],
+          [result.metroId, input.phone, input.role, input.zip, ctx.now()],
         )
         if (!ins.rowCount) return result
       }

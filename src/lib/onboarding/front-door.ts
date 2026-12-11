@@ -61,6 +61,7 @@ export const FRONT_DOOR_COPY = {
   haveAccount: 'Already a member? Sign in with your phone',
   waitAsk: 'Leave your mobile number and we’ll text you when it opens. No account yet, and no code.',
   visitsAsk: 'Do you visit Sacramento often?',
+  visitsSignUp: 'Sign up with your phone',
   waitButton: 'Add me to the waitlist',
   waited: (town: string) => `You’re on the list for ${town}. We’ll text you when it opens. Searching is open now.`,
 } as const
