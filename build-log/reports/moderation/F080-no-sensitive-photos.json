@@ -1,172 +1,28 @@
-{
- "schema": 1,
- "feature": "F080",
- "title": "no sensitive content in photos; the uploader confirms, a report hides",
- "area": "moderation",
- "area_source": "label",
- "gates": "launch",
- "retired": false,
- "as_of": "2026-12-04",
+{"schema": 1, "feature": "F080", "title": "no sensitive content in photos; the uploader confirms, a report hides", "area": "moderation", "area_source": "label",
+ "gates": "launch", "retired": false, "as_of": "2026-12-11",
  "criteria": [
-  {
-   "id": "1a",
-   "text": "No image of a child, animal or pet, or anyone who can't fend for themselves; the uploader confirms a photo shows no children",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [
-    835
-   ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Smoked corrected from yes to unknown: the 11-26 'green on page-edit' was a skipped row (no live address); no run has opened a photo picker. `PagePhotoPicker` waits for the tick and clears it after every upload; Page photo, Page picture and post photo all use it; the tick is client-side as ruled (#483); its label is now \"No kids in this photo.\" (#1087) [V reread 2026-11-20]. Unclaimed-Page photos are staff-loaded under the stock-only rule, not a member upload; the daily seeds keep applying it (#1001 this week: youth programs go stock-only) [V] Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx:179`: every member photo surface goes through the one picker and the upload path imports no classifier, seen failing against four mutants (#901, closed #835) [V] Reviewed: #483 `review-skipped` [V] Shipped: #483 (0b26c0d) and #1087 (8b313b0) green [V] Smoked: unknown. The last green run covering `page-edit` is `smoke-live` 2026-11-01 (3df9260); #1172 and #1181 (2026-11-02, 11-05) changed the editor after it, and no `main` run since has opened it (11-11 covered `page`, `page-private`, `explore`, `you`; 11-18 and 11-19 covered `explore`, `page`, `you`; the green runs of 11-04, 11-07 and 11-10 smoked no route) [V gh run view 2026-11-20]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]. Smoke 2026-11-27: now yes. `smoke-live` on `main` 2026-11-26 (71107bc) was green on `page-edit` for every persona, after #1172 and #1181; nothing changed the editor since [V gh run view 2026-11-27]."
-  },
-  {
-   "id": "1b",
-   "text": "Every photo is checked against known child-abuse hashes, and every post's text and images are screened automatically before they publish (2026-11-12)",
-   "kind": [
-    "behavior",
-    "external"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1288
-   ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. [V 2026-11-20] Not built. The AI read runs only after a report (`src/lib/moderation/run-assessment.ts`, `after-report.ts`); nothing screens a post or photo before it is visible, and no hash check exists (grep `hash` over `src/lib/moderation`: none). Cloudflare scanning waits on #641 (F100 criterion 12). #1288 carries the build (hash first, then the Haiku read, shadow first; Path: well-worn, Beta milestone, no `scenario` label because it was filed as a change on 2026-11-12). The scenario's `[replaces 2026-10-06]` ruling overtook \"nothing is pre-screened\", so this is new work, not a regression. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
-  },
-  {
-   "id": "2",
-   "text": "Text is not in scope; only images are restricted",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [
-    637
-   ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Standing guard that no text or topic rule exists in `src` (#781) [V] Checked: `[guards F080.2]` in `f080-guards.test.ts:34` [V] Reviewed: #781 no `Reviewed by:` [V] Shipped: #781 (55e23a2) green [V] Smoked: an absence, no screen shows it [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
-  },
-  {
-   "id": "3",
-   "text": "No toggle, setting, tier, request or workaround allows it",
-   "kind": [
-    "invariant"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [
-    637
-   ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Standing guard that nothing lifts the photo rule (#781) [V] Checked: `[guards F080.3]` in `f080-guards.test.ts:57` [V] Reviewed: #781 no `Reviewed by:` [V] Smoked: an absence, no screen shows it [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
-  },
-  {
-   "id": "4",
-   "text": "A reported image is caught by F078: a sensitive-content flag hides at any bar and texts the operator",
-   "kind": [
-    "behavior",
-    "external"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [
-    835
-   ],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Sensitive content hides a Page picture or post photo past the limits and alerts the operator (#483); email through Resend, which is the ruled way for now (2026-11-12; #751) [V] Checked: `[guards F080.4]` in `f078-criteria.test.ts:358`: hides on the first report at a 0.99 bar from a struck-out reporter, alerts by email without Twilio and by SMS with it, seen failing against three mutants (#901) [V] Reviewed: #483 `review-skipped` [V] Smoked: unknown. No run sends a report [V]. Since 2026-11-05 (#1184) a member's own post (#1184) is reportable on the same path and a sensitive-content report hides it at once (`create.ts` `member_post`, `hideBar: 0`) [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
-  },
-  {
-   "id": "5a",
-   "text": "Each photo upload asks the member to confirm it shows no children",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "Reread 2026-12-04 [V]: no file under `src/actions/report`, `src/lib/reports`, `src/lib/moderation`, `src/app/admin/reports`, `src/components/media` or a moderation migration changed on `main` since 11-27 (the only migrations are knowledge-store and venue ones); markers unchanged. Restated 12-04 from the 2026-11-27 criterion 5: the tick half. `PagePhotoPicker` waits for the tick ('No kids in this photo.') on the Page photo, Page picture and post photo (#483, #1087) [V]. Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx` asserts the confirmation is asked and cleared after each upload [V]. The scenario holds an open question for the PM (raised 11-27): does the tick stay? It stays until answered. Reviewed: #483 `review-skipped`. Shipped: green on #483 and #1087. Smoked: unknown (no run opens a picker; the 11-27 'green on page-edit' was a skipped row)."
-  },
-  {
-   "id": "5c",
-   "text": "Wherever a member posts, the member-post composer included, one line says posting anything illegal, abusive or harmful is taken very seriously and leads to action against the account; no line asks members to leave out children, pets or anyone who can't speak up for themselves",
-   "kind": [
-    "behavior"
-   ],
-   "status": "active",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1207
-   ],
-   "note": "Reread 2026-12-04 [V]: Restated from the 2026-11-27 ruling (F080 `## Rulings`; socialus-plan #469). Not built: `COPY.postingSafety` still reads 'Be cool, don't be a jerk. Leave out kids, pets and anyone who can't speak up for themselves.' on the Page composers, Page editor and announce, and `MemberPostComposer.tsx` shows no line [V grep]; `[guards F080.5]` in `posting-safety.test.tsx` pins the old line. #1207 carries the build (retitled 11-27, `needs-pm` removed, draft words marked [public-is-draft]); it has neither `needs-pm` nor `launch-blocking`."
-  },
-  {
-   "id": "6",
-   "text": "Where a member posts, one short line encourages good, decent content: a positive reminder, not a list of don'ts; a marked placeholder until the PM's words",
-   "kind": [
-    "behavior"
-   ],
-   "status": "retired",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [
-    1294
-   ],
-   "note": "Retired: F080 `## Rulings` 2026-11-27 and criterion 6 in the scenario ('Retired 2026-11-27: the positive reminder; the one line in criterion 5 is the only posting line'). #1294 closed 11-27 with the PM's answer. Shown, not counted."
-  },
-  {
-   "id": "5b",
-   "text": "The ask at posting says why",
-   "kind": [
-    "behavior"
-   ],
-   "status": "retired",
-   "built": "no",
-   "checked": "no",
-   "reviewed": "no",
-   "shipped": "no",
-   "smoked": "no",
-   "pm_looked": "no",
-   "issues": [],
-   "note": "RETIRED. Overtaken by the PM's call of 2026-10-27 (recorded in #1096's body, not yet in F080 `## Rulings`): only what is absolutely necessary at posting; the reasons stay in the publish step's agreement (F082), which is the attestation. Until #1087 the line carried \"We rely on each other to keep this place kind and decent.\"; it no longer says why. `sync-roadmap` amends criterion 5 [V]. Reread 2026-11-27: no file under the report path, review queue, moderation lib or migrations changed on `main` since 2026-11-20 (cd1bc11..ff9750b); every cited file exists, the marker set is unchanged and the 46 marked unit-test files pass (628 tests) [V]."
-  }
- ]
-}
+  {"id": "1a", "text": "No image of a child, an animal or pet, or anyone who can't fend for themselves is permitted; the uploader confirms a photo shows no children", "kind": ["behavior"], "status": "active",
+   "built": "yes", "checked": "yes", "reviewed": "no", "shipped": "yes", "smoked": "unknown", "pm_looked": "no", "issues": [835],
+   "note": "Built: `PagePhotoPicker` disables the file input until 'No kids in this photo.' (`COPY.photoConfirm`) is ticked and clears it after each upload; the Page photo, Page picture and post photo all go through it, and it is the only caller of `upload-image` (#483, #1087) [V read]. Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx:179` asserts all three surfaces and the single upload path; passes today [V vitest]. Reviewed: #483 carries `review-skipped` [V]. Shipped: deploy-health green on 0b26c0d (#483) and 8b313b0 (#1087) [V]. Smoked: no live run opens a photo picker; `page-edit` has no live address in `evals/smoke/live.spec.ts` [V]."},
+  {"id": "1b", "text": "Every photo is checked against known child-abuse hashes, and every post's text and images are screened automatically before they publish (2026-11-12)", "kind": ["behavior", "external"], "status": "active",
+   "built": "no", "checked": "no", "reviewed": "no", "shipped": "no", "smoked": "no", "pm_looked": "no", "issues": [1288],
+   "note": "Half the hash route exists, switched off: #784 can serve member photos through the site so Cloudflare's CSAM Scanning Tool sees them (`src/lib/media/served-url.ts`, off until `NEXT_PUBLIC_MEDIA_VIA_SITE=1`, set only after the PM enables the tool on the zone, #641) [V read]. Today www.socialus.org/explore serves all 135 photo URLs from the Supabase storage host, so nothing is scanned [V curl]. No pre-publish screen of text or images: the AI read in `src/lib/moderation` runs only after a report (`after-report.ts`) [V]. #1288 (open, `one-way`) carries the build."},
+  {"id": "2", "text": "Text is not in scope; a Page, post or description about a children's activity publishes normally; only an image is not permitted", "kind": ["invariant"], "status": "active",
+   "built": "yes", "checked": "yes", "reviewed": "no", "shipped": "yes", "smoked": "unknown", "pm_looked": "no", "issues": [637],
+   "note": "Standing guard `[guards F080.2]` in `src/actions/group/f080-guards.test.ts:34`: a kids' craft-table post writes live and no write path names a child word; passes today [V vitest]. Reviewed: #781 carries no `Reviewed by:` [V]. Shipped: deploy-health green on 55e23a2 (#781) [V]. Smoked: an absence; no route shows it [V]."},
+  {"id": "3", "text": "No toggle, setting, tier, request or workaround allows it, for any member", "kind": ["invariant"], "status": "active",
+   "built": "yes", "checked": "yes", "reviewed": "no", "shipped": "yes", "smoked": "unknown", "pm_looked": "no", "issues": [637],
+   "note": "Standing guard `[guards F080.3]` in `f080-guards.test.ts:57`: every member image comes through the one picker, no flag or setting is read there, and the storing handlers accept only its uploads; passes today [V vitest]. Reviewed: #781 carries no `Reviewed by:` [V]. Shipped: 55e23a2 green [V]. Smoked: an absence; no route shows it [V]."},
+  {"id": "4", "text": "A published image reported as containing a child is caught by F078: a sensitive-content flag hides at any bar and alerts the operator, pending review", "kind": ["behavior", "external"], "status": "active",
+   "built": "yes", "checked": "yes", "reviewed": "no", "shipped": "yes", "smoked": "unknown", "pm_looked": "no", "issues": [835],
+   "note": "Built: a `sensitive_content` report hides a Page picture or post photo on the first report and alerts the operator (#483); by email through Resend until Twilio exists, the ruled way for now (F078 2026-11-12; #751) [V]. Checked: `[guards F080.4]` in `src/actions/report/f078-criteria.test.ts:358` hides at a 0.99 bar from a struck-out reporter and asserts the email, then the text once Twilio is set; passes today [V vitest]. Reviewed: #483 `review-skipped`; #751 no `Reviewed by:` [V]. Shipped: 0b26c0d and ebce891 green [V]. Smoked: no live run files a report [V]."},
+  {"id": "5a", "text": "Each photo upload asks the member to confirm it shows no children", "kind": ["behavior"], "status": "active",
+   "built": "yes", "checked": "yes", "reviewed": "no", "shipped": "yes", "smoked": "unknown", "pm_looked": "no", "issues": [],
+   "note": "Same picker as 1a: the tick gates every photo (#483, #1087) [V]. Checked: `[guards F080.1]` in `PagePhotoPicker.test.tsx:179` asserts the ask on all three surfaces and that it clears after each upload (the line-66 marker is partial) [V]. Reviewed: #483 `review-skipped` [V]. Shipped: green [V]. Smoked: no run opens a picker [V]. The scenario holds an open question (owner don, 2026-11-27): does this tick stay? It stays until he says."},
+  {"id": "5c", "text": "Wherever a member posts, the member-post composer included, one line says posting anything illegal, abusive or harmful is taken very seriously and leads to action against the account; no line asks members to leave out children, pets or anyone who can't speak up for themselves", "kind": ["behavior"], "status": "active",
+   "built": "no", "checked": "no", "reviewed": "no", "shipped": "no", "smoked": "no", "pm_looked": "no", "issues": [1207],
+   "note": "Not built: `COPY.postingSafety` in `src/lib/copy.ts` still reads 'Be cool, don't be a jerk. Leave out kids, pets and anyone who can't speak up for themselves.' on the Page, product, service, gathering and announce composers and the Page editor; `MemberPostComposer.tsx` renders no `PostingSafetyNote` [V grep]. `[guards F080.5]` in `posting-safety.test.tsx:73` pins the old line. #1207 (open) carries the build; the draft words are in the scenario ([public-is-draft])."},
+  {"id": "6", "text": "Where a member posts, one short line encourages good, decent content (a positive reminder)", "kind": ["behavior"], "status": "retired",
+   "built": "no", "checked": "no", "reviewed": "no", "shipped": "no", "smoked": "no", "pm_looked": "no", "issues": [1294],
+   "note": "Retired: F080 `## Rulings` 2026-11-27 and criterion 6 in the scenario ('the one line in criterion 5 is the only posting line'); #1294 closed 2026-11-27 [V]. Shown, not counted."}
+ ]}
