@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
@@ -25,7 +25,7 @@
     610,
     847
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email', which collects 'a name (a first or display name, never a legal name)' and tags [replaces 2026-09-14: Signup collects legal name, email and zip]; the PM: \"don't ask for a legal name\" (also #1299, F076 2026-11-12). What is on main is the older build: the profile screen still requires a legal name of 2-120 characters (signup/profile.ts, OnboardingFlow, signup-profile-set; #497 review-skipped) and src/proxy.ts sends a signed-in member with no legal_name to /onboarding (#1032, review-skipped; deploy-health on 730abcf cancelled, superseded by e97cdf0 green); members.legal_name is nullable. Taking the field out is F081.1 (#1280). Shown, not counted; `sync-roadmap` amends the scenario. #610 (check) and #847 (closed) were filed against the old wording. #610 closed not-planned 2026-12-04 by the open-chore cleanup (obsolete: sign-up asks a name, never a legal name)."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email', which collects 'a name (a first or display name, never a legal name)' and tags [replaces 2026-09-14: Signup collects legal name, email and zip]; the PM: \"don't ask for a legal name\" (also #1299, F076 2026-11-12). What is on main is the older build: the profile screen still requires a legal name of 2-120 characters (signup/profile.ts, OnboardingFlow, signup-profile-set; #497 review-skipped) and src/proxy.ts sends a signed-in member with no legal_name to /onboarding (#1032, review-skipped; deploy-health on 730abcf cancelled, superseded by e97cdf0 green); members.legal_name is nullable. Taking the field out is F081.1 (#1280). Shown, not counted; `sync-roadmap` amends the scenario. #610 (check) and #847 (closed) were filed against the old wording. #610 closed not-planned 2026-12-04 by the open-chore cleanup (obsolete: sign-up asks a name, never a legal name)."
   },
   {
    "id": "2",
@@ -38,12 +38,12 @@
    "checked": "yes",
    "reviewed": "no",
    "shipped": "yes",
-   "smoked": "no",
+   "smoked": "yes",
    "pm_looked": "no",
    "issues": [
     1013
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: no. The last run covering `page` (where Started by shows), 2026-11-29 on 0f356a0 (run 46297386189), was red on page for member, ownerBusiness and operator (pages not opening in time, #1166); signedOut and stranger passed. It looks for stray emails, not names."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: yes, `page`, `page-private` and `you` were smoked green for all five personas on 2026-12-05 (3cc7ce2, run 47556190596) and 2026-12-06 (7545296, run 47687595545); `page` is where Started by shows. It looks for stray emails, not names [V gh run view]. It looks for stray emails, not names."
   },
   {
    "id": "3",
@@ -61,7 +61,7 @@
    "issues": [
     611
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] holds today: members has only members_select_self (migration 20260930180000, #249; green on aba449d); the src files naming legal_name are the signup path (signup/profile.ts, OnboardingFlow, signup-profile-set, onboarding/page.tsx), the gate (proxy.ts), reports-queue.ts and ReportEntry.tsx (comments only) and tests; the F134 migration (20261113000000, #1278) opens nothing on members. No standing guard marked F077.3: the #1072 test scans src for legal_name reads and checks page_founder_public for anon, part of what #611 asks (open), not members, views or functions generally. Reviewed: no (#249 has no Reviewed by). Smoked: yes for the anonymous and public half: signedOut and stranger passed root and explore on 2026-12-03 (run 47109016000) and page on 2026-11-29 (run 46297386189), both on 0f356a0; signed-in personas timed out on explore and page (#1166). The smoke looks for stray emails, not names."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] holds today: members has only members_select_self (migration 20260930180000, #249; green on aba449d); the src files naming legal_name are the signup path (signup/profile.ts, OnboardingFlow, signup-profile-set, onboarding/page.tsx), the gate (proxy.ts), reports-queue.ts and ReportEntry.tsx (comments only) and tests; the F134 migration (20261113000000, #1278) opens nothing on members. No standing guard marked F077.3: the #1072 test scans src for legal_name reads and checks page_founder_public for anon, part of what #611 asks (open), not members, views or functions generally. Reviewed: no (#249 has no Reviewed by). Smoked: yes, the latest green smoke-live runs on main cover root and explore (2026-12-10 on 7545296, run 48444928291, all five personas) and explore (2026-12-11 on ae6f491, run 48707971624); the one red run this week (2026-12-08, run 48171465047) was builder sign-in stalling on /auth/password, not a screen; `page`, `page-private` and `you` were smoked green for all five personas on 2026-12-05 (3cc7ce2, run 47556190596) and 2026-12-06 (7545296, run 47687595545) [V gh run view]. The smoke looks for stray emails, not names."
   },
   {
    "id": "4",
@@ -79,7 +79,7 @@
    "issues": [
     608
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] not built: src/lib/admin/reports-queue.ts:30 still says 'there is no `members.legal_name` column' and ReportEntry.tsx:95 shows display name and handle only (the column exists since #497; unchanged since 2026-10-25). Now also unmeetable as written: the 2026-11-12 F081 ruling stops collecting a legal name, so a member who signs up from now on has none for the view to show; the operator would hold a verified phone instead. Does the view show the phone, the legal name where one exists, or both? Routed to scope-scenario; nothing is built against it until ruled. #608 was filed against the old text and waits."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] not built: src/lib/admin/reports-queue.ts:30 still says 'there is no `members.legal_name` column' and ReportEntry.tsx:95 shows display name and handle only (the column exists since #497; unchanged since 2026-10-25). Now also unmeetable as written: the 2026-11-12 F081 ruling stops collecting a legal name, so a member who signs up from now on has none for the view to show; the operator would hold a verified phone instead. Does the view show the phone, the legal name where one exists, or both? Routed to scope-scenario; nothing is built against it until ruled. #608 was filed against the old text and waits."
   },
   {
    "id": "5",
@@ -97,7 +97,7 @@
    "issues": [
     609
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email … a name (a first or display name, never a legal name)' [replaces 2026-09-14: Signup collects legal name, email and zip]. With no legal name collected, there is nothing to backfill seeded members with. #609 was closed not-planned on 2026-12-04 (open-chore cleanup: 'legal name no longer collected (PM 2026-11-12, F081 ruling)', see #1280). What exists: QA personas and Playwright fixtures set legal_name (#1041, #1040); the-good-place.sql does not. Shown, not counted; sync-roadmap amends the scenario."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] retired by the newer ruling: F081 2026-11-12 'Sign up with a US mobile number and a texted code, not an email … a name (a first or display name, never a legal name)' [replaces 2026-09-14: Signup collects legal name, email and zip]. With no legal name collected, there is nothing to backfill seeded members with. #609 was closed not-planned on 2026-12-04 (open-chore cleanup: 'legal name no longer collected (PM 2026-11-12, F081 ruling)', see #1280). What exists: QA personas and Playwright fixtures set legal_name (#1041, #1040); the-good-place.sql does not. Shown, not counted; sync-roadmap amends the scenario."
   },
   {
    "id": "6",
@@ -115,7 +115,7 @@
    "issues": [
     219
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] out of scope: 2026-09-30 ruling 'Real names between people who dealt with each other (F077, #219) are out of scope; revisit with legal counsel', and the scenario's out-of-scope line. No purchase or RSVP confirmation record exists to bind a name to. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12)."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] out of scope: 2026-09-30 ruling 'Real names between people who dealt with each other (F077, #219) are out of scope; revisit with legal counsel', and the scenario's out-of-scope line. No purchase or RSVP confirmation record exists to bind a name to. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12)."
   },
   {
    "id": "7",
@@ -133,7 +133,7 @@
    "issues": [
     219
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] out of scope with 6 by the 2026-09-30 ruling; depends on 6. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12)."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] out of scope with 6 by the 2026-09-30 ruling; depends on 6. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12)."
   },
   {
    "id": "8",
@@ -152,7 +152,7 @@
     611,
     219
    ],
-   "note": "[V 2026-12-04: scenario, Issues, markers and git log reread; no commit on this criterion's code or tests since 2026-11-19] out of scope with 6 and 7 by the 2026-09-30 ruling. Holds only because nothing renders a legal name; the guard in #611 keeps it so meanwhile. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12)."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] out of scope with 6 and 7 by the 2026-09-30 ruling. Holds only because nothing renders a legal name; the guard in #611 keeps it so meanwhile. #219 closed not-planned 2026-12-04 (open-chore cleanup: out of scope since 2026-09-30, and no legal name is collected since 2026-11-12)."
   }
  ]
 }
