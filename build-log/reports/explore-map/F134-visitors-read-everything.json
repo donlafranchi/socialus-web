@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "none",
   "retired": false,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "criteria": [
     {
       "id": "1",
@@ -22,7 +22,7 @@
       "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.1]` at `tests/f134-visitors-read-rest.test.ts:204` compares anon and a signed-in stranger over PostgREST with the publishable key; #1454 (deploy-health green on 92c0341d) fixed its CI flake [V]. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]. Page routes were last smoked green for signed-out in 45885931303 (2026-11-26) [V 11-27 log, A today]."
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.1]` at `tests/f134-visitors-read-rest.test.ts:204` compares anon and a signed-in stranger over PostgREST with the publishable key; #1454 (deploy-health green on 92c0341d) fixed its CI flake [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap. The first Page Explore lists was opened green for all five personas by 47687595545 (2026-12-06, main 7545296d; page-private skipped) [V]."
     },
     {
       "id": "2",
@@ -40,7 +40,7 @@
       "issues": [
         1402
       ],
-      "note": "Reworded 2026-11-25 ('a map in an answer'). Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. #1459 (reviewed, deploy-health green on 722b7a26) took the map off Explore; a Page's map opens signed out with its pins [V]. Checked no: partial markers only (`load.test.ts:337,455`, `BrowseSurface.layout.test.tsx:175`, `f134-signed-out-explore.test.tsx:135`, `f134-visitors-read-rest.test.ts:239`) [V]; #1402 open. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]."
+      "note": "Reworded 2026-11-25 ('a map in an answer'). Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. #1459 (reviewed, deploy-health green on 722b7a26) took the map off Explore; a Page's map opens signed out with its pins [V]. Checked no: partial markers only (`load.test.ts:337,455`, `BrowseSurface.layout.test.tsx:175`, `f134-signed-out-explore.test.tsx:135`, `f134-visitors-read-rest.test.ts:239`) [V]; #1402 open. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "3",
@@ -56,7 +56,7 @@
       "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.3]` at `f134-visitors-read-rest.test.ts:252` [V]. `locations` and its children are granted to anon again (migration section 2) [V]; comments in `src/lib/items/item-location.ts` still cite the retired F093.8 refusal [V grep], stale words only [A]. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]. Pin precision is not asserted by the smoke."
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.3]` at `f134-visitors-read-rest.test.ts:252` [V]. `locations` and its children are granted to anon again (migration section 2) [V]; comments in `src/lib/items/item-location.ts` still cite the retired F093.8 refusal [V grep], stale words only [A]. Pin precision is not asserted by the smoke. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap. The first Page Explore lists was opened green for all five personas by 47687595545 (2026-12-06, main 7545296d; page-private skipped) [V]."
     },
     {
       "id": "4a",
@@ -156,7 +156,7 @@
       "issues": [
         1402
       ],
-      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked no: partial markers only (`f134-visitors-read-rest.test.ts:349`, `f134-signed-out-explore.test.tsx:135`, `resolve-shared-post.test.ts:23`); Home, the today row and a Page uncovered [V]; #1402 open. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]."
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked no: partial markers only (`f134-visitors-read-rest.test.ts:349`, `f134-signed-out-explore.test.tsx:135`, `resolve-shared-post.test.ts:23`); Home, the today row and a Page uncovered [V]; #1402 open. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "9",
@@ -169,12 +169,12 @@
       "checked": "no",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         1402
       ],
-      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. The PR says signed-in code is unchanged [A]. Checked no: `[guards F134.9 partial]` at `f134-visitors-read-rest.test.ts:361` only [V]; #1402 open. Smoked no: member timed out on root and explore in 47109016000 (#1166) [V]."
+      "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. The PR says signed-in code is unchanged [A]. Checked no: `[guards F134.9 partial]` at `f134-visitors-read-rest.test.ts:361` only [V]; #1402 open. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "10",

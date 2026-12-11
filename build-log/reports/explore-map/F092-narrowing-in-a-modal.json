@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "none",
   "retired": false,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "criteria": [
     {
       "id": "1a",
@@ -19,12 +19,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         624
       ],
-      "note": "`ActiveFilterChips`/`KindFilterPills` deleted (#174); since #1161 and #1459 the results surface holds the cards and the header search; the sheet opens only via the header search's More filters (`onOpenFilters`, `BrowseSurface.tsx:383`) [V]. Checked no: `tests/no-chips.test.ts` scans chip names and shapes but carries no `[guards F092.1]` marker and would not catch a plain-text filter row (#624) [V grep]. Reviewed no (#174 no line). Shipped: green on 9dde664f, 546f0862, d1267059, 722b7a26 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Since 2026-11-27 [V]: only #1531 (zip area) touched `src/components/browse`, not the sheet or `box-text`."
+      "note": "`ActiveFilterChips`/`KindFilterPills` deleted (#174); since #1161 and #1459 the results surface holds the cards and the header search; the sheet opens only via the header search's More filters (`onOpenFilters`, `BrowseSurface.tsx:383`) [V]. Checked no: `tests/no-chips.test.ts` scans chip names and shapes but carries no `[guards F092.1]` marker and would not catch a plain-text filter row (#624) [V grep]. Reviewed no (#174 no line). Shipped: green on 9dde664f, 546f0862, d1267059, 722b7a26 [V]. Since 2026-11-27 [V]: only #1531 (zip area) touched `src/components/browse`, not the sheet or `box-text`. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "1b",
@@ -53,10 +53,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "#750, extended by #881 and #911: the sheet closes and the box reads plain lowercase words, no hashtag [V]. Checked: `[guards F092.2]` in `BrowseSurface.test.tsx:457` plus `box-text.test.ts:16` (partial) [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "#750, extended by #881 and #911: the sheet closes and the box reads plain lowercase words, no hashtag [V]. Checked: `[guards F092.2]` in `BrowseSurface.test.tsx:457` plus `box-text.test.ts:16` (partial) [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "3",
@@ -69,10 +69,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`readBox` derives Type, Category, Date and 'my interests' from the box; the rest is the server-side free search (#881, #924) [V]. Checked: `[guards F092.3]` in `BrowseSurface.test.tsx:518` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, bc919743, 7f97937e. #620 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`readBox` derives Type, Category, Date and 'my interests' from the box; the rest is the server-side free search (#881, #924) [V]. Checked: `[guards F092.3]` in `BrowseSurface.test.tsx:518` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, bc919743, 7f97937e. #620 closed as done 2026-12-04. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "4",
@@ -85,10 +85,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "One grammar read both ways in `box-text.ts` [V]. Checked: `[guards F092.4]` in `box-text.test.ts:74`, a round trip over the selections; `BrowseSurface.test.tsx:480` partial [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111. #621 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "One grammar read both ways in `box-text.ts` [V]. Checked: `[guards F092.4]` in `box-text.test.ts:74`, a round trip over the selections; `BrowseSurface.test.tsx:480` partial [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111. #621 closed as done 2026-12-04. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "5",
@@ -119,10 +119,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "The box is the narrowing state; emptying it or the search bar's close clears Type, Category, Date and My interests [V]. Checked: `[guards F092.6]` in `BrowseSurface.test.tsx:500` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, 7f97937e. #623 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "The box is the narrowing state; emptying it or the search bar's close clears Type, Category, Date and My interests [V]. Checked: `[guards F092.6]` in `BrowseSurface.test.tsx:500` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, 7f97937e. #623 closed as done 2026-12-04. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     }
   ]
 }
