@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "none",
   "retired": false,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "criteria": [
     {
       "id": "1",
@@ -73,12 +73,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         598
       ],
-      "note": "`DefaultArt` by kind on the Page (`ShopPublicPage`), the browse card (`BrowseResultCard`) and the post card, with the Page-picture-then-placeholder fallback in `PagePosts` [V grep]. Checked no: `DefaultArt.test.tsx` and the card tests are unmarked; nothing marks F070.4 (#598). Reviewed no: #312 and #364 carry no `Reviewed by:` (#969 does). Shipped: deploy-health green on 19e90a05, c006495f, bfbbd619 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Rechecked 2026-12-04 [V]: no merge since 2026-11-20 touches the upload, bucket, purge or DefaultArt paths; no `[guards F070.n]` marker anywhere in src or tests."
+      "note": "`DefaultArt` by kind on the Page (`ShopPublicPage`), the browse card (`BrowseResultCard`) and the post card, with the Page-picture-then-placeholder fallback in `PagePosts` [V grep]. Checked no: `DefaultArt.test.tsx` and the card tests are unmarked; nothing marks F070.4 (#598). Reviewed no: #312 and #364 carry no `Reviewed by:` (#969 does). Shipped: deploy-health green on 19e90a05, c006495f, bfbbd619 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "5a",

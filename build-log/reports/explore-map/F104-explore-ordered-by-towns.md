@@ -1,6 +1,6 @@
 # F104: Explore shows the whole market, ordered hood, town, market, online, with towns by adjacency
 
-category: explore-map (`area:explore-map` on #696, #697) · as-of: 2026-12-04 · scenario approved 2026-10-11 (search-rings note added 2026-11-23, socialus-plan #401), gates: none · tickets: #696, #697 (open, deferred) · PRs: #932 (the drive-time rings standing in); since 2026-11-27: none build F104 (#1531 lets a visitor set their area by zip, F081)
+category: explore-map (`area:explore-map` on #696, #697) · as-of: 2026-12-11 · scenario approved 2026-10-11 (search-rings note added 2026-11-23, socialus-plan #401), gates: none · tickets: #696, #697 (open, deferred) · PRs: #932 (the drive-time rings standing in); since 2026-11-27: none build F104 (#1531 lets a visitor set their area by zip, F081)
 Regenerated whole each run from the sources. **[V]** read or run today, **[A]** assumed. Kinds: **behavior** (something works), **invariant** ("never / no / nothing": needs a standing guard), **coverage**, **external**.
 
 Reviewed, Shipped, Smoked, PM looked: nothing is built, so all `no`. The latest smoke (run 47109016000, 12-03, on 0f356a0) was red on explore for member, ownerBusiness and operator (load timeouts, #1166); it does not bear on unbuilt criteria.
@@ -36,11 +36,13 @@ Not built: 1, 2, 3a, 4, 5. Built unknown: none. Spec conflict: none. Retired cri
 
 ## Notes
 
-**Still nothing built** [V grep, git log since 11-27]: no adjacency table or `ST_Touches`, no market scope, no bands; `DEFAULT_METRO_SLUG` and `resolveFeedMetro` unchanged. **Since 11-27:** #1531 (F081) lets a signed-out visitor set their metro by zip, kept in a cookie; that is admission, not F104's scope or order. Explore still says "Showing {market}, near you." (criterion 3a forbids "near you" anywhere). Every gap has an open Issue (#696 for 1 and 4, #697 for 2, 3a and 5), both `deferred`. `Gates: none`: no `launch-blocking`, no milestone; unplanned.
+**Unchanged:** nothing built [V grep]; #696, #697 open and `deferred`. Explore still says "near you", against 3a.
 
-**PM queue:** one question, carried from 11-27 and still unanswered: Explore's line "Showing Sacramento-Roseville, near you" breaks F104's no-"near you" rule (3a); say "Showing Sacramento-Roseville" alone, or keep "near you" and amend 3a?
+**Reread 2026-12-11** [V]: the scenario (unchanged since 12-04), every Issue and PR citing the feature (gh), `[guards F104.n]` markers on main (identical to 12-04), and main's code: since 12-04 only the knowledge store and the flagged chat agent at /explore/chat (#1666, `Scenario: none`, builders only) changed; nothing this feature built was touched [V git log, git diff 112c84a..ae6f4912]. No PR built it since, so Reviewed and Shipped stand on the same PRs and deploy-health runs. **Smoked:** smoke-live 48707971624 (2026-12-11, main ae6f4912) was green on explore and explore-map for all five personas; 48444928291 (2026-12-10) green on root and explore; 47687595545 (2026-12-06) green on page. The 12-03 and 12-08 reds (signed-in load and sign-in stalls, #1166 still open) are no longer the latest. **PM looked:** #519 unticked [V].
+
+**PM queue:** one question, carried and still unanswered: Explore's line "Showing Sacramento-Roseville, near you" breaks the no-"near you" rule (3a); drop "near you", or keep it and amend 3a?
 
 **Filed:** nothing new.
 
 ## Next, in order
-1. The PM's answer on the "near you" line (above). 2. #696 and #697 after beta. 3. `sync-roadmap`: amend 3 for the 2026-10-18 reach ruling.
+1. The PM's answer on "near you". 2. #696, #697 after beta.

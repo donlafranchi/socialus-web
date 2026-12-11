@@ -1,6 +1,6 @@
 # F119: A member asks a question, and the app opens the page that answers it
 
-category: explore-map (`area:explore-map` on #1192–#1200) · as-of: 2026-12-04 · scenario approved 2026-10-26, amended 2026-11-15, concept line 2026-11-26, gates: none · tickets: #1192–#1200 (open) · PRs: none built it; #1459 cites it (the map returns as part of an answer)
+category: explore-map (`area:explore-map` on #1192–#1200) · as-of: 2026-12-11 · scenario approved 2026-10-26, amended 2026-11-15, concept line 2026-11-26, gates: none · tickets: #1192–#1200 (open) · PRs: none built it; #1459 cites it (the map returns as part of an answer)
 Regenerated whole each run from the sources. **[V]** read or run today, **[A]** assumed. Kinds: **behavior** (something works), **invariant** ("never / no / nothing": needs a standing guard), **coverage**, **external**.
 
 Reviewed, Shipped, Smoked, PM looked: nothing is built, so all `no`.
@@ -39,11 +39,13 @@ Not built: 1, 2, 3, 4, 5, 6, 7, 8, 9. Built unknown: none. Spec conflict: none.
 
 ## Notes
 
-**Unchanged since 11-27: nothing built** [V grep, gh]: no ask bar, router, page registry or question log; no PR since 11-27 cites F119. Related and still open: #1436 (Local tip, would surface in an answer), #1326 (F136 search history, criterion 7). One Issue per criterion is open, #1192–#1200. `Gates: none`; unplanned.
+**Unchanged:** nothing built [V grep]; #1192–#1200 open. The new chat agent (#1666, flagged, builders only) answers in chat, which this scenario's Not this excludes; it is not counted here.
 
-**PM queue:** carried from 11-27, batch the four calls: #1193 (routing model and its spend), #1198 (question logging), #1199 (opt-out), #1200 (cost cap).
+**Reread 2026-12-11** [V]: the scenario (unchanged since 12-04), every Issue and PR citing the feature (gh), `[guards F119.n]` markers on main (identical to 12-04), and main's code: since 12-04 only the knowledge store and the flagged chat agent at /explore/chat (#1666, `Scenario: none`, builders only) changed; nothing this feature built was touched [V git log, git diff 112c84a..ae6f4912]. No PR built it since, so Reviewed and Shipped stand on the same PRs and deploy-health runs. **Smoked:** smoke-live 48707971624 (2026-12-11, main ae6f4912) was green on explore and explore-map for all five personas; 48444928291 (2026-12-10) green on root and explore; 47687595545 (2026-12-06) green on page. The 12-03 and 12-08 reds (signed-in load and sign-in stalls, #1166 still open) are no longer the latest. **PM looked:** #519 unticked [V].
+
+**PM queue:** carried, batched: #1193 (routing model and spend), #1198 (question logging), #1199 (opt-out), #1200 (cost cap).
 
 **Filed:** nothing new.
 
 ## Next, in order
-1. #1196 (registry), #1195 (deep links), #1192 (bar), #1194 (fallback), then #1193 (routing). 2. #1197 as a standing guard once the router exists.
+1. #1196, #1195, #1192, #1194, then #1193. 2. #1197 as a guard once the router exists.

@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "launch",
   "retired": false,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "criteria": [
     {
       "id": "1",
@@ -19,10 +19,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "yes",
+      "smoked": "unknown",
       "pm_looked": "no",
       "issues": [],
-      "note": "`zip_county`/`counties` hold the national Census ZCTA table; `zip_market_key()` resolves every zip, a county no market names is its own waiting market (#907, #959) [V migrations]. Checked: `[guards F076.1]` in `tests/f076-every-zip-market-db.test.ts:38` [V]. Reviewed no: #709 review-skipped, #907 and #959 carry no first-pass `Reviewed by:` [A, from PR bodies read 11-27]. Shipped: Deploy health green on 4f571f5c, 4f691c01, 8659ee4a [V]. Smoked: run 41328585318 (2026-11-01, after #959) opened join and onboarding, green; no later run covers join [A]. #1531 (2026-11-27, F081) resolves a visitor's typed zip through the same lookup [V]."
+      "note": "`zip_county`/`counties` hold the national Census ZCTA table; `zip_market_key()` resolves every zip, a county no market names is its own waiting market (#907, #959) [V migrations]. Checked: `[guards F076.1]` in `tests/f076-every-zip-market-db.test.ts:38` [V]. Reviewed no: #709 review-skipped, #907 and #959 carry no first-pass `Reviewed by:` [A, from PR bodies read 11-27]. Shipped: Deploy health green on 4f571f5c, 4f691c01, 8659ee4a [V]. Smoked unknown (corrected): the 2026-11-01 run 41328585318 listed `join`, but `join` had no live address in that commit's smoke (LIVE_PATHS), so it was skipped, and no smoke since resolves a zip [V git show 3df92600]."
     },
     {
       "id": "2",
@@ -35,10 +35,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`[guards F076.2]` in `tests/f076-never-rules.test.ts:55` scans the waitlist, onboarding and explore surfaces for IP, geolocation, distance and pre-checked controls [V]. The IP read for open-market admission (#1484, `src/lib/geo`) never picks a waitlist; #1531 (2026-11-27, F081, reviewed, Deploy health green on 49293a9f) lets a visitor name their area by zip on Explore, the zip deciding, consistent with this criterion [V PR body]. Reviewed no (#709 review-skipped). Shipped yes (4f571f5c) [V]. Smoked no: Latest smoke-live run 47109016000 (2026-12-03, main 0f356a0, the newest code commit) was red on explore for member, ownerBusiness and operator (page-load timeouts, #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V]."
+      "note": "`[guards F076.2]` in `tests/f076-never-rules.test.ts:55` scans the waitlist, onboarding and explore surfaces for IP, geolocation, distance and pre-checked controls [V]. The IP read for open-market admission (#1484, `src/lib/geo`) never picks a waitlist; #1531 (2026-11-27, F081, reviewed, Deploy health green on 49293a9f) lets a visitor name their area by zip on Explore, the zip deciding, consistent with this criterion [V PR body]. Reviewed no (#709 review-skipped). Shipped yes (4f571f5c) [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "3",
@@ -168,12 +168,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         1118
       ],
-      "note": "One cached read (`waitingCountByMetro`) serves the popup and the area picker (#1031) [A]. `COMBINED_TARGET = 300` still at `waitlist-standing.ts:16` [V]; the target follows 10b (#1377). Checked no: `[guards F076.8 partial]` (`metro-waitlist-actions.test.ts:101`) covers the signed-in popup; the picker's figure has no marker [V]. Reviewed no (as 7). Shipped: a3faf37c, 88724880, 0dbf6d8a green [V]. Smoked no: Latest smoke-live run 47109016000 (2026-12-03, main 0f356a0, the newest code commit) was red on explore for member, ownerBusiness and operator (page-load timeouts, #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V]. #1118 open."
+      "note": "One cached read (`waitingCountByMetro`) serves the popup and the area picker (#1031) [A]. `COMBINED_TARGET = 300` still at `waitlist-standing.ts:16` [V]; the target follows 10b (#1377). Checked no: `[guards F076.8 partial]` (`metro-waitlist-actions.test.ts:101`) covers the signed-in popup; the picker's figure has no marker [V]. Reviewed no (as 7). Shipped: a3faf37c, 88724880, 0dbf6d8a green [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "9",

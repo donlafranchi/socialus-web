@@ -8,7 +8,7 @@
   "smoked",
   "pm_looked"
  ],
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "features": [
   {
    "feature": "F114",
@@ -2152,7 +2152,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": true,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F044-inline-list-map-toggle.md",
    "n": 0,
    "totals": {
@@ -2313,7 +2313,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": true,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F045-filter-icon-and-sheet.md",
    "n": 4,
    "totals": {
@@ -2338,8 +2338,8 @@
      "unknown": 2
     },
     "smoked": {
-     "yes": 0,
-     "no": 4,
+     "yes": 3,
+     "no": 1,
      "unknown": 0
     },
     "pm_looked": {
@@ -2399,17 +2399,16 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`ExploreFilterSheet.tsx` groups Type, Category, Date (any / today / this weekend / this week, `DATE_OPTIONS` in `lib/browse/filters.ts`) and How far, holds edits as a draft until Show results, and shows Clear all once something is set; it opens from More filters in the header search (#1161) [V]. Checked yes: `ExploreFilterSheet.test.tsx:322` asserts the Date choice, multi-select Category, Show results last and Clear all only once something is set, with 'holds edits as a draft' (111) and 'hides Clear all until something is set' (155) [V]; #1060 claimed it whole and its marker left with the retired scenario (#1069) [A]. Reviewed no (#174, #1060) [A]. Shipped unknown: no deploy-health run read for #174 [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not open the sheet.",
+     "note": "`ExploreFilterSheet.tsx` groups Type, Category, Date (any / today / this weekend / this week, `DATE_OPTIONS` in `lib/browse/filters.ts`) and How far, holds edits as a draft until Show results, and shows Clear all once something is set; it opens from More filters in the header search (#1161) [V]. Checked yes: `ExploreFilterSheet.test.tsx:322` asserts the Date choice, multi-select Category, Show results last and Clear all only once something is set, with 'holds edits as a draft' (111) and 'hides Clear all until something is set' (155) [V]; #1060 claimed it whole and its marker left with the retired scenario (#1069) [A]. Reviewed no (#174, #1060) [A]. Shipped unknown: no deploy-health run read for #174 [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -2560,19 +2559,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       652
      ],
-     "note": "The box text is the state: `browseQueryString` writes `q` (Type, Category, Date words and the free search), `metro`, `area` and `reach`; `BrowseSurface` seeds the box from `?q=` and writes the URL with `history.replaceState` (#942) [V query.ts, BrowseSurface.test.tsx]. Checked no: unmarked `query.test.ts:21` ('round-trips through parseBrowseFilters'), `BrowseSurface.test.tsx:497` ('the URL carries the words') and `:551` ('typing writes the words into the URL in place'); nothing asserts a cold `?q=` load lands on the same results (#652, closed not planned 2026-12-04: 'F045 scenario retired… markers for it are moot'; not refiled) [V]. Reviewed no: #174 no `Reviewed by:`, #750 review-skipped [A]. Shipped yes [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not open the sheet.",
+     "note": "The box text is the state: `browseQueryString` writes `q` (Type, Category, Date words and the free search), `metro`, `area` and `reach`; `BrowseSurface` seeds the box from `?q=` and writes the URL with `history.replaceState` (#942) [V query.ts, BrowseSurface.test.tsx]. Checked no: unmarked `query.test.ts:21` ('round-trips through parseBrowseFilters'), `BrowseSurface.test.tsx:497` ('the URL carries the words') and `:551` ('typing writes the words into the URL in place'); nothing asserts a cold `?q=` load lands on the same results (#652, closed not planned 2026-12-04: 'F045 scenario retired… markers for it are moot'; not refiled) [V]. Reviewed no: #174 no `Reviewed by:`, #750 review-skipped [A]. Shipped yes [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -2605,20 +2603,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       652
      ],
-     "note": "The dot is `filter-active-dot` on the header search (`HeaderSearch.tsx:104`), driven by `filtersActive` [V]. Checked no: `HeaderSearch.test.tsx` passes `filtersActive: true` (line 155) but never asserts the dot [V grep] (#652, closed not planned 2026-12-04: 'F045 scenario retired… markers for it are moot'; not refiled). Reviewed no [A]. Shipped unknown [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not open the sheet.",
+     "note": "The dot is `filter-active-dot` on the header search (`HeaderSearch.tsx:104`), driven by `filtersActive` [V]. Checked no: `HeaderSearch.test.tsx` passes `filtersActive: true` (line 155) but never asserts the dot [V grep] (#652, closed not planned 2026-12-04: 'F045 scenario retired… markers for it are moot'; not refiled). Reviewed no [A]. Shipped unknown [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     }
    ]
@@ -2630,7 +2627,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": true,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F046-scroll-hides-the-bottom-nav.md",
    "n": 5,
    "totals": {
@@ -2655,8 +2652,8 @@
      "unknown": 5
     },
     "smoked": {
-     "yes": 0,
-     "no": 5,
+     "yes": 5,
+     "no": 0,
      "unknown": 0
     },
     "pm_looked": {
@@ -2678,20 +2675,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       651
      ],
-     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll.",
+     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked yes: smoke-live 48444928291 (2026-12-10, main 7545296d, after every merge here) opened root and explore for all five personas, 10 of 10 green, and 48707971624 (2026-12-11, main ae6f4912) explore again, 10 of 10 [V gh run log]. It loads the route, it does not scroll.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     },
     {
@@ -2705,20 +2701,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       651
      ],
-     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll.",
+     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked yes: smoke-live 48444928291 (2026-12-10, main 7545296d, after every merge here) opened root and explore for all five personas, 10 of 10 green, and 48707971624 (2026-12-11, main ae6f4912) explore again, 10 of 10 [V gh run log]. It loads the route, it does not scroll.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     },
     {
@@ -2732,20 +2727,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       651
      ],
-     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll.",
+     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked yes: smoke-live 48444928291 (2026-12-10, main 7545296d, after every merge here) opened root and explore for all five personas, 10 of 10 green, and 48707971624 (2026-12-11, main ae6f4912) explore again, 10 of 10 [V gh run log]. It loads the route, it does not scroll.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     },
     {
@@ -2759,20 +2753,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       651
      ],
-     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll.",
+     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked yes: smoke-live 48444928291 (2026-12-10, main 7545296d, after every merge here) opened root and explore for all five personas, 10 of 10 green, and 48707971624 (2026-12-11, main ae6f4912) explore again, 10 of 10 [V gh run log]. It loads the route, it does not scroll.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     },
     {
@@ -2805,20 +2798,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       651
      ],
-     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on root and explore for member, ownerBusiness and operator (load timeouts, #1166) and green for signed-out and stranger; only root and explore are smoked [V gh run log]. It loads the route, it does not scroll.",
+     "note": "The bottom bar is gone: #1095 (2026-10-31) replaced it with one header and a ➕, and #1161 (2026-11-02) retired `NavVisibilityProvider` and `BottomNav` [V]. The scroll-away behaviour now lives on the top header: `AppHeader` uses `useScrollDirection` (20px) and slides up on phones (`max-md:-translate-y-full`), `AppHeader.test.tsx` ('on a phone it slides away scrolling down and comes back scrolling up') [V]. Counted here as the nav's behaviour moved to the header [A]. Checked no: the `BottomNav.test.tsx` tests were deleted; `useScrollDirection.test.ts` and `AppHeader.test.tsx` are unmarked; #651 closed not planned 2026-12-04 ('F046 retired; bottom nav removed'), not refiled. No merge since 11-20 touched `AppHeader` or `useScrollDirection` [V git log]. Reviewed no. Shipped unknown. Smoked yes: smoke-live 48444928291 (2026-12-10, main 7545296d, after every merge here) opened root and explore for all five personas, 10 of 10 green, and 48707971624 (2026-12-11, main ae6f4912) explore again, 10 of 10 [V gh run log]. It loads the route, it does not scroll.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     },
     {
@@ -2868,7 +2860,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F059-browse-finds-the-neighbourhood.md",
    "n": 15,
    "totals": {
@@ -2893,8 +2885,8 @@
      "unknown": 1
     },
     "smoked": {
-     "yes": 2,
-     "no": 13,
+     "yes": 11,
+     "no": 4,
      "unknown": 0
     },
     "pm_looked": {
@@ -2916,19 +2908,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       589
      ],
-     "note": "Explore is its own surface at `/explore`; `/` is the signed-out front door and the proxy sends a signed-in member to Explore (`src/app/page.tsx` header) [V]. There has been no bottom tab bar since #1095 (2026-10-31); the entry is the header's SocialUs link plus the ➕ and the You avatar [A, from #1095]. Checked no: nothing asserts Home is not merged in (#589) [V grep]. Reviewed no: #138 and #308 carry no `Reviewed by:` [A]. Shipped yes on the PRs read before [A]. No merge since 11-27 touched Explore's surface or entry [V git log]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "Explore is its own surface at `/explore`; `/` is the signed-out front door and the proxy sends a signed-in member to Explore (`src/app/page.tsx` header) [V]. There has been no bottom tab bar since #1095 (2026-10-31); the entry is the header's SocialUs link plus the ➕ and the You avatar [A, from #1095]. Checked no: nothing asserts Home is not merged in (#589) [V grep]. Reviewed no: #138 and #308 carry no `Reviewed by:` [A]. Shipped yes on the PRs read before [A]. No merge since 11-27 touched Explore's surface or entry [V git log]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -2966,20 +2957,19 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       589,
       828
      ],
-     "note": "`load.ts` resolves the follow set only with a `userId` (line 102) and mixes `followedFeed` into the default read (line 174) [V]. Checked no: unmarked `load.test.ts` (#589). Reviewed no: #204 has no `Reviewed by:`, #505 review-skipped [A]. Shipped yes [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "`load.ts` resolves the follow set only with a `userId` (line 102) and mixes `followedFeed` into the default read (line 174) [V]. Checked no: unmarked `load.test.ts` (#589). Reviewed no: #204 has no `Reviewed by:`, #505 review-skipped [A]. Shipped yes [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -2993,19 +2983,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       589
      ],
-     "note": "`followedFeed` runs only with a `userId` (`load.ts:102, 174, 319`); signed out no follow set is resolved [V]. Unmarked `load.test.ts` and `load-withheld.test.ts`; no standing guard (#589) [V grep]. Reviewed no (#204) [A]. Shipped yes [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "`followedFeed` runs only with a `userId` (`load.ts:102, 174, 319`); signed out no follow set is resolved [V]. Unmarked `load.test.ts` and `load-withheld.test.ts`; no standing guard (#589) [V grep]. Reviewed no (#204) [A]. Shipped yes [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -3019,19 +3008,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       590
      ],
-     "note": "`browse_feed` orders by recency inside the nearest reach ring (#932, #1086); `mixRuns` (#902) breaks runs of one category; search orders by text rank (#924) [A; since 11-27 only #1531 (visitor zip) touched src/app/explore and src/lib/browse, not the order, V git log]. No guard scans for payment, size, follower or engagement inputs (#590). The 2026-10-31 ruling lets Find sort by interests and interaction; that does not lift the payment clause. Reviewed no (#161, #558, #815, #902, #1086) [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "`browse_feed` orders by recency inside the nearest reach ring (#932, #1086); `mixRuns` (#902) breaks runs of one category; search orders by text rank (#924) [A; since 11-27 only #1531 (visitor zip) touched src/app/explore and src/lib/browse, not the order, V git log]. No guard scans for payment, size, follower or engagement inputs (#590). The 2026-10-31 ruling lets Find sort by interests and interaction; that does not lift the payment clause. Reviewed no (#161, #558, #815, #902, #1086) [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -3068,19 +3056,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       590
      ],
-     "note": "No pill or chip row on Explore; search is the header box, server-side over the market (#924) [A]. The Type and Category groups inside the F092 sheet are read as the narrowing modal F092 permits [A]. `tests/no-chips.test.ts` keeps chip and pill shapes out but does not scan for a kind picker (#590) [V ls]. Reviewed no (#174) [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "No pill or chip row on Explore; search is the header box, server-side over the market (#924) [A]. The Type and Category groups inside the F092 sheet are read as the narrowing modal F092 permits [A]. `tests/no-chips.test.ts` keeps chip and pill shapes out but does not scan for a kind picker (#590) [V ls]. Reviewed no (#174) [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -3094,17 +3081,16 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       831
      ],
-     "note": "Restated 2026-11-25 (the PM). #1459 (2026-11-26, closes #831) removed the side-by-side map, the 'Show on map' link, the collapse handle, `?view=map` without a Page and the ➕ menu's Show the map; the one map left is a Page's map, opened from that Page with 'Back to the Page', which #1459 reads as a member asking 'where is this?' [V PR body, BrowseSurface.layout.test.tsx]. The map as part of an F119 answer is not built and not needed for this criterion's 'only'. Checked yes: `[guards F059.5]` on `BrowseSurface.layout.test.tsx:140` asserts a list and no map, link, button or tablist at 390 to 1440px, member and visitor, the ➕ menu, and an old `?view=map` link; #1459 says it failed 13 ways against main before [V]. The eval `F059-explore-list-and-map-by-width.spec.ts` carries a partial marker (signed out only). Reviewed yes (#1459 `Reviewed by:` a second session). Shipped yes: deploy-health green on 722b7a26 [V]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "Restated 2026-11-25 (the PM). #1459 (2026-11-26, closes #831) removed the side-by-side map, the 'Show on map' link, the collapse handle, `?view=map` without a Page and the ➕ menu's Show the map; the one map left is a Page's map, opened from that Page with 'Back to the Page', which #1459 reads as a member asking 'where is this?' [V PR body, BrowseSurface.layout.test.tsx]. The map as part of an F119 answer is not built and not needed for this criterion's 'only'. Checked yes: `[guards F059.5]` on `BrowseSurface.layout.test.tsx:140` asserts a list and no map, link, button or tablist at 390 to 1440px, member and visitor, the ➕ menu, and an old `?view=map` link; #1459 says it failed 13 ways against main before [V]. The eval `F059-explore-list-and-map-by-width.spec.ts` carries a partial marker (signed out only). Reviewed yes (#1459 `Reviewed by:` a second session). Shipped yes: deploy-health green on 722b7a26 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -3244,7 +3230,7 @@
      "issues": [
       588
      ],
-     "note": "`resolveBrowseScope` (`scope.ts`): with no location the one open market while exactly one is open, otherwise they choose; #1531 adds the zip box beside it (#1484 closes #588) [V]. Checked yes: `scope.test.ts:101` `[guards F059.6 partial: the no-location case only]` covers exactly this split part [V]. Reviewed yes (#1484 `Reviewed by:` a second session). Shipped yes: deploy-health green on 71107bcd [V]. Smoked yes: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) passed explore for signed-out and stranger, the only readers this covers; it was red on explore for member, ownerBusiness and operator (load timeouts, #1166) [V gh run log]. It loads the route, it does not tap.",
+     "note": "`resolveBrowseScope` (`scope.ts`): with no location the one open market while exactly one is open, otherwise they choose; #1531 adds the zip box beside it (#1484 closes #588) [V]. Checked yes: `scope.test.ts:101` `[guards F059.6 partial: the no-location case only]` covers exactly this split part [V]. Reviewed yes (#1484 `Reviewed by:` a second session). Shipped yes: deploy-health green on 71107bcd [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-LOOKED"
      ],
@@ -3267,7 +3253,7 @@
      "issues": [
       1571
      ],
-     "note": "Criterion 6 restated 2026-11-27 (socialus-plan #465) to F081's 2026-11-25 rule, so this part is live again (it was retired on 11-27 pending that restatement) [V scenario]. Built: #1484 (2026-11-26) admits a visitor within an hour of one open market from Vercel's city-level location with 'Change area', a choice among several, the waitlist beyond (`src/lib/metro/admission.ts`); #1531 (2026-11-27) asks a zip when there is no location or no near market, keeps it on the device (`su_zip`, `visitor-zip.ts`) with Forget my zip [V PR bodies, code]. Checked no: `admission.test.ts` is unmarked and #1531's zip guards carry no F059 marker; only the no-location case (6b) is marked (#1571, filed today). Reviewed yes: both PRs carry `Reviewed by:` a second session. Shipped yes: deploy-health green on 71107bcd and 49293a9f [V]. Smoked yes: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) passed explore for signed-out and stranger, the only readers this covers; it was red on explore for member, ownerBusiness and operator (load timeouts, #1166) [V gh run log]. It loads the route, it does not tap.",
+     "note": "Criterion 6 restated 2026-11-27 (socialus-plan #465) to F081's 2026-11-25 rule, so this part is live again (it was retired on 11-27 pending that restatement) [V scenario]. Built: #1484 (2026-11-26) admits a visitor within an hour of one open market from Vercel's city-level location with 'Change area', a choice among several, the waitlist beyond (`src/lib/metro/admission.ts`); #1531 (2026-11-27) asks a zip when there is no location or no near market, keeps it on the device (`su_zip`, `visitor-zip.ts`) with Forget my zip [V PR bodies, code]. Checked no: `admission.test.ts` is unmarked and #1531's zip guards carry no F059 marker; only the no-location case (6b) is marked (#1571, filed today). Reviewed yes: both PRs carry `Reviewed by:` a second session. Shipped yes: deploy-health green on 71107bcd and 49293a9f [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-LOOKED"
@@ -3309,19 +3295,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       589
      ],
-     "note": "`post_current_until` (#914), called by `browse_feed`; re-declared in later migrations (latest `20261113000000_visitors_read.sql`) [V grep]. #23 (T135, drop past gatherings) closed completed 2026-12-04 [V]. Checked no: unmarked `tests/migrations-browse-feed.test.ts`, `tests/undated-posts-expire-db.test.ts` (#589) [A]. Reviewed no (#161, #815) [A]. Shipped yes [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "`post_current_until` (#914), called by `browse_feed`; re-declared in later migrations (latest `20261113000000_visitors_read.sql`) [V grep]. #23 (T135, drop past gatherings) closed completed 2026-12-04 [V]. Checked no: unmarked `tests/migrations-browse-feed.test.ts`, `tests/undated-posts-expire-db.test.ts` (#589) [A]. Reviewed no (#161, #815) [A]. Shipped yes [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -3335,19 +3320,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       589
      ],
-     "note": "Page cards lead with photo and name; post cards carry the Page's name and avatar (#931); no seller, no hashtags [A]. Whether a label conceals ownership is a content question [A]. Checked no: unmarked `BrowseResultCard*.test.tsx` (#589). Reviewed no (#174, #748) [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "Page cards lead with photo and name; post cards carry the Page's name and avatar (#931); no seller, no hashtags [A]. Whether a label conceals ownership is a content question [A]. Checked no: unmarked `BrowseResultCard*.test.tsx` (#589). Reviewed no (#174, #748) [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -3361,21 +3345,20 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       54,
       589
      ],
-     "note": "`query.ts` round-trips `metro`, `area`, `q`, `reach`; `BrowseSurface.tsx:326` restores scroll under the literal key 'explore' (open #54) [V]. Checked no: unmarked `query.test.ts`, `useScrollRestoration.test.ts`, `BrowseSurface.test.tsx:283` ('T156 — a shared link reopens the same metro and search') [V]. Reviewed no: the scroll hook landed by direct commit 06bc333 [A]. Shipped unknown: no deploy-health run for 06bc333 [A]. Smoked no: smoke-live 47109016000 (2026-12-03, main 0f356a0, the latest code, after every merge here) was red on explore for member, ownerBusiness and operator (the page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run log]. It loads the route, it does not tap.",
+     "note": "`query.ts` round-trips `metro`, `area`, `q`, `reach`; `BrowseSurface.tsx:326` restores scroll under the literal key 'explore' (open #54) [V]. Checked no: unmarked `query.test.ts`, `useScrollRestoration.test.ts`, `BrowseSurface.test.tsx:283` ('T156 — a shared link reopens the same metro and search') [V]. Reviewed no: the scroll hook landed by direct commit 06bc333 [A]. Shipped unknown: no deploy-health run for 06bc333 [A]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
       "NOT-SHIPPED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 1,
+     "score": 2,
      "red": false
     }
    ]
@@ -3387,7 +3370,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F063-someone-says-theyre-coming.md",
    "n": 4,
    "totals": {
@@ -3525,7 +3508,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F070-every-page-has-a-face.md",
    "n": 5,
    "totals": {
@@ -3550,8 +3533,8 @@
      "unknown": 3
     },
     "smoked": {
-     "yes": 1,
-     "no": 1,
+     "yes": 2,
+     "no": 0,
      "unknown": 3
     },
     "pm_looked": {
@@ -3654,19 +3637,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       598
      ],
-     "note": "`DefaultArt` by kind on the Page (`ShopPublicPage`), the browse card (`BrowseResultCard`) and the post card, with the Page-picture-then-placeholder fallback in `PagePosts` [V grep]. Checked no: `DefaultArt.test.tsx` and the card tests are unmarked; nothing marks F070.4 (#598). Reviewed no: #312 and #364 carry no `Reviewed by:` (#969 does). Shipped: deploy-health green on 19e90a05, c006495f, bfbbd619 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Rechecked 2026-12-04 [V]: no merge since 2026-11-20 touches the upload, bucket, purge or DefaultArt paths; no `[guards F070.n]` marker anywhere in src or tests.",
+     "note": "`DefaultArt` by kind on the Page (`ShopPublicPage`), the browse card (`BrowseResultCard`) and the post card, with the Page-picture-then-placeholder fallback in `PagePosts` [V grep]. Checked no: `DefaultArt.test.tsx` and the card tests are unmarked; nothing marks F070.4 (#598). Reviewed no: #312 and #364 carry no `Reviewed by:` (#969 does). Shipped: deploy-health green on 19e90a05, c006495f, bfbbd619 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -3722,7 +3704,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F076-metro-waitlist.md",
    "n": 18,
    "totals": {
@@ -3747,9 +3729,9 @@
      "unknown": 7
     },
     "smoked": {
-     "yes": 1,
-     "no": 3,
-     "unknown": 14
+     "yes": 2,
+     "no": 1,
+     "unknown": 15
     },
     "pm_looked": {
      "yes": 0,
@@ -3770,15 +3752,16 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "`zip_county`/`counties` hold the national Census ZCTA table; `zip_market_key()` resolves every zip, a county no market names is its own waiting market (#907, #959) [V migrations]. Checked: `[guards F076.1]` in `tests/f076-every-zip-market-db.test.ts:38` [V]. Reviewed no: #709 review-skipped, #907 and #959 carry no first-pass `Reviewed by:` [A, from PR bodies read 11-27]. Shipped: Deploy health green on 4f571f5c, 4f691c01, 8659ee4a [V]. Smoked: run 41328585318 (2026-11-01, after #959) opened join and onboarding, green; no later run covers join [A]. #1531 (2026-11-27, F081) resolves a visitor's typed zip through the same lookup [V].",
+     "note": "`zip_county`/`counties` hold the national Census ZCTA table; `zip_market_key()` resolves every zip, a county no market names is its own waiting market (#907, #959) [V migrations]. Checked: `[guards F076.1]` in `tests/f076-every-zip-market-db.test.ts:38` [V]. Reviewed no: #709 review-skipped, #907 and #959 carry no first-pass `Reviewed by:` [A, from PR bodies read 11-27]. Shipped: Deploy health green on 4f571f5c, 4f691c01, 8659ee4a [V]. Smoked unknown (corrected): the 2026-11-01 run 41328585318 listed `join`, but `join` had no live address in that commit's smoke (LIVE_PATHS), so it was skipped, and no smoke since resolves a zip [V git show 3df92600].",
      "gaps": [
       "NOT-REVIEWED",
+      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 3,
      "red": false
     },
     {
@@ -3792,16 +3775,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`[guards F076.2]` in `tests/f076-never-rules.test.ts:55` scans the waitlist, onboarding and explore surfaces for IP, geolocation, distance and pre-checked controls [V]. The IP read for open-market admission (#1484, `src/lib/geo`) never picks a waitlist; #1531 (2026-11-27, F081, reviewed, Deploy health green on 49293a9f) lets a visitor name their area by zip on Explore, the zip deciding, consistent with this criterion [V PR body]. Reviewed no (#709 review-skipped). Shipped yes (4f571f5c) [V]. Smoked no: Latest smoke-live run 47109016000 (2026-12-03, main 0f356a0, the newest code commit) was red on explore for member, ownerBusiness and operator (page-load timeouts, #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V].",
+     "note": "`[guards F076.2]` in `tests/f076-never-rules.test.ts:55` scans the waitlist, onboarding and explore surfaces for IP, geolocation, distance and pre-checked controls [V]. The IP read for open-market admission (#1484, `src/lib/geo`) never picks a waitlist; #1531 (2026-11-27, F081, reviewed, Deploy health green on 49293a9f) lets a visitor name their area by zip on Explore, the zip deciding, consistent with this criterion [V PR body]. Reviewed no (#709 review-skipped). Shipped yes (4f571f5c) [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -3977,19 +3959,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       1118
      ],
-     "note": "One cached read (`waitingCountByMetro`) serves the popup and the area picker (#1031) [A]. `COMBINED_TARGET = 300` still at `waitlist-standing.ts:16` [V]; the target follows 10b (#1377). Checked no: `[guards F076.8 partial]` (`metro-waitlist-actions.test.ts:101`) covers the signed-in popup; the picker's figure has no marker [V]. Reviewed no (as 7). Shipped: a3faf37c, 88724880, 0dbf6d8a green [V]. Smoked no: Latest smoke-live run 47109016000 (2026-12-03, main 0f356a0, the newest code commit) was red on explore for member, ownerBusiness and operator (page-load timeouts, #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V]. #1118 open.",
+     "note": "One cached read (`waitingCountByMetro`) serves the popup and the area picker (#1031) [A]. `COMBINED_TARGET = 300` still at `waitlist-standing.ts:16` [V]; the target follows 10b (#1377). Checked no: `[guards F076.8 partial]` (`metro-waitlist-actions.test.ts:101`) covers the signed-in popup; the picker's figure has no marker [V]. Reviewed no (as 7). Shipped: a3faf37c, 88724880, 0dbf6d8a green [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -4261,7 +4242,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F091-whats-happening-today-and-this-week.md",
    "n": 8,
    "totals": {
@@ -4286,9 +4267,9 @@
      "unknown": 0
     },
     "smoked": {
-     "yes": 1,
-     "no": 6,
-     "unknown": 1
+     "yes": 7,
+     "no": 1,
+     "unknown": 0
     },
     "pm_looked": {
      "yes": 0,
@@ -4309,19 +4290,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       612
      ],
-     "note": "`browse_happening` (migration 20261016170000) returns `browse_feed`'s posts soonest first per window; `getHappening` cuts today at tonight [V]. Reviewed no: #266 has no `Reviewed by:`, #815 and #871 are review-skipped. Shipped: green on 2a0d7f7c, b7766901, 0ace38da [V]. Checked no: no `[guards F091.1]` marker in src or tests [V grep]; the SQL tests are unmarked. Open #612. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Since 2026-11-20 [V]: #1459, #1484 and #1531 changed `src/app/explore/load.ts` (list at every width, visitor admission, zip area); none changed `browse_happening` or `HappeningRows`, which still renders in the posts-only view (`BrowseSurface.tsx:448`).",
+     "note": "`browse_happening` (migration 20261016170000) returns `browse_feed`'s posts soonest first per window; `getHappening` cuts today at tonight [V]. Reviewed no: #266 has no `Reviewed by:`, #815 and #871 are review-skipped. Shipped: green on 2a0d7f7c, b7766901, 0ace38da [V]. Checked no: no `[guards F091.1]` marker in src or tests [V grep]; the SQL tests are unmarked. Open #612. Since 2026-11-20 [V]: #1459, #1484 and #1531 changed `src/app/explore/load.ts` (list at every width, visitor admission, zip area); none changed `browse_happening` or `HappeningRows`, which still renders in the posts-only view (`BrowseSurface.tsx:448`). Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -4335,14 +4315,14 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "unknown",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "#815 (change #814) made a window hold a post that is on during it (`coalesce(ends_at, starts_at) >= p_starts_from`), kept by #871 and #914 [V]. That contradicts 'only posts whose start time falls inside'; no ruling settles it. Routed to `scope-scenario` (amend to 'on during the window'); not filed.",
+     "note": "#815 (change #814) made a window hold a post that is on during it (`coalesce(ends_at, starts_at) >= p_starts_from`), kept by #871 and #914 [V]. That contradicts 'only posts whose start time falls inside'; no ruling settles it. Routed to `scope-scenario` (amend to 'on during the window'); not filed. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -4356,18 +4336,17 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       173
      ],
-     "note": "`happeningWindows`: every row starts now, today ends at metro midnight [V]. The zone is still the constant `METRO_TIME_ZONE` until #173 (open) gives each metro its own. Checked: `[guards F091.2]` in `src/lib/metro/happening.test.ts:11` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`happeningWindows`: every row starts now, today ends at metro midnight [V]. The zone is still the constant `METRO_TIME_ZONE` until #173 (open) gives each metro its own. Checked: `[guards F091.2]` in `src/lib/metro/happening.test.ts:11` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -4381,16 +4360,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`HappeningRows` filters empty rows [V]. Checked: `[guards F091.3]` in `HappeningRows.test.tsx:42` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`HappeningRows` filters empty rows [V]. Checked: `[guards F091.3]` in `HappeningRows.test.tsx:42` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -4404,16 +4382,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`HappeningRows` returns null when no row is present; the stem lives only there [V]. Checked: `[guards F091.4]` in `HappeningRows.test.tsx:49` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`HappeningRows` returns null when no row is present; the stem lives only there [V]. Checked: `[guards F091.4]` in `HappeningRows.test.tsx:49` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -4427,19 +4404,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       829
      ],
-     "note": "Rows are a function of the route's metro and area and the clock; the posts-only view is the word `posts` in `?q=` (#881), written into the URL in place (#942) [V]. Checked no: no `[guards F091.5]` marker remains since #1278 deleted `load-withheld.test.ts` [V grep]. Reviewed no (#266). Shipped: green on 2a0d7f7c, 3da54545, a6d4682e, 507884bf [V]. Open #829. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "Rows are a function of the route's metro and area and the clock; the posts-only view is the word `posts` in `?q=` (#881), written into the URL in place (#942) [V]. Checked no: no `[guards F091.5]` marker remains since #1278 deleted `load-withheld.test.ts` [V grep]. Reviewed no (#266). Shipped: green on 2a0d7f7c, 3da54545, a6d4682e, 507884bf [V]. Open #829. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -4481,7 +4457,7 @@
      "issues": [
       829
      ],
-     "note": "Built by #1278: `load.ts` reads the same happening rows signed in or out; `browse_happening` dropped its `auth.uid() is null` branch [V]. Checked no: two partial markers (`tests/browse-happening-db.test.ts:121`, `src/app/explore/load.test.ts:466`), neither whole (#829) [V]. Reviewed: #1278 `Reviewed by: a second session` [V]. Shipped: green on def1e35b [V]. Smoked yes: smoke-live run 47109016000 (2026-12-03, main 0f356a0e) opened explore signed out, green for signedOut and stranger; it was red for member, ownerBusiness and operator (load timeouts, #1166) [V]. PM looked: #519 J11 unticked [V].",
+     "note": "Built by #1278: `load.ts` reads the same happening rows signed in or out; `browse_happening` dropped its `auth.uid() is null` branch [V]. Checked no: two partial markers (`tests/browse-happening-db.test.ts:121`, `src/app/explore/load.test.ts:466`), neither whole (#829) [V]. Reviewed: #1278 `Reviewed by: a second session` [V]. Shipped: green on def1e35b [V]. PM looked: #519 J11 unticked [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-LOOKED"
@@ -4498,7 +4474,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F092-narrowing-in-a-modal.md",
    "n": 6,
    "totals": {
@@ -4523,8 +4499,8 @@
      "unknown": 0
     },
     "smoked": {
-     "yes": 0,
-     "no": 6,
+     "yes": 5,
+     "no": 1,
      "unknown": 0
     },
     "pm_looked": {
@@ -4546,19 +4522,18 @@
      "checked": "no",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       624
      ],
-     "note": "`ActiveFilterChips`/`KindFilterPills` deleted (#174); since #1161 and #1459 the results surface holds the cards and the header search; the sheet opens only via the header search's More filters (`onOpenFilters`, `BrowseSurface.tsx:383`) [V]. Checked no: `tests/no-chips.test.ts` scans chip names and shapes but carries no `[guards F092.1]` marker and would not catch a plain-text filter row (#624) [V grep]. Reviewed no (#174 no line). Shipped: green on 9dde664f, 546f0862, d1267059, 722b7a26 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Since 2026-11-27 [V]: only #1531 (zip area) touched `src/components/browse`, not the sheet or `box-text`.",
+     "note": "`ActiveFilterChips`/`KindFilterPills` deleted (#174); since #1161 and #1459 the results surface holds the cards and the header search; the sheet opens only via the header search's More filters (`onOpenFilters`, `BrowseSurface.tsx:383`) [V]. Checked no: `tests/no-chips.test.ts` scans chip names and shapes but carries no `[guards F092.1]` marker and would not catch a plain-text filter row (#624) [V grep]. Reviewed no (#174 no line). Shipped: green on 9dde664f, 546f0862, d1267059, 722b7a26 [V]. Since 2026-11-27 [V]: only #1531 (zip area) touched `src/components/browse`, not the sheet or `box-text`. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 3,
      "red": false
     },
     {
@@ -4591,16 +4566,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "#750, extended by #881 and #911: the sheet closes and the box reads plain lowercase words, no hashtag [V]. Checked: `[guards F092.2]` in `BrowseSurface.test.tsx:457` plus `box-text.test.ts:16` (partial) [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "#750, extended by #881 and #911: the sheet closes and the box reads plain lowercase words, no hashtag [V]. Checked: `[guards F092.2]` in `BrowseSurface.test.tsx:457` plus `box-text.test.ts:16` (partial) [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -4614,16 +4588,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`readBox` derives Type, Category, Date and 'my interests' from the box; the rest is the server-side free search (#881, #924) [V]. Checked: `[guards F092.3]` in `BrowseSurface.test.tsx:518` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, bc919743, 7f97937e. #620 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`readBox` derives Type, Category, Date and 'my interests' from the box; the rest is the server-side free search (#881, #924) [V]. Checked: `[guards F092.3]` in `BrowseSurface.test.tsx:518` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, bc919743, 7f97937e. #620 closed as done 2026-12-04. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -4637,16 +4610,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "One grammar read both ways in `box-text.ts` [V]. Checked: `[guards F092.4]` in `box-text.test.ts:74`, a round trip over the selections; `BrowseSurface.test.tsx:480` partial [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111. #621 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "One grammar read both ways in `box-text.ts` [V]. Checked: `[guards F092.4]` in `box-text.test.ts:74`, a round trip over the selections; `BrowseSurface.test.tsx:480` partial [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, afcb9111. #621 closed as done 2026-12-04. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -4683,16 +4655,15 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "The box is the narrowing state; emptying it or the search bar's close clears Type, Category, Date and My interests [V]. Checked: `[guards F092.6]` in `BrowseSurface.test.tsx:500` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, 7f97937e. #623 closed as done 2026-12-04. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "The box is the narrowing state; emptying it or the search bar's close clears Type, Category, Date and My interests [V]. Checked: `[guards F092.6]` in `BrowseSurface.test.tsx:500` [V]. Reviewed no (#750 review-skipped). Shipped: green on c16c86a7, 3da54545, 7f97937e. #623 closed as done 2026-12-04. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NOT-REVIEWED",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     }
    ]
@@ -4704,7 +4675,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": true,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F093-signed-out-sees-something-is-happening.md",
    "n": 0,
    "totals": {
@@ -4981,7 +4952,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F104-explore-ordered-by-towns.md",
    "n": 5,
    "totals": {
@@ -5162,7 +5133,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F105-look-from-a-typed-place.md",
    "n": 5,
    "totals": {
@@ -5343,7 +5314,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F113-thumbs-up-teaches-taste.md",
    "n": 9,
    "totals": {
@@ -5597,7 +5568,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F118-neighbours-open-their-town.md",
    "n": 12,
    "totals": {
@@ -5925,7 +5896,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F119-ask-bar-opens-the-page.md",
    "n": 9,
    "totals": {
@@ -6181,7 +6152,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F121-shelves-are-data.md",
    "n": 19,
    "totals": {
@@ -6206,8 +6177,8 @@
      "unknown": 0
     },
     "smoked": {
-     "yes": 0,
-     "no": 14,
+     "yes": 9,
+     "no": 5,
      "unknown": 5
     },
     "pm_looked": {
@@ -6229,18 +6200,17 @@
      "checked": "no",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       1201
      ],
-     "note": "The followed shelf ('Updates from your Pages') is the first fixed shelf, signed in only (`arrangeShelves`) [V]. Checked no: nothing marks F121.1 or asserts a followed Page's upcoming post lands there (#1201) [V grep]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. No merge since 2026-11-20 touches `src/lib/shelves`, the shelf components, `src/actions/shelf` or the shelf migration [V git log].",
+     "note": "The followed shelf ('Updates from your Pages') is the first fixed shelf, signed in only (`arrangeShelves`) [V]. Checked no: nothing marks F121.1 or asserts a followed Page's upcoming post lands there (#1201) [V grep]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -6299,15 +6269,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`feedArgs` turns the lead time into the read window [V `src/lib/shelves/shelves.ts`]. Checked: `[guards F121.3]` x2 in `shelves.test.ts` and one in `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`feedArgs` turns the lead time into the read window [V `src/lib/shelves/shelves.ts`]. Checked: `[guards F121.3]` x2 in `shelves.test.ts` and one in `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6321,18 +6290,17 @@
      "checked": "no",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       1201
      ],
-     "note": "`browse_feed` keeps a post only while `post_current_until(...) >= now`, the kind's shelf life from #1126 [V]. Checked no: `tests/undated-posts-expire-db.test.ts` is unmarked and says nothing per kind or of a shelf (#1201). Reviewed: #1126 second-session review. Shipped: green on 738c9492 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`browse_feed` keeps a post only while `post_current_until(...) >= now`, the kind's shelf life from #1126 [V]. Checked no: `tests/undated-posts-expire-db.test.ts` is unmarked and says nothing per kind or of a shelf (#1201). Reviewed: #1126 second-session review. Shipped: green on 738c9492 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -6346,15 +6314,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`fillShelves` gives an item to the first shelf that reads it [V]. Checked: `[guards F121.4]` in `shelves.test.ts:98` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`fillShelves` gives an item to the first shelf that reads it [V]. Checked: `[guards F121.4]` in `shelves.test.ts:98` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6368,15 +6335,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "Empty shelves dropped in `fillShelves`; `ExploreShelves` renders nothing when none remain; at most 12 [V]. Checked: `[guards F121.5]` in `shelves.test.ts:98` and `ExploreShelves.test.tsx` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "Empty shelves dropped in `fillShelves`; `ExploreShelves` renders nothing when none remain; at most 12 [V]. Checked: `[guards F121.5]` in `shelves.test.ts:98` and `ExploreShelves.test.tsx` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6413,15 +6379,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "Seeded: the followed shelf, Next 7 days, the interest template and 17 query shelves incl. three buy shelves [V migration]. Checked: `[guards F121.6]` in `tests/shelves-db.test.ts` [V]. 'The current seasonal shelf' is absent since Thanksgiving ended 11-28; that gap is 8b (#1572). Names are drafts for the PM (#1159). Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "Seeded: the followed shelf, Next 7 days, the interest template and 17 query shelves incl. three buy shelves [V migration]. Checked: `[guards F121.6]` in `tests/shelves-db.test.ts` [V]. 'The current seasonal shelf' is absent since Thanksgiving ended 11-28; that gap is 8b (#1572). Names are drafts for the PM (#1159). Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6435,15 +6400,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`arrangeShelves` expands 'Because you like {interest}', three at most, none signed out [V]. Checked: `[guards F121.7]` in `shelves.test.ts` and `load.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`arrangeShelves` expands 'Because you like {interest}', three at most, none signed out [V]. Checked: `[guards F121.7]` in `shelves.test.ts` and `load.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6480,15 +6444,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "A shelf with season dates shows only inside them [V]. Checked: `[guards F121.8]` in `shelves.test.ts` and `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "A shelf with season dates shows only inside them [V]. Checked: `[guards F121.8]` in `shelves.test.ts` and `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6548,15 +6511,14 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "`arrangeShelves` rotates by a member-and-day seed [V]. Checked: `[guards F121.10]` x2 in `shelves.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap.",
+     "note": "`arrangeShelves` rotates by a member-and-day seed [V]. Checked: `[guards F121.10]` x2 in `shelves.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 5,
      "red": false
     },
     {
@@ -6657,7 +6619,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "explore-map/F134-visitors-read-everything.md",
    "n": 11,
    "totals": {
@@ -6682,8 +6644,8 @@
      "unknown": 0
     },
     "smoked": {
-     "yes": 4,
-     "no": 2,
+     "yes": 5,
+     "no": 1,
      "unknown": 5
     },
     "pm_looked": {
@@ -6708,7 +6670,7 @@
      "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.1]` at `tests/f134-visitors-read-rest.test.ts:204` compares anon and a signed-in stranger over PostgREST with the publishable key; #1454 (deploy-health green on 92c0341d) fixed its CI flake [V]. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]. Page routes were last smoked green for signed-out in 45885931303 (2026-11-26) [V 11-27 log, A today].",
+     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.1]` at `tests/f134-visitors-read-rest.test.ts:204` compares anon and a signed-in stranger over PostgREST with the publishable key; #1454 (deploy-health green on 92c0341d) fixed its CI flake [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap. The first Page Explore lists was opened green for all five personas by 47687595545 (2026-12-06, main 7545296d; page-private skipped) [V].",
      "gaps": [
       "NOT-LOOKED"
      ],
@@ -6731,7 +6693,7 @@
      "issues": [
       1402
      ],
-     "note": "Reworded 2026-11-25 ('a map in an answer'). Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. #1459 (reviewed, deploy-health green on 722b7a26) took the map off Explore; a Page's map opens signed out with its pins [V]. Checked no: partial markers only (`load.test.ts:337,455`, `BrowseSurface.layout.test.tsx:175`, `f134-signed-out-explore.test.tsx:135`, `f134-visitors-read-rest.test.ts:239`) [V]; #1402 open. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log].",
+     "note": "Reworded 2026-11-25 ('a map in an answer'). Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. #1459 (reviewed, deploy-health green on 722b7a26) took the map off Explore; a Page's map opens signed out with its pins [V]. Checked no: partial markers only (`load.test.ts:337,455`, `BrowseSurface.layout.test.tsx:175`, `f134-signed-out-explore.test.tsx:135`, `f134-visitors-read-rest.test.ts:239`) [V]; #1402 open. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-LOOKED"
@@ -6753,7 +6715,7 @@
      "smoked": "yes",
      "pm_looked": "no",
      "issues": [],
-     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.3]` at `f134-visitors-read-rest.test.ts:252` [V]. `locations` and its children are granted to anon again (migration section 2) [V]; comments in `src/lib/items/item-location.ts` still cite the retired F093.8 refusal [V grep], stale words only [A]. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log]. Pin precision is not asserted by the smoke.",
+     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked: `[guards F134.3]` at `f134-visitors-read-rest.test.ts:252` [V]. `locations` and its children are granted to anon again (migration section 2) [V]; comments in `src/lib/items/item-location.ts` still cite the retired F093.8 refusal [V grep], stale words only [A]. Pin precision is not asserted by the smoke. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap. The first Page Explore lists was opened green for all five personas by 47687595545 (2026-12-06, main 7545296d; page-private skipped) [V].",
      "gaps": [
       "NOT-LOOKED"
      ],
@@ -6887,7 +6849,7 @@
      "issues": [
       1402
      ],
-     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked no: partial markers only (`f134-visitors-read-rest.test.ts:349`, `f134-signed-out-explore.test.tsx:135`, `resolve-shared-post.test.ts:23`); Home, the today row and a Page uncovered [V]; #1402 open. Smoked: latest smoke-live 47109016000 (2026-12-03, main 0f356a0, after every merge here) covered root and explore; signedOut and stranger passed both, member, ownerBusiness and operator timed out (#1166) [V log].",
+     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. Checked no: partial markers only (`f134-visitors-read-rest.test.ts:349`, `f134-signed-out-explore.test.tsx:135`, `resolve-shared-post.test.ts:23`); Home, the today row and a Page uncovered [V]; #1402 open. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-LOOKED"
@@ -6906,18 +6868,17 @@
      "checked": "no",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "yes",
      "pm_looked": "no",
      "issues": [
       1402
      ],
-     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. The PR says signed-in code is unchanged [A]. Checked no: `[guards F134.9 partial]` at `f134-visitors-read-rest.test.ts:361` only [V]; #1402 open. Smoked no: member timed out on root and explore in 47109016000 (#1166) [V].",
+     "note": "Built in #1278 (merged 2026-11-12, def1e35b; `Reviewed by: a second session`; Deploy health green on def1e35b; migration 20261113000000_visitors_read.sql) [V]. The PR says signed-in code is unchanged [A]. Checked no: `[guards F134.9 partial]` at `f134-visitors-read-rest.test.ts:361` only [V]; #1402 open. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap.",
      "gaps": [
       "NO-CHECK",
-      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 4,
      "red": false
     },
     {
@@ -14306,8 +14267,8 @@
      "unknown": 11
     },
     "smoked": {
-     "yes": 9,
-     "no": 86,
+     "yes": 41,
+     "no": 54,
      "unknown": 31
     },
     "pm_looked": {
@@ -14492,8 +14453,8 @@
     "unknown": 33
    },
    "smoked": {
-    "yes": 18,
-    "no": 173,
+    "yes": 50,
+    "no": 141,
     "unknown": 244
    },
    "pm_looked": {
@@ -14975,26 +14936,15 @@
    "F117.7a",
    "F117.8",
    "F117.9",
-   "F059.1",
-   "F059.2b",
-   "F059.2c",
-   "F059.3",
-   "F059.4b",
-   "F059.5",
-   "F059.8",
-   "F059.9",
-   "F059.10",
    "F070.1",
    "F070.2",
    "F070.3",
-   "F070.4",
-   "F076.2",
+   "F076.1",
    "F076.3",
    "F076.4",
    "F076.5",
    "F076.6",
    "F076.7",
-   "F076.8",
    "F076.9",
    "F076.10a",
    "F076.11",
@@ -15004,29 +14954,10 @@
    "F076.15",
    "F076.17",
    "F076.18",
-   "F091.1a",
-   "F091.2",
-   "F091.3",
-   "F091.4",
-   "F091.5",
-   "F092.1a",
-   "F092.2",
-   "F092.3",
-   "F092.4",
-   "F092.6",
    "F118.8",
    "F118.9",
    "F118.11",
-   "F121.1a",
    "F121.2",
-   "F121.3a",
-   "F121.3b",
-   "F121.4",
-   "F121.5a",
-   "F121.6",
-   "F121.7a",
-   "F121.8a",
-   "F121.10",
    "F121.11",
    "F121.12",
    "F121.13",
@@ -15035,7 +14966,6 @@
    "F134.5",
    "F134.6",
    "F134.7",
-   "F134.9",
    "F134.10",
    "F058.1",
    "F058.2",
@@ -15537,8 +15467,7 @@
   "F117: unknown cells: Smoked 9",
   "F059: unknown cells: Shipped 1",
   "F070: unknown cells: Shipped 3, Smoked 3",
-  "F076: unknown cells: Shipped 7, Smoked 14",
-  "F091: unknown cells: Smoked 1",
+  "F076: unknown cells: Shipped 7, Smoked 15",
   "F118: unknown cells: Smoked 3",
   "F121: unknown cells: Smoked 5",
   "F134: unknown cells: Smoked 5",

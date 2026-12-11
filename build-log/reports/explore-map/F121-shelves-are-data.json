@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "none",
   "retired": false,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "criteria": [
     {
       "id": "1a",
@@ -19,12 +19,12 @@
       "checked": "no",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         1201
       ],
-      "note": "The followed shelf ('Updates from your Pages') is the first fixed shelf, signed in only (`arrangeShelves`) [V]. Checked no: nothing marks F121.1 or asserts a followed Page's upcoming post lands there (#1201) [V grep]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. No merge since 2026-11-20 touches `src/lib/shelves`, the shelf components, `src/actions/shelf` or the shelf migration [V git log]."
+      "note": "The followed shelf ('Updates from your Pages') is the first fixed shelf, signed in only (`arrangeShelves`) [V]. Checked no: nothing marks F121.1 or asserts a followed Page's upcoming post lands there (#1201) [V grep]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "1b",
@@ -71,10 +71,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`feedArgs` turns the lead time into the read window [V `src/lib/shelves/shelves.ts`]. Checked: `[guards F121.3]` x2 in `shelves.test.ts` and one in `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`feedArgs` turns the lead time into the read window [V `src/lib/shelves/shelves.ts`]. Checked: `[guards F121.3]` x2 in `shelves.test.ts` and one in `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "3b",
@@ -87,12 +87,12 @@
       "checked": "no",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         1201
       ],
-      "note": "`browse_feed` keeps a post only while `post_current_until(...) >= now`, the kind's shelf life from #1126 [V]. Checked no: `tests/undated-posts-expire-db.test.ts` is unmarked and says nothing per kind or of a shelf (#1201). Reviewed: #1126 second-session review. Shipped: green on 738c9492 [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`browse_feed` keeps a post only while `post_current_until(...) >= now`, the kind's shelf life from #1126 [V]. Checked no: `tests/undated-posts-expire-db.test.ts` is unmarked and says nothing per kind or of a shelf (#1201). Reviewed: #1126 second-session review. Shipped: green on 738c9492 [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "4",
@@ -105,10 +105,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`fillShelves` gives an item to the first shelf that reads it [V]. Checked: `[guards F121.4]` in `shelves.test.ts:98` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`fillShelves` gives an item to the first shelf that reads it [V]. Checked: `[guards F121.4]` in `shelves.test.ts:98` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "5a",
@@ -121,10 +121,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "Empty shelves dropped in `fillShelves`; `ExploreShelves` renders nothing when none remain; at most 12 [V]. Checked: `[guards F121.5]` in `shelves.test.ts:98` and `ExploreShelves.test.tsx` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "Empty shelves dropped in `fillShelves`; `ExploreShelves` renders nothing when none remain; at most 12 [V]. Checked: `[guards F121.5]` in `shelves.test.ts:98` and `ExploreShelves.test.tsx` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "5b",
@@ -155,10 +155,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "Seeded: the followed shelf, Next 7 days, the interest template and 17 query shelves incl. three buy shelves [V migration]. Checked: `[guards F121.6]` in `tests/shelves-db.test.ts` [V]. 'The current seasonal shelf' is absent since Thanksgiving ended 11-28; that gap is 8b (#1572). Names are drafts for the PM (#1159). Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "Seeded: the followed shelf, Next 7 days, the interest template and 17 query shelves incl. three buy shelves [V migration]. Checked: `[guards F121.6]` in `tests/shelves-db.test.ts` [V]. 'The current seasonal shelf' is absent since Thanksgiving ended 11-28; that gap is 8b (#1572). Names are drafts for the PM (#1159). Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "7a",
@@ -171,10 +171,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`arrangeShelves` expands 'Because you like {interest}', three at most, none signed out [V]. Checked: `[guards F121.7]` in `shelves.test.ts` and `load.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`arrangeShelves` expands 'Because you like {interest}', three at most, none signed out [V]. Checked: `[guards F121.7]` in `shelves.test.ts` and `load.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "7b",
@@ -205,10 +205,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "A shelf with season dates shows only inside them [V]. Checked: `[guards F121.8]` in `shelves.test.ts` and `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "A shelf with season dates shows only inside them [V]. Checked: `[guards F121.8]` in `shelves.test.ts` and `tests/shelves-db.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "8b",
@@ -257,10 +257,10 @@
       "checked": "yes",
       "reviewed": "yes",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`arrangeShelves` rotates by a member-and-day seed [V]. Checked: `[guards F121.10]` x2 in `shelves.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`arrangeShelves` rotates by a member-and-day seed [V]. Checked: `[guards F121.10]` x2 in `shelves.test.ts` [V]. Reviewed: #1159 `Reviewed by: a second session` [V]. Shipped: deploy-health green on 9ef8bb23, migration applied first [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "11",

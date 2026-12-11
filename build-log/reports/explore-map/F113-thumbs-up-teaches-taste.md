@@ -1,6 +1,6 @@
 # F113: get specific: a thumbs up teaches SocialUs a member's taste, and they see the summary
 
-category: explore-map (`area:explore-map` on #1505–#1513) · as-of: 2026-12-04 · scenario approved 2026-11-26 · gates: none · tickets: #1505–#1513 (open) · PRs: none
+category: explore-map (`area:explore-map` on #1505–#1513) · as-of: 2026-12-11 · scenario approved 2026-11-26 · gates: none · tickets: #1505–#1513 (open) · PRs: none
 Regenerated whole each run from the sources. **[V]** read or run today, **[A]** assumed. Kinds: **behavior** (something works), **invariant** ("never / no / nothing": needs a standing guard), **coverage**, **external**.
 
 Reviewed, Shipped, Smoked, PM looked: nothing is built, so all `no`. Related but not F113: the heart (#1172, owner sees who) and search demand (#923, its own opt-out).
@@ -39,11 +39,13 @@ Not built: 1, 2, 3, 4, 5, 6, 7, 8, 9. Built unknown: none. Spec conflict: none.
 
 ## Notes
 
-**Unchanged since 11-27: nothing built** [V grep, gh]: no thumbs-up control, label model, summary, switch or dashboard numbers. One Issue per criterion is open, #1505–#1513, all `area:explore-map` (so the area is now from the label, no longer a guess). Criterion 2 still depends on the item-tag dictionary, #1318 (F092, open, `needs-fix`). `Gates: none`; unplanned.
+**Unchanged:** nothing built [V grep]; #1505–#1513 open, one per criterion.
 
-**PM queue:** one question, carried from 11-27 (#1505): the heart already sits on posts and Pages and its owners see who hearted. Does the thumbs up replace the heart on cards, or sit beside it? Recommended: replace.
+**Reread 2026-12-11** [V]: the scenario (unchanged since 12-04), every Issue and PR citing the feature (gh), `[guards F113.n]` markers on main (identical to 12-04), and main's code: since 12-04 only the knowledge store and the flagged chat agent at /explore/chat (#1666, `Scenario: none`, builders only) changed; nothing this feature built was touched [V git log, git diff 112c84a..ae6f4912]. No PR built it since, so Reviewed and Shipped stand on the same PRs and deploy-health runs. **Smoked:** smoke-live 48707971624 (2026-12-11, main ae6f4912) was green on explore and explore-map for all five personas; 48444928291 (2026-12-10) green on root and explore; 47687595545 (2026-12-06) green on page. The 12-03 and 12-08 reds (signed-in load and sign-in stalls, #1166 still open) are no longer the latest. **PM looked:** #519 unticked [V].
+
+**PM queue:** one question, carried (#1505): the heart already sits on cards and owners see who hearted. Does the thumbs up replace it, or sit beside it? Recommended: replace.
 
 **Filed:** nothing new.
 
 ## Next, in order
-1. PM answer on #1505. 2. #1318 then #1506 (labels). 3. #1505, #1507, #1511, #1512 (tap, fade, privacy guard, signal guard). 4. #1508, #1510 (summary and switch; words to the PM's copy review). 5. #1509, #1513.
+1. The PM's answer on #1505. 2. #1318 then #1506. 3. #1505, #1507, #1511, #1512. 4. #1508, #1510. 5. #1509, #1513.

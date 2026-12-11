@@ -1,6 +1,6 @@
 # F105: A member looks from a typed place, and home stays the default
 
-category: explore-map (`area:explore-map` on #698, #699) · as-of: 2026-12-04 · scenario approved 2026-10-11 (concept line 2026-11-26, socialus-plan #418), gates: none · tickets: #698, #699 (open, deferred); #588 closed 2026-11-26 by #1484 · PRs: #1038, #1484; since 2026-11-27: #1531 (a visitor's zip sets their area, F081)
+category: explore-map (`area:explore-map` on #698, #699) · as-of: 2026-12-11 · scenario approved 2026-10-11 (concept line 2026-11-26, socialus-plan #418), gates: none · tickets: #698, #699 (open, deferred); #588 closed 2026-11-26 by #1484 · PRs: #1038, #1484; since 2026-11-27: #1531 (a visitor's zip sets their area, F081)
 Regenerated whole each run from the sources. **[V]** read or run today, **[A]** assumed. Kinds: **behavior** (something works), **invariant** ("never / no / nothing": needs a standing guard), **coverage**, **external**.
 
 Reviewed, Shipped, Smoked, PM looked: nothing is built, so all `no`.
@@ -36,11 +36,13 @@ Not built: 1, 2, 3a, 4, 5. Built unknown: none. Spec conflict: none. Retired cri
 
 ## Notes
 
-**Changed since 11-27: criterion 5 moved closer, still half built.** #1531 (11-27, `Reviewed by:` a second session, deploy-health green on 49293a9 [V]) asks a signed-out visitor with nothing to go on for their zip ("Not near {market}? Your zip:"), resolves it through the signup zip lookup and keeps it on the device with "Forget my zip". But with exactly one market open it still shows that market beside the question (the #1484 interim), and there is no arrow to the market selector, so **5** stays `no`. F081's 2026-11-25 ruling ("asked as a zip; nobody picks a market unless between markets") agrees with 5 rather than overtaking it. **3b** stays retired (IP guess for visitors). The member's typed place (1, 2, 3a) and a vantage reaching the waiting panel (4) are untouched: still `AreaPicker`, still saved as the member's default. Open: #698 (1, 2, 3a), #699 (4, 5). `Gates: none`; unplanned.
+**Unchanged:** 5 half built (#1531 asks a visitor's zip; the one-market interim and the missing arrow keep it `no`); 1, 2, 3a, 4 not built (#698, #699, deferred). 3b retired.
 
-**PM queue:** none new.
+**Reread 2026-12-11** [V]: the scenario (unchanged since 12-04), every Issue and PR citing the feature (gh), `[guards F105.n]` markers on main (identical to 12-04), and main's code: since 12-04 only the knowledge store and the flagged chat agent at /explore/chat (#1666, `Scenario: none`, builders only) changed; nothing this feature built was touched [V git log, git diff 112c84a..ae6f4912]. No PR built it since, so Reviewed and Shipped stand on the same PRs and deploy-health runs. **Smoked:** smoke-live 48707971624 (2026-12-11, main ae6f4912) was green on explore and explore-map for all five personas; 48444928291 (2026-12-10) green on root and explore; 47687595545 (2026-12-06) green on page. The 12-03 and 12-08 reds (signed-in load and sign-in stalls, #1166 still open) are no longer the latest. **PM looked:** #519 unticked [V].
+
+**PM queue:** none
 
 **Filed:** nothing new.
 
 ## Next, in order
-1. `sync-roadmap`: amend 3 to F081's 2026-11-25 ruling. 2. #699's half of 5: with no location, show no market until the zip or a choice (drop the one-market interim), plus the arrow to the selector. 3. #698 after beta.
+1. #699's half of 5. 2. #698 after beta.

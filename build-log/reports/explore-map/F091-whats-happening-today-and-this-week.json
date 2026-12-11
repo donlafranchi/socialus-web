@@ -6,7 +6,7 @@
   "area_source": "label",
   "gates": "none",
   "retired": false,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "criteria": [
     {
       "id": "1a",
@@ -19,12 +19,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         612
       ],
-      "note": "`browse_happening` (migration 20261016170000) returns `browse_feed`'s posts soonest first per window; `getHappening` cuts today at tonight [V]. Reviewed no: #266 has no `Reviewed by:`, #815 and #871 are review-skipped. Shipped: green on 2a0d7f7c, b7766901, 0ace38da [V]. Checked no: no `[guards F091.1]` marker in src or tests [V grep]; the SQL tests are unmarked. Open #612. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap. Since 2026-11-20 [V]: #1459, #1484 and #1531 changed `src/app/explore/load.ts` (list at every width, visitor admission, zip area); none changed `browse_happening` or `HappeningRows`, which still renders in the posts-only view (`BrowseSurface.tsx:448`)."
+      "note": "`browse_happening` (migration 20261016170000) returns `browse_feed`'s posts soonest first per window; `getHappening` cuts today at tonight [V]. Reviewed no: #266 has no `Reviewed by:`, #815 and #871 are review-skipped. Shipped: green on 2a0d7f7c, b7766901, 0ace38da [V]. Checked no: no `[guards F091.1]` marker in src or tests [V grep]; the SQL tests are unmarked. Open #612. Since 2026-11-20 [V]: #1459, #1484 and #1531 changed `src/app/explore/load.ts` (list at every width, visitor admission, zip area); none changed `browse_happening` or `HappeningRows`, which still renders in the posts-only view (`BrowseSurface.tsx:448`). Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "1b",
@@ -37,10 +37,10 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "unknown",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "#815 (change #814) made a window hold a post that is on during it (`coalesce(ends_at, starts_at) >= p_starts_from`), kept by #871 and #914 [V]. That contradicts 'only posts whose start time falls inside'; no ruling settles it. Routed to `scope-scenario` (amend to 'on during the window'); not filed."
+      "note": "#815 (change #814) made a window hold a post that is on during it (`coalesce(ends_at, starts_at) >= p_starts_from`), kept by #871 and #914 [V]. That contradicts 'only posts whose start time falls inside'; no ruling settles it. Routed to `scope-scenario` (amend to 'on during the window'); not filed. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "2",
@@ -53,12 +53,12 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         173
       ],
-      "note": "`happeningWindows`: every row starts now, today ends at metro midnight [V]. The zone is still the constant `METRO_TIME_ZONE` until #173 (open) gives each metro its own. Checked: `[guards F091.2]` in `src/lib/metro/happening.test.ts:11` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`happeningWindows`: every row starts now, today ends at metro midnight [V]. The zone is still the constant `METRO_TIME_ZONE` until #173 (open) gives each metro its own. Checked: `[guards F091.2]` in `src/lib/metro/happening.test.ts:11` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "3",
@@ -71,10 +71,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`HappeningRows` filters empty rows [V]. Checked: `[guards F091.3]` in `HappeningRows.test.tsx:42` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`HappeningRows` filters empty rows [V]. Checked: `[guards F091.3]` in `HappeningRows.test.tsx:42` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "4",
@@ -87,10 +87,10 @@
       "checked": "yes",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [],
-      "note": "`HappeningRows` returns null when no row is present; the stem lives only there [V]. Checked: `[guards F091.4]` in `HappeningRows.test.tsx:49` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "`HappeningRows` returns null when no row is present; the stem lives only there [V]. Checked: `[guards F091.4]` in `HappeningRows.test.tsx:49` [V]. Reviewed no (#266). Shipped: green on 2a0d7f7c. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "5",
@@ -103,12 +103,12 @@
       "checked": "no",
       "reviewed": "no",
       "shipped": "yes",
-      "smoked": "no",
+      "smoked": "yes",
       "pm_looked": "no",
       "issues": [
         829
       ],
-      "note": "Rows are a function of the route's metro and area and the clock; the posts-only view is the word `posts` in `?q=` (#881), written into the URL in place (#942) [V]. Checked no: no `[guards F091.5]` marker remains since #1278 deleted `load-withheld.test.ts` [V grep]. Reviewed no (#266). Shipped: green on 2a0d7f7c, 3da54545, a6d4682e, 507884bf [V]. Open #829. Smoked no: the latest smoke-live run 47109016000 (2026-12-03, main 0f356a0e, after every merge here) was red on explore for member, ownerBusiness and operator (page did not open in time, twice; #1166 open) and green for signed-out and stranger; the 12-02 run on the same commit was green [V gh run view]; it loads the route, it does not tap."
+      "note": "Rows are a function of the route's metro and area and the clock; the posts-only view is the word `posts` in `?q=` (#881), written into the URL in place (#942) [V]. Checked no: no `[guards F091.5]` marker remains since #1278 deleted `load-withheld.test.ts` [V grep]. Reviewed no (#266). Shipped: green on 2a0d7f7c, 3da54545, a6d4682e, 507884bf [V]. Open #829. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     },
     {
       "id": "6",
@@ -144,7 +144,7 @@
       "issues": [
         829
       ],
-      "note": "Built by #1278: `load.ts` reads the same happening rows signed in or out; `browse_happening` dropped its `auth.uid() is null` branch [V]. Checked no: two partial markers (`tests/browse-happening-db.test.ts:121`, `src/app/explore/load.test.ts:466`), neither whole (#829) [V]. Reviewed: #1278 `Reviewed by: a second session` [V]. Shipped: green on def1e35b [V]. Smoked yes: smoke-live run 47109016000 (2026-12-03, main 0f356a0e) opened explore signed out, green for signedOut and stranger; it was red for member, ownerBusiness and operator (load timeouts, #1166) [V]. PM looked: #519 J11 unticked [V]."
+      "note": "Built by #1278: `load.ts` reads the same happening rows signed in or out; `browse_happening` dropped its `auth.uid() is null` branch [V]. Checked no: two partial markers (`tests/browse-happening-db.test.ts:121`, `src/app/explore/load.test.ts:466`), neither whole (#829) [V]. Reviewed: #1278 `Reviewed by: a second session` [V]. Shipped: green on def1e35b [V]. PM looked: #519 J11 unticked [V]. Smoked yes: smoke-live 48707971624 (2026-12-11, main ae6f4912, after every merge here) opened explore and explore-map (both load /explore) for signed-out, stranger, member, ownerBusiness and operator, 10 of 10 green; the 12-08 run on 7545296d was red on root and explore for ownerBusiness and operator (password sign-in stalled; #1166 open) and the 12-10 run on the same commit green [V gh run log]. It loads the route, it does not tap."
     }
   ]
 }
