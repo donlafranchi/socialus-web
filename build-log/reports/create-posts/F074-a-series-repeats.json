@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
@@ -24,7 +24,7 @@
    "issues": [
     841
    ],
-   "note": "Reread 2026-12-04 [V]: #841 closed 2026-12-04 (the `[guards F074.1]` check from #1070 is on main). no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. `post_series`, `page_posts.series_id`, the strict `series` input to `group.post_create` and the composer's Repeat weekly control with weekday chips and two optional dates (#753) [V post.ts, series.ts, AnnouncementFields.tsx]. Off in production: the control shows only with `NEXT_PUBLIC_SERIES_COMPOSER=1` [V AnnouncementFields.tsx:85]; unset [A]. Checked: `[guards F074.1]` whole in `AnnouncementFields.series-whole.test.tsx` (#1070) [V grep]. Reviewed: #753 and #1070 both `review-skipped`. Shipped: green on 685f5d1, ac7377c [V]. Smoked: the flag hides it. #841 is open though #1070 did its work."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `post_series`, `page_posts.series_id`, the strict `series` input to `group.post_create`, and the composer's Repeat weekly control with weekday chips and two optional dates (#753). Off in production: the control shows only with `NEXT_PUBLIC_SERIES_COMPOSER=1` (`AnnouncementFields.tsx:85`); unset [A]. Checked: `[guards F074.1]` whole in `AnnouncementFields.series-whole.test.tsx` (#1070) [V grep]; #841 closed 12-04 as done. Reviewed: #753 and #1070 `review-skipped`. Shipped: green on 685f5d1, ac7377c [V]. Smoked: the flag hides it."
   },
   {
    "id": "2",
@@ -40,9 +40,10 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [
-    593
+    593,
+    1598
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. Half built, for loader-managed market Pages only: `syncMarketDays` (#963) writes real dated rows on a `post_series` [V market-days.ts]. A member's series still gets only its first post; reminders (#952) compute dates from weekdays at send time [V post.ts]. #1481 (11-26) trims sample posts, not series [V git show]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V], for loader-managed market Pages only: `syncMarketDays` (#963) writes real dated rows on a `post_series` (`market-days.ts`). A member's series still gets only its first post; reminders (#952) compute dates from weekdays at send time. #1598 (12-05) restates the rolling-rows rule this needs."
   },
   {
    "id": "3",
@@ -58,9 +59,10 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [
-    594
+    594,
+    1598
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. No job keeps a three-month window for any series; market Pages keep three dates ahead (`MARKET_DAYS_AHEAD`) via `unclaimed-roll` [V]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: no job keeps a three-month window for any series; market Pages keep three dates ahead (`MARKET_DAYS_AHEAD`) via the unclaimed roll. #1598 restates the rule."
   },
   {
    "id": "4",
@@ -76,9 +78,10 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [
-    595
+    595,
+    1598
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. No window job for series; `syncMarketDays` is idempotent but is the market loader's, and there is no (series, start) uniqueness key [V]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: no window job for series; `syncMarketDays` is idempotent but is the market loader's, and there is no (series, start) uniqueness key. #1598 asks for this test seen failing first."
   },
   {
    "id": "5",
@@ -97,7 +100,7 @@
     173,
     597
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. The DST-aware arithmetic exists (`metroWallTimeToInstant`, #952's `seriesOccurrences`) on a constant `METRO_TIME_ZONE`; nothing expands a member's series, and the metro carries no zone of its own in code (#173 open) [V src/lib/metro]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: the DST-aware arithmetic exists (`metroWallTimeToInstant`, #952's `seriesOccurrences`) on a constant `METRO_TIME_ZONE`; nothing expands a member's series and the metro carries no zone of its own (#173 open)."
   },
   {
    "id": "6",
@@ -115,7 +118,7 @@
    "issues": [
     600
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. `browse_feed` (20261031120000_post_kinds.sql) has no distinct and no grouping by series [V grep]. Must land with the expansion."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: `browse_feed` (`20261031120000_post_kinds.sql`) has no distinct and no grouping by series (grep). Lands with the expansion."
   },
   {
    "id": "7",
@@ -133,7 +136,7 @@
    "issues": [
     602
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. `group.post_edit` updates one row in place, but no member-made occurrence rows exist to prove it on [V]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: `group.post_edit` updates one row in place, but no member-made occurrence rows exist to prove it on."
   },
   {
    "id": "8",
@@ -151,7 +154,7 @@
    "issues": [
     603
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. Member-made occurrence rows do not exist; market-day rows are ordinary dated posts [V]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: member-made occurrence rows do not exist; market-day rows are ordinary dated posts."
   },
   {
    "id": "9",
@@ -170,7 +173,7 @@
     1543,
     600
    ],
-   "note": "Reread 2026-12-04 [V]: #1543 (filed 11-27 after the last report) now holds this criterion on its own; #600 keeps the one-row-per-series read. no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. New criterion (F074 `## Rulings` 2026-11-25). Half built: owner tags on any post exist (#286, #1180) [V post.ts]. Missing: no card shows a series' pattern; `PagePosts.tsx` reads `seriesId` only to set Remind me's every-time option [V grep]. Tracked in #600 per the 2026-11-25 ruling (\"Issue: #600\") and the #827 closing comment, so no new Issue was filed."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V]: owner labels on any post exist (#286, #1180). Missing: no card shows a series' pattern; `PagePosts.tsx` reads `seriesId` only to set Remind me's every-time option (#1543)."
   }
  ]
 }

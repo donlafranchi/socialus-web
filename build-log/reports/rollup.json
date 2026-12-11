@@ -17,7 +17,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "builders-seed/F114-test-member-with-history.md",
    "n": 6,
    "totals": {
@@ -70,7 +70,7 @@
      "issues": [
       778
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no Settled or Newcomer persona and no test-profile script on `main` (grep); no commit to `scripts/builders.ts`, `src/lib/builders` or the builder workflows since 11-19 other than #1439 (Node 24); no migration since 11-19 touches a count; #778 open, no comments. Earlier: [V] Builder accounts exist (`scripts/builders.ts`, one per eval persona, #281; no commit since 2026-10-23) but no Settled or Newcomer persona anywhere in scripts, src, evals, supabase or the workflows (grep). No PR cites F114 except #1004, the doc inventory, which only lists this report [V reread 2026-11-20] unchanged: no Settled or Newcomer persona in `scripts`, `src`, `evals`, `supabase` or `.github` on `main` (grep `Settled`, `Newcomer`, test-profile); nothing in `scripts/builders.ts`, `src/lib/builders` or the builder workflows changed since 2026-10-30.",
+     "note": "Reread 2026-12-11 [V]: not built. No Settled or Newcomer persona and no `scripts/test-profile.ts` on main (ls, grep `scripts/builders.ts`, `src/lib/builders`); #778 open, no comments. Builder accounts exist, one per eval persona (`scripts/builders.ts`, `public.builders`), but not these two.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -93,7 +93,7 @@
      "issues": [
       778
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no Settled or Newcomer persona and no test-profile script on `main` (grep); no commit to `scripts/builders.ts`, `src/lib/builders` or the builder workflows since 11-19 other than #1439 (Node 24); no migration since 11-19 touches a count; #778 open, no comments. Earlier: [V] Not built; members.home_town exists (F103.5, migration 20261012060000) and the daily unclaimed seeds keep adding Pages per town (#1022 to #1111 this week), so the inputs are there [V reread 2026-11-20] unchanged; inputs still there: `members.home_town` (F103.5) and the daily and curated seeds keep adding Pages per town (#1211 to #1324 this month).",
+     "note": "Reread 2026-12-11 [V]: not built. No Settled or Newcomer persona and no `scripts/test-profile.ts` on main (ls, grep `scripts/builders.ts`, `src/lib/builders`); #778 open, no comments. The inputs exist: `members.home_town` (F103.5) and unclaimed Pages per town.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -116,7 +116,7 @@
      "issues": [
       778
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no Settled or Newcomer persona and no test-profile script on `main` (grep); no commit to `scripts/builders.ts`, `src/lib/builders` or the builder workflows since 11-19 other than #1439 (Node 24); no migration since 11-19 touches a count; #778 open, no comments. Earlier: [V] the test-profile script does not exist (ls). The signals it would write exist: interests (010_member_interests_follows, #911 My interests), follows (#966 Following), RSVPs and saves [V reread 2026-11-20] the test-profile script still does not exist on `main`. Signals to seed grew: heart and save (#1172) and \"Get updates\" replaced Follow; saves and follows still exist, interests (#911) and RSVPs unchanged.",
+     "note": "Reread 2026-12-11 [V]: not built. No Settled or Newcomer persona and no `scripts/test-profile.ts` on main (ls, grep `scripts/builders.ts`, `src/lib/builders`); #778 open, no comments. The signals it would write exist (interests, follows, RSVPs, saves); the script does not.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -140,7 +140,7 @@
      "issues": [
       778
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no Settled or Newcomer persona and no test-profile script on `main` (grep); no commit to `scripts/builders.ts`, `src/lib/builders` or the builder workflows since 11-19 other than #1439 (Node 24); no migration since 11-19 touches a count; #778 open, no comments. Earlier: [V] `is_builder()` exclusion exists in waitlist-join.ts, report/create.ts, admin reports-queue.ts, the push audience (sender.ts) and, new this week, the town counts (open_your_town.sql 20261026160000: makers and supporters skip builders, #1093), but not for these accounts and not in search demand (20261018210000) or the Wonder in-count (wonders.sql 20261025120000, #1081). No test covers every count [V reread 2026-11-20] Since 2026-10-30 four more counts landed and each skips builders in code: Show on map and Directions taps (#1163, `src/actions/map/log.ts`), shelf counts (#1159, `src/actions/shelf/log.ts`), the usage counts (#1268, F133: `usage.log`, `not public.is_builder(m.id)`), and the town counts from 10-26 (migration 20261026160000). Still without a builder exclusion: search demand (20261018210000) and the Wonder in-count (20261025120000, 20261101140000). No test covers every count, and no account is flagged as a test account yet, so the invariant stays unbuilt.",
+     "note": "Reread 2026-12-11 [V]: not built. No Settled or Newcomer persona and no `scripts/test-profile.ts` on main (ls, grep `scripts/builders.ts`, `src/lib/builders`); #778 open, no comments. `is_builder()` exclusions exist on several counts, but no test proves every count and log excludes these accounts. New since 12-04: #1675 writes 'Sample ·' posts on builder Pages and the #1666 chat agent; neither adds a count or log [V git diff].",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -163,7 +163,7 @@
      "issues": [
       778
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no Settled or Newcomer persona and no test-profile script on `main` (grep); no commit to `scripts/builders.ts`, `src/lib/builders` or the builder workflows since 11-19 other than #1439 (Node 24); no migration since 11-19 touches a count; #778 open, no comments. Earlier: [V] `delete_builder_content()` (migration 20261005160000, scripts/builder-content.ts) wipes every builder's content, so a wipe scoped to two accounts is new; #778 asks for an architecture note first and has no comments [V reread 2026-11-20] unchanged: `delete_builder_content()` still wipes every builder's content; a wipe scoped to two accounts is new, and #778 still has no comments.",
+     "note": "Reread 2026-12-11 [V]: not built. No Settled or Newcomer persona and no `scripts/test-profile.ts` on main (ls, grep `scripts/builders.ts`, `src/lib/builders`); #778 open, no comments. `delete_builder_content()` wipes every builder's content; a wipe scoped to two accounts is new work.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -186,7 +186,7 @@
      "issues": [
       778
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no Settled or Newcomer persona and no test-profile script on `main` (grep); no commit to `scripts/builders.ts`, `src/lib/builders` or the builder workflows since 11-19 other than #1439 (Node 24); no migration since 11-19 touches a count; #778 open, no comments. Earlier: [V] #778 holds a one-line checklist item and no comments; the full checklist is written when the script lands [V reread 2026-11-20] #778 unchanged since 2026-10-13 (no comments).",
+     "note": "Reread 2026-12-11 [V]: not built. No Settled or Newcomer persona and no `scripts/test-profile.ts` on main (ls, grep `scripts/builders.ts`, `src/lib/builders`); #778 open, no comments. #778 holds a one-line checklist item; the full checklist comes with the script.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -202,7 +202,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F060-start-without-opening-a-shop.md",
    "n": 5,
    "totals": {
@@ -257,7 +257,7 @@
       580,
       581
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/app/you/sell` or `src/actions/group/activate.ts` since 11-20; #1459 (11-26) removed only the map/list items from the + menu, 'Start a Page' stays; still no `[guards F060.n]` marker; no smoke route for /create. Earlier: Create (`/create`) calls `startDraftAction` -> `group.create` with kind from the purpose, no `group_businesses` row and no ID or ZIP field; `group.activate` needs a name, where it is, a description and the agreed-rules version [V src/app/create/actions.ts, actions/group/activate.ts]. The agreement is now the one line 'By posting you agree to the Terms' (#1135), not a rules step; `RULES_VERSION = 1` is still sent. Built by #326 (Reviewed by) and #364 (review-skipped). Checked: no `[guards F060.1]` marker exists anywhere; `create/actions.test.ts` carries only an F082.6 marker (#580, #581). Shipped: Deploy health green on a5eefa3, c006495 and 3df9260. Smoked: no smoke route for /create or the publish card [V evals/screens/routes.ts] Re-read 2026-11-20 [V]: no commit to src/app/create, src/components/create or src/app/you/sell since 11-06; still no `[guards F060.n]` marker; #519's J13 walk-through is unticked.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `/create` calls `startDraftAction` -> `group.create` with the kind from the answer; no `group_businesses` row, no ID or ZIP field; `group.activate` asks for a name, where it is, a description and the agreed-rules version (`src/app/create/actions.ts`, `src/actions/group/activate.ts`). The agreement is the one line 'By posting you agree to the Terms' (#1135). Checked: no `[guards F060.n]` marker anywhere [V grep]; `create/actions.test.ts` carries only F082.6 (#580, #581 open). Reviewed: #326 carries `Reviewed by:`, #364 is `review-skipped`, #1135 says 'second session pending'. Shipped: Deploy health green on a5eefa3, c006495, 3df9260 [V]. Smoked: no smoke route opens `/create` or the draft Page (LIVE_PATHS in `evals/smoke/live.spec.ts`) [V].",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -284,7 +284,7 @@
       580,
       581
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/app/you/sell` or `src/actions/group/activate.ts` since 11-20; #1459 (11-26) removed only the map/list items from the + menu, 'Start a Page' stays; still no `[guards F060.n]` marker; no smoke route for /create. Earlier: `/create` heading 'What are you starting?' with four answers (sell, gather, offer, Be creative) and 'This just gets things started' [V WhatAreYouStarting.tsx]. The answers are questions about the thing, worded by Don 2026-10-04 and 2026-10-05, newer than this criterion (F061 Rulings); its `/you/create` path is stale, the route is `/create`. Entry is now the one + menu's 'Start a Page' (#1095). Built by #326, #364, #382 (the last two review-skipped). Checked: unmarked `WhatAreYouStarting.test.tsx`; nothing guards 'no self-classification' in Create's copy (#580, #581). Smoked: no smoke route for /create Re-read 2026-11-20 [V]: no commit to src/app/create, src/components/create or src/app/you/sell since 11-06; still no `[guards F060.n]` marker; #519's J13 walk-through is unticked.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `/create` heading 'What are you starting?' with four answers about the thing (sell, gather, offer, Be creative) and 'This just gets things started' (`WhatAreYouStarting.tsx`); worded by the PM 2026-10-04/05 (F061 Rulings). The criterion's `/you/create` path is stale; the route is `/create`, reached from the + menu's 'Start a Page' (#1095). Checked: `WhatAreYouStarting.test.tsx` is unmarked and nothing scans Create's copy for self-classification (#580, #581). Reviewed: #364 and #382 `review-skipped`; #1095 'pending'. Shipped: green on a5eefa3, c006495, fae5d98, d987439 [V]. Smoked: no smoke route opens `/create` or the draft Page (LIVE_PATHS in `evals/smoke/live.spec.ts`) [V].",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -310,7 +310,7 @@
      "issues": [
       581
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/app/you/sell` or `src/actions/group/activate.ts` since 11-20; #1459 (11-26) removed only the map/list items from the + menu, 'Start a Page' stays; still no `[guards F060.n]` marker; no smoke route for /create. Earlier: No legal, tax, licence or entity words in Create, the publish checklist or the Terms line; no field asks for entity information [V grep src/components/create, src/app/create]. Built by #326 (Reviewed by) and #364 (review-skipped). #1135 removed the rules block and with it the only scan (F082.5), so nothing guards it for Create now (#581). Shipped: green on a5eefa3, c006495, 3df9260. Smoked: no smoke route for /create Re-read 2026-11-20 [V]: no commit to src/app/create, src/components/create or src/app/you/sell since 11-06; still no `[guards F060.n]` marker; #519's J13 walk-through is unticked.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: no legal, tax, licence or entity words in Create, the publish checklist or the Terms line, and no field asks for entity information (grep `src/app/create`, `src/components/create`). Checked: no standing guard since #1135 removed the F082.5 scan (#581). Reviewed: #364 `review-skipped`, #1135 unreviewed. Shipped: green on a5eefa3, c006495, 3df9260 [V]. Smoked: no smoke route opens `/create` or the draft Page (LIVE_PATHS in `evals/smoke/live.spec.ts`) [V].",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -336,7 +336,7 @@
      "issues": [
       580
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/app/you/sell` or `src/actions/group/activate.ts` since 11-20; #1459 (11-26) removed only the map/list items from the + menu, 'Start a Page' stays; still no `[guards F060.n]` marker; no smoke route for /create. Earlier: Spec conflict, not a build gap. The criterion says 'one tap'. Since #1095 (Don, 2026-11-01: 'one + and a You avatar replace the bottom tab bar') a second Page is the + then 'Start a Page' then the kind, two taps to the question where the old Create tab was one [V CreateMenu.tsx, create-targets.ts]; no ruling in this scenario says whether a menu item counts. `group.create` still inserts only a new draft row, so the first Page is unchanged [V]. Built by #58 (no `Reviewed by:`, no Deploy health run on f79dd46) and #1095 (`Reviewed by: pending`). Routed to `scope-scenario`: restate 'one tap' as the + menu, or ask Don. Re-read 2026-11-20 [V]: no commit to src/app/create, src/components/create or src/app/you/sell since 11-06; still no `[guards F060.n]` marker; #519's J13 walk-through is unticked.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Spec conflict, unchanged: since #1095 (the PM, 2026-11-01: one + and a You avatar replace the tab bar) a second Page is + then 'Start a Page' then the kind, not one tap; no ruling says whether a menu item counts [V `CreateMenu.tsx`, `create-targets.ts`]. `group.create` inserts only a new draft, so the first Page is unchanged [V]. Built by #58 (no `Reviewed by:`, no Deploy health run on f79dd46) and #1095. Routed to `scope-scenario`.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -359,7 +359,7 @@
      "issues": [
       579
      ],
-     "note": "Reread 2026-12-04 [V]: `/you/sell/page.tsx` still `redirect('/create')` with no query string; no commit to `src/app/create`, `src/app/you/sell` or `src/actions/group/activate.ts` since 11-20; #1459 (11-26) removed only the map/list items from the + menu, 'Start a Page' stays; still no `[guards F060.n]` marker; no smoke route for /create. Earlier: `/you/sell/page.tsx` is still `redirect('/create')` and drops the query string, so a link's `?compose=gathering&location=...` is lost [V]. The criterion's `/you/create` target is stale; the route is `/create` (#301) and #579 keeps that target. The redirect half came with #392 (review-skipped); the query-string half is not built and no test asserts the redirect (#579). Held, not cancelled, by the 11-06 build freeze (unbuilt criteria of the Now lane). Re-read 2026-11-20 [V]: no commit to src/app/create, src/components/create or src/app/you/sell since 11-06; still no `[guards F060.n]` marker; #519's J13 walk-through is unticked.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: `src/app/you/sell/page.tsx` is `redirect('/create')` and drops the query string. The criterion's `/you/create` target is stale; #579 keeps `/create`. The bare redirect came with #392 (`review-skipped`); no test asserts it (#579 open). STATUS.md now says beta has no freeze, so #579 is no longer held.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -375,7 +375,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F061-create-asks-one-question.md",
    "n": 3,
    "totals": {
@@ -428,7 +428,7 @@
      "issues": [
       575
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/components/create/WhatAreYouStarting*` or `resolve-page-placement.ts` since 11-20; still no `[guards F061.n]` marker; no smoke route for /create. Earlier: `/create` asks one question, the kind, as four answers that are questions about the thing (sell, gather, offer, Be creative), with 'This just gets things started' [V WhatAreYouStarting.tsx]. Built by #326 (Reviewed by), #360, #364 and #382 (review-skipped). Checked: no `[guards F061.1]` marker anywhere; `WhatAreYouStarting.test.tsx` is unmarked (#575). Shipped: Deploy health green on a5eefa3, 8958e93, c006495, fae5d98. Smoked: no smoke route for /create Re-read 2026-11-20 [V]: no commit to src/app/create or src/components/create since 11-06; still no `[guards F061.n]` marker; no smoke route for /create.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `/create` asks one question, the kind, as four answers that are questions about the thing, with 'This just gets things started' (`WhatAreYouStarting.tsx`). Checked: no `[guards F061.1]` marker; `WhatAreYouStarting.test.tsx` is unmarked (#575). Reviewed: #326 yes; #360, #364, #382 `review-skipped`. Shipped: Deploy health green on a5eefa3, 8958e93, c006495, fae5d98 [V]. Smoked: no smoke route opens `/create` or the draft Page (LIVE_PATHS in `evals/smoke/live.spec.ts`) [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -454,7 +454,7 @@
      "issues": [
       575
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/components/create/WhatAreYouStarting*` or `resolve-page-placement.ts` since 11-20; still no `[guards F061.n]` marker; no smoke route for /create. Earlier: `startDraftAction` creates the draft and `redirect`s to the draft Page, where the name, place, description, tags and photo are filled in on the Page editor [V src/app/create/actions.ts]. Built by #326, #360, #364. Checked: unmarked `src/app/create/actions.test.ts` (#575). Smoked: no route for a fresh draft Page Re-read 2026-11-20 [V]: no commit to src/app/create or src/components/create since 11-06; still no `[guards F061.n]` marker; no smoke route for /create.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `startDraftAction` creates the draft and redirects to the draft Page, where name, place, description, labels and photo are filled in (`src/app/create/actions.ts`). Checked: `src/app/create/actions.test.ts` is unmarked for F061 (#575). Reviewed: #360, #364 `review-skipped`. Shipped: green on a5eefa3, 8958e93, c006495 [V]. Smoked: no smoke route opens `/create` or the draft Page (LIVE_PATHS in `evals/smoke/live.spec.ts`) [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -478,9 +478,10 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      576
+      576,
+      1593
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/app/create`, `src/components/create/WhatAreYouStarting*` or `resolve-page-placement.ts` since 11-20; still no `[guards F061.n]` marker; no smoke route for /create. Earlier: `resolvePagePlacements` in `src/lib/groups/resolve-page-placement.ts`, used by `resolveShop`; no placement column or cache in the migrations [V grep]. Built by T143 (commit f244852, direct, no PR, so no review, no Deploy health run); #1074 (10-26, review-skipped, green) later changed how a Page reads its place. `resolve-page-placement.test.ts` tests shape, not the absence of stored placement (#576). Re-read 2026-11-20 [V]: no commit to src/app/create or src/components/create since 11-06; still no `[guards F061.n]` marker; no smoke route for /create. #1302 changed one label string ('neighborhood') in `resolve-page-placement.ts`; same resolver, still no stored placement [V git diff].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `resolvePagePlacements` (`src/lib/groups/resolve-page-placement.ts`), used by `resolveShop`; no placement column or cache in the migrations (grep). First built by T143 (commit f244852, direct, no PR: no review, no Deploy health run, so shipped unknown); #1074 (`review-skipped`) and #1302 later touched it. Checked: `resolve-page-placement.test.ts` tests shape, not the absence of stored placement (#576). #1593 (12-05, spec chore) asks to restate this rule and names #576's guard as its check. Smoked: no route shows a placement claim.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -500,7 +501,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F064-asks-for-what-isnt-built.md",
    "n": 5,
    "totals": {
@@ -553,7 +554,7 @@
      "issues": [
       33
      ],
-     "note": "Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: No signal table in `supabase/migrations` and no code for an unmapped-label or Other-description source [V grep]. Open #33 covers it; its 2026-09-15 comment says build the table and the ranked query only, because both sources sit behind unruled drafts (the label layer, F088 which is still `draft`, horizon later). Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open.",
+     "note": "Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: no signal table and no `source` column.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -576,7 +577,7 @@
      "issues": [
       33
      ],
-     "note": "Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: No 'not built yet' option and no tap handler exist [V grep]. Covered by #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open.",
+     "note": "Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: no acknowledgement and no once-per-person constraint.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -599,7 +600,7 @@
      "issues": [
       33
      ],
-     "note": "Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: Nothing built, so nothing to guard. A guard ships with #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open.",
+     "note": "Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: there is no flow whose copy could imply a date or queue.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -622,7 +623,7 @@
      "issues": [
       33
      ],
-     "note": "Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: Nothing built. Covered by #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open.",
+     "note": "Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: nothing to count.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -645,7 +646,7 @@
      "issues": [
       33
      ],
-     "note": "Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: Nothing built; no operator query or table. Covered by #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open.",
+     "note": "Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: no raw table for the operator to group.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -661,7 +662,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F072-announce-with-a-time.md",
    "n": 6,
    "totals": {
@@ -681,14 +682,14 @@
      "unknown": 0
     },
     "shipped": {
-     "yes": 4,
+     "yes": 2,
      "no": 1,
-     "unknown": 1
+     "unknown": 3
     },
     "smoked": {
      "yes": 0,
-     "no": 2,
-     "unknown": 4
+     "no": 1,
+     "unknown": 5
     },
     "pm_looked": {
      "yes": 0,
@@ -715,7 +716,7 @@
      "issues": [
       599
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `requireManagingRole` (via `managingRoleForKind`) gates `group.post_create`, `group.post_edit` and `group.post_delete`; an edit is an `update` of the same row id [V src/actions/group/post.ts]. Checked: no `[guards F072.n]` marker anywhere [V grep]; `post.test.ts` and `PagePosts.test.tsx` are unmarked (#599). Reviewed: built by #115 and #183, neither carries `Reviewed by:` [V gh]. Shipped: Deploy health green on cff5bbf (#183); no run on f680032 (#115, predates the workflow), so unknown [V].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `requireManagingRole` (via `managingRoleForKind`) gates `group.post_create`, `group.post_edit` and `group.post_delete`; an edit updates the same row id (`src/actions/group/post.ts`). Checked: no `[guards F072.n]` marker anywhere [V grep]; `post.test.ts` and `PagePosts.test.tsx` are unmarked (#599). Reviewed: #115, #183, #319 carry no `Reviewed by:` [V]. Shipped: #115 (f680032) has no Deploy health run (it predates the workflow), so unknown; #183 and #319 green. Smoked: no route opens a Page or its controls (#1683).",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -756,21 +757,23 @@
      "built": "yes",
      "checked": "no",
      "reviewed": "no",
-     "shipped": "yes",
-     "smoked": "no",
+     "shipped": "unknown",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       599,
-      601
+      601,
+      1683
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. Posts show on their Page and in Explore as the Page's, with no price or buy control in the composer, `PagePosts.tsx` or the browse cards [V grep]. #1459 (11-26) made Explore a list at every width; the post cards are unchanged [V git show]. Checked: unmarked tests; nothing scans for listing chrome (#599, #601). Reviewed: #1126, #1143, #1168, #1170 carry `Reviewed by:`; #115, #183, #258 and #1140 do not [V]. Shipped: green on each merge commit [V]. Smoked: the 11-26 smoke-live on 71107bc opened the page routes and was red on operator/page and member/page-business; the 11-25 green run opened only explore routes [V gh run].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: posts show on their Page and in Explore as the Page's, with no price field, buy control or listing chrome in the composer, `PagePosts.tsx` or `BrowseResultCard.tsx` (a price typed into the words is the owner's text). Checked: unmarked tests; nothing scans for listing chrome (#599, #601). Reviewed: #1126, #1143, #1168, #1170, #1459 carry `Reviewed by:`; #115, #183, #258, #1140 do not. Shipped: unknown, corrected today: #115 built the Page half (`PagePosts.tsx`, `post.ts`) and has no Deploy health run (f680032); every later merge is green [V]. Smoked: unknown. The Explore half: `explore` green for all five personas on 12-10 (7545296, with `root`) and 12-11 (ae6f491); red on 12-08 for ownerBusiness and operator only (pages did not open in time) [V gh run]. The Page half: no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts].",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
+      "NOT-SHIPPED",
       "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 1,
      "red": false
     },
     {
@@ -825,9 +828,10 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      599
+      599,
+      173
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `group.post_create` writes `starts_at`, `ends_at` and `location_id`; `browse_feed` (last in 20261031120000_post_kinds.sql) compares timestamptz bounds; `METRO_TIME_ZONE` is one constant until the metro carries its own zone (#173, open) [V]. Checked: unmarked `metro-time.test.ts`, `post.test.ts`, `tests/announcement-card-db.test.ts` (#599). Reviewed: #183, #212, #258 have no `Reviewed by:`. Shipped: green on cff5bbf, ea90c1e, 82da793 [V]. Smoked: no smoke route opens the composer or a time window.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.post_create` writes `starts_at`, `ends_at` and `location_id`; `browse_feed` (last in `20261031120000_post_kinds.sql`) compares timestamptz bounds; `METRO_TIME_ZONE` is one constant until the metro carries its own zone (#173 open). Checked: `metro-time.test.ts`, `post.test.ts`, `tests/announcement-card-db.test.ts` are unmarked (#599). Reviewed: #183, #212, #258 carry no `Reviewed by:`. Shipped: green on cff5bbf, ea90c1e, 82da793 [V]. Smoked: no route opens the composer or a time window.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -855,7 +859,7 @@
       599,
       601
      ],
-     "note": "Reread 2026-12-04 [V]: #744 (delivering posts to followers) was closed 2026-12-04 as done by push (`src/lib/notify/push/sender.ts`); the restricted setting in `AudienceSwitch.tsx` is still visible but not postable. no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `AudienceSwitch.tsx`: Anyone by default, the restricted setting visible but not postable (delivery is cut), the count in words at zero [V]. Checked: one unmarked label test in `PagePosts.test.tsx`; nothing scans every label (#601, #599). Reviewed: #183 has no `Reviewed by:`. Shipped: green on cff5bbf. Smoked: no smoke route opens the composer.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `AudienceSwitch.tsx`: Anyone by default; the restricted setting is visible but not postable (feed delivery cut 2026-09-20; #744 closed 12-04 as delivered by push instead); the count reads in words at zero. Checked: one unmarked label test in `PagePosts.test.tsx`; nothing scans every label for 'announcement' or 'bulletin' (#601, #599). Reviewed: #183 none. Shipped: green on cff5bbf. Smoked: no route opens the composer.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -875,20 +879,21 @@
      "built": "yes",
      "checked": "no",
      "reviewed": "no",
-     "shipped": "yes",
+     "shipped": "unknown",
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       599
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `group.post_create` inserts the post and its tags in one transaction; a failure rolls back [V post.ts]. Checked: unmarked tests; no guard (#599). Reviewed: #183 none. Shipped: green on cff5bbf.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.post_create` writes the post and its labels in the handler's one transaction; a failure leaves no row. Checked: unmarked tests, no guard (#599). Reviewed: #115 and #183 none. Shipped: unknown, corrected today: the handler and its write came with #115 (`post.ts`, migration `20260916003100_page_post_write.sql`), which has no Deploy health run; #183 is green.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
+      "NOT-SHIPPED",
       "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 2,
+     "score": 1,
      "red": false
     },
     {
@@ -906,9 +911,10 @@
      "pm_looked": "no",
      "issues": [
       596,
-      599
+      599,
+      1592
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. Half built: `ends_at` (#263), `AddToCalendarLink` with DTEND (#261), and title-date-place alt text on browse cards [V]. Missing: a Page's own post photo still takes the post's first line as alt (`PagePosts.tsx:699`), with no title-date-place fallback (#596). No commit touched it since 11-06 [V git log].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V]: `ends_at` (#263), `AddToCalendarLink` with DTEND (#261), and title-date-place alt text on Explore cards. Missing: a post photo on its Page takes the post's first line as alt (`PagePosts.tsx:699`), with no title-date-place fallback (#596). #1592 (12-05, `needs-pm`) asks where end time, add-to-calendar and alt text live once Events are Items (#1560); it does not change this criterion.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -924,7 +930,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F074-a-series-repeats.md",
    "n": 9,
    "totals": {
@@ -977,7 +983,7 @@
      "issues": [
       841
      ],
-     "note": "Reread 2026-12-04 [V]: #841 closed 2026-12-04 (the `[guards F074.1]` check from #1070 is on main). no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. `post_series`, `page_posts.series_id`, the strict `series` input to `group.post_create` and the composer's Repeat weekly control with weekday chips and two optional dates (#753) [V post.ts, series.ts, AnnouncementFields.tsx]. Off in production: the control shows only with `NEXT_PUBLIC_SERIES_COMPOSER=1` [V AnnouncementFields.tsx:85]; unset [A]. Checked: `[guards F074.1]` whole in `AnnouncementFields.series-whole.test.tsx` (#1070) [V grep]. Reviewed: #753 and #1070 both `review-skipped`. Shipped: green on 685f5d1, ac7377c [V]. Smoked: the flag hides it. #841 is open though #1070 did its work.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `post_series`, `page_posts.series_id`, the strict `series` input to `group.post_create`, and the composer's Repeat weekly control with weekday chips and two optional dates (#753). Off in production: the control shows only with `NEXT_PUBLIC_SERIES_COMPOSER=1` (`AnnouncementFields.tsx:85`); unset [A]. Checked: `[guards F074.1]` whole in `AnnouncementFields.series-whole.test.tsx` (#1070) [V grep]; #841 closed 12-04 as done. Reviewed: #753 and #1070 `review-skipped`. Shipped: green on 685f5d1, ac7377c [V]. Smoked: the flag hides it.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1000,9 +1006,10 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [
-      593
+      593,
+      1598
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. Half built, for loader-managed market Pages only: `syncMarketDays` (#963) writes real dated rows on a `post_series` [V market-days.ts]. A member's series still gets only its first post; reminders (#952) compute dates from weekdays at send time [V post.ts]. #1481 (11-26) trims sample posts, not series [V git show].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V], for loader-managed market Pages only: `syncMarketDays` (#963) writes real dated rows on a `post_series` (`market-days.ts`). A member's series still gets only its first post; reminders (#952) compute dates from weekdays at send time. #1598 (12-05) restates the rolling-rows rule this needs.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1023,9 +1030,10 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [
-      594
+      594,
+      1598
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. No job keeps a three-month window for any series; market Pages keep three dates ahead (`MARKET_DAYS_AHEAD`) via `unclaimed-roll` [V].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: no job keeps a three-month window for any series; market Pages keep three dates ahead (`MARKET_DAYS_AHEAD`) via the unclaimed roll. #1598 restates the rule.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1046,9 +1054,10 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [
-      595
+      595,
+      1598
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. No window job for series; `syncMarketDays` is idempotent but is the market loader's, and there is no (series, start) uniqueness key [V].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: no window job for series; `syncMarketDays` is idempotent but is the market loader's, and there is no (series, start) uniqueness key. #1598 asks for this test seen failing first.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1072,7 +1081,7 @@
       173,
       597
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. The DST-aware arithmetic exists (`metroWallTimeToInstant`, #952's `seriesOccurrences`) on a constant `METRO_TIME_ZONE`; nothing expands a member's series, and the metro carries no zone of its own in code (#173 open) [V src/lib/metro].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: the DST-aware arithmetic exists (`metroWallTimeToInstant`, #952's `seriesOccurrences`) on a constant `METRO_TIME_ZONE`; nothing expands a member's series and the metro carries no zone of its own (#173 open).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1095,7 +1104,7 @@
      "issues": [
       600
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. `browse_feed` (20261031120000_post_kinds.sql) has no distinct and no grouping by series [V grep]. Must land with the expansion.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: `browse_feed` (`20261031120000_post_kinds.sql`) has no distinct and no grouping by series (grep). Lands with the expansion.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1118,7 +1127,7 @@
      "issues": [
       602
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. `group.post_edit` updates one row in place, but no member-made occurrence rows exist to prove it on [V].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: `group.post_edit` updates one row in place, but no member-made occurrence rows exist to prove it on.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1141,7 +1150,7 @@
      "issues": [
       603
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. Member-made occurrence rows do not exist; market-day rows are ordinary dated posts [V].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Not built [V]: member-made occurrence rows do not exist; market-day rows are ordinary dated posts.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1165,7 +1174,7 @@
       1543,
       600
      ],
-     "note": "Reread 2026-12-04 [V]: #1543 (filed 11-27 after the last report) now holds this criterion on its own; #600 keeps the one-row-per-series read. no commit to `post.ts`, `series.ts`, `AnnouncementFields.tsx`, `market-days.ts` or `browse_feed` since 11-27. New criterion (F074 `## Rulings` 2026-11-25). Half built: owner tags on any post exist (#286, #1180) [V post.ts]. Missing: no card shows a series' pattern; `PagePosts.tsx` reads `seriesId` only to set Remind me's every-time option [V grep]. Tracked in #600 per the 2026-11-25 ruling (\"Issue: #600\") and the #827 closing comment, so no new Issue was filed.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V]: owner labels on any post exist (#286, #1180). Missing: no card shows a series' pattern; `PagePosts.tsx` reads `seriesId` only to set Remind me's every-time option (#1543).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -1181,7 +1190,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F082-rules-before-publish.md",
    "n": 10,
    "totals": {
@@ -1233,7 +1242,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: `group.activate`, `BeforeYouPublish.tsx` and `creator-rules.ts` unchanged since 11-27; `[guards F082.1]` still in `tests/f082-rules-before-publish-db.test.tsx`. Split on 12-04: the 'again before every new Page' half is 1b, retired by the PM's 2026-11-30 ruling (#1563). `group.activate` refuses without `rulesVersion === RULES_VERSION` (1) on every publish and writes one `creator_rules_agreements` row per Page [V]. Checked: `[guards F082.1]` in `tests/f082-rules-before-publish-db.test.tsx`, including a scan that `members` and `groups` carry no role, type, mode or badge column [V]. Reviewed: #326, #493, #908 carry `Reviewed by:`, but #1135 rewrote the step and is unreviewed. Shipped: green on f89b294, 3df9260. Smoked: no smoke route opens the publish card. Re-read 2026-11-27 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms rules are unchanged since 11-06 (29e04bc added only a Privacy to-do line); #1135 still carries `needs-fix`, \"second session pending\" and no review.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.activate` refuses without `rulesVersion === RULES_VERSION` (1) on every publish and writes one `creator_rules_agreements` row per Page; no account type, role column or mode flag. Checked: `[guards F082.1]` in `tests/f082-rules-before-publish-db.test.tsx`, including a scan that `members` and `groups` carry no role, type, mode or badge column [V grep]. Reviewed: #326, #493, #908 carry `Reviewed by:`, but #1135 (which rewrote the step) says 'second session pending'. Shipped: green on a5eefa3, 96b0ea6, f89b294, 3df9260 [V]. Smoked: no route opens the publish card.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1255,8 +1264,10 @@
      "shipped": "no",
      "smoked": "no",
      "pm_looked": "no",
-     "issues": [],
-     "note": "Retired: the PM, 2026-11-30 (records D-0104/D-0105, filed as change #1563 on 12-01): a member agrees once, before their first Page goes live, and again whenever the rules version changes; a second Page does not ask. Newer than the scenario's 2026-09-30 ruling ('every new Page asks'), so it wins; not yet a dated line in F082 `## Rulings`, so `sync-roadmap` amends the scenario. Today `group.activate` still asks on every publish; #1563 (open) changes that. Shown, not counted.",
+     "issues": [
+      1563
+     ],
+     "note": "Retired: the PM, 2026-11-30 (records D-0104/D-0105, change #1563, still open): agree once before the first Page goes live and again on a rules change; a second Page does not ask. Newer than the scenario's 2026-09-30 line, so it wins; #1606 (12-05) asks for the dated line in the scenario. Shown, not counted.",
      "gaps": [],
      "score": 0,
      "red": false
@@ -1277,7 +1288,7 @@
      "issues": [
       1203
      ],
-     "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. Publish has only the button and \"By posting you agree to the Terms\"; the agreements table has no free-text column; `group.activate` calls no lookup or queue [V]. Checked: no marker (#1203, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260. Re-read 2026-11-27 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms rules are unchanged since 11-06 (29e04bc added only a Privacy to-do line); #1135 still carries `needs-fix`, \"second session pending\" and no review.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: Publish shows only the button and 'By posting you agree to the Terms' (`BeforeYouPublish.tsx`); the agreements table has no free-text column; `group.activate` calls no lookup or queue. Checked: no marker (#1203, `launch-blocking`, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260. Smoked: no route opens the publish card.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -1300,8 +1311,10 @@
      "shipped": "no",
      "smoked": "no",
      "pm_looked": "no",
-     "issues": [],
-     "note": "Spec conflict: Don, 2026-10-31 (#1135) dropped the rules page and the four-rule step for one Terms line [V BeforeYouPublish.tsx:6, next.config.ts:18]. The scenario still has no dated `## Rulings` line for it [V scenario-F082.md], so it cannot be retired here. Routed to `scope-scenario`.",
+     "issues": [
+      1606
+     ],
+     "note": "Spec conflict, unchanged: the PM, 2026-10-31 (#1135), replaced the four-rule step with one Terms line [V `BeforeYouPublish.tsx`, `next.config.ts`]; the scenario has no dated `## Rulings` line for it, so it cannot be retired here. #1606 (12-05) covers the F082 spec rewrite. Routed to `scope-scenario`.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -1322,7 +1335,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `creator_rules_agreements` has RLS on, no policy, grants revoked; only `group.activate` names it [V]. Checked: `[guards F082.3]` in `tests/f082-rules-before-publish-db.test.tsx` [V]. Reviewed: #326, #493, #908. Shipped: green on f89b294.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `creator_rules_agreements` has RLS on, no policy, grants revoked; only `group.activate` names it. Checked: `[guards F082.3]` in `tests/f082-rules-before-publish-db.test.tsx`. Reviewed: #326, #493, #908. Shipped: green on a5eefa3, 96b0ea6, f89b294. Smoked: nothing on a screen to smoke.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1344,7 +1357,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: `group.activate` is still the only gate; `[guards F082.4]` in `activate.test.ts`. Split on 12-04: 'each new Page' is 4b, retired with 1b. `group.activate` is the only gate; create and draft edits never ask [V]. Checked: `[guards F082.4]` in `activate.test.ts` [V]. Reviewed: #326, #493. Shipped: green on 96b0ea6. #1459 removed a Create menu entry, not the gate [V git show].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.activate` is the only gate; create and draft edits never ask. Checked: `[guards F082.4]` in `activate.test.ts`. Reviewed: #326, #493, #1459. Shipped: green on a5eefa3, 96b0ea6, 722b7a2. Smoked: no route opens the publish card.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1365,8 +1378,10 @@
      "shipped": "no",
      "smoked": "no",
      "pm_looked": "no",
-     "issues": [],
-     "note": "Retired: the PM, 2026-11-30 (records D-0104/D-0105, filed as change #1563 on 12-01): a member agrees once, before their first Page goes live, and again whenever the rules version changes; a second Page does not ask. Newer than the scenario's 2026-09-30 ruling ('every new Page asks'), so it wins; not yet a dated line in F082 `## Rulings`, so `sync-roadmap` amends the scenario. Today `group.activate` still asks on every publish; #1563 (open) changes that. Shown, not counted.",
+     "issues": [
+      1563
+     ],
+     "note": "Retired with 1b (the PM, 2026-11-30, #1563): 'for each new Page' no longer holds. Shown, not counted.",
      "gaps": [],
      "score": 0,
      "red": false
@@ -1387,7 +1402,7 @@
      "issues": [
       1202
      ],
-     "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. The step's strings are the checklist, the missing-parts line and the Terms line; none classifies or asks for entity information [V BeforeYouPublish.tsx]. No standing guard since #1135 deleted it (#1202, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the step's strings are the checklist, the missing-parts line and the Terms line; none classifies or asks for entity information (`BeforeYouPublish.tsx`). Invariant with no standing guard since #1135 removed it (#1202, `launch-blocking`, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -1411,7 +1426,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: Still holds under #1563: a rules version bump asks again. `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `RULES_VERSION` compared on every publish, the row written in the publish transaction, no client policy [V]. Checked: `[guards F082.6]` x2 in `activate.test.ts` and one in `create/actions.test.ts` [V grep]. Reviewed: #493. Shipped: green on 96b0ea6. \"Rules\" now means the Terms (see 2b).",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `RULES_VERSION` compared on every publish; the row is written in the publish transaction, no client policy. Holds under #1563 (a version bump asks again). Checked: `[guards F082.6]` x2 in `activate.test.ts`, one in `create/actions.test.ts`. Reviewed: #493. Shipped: green on 96b0ea6.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1435,7 +1450,7 @@
      "issues": [
       1204
      ],
-     "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `/rules` 301s to `/terms` (`next.config.ts:19`), and `/terms` is one click from the Publish card and elsewhere [V]. Checked: unmarked tests (#1204, open). Reviewed: #772 review-skipped, #1135 unreviewed. Shipped: green on 3df9260. Smoked: `/terms` is not in LIVE_PATHS [V evals/smoke/live.spec.ts].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `/rules` 301s to `/terms` (`next.config.ts`), and `/terms` is one click from the Publish card and the footer. Checked: unmarked tests (#1204, `launch-blocking`, open). Reviewed: #772 `review-skipped`, #1135 unreviewed. Shipped: green on edb6bcb, 3df9260. Smoked: `/terms` is not in LIVE_PATHS.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -1459,7 +1474,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `group.activate` requires name, location and description; \"Listed under\" is filled from the Page's words so a Page is never unlisted (#1181); photo optional with `DefaultArt` [V]. Checked: `[guards F082.8]` [V]. Reviewed: #326, #493, #908, #1181. Shipped: green on f89b294, 591ab70.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.activate` requires name, location and description; 'Listed under' is filled from the Page's words so a Page is never unlisted (#1181); photo optional with `DefaultArt`. Checked: `[guards F082.8]`. Reviewed: #326, #493, #908, #1181. Shipped: green on a5eefa3, 96b0ea6, f89b294, 591ab70.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1481,7 +1496,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. In the Terms: \"No photos of kids, ever. ...\" (`src/lib/text-pages.ts:42`), agreed by the Terms line [V]. Checked: `[guards F082.9]` [V]. Reviewed: moved by #1135, unreviewed. Shipped: green on 3df9260.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the Terms say 'No photos of kids, ever.' (`src/lib/text-pages.ts`), agreed by the Terms line. Checked: `[guards F082.9]`. Reviewed: moved by #1135, unreviewed. Shipped: green on 3df9260.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1499,7 +1514,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F099-every-post-shows-a-picture.md",
    "n": 13,
    "totals": {
@@ -1524,9 +1539,9 @@
      "unknown": 0
     },
     "smoked": {
-     "yes": 1,
-     "no": 2,
-     "unknown": 10
+     "yes": 0,
+     "no": 0,
+     "unknown": 13
     },
     "pm_looked": {
      "yes": 0,
@@ -1550,7 +1565,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `groups.picture_url`; `group.update` and `update_draft` take `pictureUrl`; a 'Page picture' picker beside Photo in the Page editor for both kinds [V]. Checked: [guards F099.1] in `PageEditor.test.tsx`, `update.test.ts`, `update-draft.test.ts`. Reviewed: #502 `Reviewed by:`. Smoked: `page-edit` opens green (10-21 to 10-23), but the picker needs a tap, which the read-only smoke does not do. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `groups.picture_url`; `group.update` and `update_draft` take `pictureUrl`; one 'Page picture' picker in the Page editor for every kind (#502, `Reviewed by:`; Deploy health green on af769e1). Checked: `[guards F099.1]` in `PageEditor.test.tsx`, `update.test.ts`, `update-draft.test.ts`. Smoked: no route opens the editor.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1569,12 +1584,13 @@
      "checked": "no",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      632
+      632,
+      1683
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Smoked: no. The latest run on each route is red for signed-in personas: `page` on 11-29 (0f356a0: member, ownerBusiness, operator) and `explore` on 12-03 (member, ownerBusiness, operator; pages did not open in time, #1166, #1189); 12-02 was green on explore. Earlier: `DefaultArt` by kind on the Page and the post card; since #969 (10-19) the signed-out withheld card draws it too when the Page has no photo [V]. Checked: no `[guards F099.2]` marker (#632); F082.8's guard (#908) asserts the kind's default art on a photoless Page's Explore card as a side effect. Earlier smoke (10-21 to 10-23): `page` and `explore` green on 10-21 to 10-23, after the last merge, a load check only. Smoked: yes; smoke-live was green on 05178ea (11-19), after the last merge (#1360, 9882024), on the Page and Explore routes, signed out and signed in, which draw the placeholder [V gh run]; a load check, not a pixel check [A]. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `DefaultArt` by kind on the Page and the post card, including signed out since #969. Checked: no `[guards F099.2]` marker (#632); F082.8's guard asserts the default art on a photoless Page's card only as a side effect. Reviewed: #502, #969 carry `Reviewed by:`. Shipped: green on af769e1, bfbbd61. Smoked: unknown; no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts]. Explore cards were green signed in on 12-10 and 12-11, but the criterion says every viewer, and signed-out runs see only 'not open near you'. Was no on 12-04 (red Explore rows); now unknown, not yes.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -1597,7 +1613,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `page_posts.photo_url`, one URL in `group.post_create` and `post_edit`, never a list [V]. Checked: [guards F099.3] in `post.test.ts` (second refused), `PagePosts.test.tsx`, `tests/migrations-post-photos.test.ts`. Reviewed: #498 and #502. Smoked: the composer is not opened by smoke-live. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `page_posts.photo_url`, one URL in `group.post_create` and `post_edit`, never a list. Checked: `[guards F099.3]` in `post.test.ts` (second refused), `PagePosts.test.tsx`, `tests/migrations-post-photos.test.ts`. Reviewed: #498, #502. Shipped: green on 451bfd7, af769e1. Smoked: the composer is not opened by smoke-live.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1619,7 +1635,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Create and edit write `page_posts` only; `resolvePagePosts` selects no `groups` column [V]. Checked: [guards F099.4] in `post.test.ts` (no `groups` update on create) and `page-posts.test.ts`; the edit path is not asserted, though the handler reads clean. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: create and edit write `page_posts` only; `resolvePagePosts` selects no `groups` column. Checked: `[guards F099.4]` in `post.test.ts` and `page-posts.test.ts`; the edit path is not asserted, though the handler reads clean. Reviewed: #498. Shipped: green on 451bfd7.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1641,7 +1657,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `isOwnMediaUrl` on both; the WebP, 5 MB and byte checks come from the reused F070 `PagePhotoPicker` path [A, not re-read]. Checked: [guards F099.5] in `post.test.ts`, `update.test.ts`, `update-draft.test.ts` (own folder; the rest is F070's). Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built: `isOwnMediaUrl` on both writes [V]; the WebP, 5 MB and byte checks come from the reused F070 `PagePhotoPicker` path [A, not re-read today]. Checked: `[guards F099.5]` in `post.test.ts`, `update.test.ts`, `update-draft.test.ts` (own folder; the rest is F070's). Reviewed: #498, #502. Shipped: green on 451bfd7, af769e1.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1660,10 +1676,12 @@
      "checked": "yes",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "no",
+     "smoked": "unknown",
      "pm_looked": "no",
-     "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Smoked: no. The latest run on each route is red for signed-in personas: `page` on 11-29 (0f356a0: member, ownerBusiness, operator) and `explore` on 12-03 (member, ownerBusiness, operator; pages did not open in time, #1166, #1189); 12-02 was green on explore. Earlier: `browse_feed` resolves `photo_url` and `photo_source` in SQL; Page posts and `BrowseResultCard` fall to `DefaultArt` [V]. Since 10-16: #931 (#922 B) made the post card text-led with the one image as an 80px thumbnail, `Reviewed by:` and the F099.6 checks still pass; #983, #989 and #992 (review-skipped, image `src` and `loading` attributes only) serve card-sized WebP at 1x and 2x, the same image. Checked: [guards F099.6] in `tests/migrations-browse-feed.test.ts` (three cases), `BrowseResultCard.test.tsx`, `PagePosts.test.tsx`. Shipped: deploy-health green on 0ebfaa1, 4d4417e, 0455ca2, 3753fd2. Earlier smoke (10-21 to 10-23): `explore` and `page` green on 10-23 after every merge; `root` (Home) was last opened green on 10-19, before the sizing PRs; a load check only. Smoked: yes; smoke-live was green on 05178ea (11-19), after the last merge, on the Explore and Page routes where the card shows its one image [V gh run]; Home (`root`) was not in that run. Since 10-23 the card was reworked (#1126, #1143, #1168, #1170, all `Reviewed by:`); the F099.6 and F099.10 checks still pass [V]. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "issues": [
+      1683
+     ],
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `browse_feed` resolves `photo_url` and `photo_source` in SQL; Page posts and `BrowseResultCard` fall to `DefaultArt`; #931 made the card text-led with the one image as a thumbnail. Checked: `[guards F099.6]` in `tests/migrations-browse-feed.test.ts` (three cases), `BrowseResultCard.test.tsx`, `PagePosts.test.tsx`. Reviewed: #498, #502, #931, #1126, #1143, #1168, #1170 carry `Reviewed by:`; #983, #989, #992 (`review-skipped`) only resize the same image. Shipped: green on every merge [V]. Smoked: unknown. Browse: `explore` green for all five personas on 12-10 (7545296, with `root`) and 12-11 (ae6f491); red on 12-08 for ownerBusiness and operator only (pages did not open in time) [V gh run]; Home (`root`) green on 12-10. On its Page: no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts]. Was no on 12-04 (red Explore rows).",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1685,7 +1703,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `browse_feed` takes the post photo or Page picture only when its hidden and removed stamps are null; `resolvePagePosts` nulls the URL [V]. Checked: [guards F099.7] in `tests/migrations-browse-feed.test.ts` (hidden or removed post photo never leaves the database; hidden Page picture and photo leave no URL) and `page-posts.test.ts`. #633's title still names 7, which is guarded; 11a remains. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `browse_feed` takes the post photo or Page picture only when its hidden and removed stamps are null; `resolvePagePosts` nulls the URL. Checked: `[guards F099.7]` in `tests/migrations-browse-feed.test.ts` and `page-posts.test.ts`. Reviewed: #498, #502. Shipped: green.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1707,7 +1725,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `reports.subject_kind` widened to `page_picture` and `post_photo`; `report.create`, `decide` and `reverse`; `HiddenPhotoNotice which=` [V]. #938 (10-19, `Reviewed by:`) labelled the entries: 'Report this Page's photo', 'Report this photo'. Checked: [guards F099.8] in `report/create.test.ts`, `review.test.ts`, `report-actions.test.ts`, `ReportControl.test.tsx`, `HiddenPhotoNotice.test.tsx`, `ReportEntry.test.tsx`, `PagePosts.test.tsx`, `page-posts.test.ts`, `review-subjects.test.ts`. Reviewed: #502 and #938 yes, but #501 (the report-decision fix) is `review-skipped`. Shipped: 647eccb green. The report sheet is opened by smoke-live on a business Page (`report-sheet`), last on 10-19, before #938. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `reports.subject_kind` takes `page_picture` and `post_photo`; `report.create`, `decide`, `reverse`; `HiddenPhotoNotice which=`; entries 'Report this Page's photo' and 'Report this photo' (#938). Checked: `[guards F099.8]` in nine files including `report/create.test.ts`, `ReportControl.test.tsx`, `HiddenPhotoNotice.test.tsx`. Reviewed: #502 and #938 yes, #501 (the report-decision fix) `review-skipped`, so no. Shipped: green on af769e1, e1ed1b8, 647eccb. Smoked: the `report-sheet` route needs a Page, and no run opens one (#1683).",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1732,7 +1750,7 @@
      "issues": [
       632
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. #632 open. Both pickers are `PagePhotoPicker` with the F080 ask [V]. Checked: the only marker, [guards F099.9] in `PagePosts.test.tsx`, covers the post photo; `PagePhotoPicker.test.tsx` asserts the ask unmarked, and nothing marked covers the Page picture (#632). Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: both pickers are `PagePhotoPicker` with the F080 sensitive-content ask. Checked: the only marker, `[guards F099.9]` in `PagePosts.test.tsx`, covers the post photo; `PagePhotoPicker.test.tsx` asserts the ask unmarked and nothing marked covers the Page picture (#632). Reviewed: #498, #502. Shipped: green. Smoked: needs an upload tap.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -1755,7 +1773,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Page picture alt is the Page name; a post photo's alt on the Page is the first line of the post (read as 'the owner's words' [A]); Explore cards fall back to `cardImageAlt` [V PagePosts.tsx, BrowseResultCard.tsx]. #931 kept the F099.10 checks passing on the restyled card. Checked: [guards F099.10] in `BrowseResultCard.test.tsx` and `PagePosts.test.tsx`. Earlier smoke (10-21 to 10-23): `page` and `explore` green on 10-23, a load check only. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the Page picture's alt is the Page name; a post photo on its Page takes the post's first line (`PagePosts.tsx:699`, read as 'the owner's words' [A]); Explore cards fall back to `cardImageAlt`. Checked: `[guards F099.10]` in `BrowseResultCard.test.tsx` and `PagePosts.test.tsx`. Reviewed: #502, #931. Shipped: green. Smoked: the smoke reads page text, not alt attributes.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1812,17 +1830,19 @@
      "checked": "no",
      "reviewed": "yes",
      "shipped": "yes",
-     "smoked": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      633
+      633,
+      1683
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Smoked: yes stays. This criterion is the signed-out view, and `signedOut` was green on `page` (11-29) and on `explore` (12-03, 12-02); the red rows were signed-in personas. Earlier: Built by F134 #1278 (merged 11-12, `Reviewed by:` a second session; Deploy health green on def1e35): `anon` reads `page_posts` including `photo_url`, `browse_feed` no longer returns nothing signed out, and the withheld card is gone, so the placeholder and Page picture come from the same cards as signed in [V migration 20261113000000, browse-feed.ts, `tests/f134-visitors-read-rest.test.ts` selects `photo_url` as anon]. Checked: no: the only markers name F134 (`[guards F134.1]`), not F099.11, so a test that asserts this criterion by name is missing; #633 covers it (its text was written for the old criterion and has a comment of 11-20) [V grep]. Smoked: yes; smoke-live green on 05178ea (11-19) on explore and page with the signed-out persona [V gh run, evals/smoke/live.spec.ts]. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278).",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: F134 (#1278, `Reviewed by:` a second session; Deploy health green on def1e35): `anon` reads `page_posts` with `photo_url`, `browse_feed` returns rows signed out, and the withheld card is gone. Checked: only `[guards F134.1]` markers, none names F099.11 (#633). Smoked: unknown, corrected from yes: the signed-out smoke runner is outside the market, so its `explore` and `page` text on 12-05, 12-06 and 12-11 is 'SocialUs isn't open near you yet', with no posts; and `page` opened Explore (#1683) [V run artifacts].",
      "gaps": [
       "NO-CHECK",
+      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 3,
      "red": false
     },
     {
@@ -1839,7 +1859,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `group.update` event payload `fields:['picture_url']`; `group.post_edited` with `photo:'removed'` [V]. Checked: [guards F099.12] in `update.test.ts` and `post.test.ts`. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.update` records `fields:['picture_url']`; `group.post_edited` records `photo:'removed'`. Checked: `[guards F099.12]` in `update.test.ts` and `post.test.ts`. Reviewed: #498, #502. Shipped: green.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1861,7 +1881,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `photo_url` is untouched; `picture_url` is a new nullable column, null by default [V migration 20261007290000]. Checked: [guards F099.13] in `PageEditor.test.tsx`. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `photo_url` untouched; `picture_url` a new nullable column, null by default (migration 20261007290000). Checked: `[guards F099.13]` in `PageEditor.test.tsx`. Reviewed: #502. Shipped: green on af769e1.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -1878,7 +1898,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "create-posts/F117-a-wonder-asks-who-is-in.md",
    "n": 9,
    "totals": {
@@ -1929,7 +1949,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. A Proposal (internally `wonder`) is a post kind on a Page the member manages: words, an optional whole-number goal, optional sizes; Create's + menu has 'Propose something' (#1094, plan #218). Since 10-30: renamed and the goal made optional (#1150, `Reviewed by:` second session). Checked: `[guards F117.1]` and the optional-goal partial in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 (v1) is review-skipped with 'Reviewed by: Code agent (build)', so no. Shipped: Deploy health green on dc65fac and 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: a Proposal (internally `wonder`) is a post kind on a Page the member manages: words, an optional whole-number goal, optional sizes; the + menu offers 'Propose something'. Checked: `[guards F117.1]` and the optional-goal partials in `tests/wonders-db.test.ts`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1952,7 +1972,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. `wonderJoin` once per member, one size when it has sizes, change or leave [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.2]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: join once per member, one size when it has sizes, change or leave (`src/actions/wonder/`, the wonders migrations). Checked: `[guards F117.2]` in `tests/wonders-db.test.ts`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1975,7 +1995,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. the count to anyone who can see the post, with the goal bar only when a goal is set, counting past it [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.3]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: the count to anyone who can see the post, the goal bar only when a goal is set, counting past it. Checked: `[guards F117.3]` in `tests/wonders-db.test.ts`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -1998,7 +2018,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. per-size counts for the poster only [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.4]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: per-size counts for the poster only; the database withholds the split from others. Checked: `[guards F117.4]`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -2021,7 +2041,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. `wonderOffer` with one or more of the eight roles and an optional note [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.5]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: an offer with one or more of the eight roles and an optional note. Checked: `[guards F117.5]`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -2044,7 +2064,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. accept or decline by the poster; accepted helpers by name and role [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.6]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: the poster accepts or declines each offer; accepted helpers show by display name and role. Checked: `[guards F117.6]`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -2068,7 +2088,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. who is in and who helps by name to anyone who can see it, sizes to the poster, own state to oneself (#1142) [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.7]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names. Signed out (F134.7) the names are withheld: see 7b.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: who is in and who helps by display name to anyone who can see it, sizes to the poster only, own state to oneself (#1142). Checked: `[guards F117.7]`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -2111,7 +2131,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. a Proposal is reportable like any post [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.8]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: a Proposal is reportable like any post. Checked: `[guards F117.8]`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -2134,7 +2154,7 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. no money column or call in the Proposal schema [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.9]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: no money column or call in the Proposal schema. Checked: `[guards F117.9]`.",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -11770,7 +11790,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "page-editing/F056-owner-edits-shop.md",
    "n": 11,
    "totals": {
@@ -11823,7 +11843,7 @@
      "issues": [
       1006
      ],
-     "note": "Reread 2026-12-04 [V]: #1006 closed 2026-12-04 (check shipped, marker `[guards F056.1 partial …]` still in `EditCards.basics-whole.test.tsx`); no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] Edit page Basics card prefills image, name and description (EditCards.tsx, #472, Reviewed by) and saves through group.update (#158, no Reviewed by line); deploy-health green on 1ebe680 and 614c920. Checked: EditCards.basics-whole.test.tsx (#1073, seen failing with the description dropped from the save) opens the sheet prefilled, saves image, name and about in one save and reads all three back on the public Page; its marker is `[guards F056.1 partial: image, name and about; the values line was cut]` since #1089, because socialus-plan's marker lint knows criterion 1, not the report's 1a; the part it leaves out is exactly 1b. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. Since 2026-10-30 the editor changed twice without touching the Basics card: #1181 (2026-11-05) swapped the tag box for a Listed-under card and #1146 (2026-11-01) readable addresses; the whole-half check and its marker are still in `EditCards.basics-whole.test.tsx` and CI on `main` is green [V reread 2026-11-20]. #1006 is still open though its check merged.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the Edit page's Basics card prefills image, name and description (`EditCards.tsx`, #472 `Reviewed by:`) and saves through `group.update` (#158, no `Reviewed by:`, so no). Checked: `[guards F056.1 partial: image, name and about …]` in `EditCards.basics-whole.test.tsx` (#1073) opens the sheet prefilled and reads all three back after one save; #1006 closed 12-04 as done. Shipped: green on 1ebe680, 614c920. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SMOKED",
@@ -11846,7 +11866,7 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] no values field and no column; the 'Values & badges' card in EditCards.tsx is a 'Coming soon' placeholder (#465, planned not built). Conflict: the scenario's approved line and the 2026-09-07 ruling cut the values statement, yet the criterion text still names it. #16 was closed 2026-10-18 saying 'shop image, description and values are edited in the Page editor'; values are not. Routed to scope-scenario [V reread 2026-11-20] still no values column or field (grep `values_statement` over `src` and `supabase/migrations`: none).",
+     "note": "Spec conflict, unchanged [V]: the 2026-09-07 ruling cut the values statement, yet the criterion still names a free-text values line; no values field or column (grep `values_statement` over `src`, `supabase/migrations`: none); the 'Values & badges' card is a 'Coming soon' placeholder. Routed to `scope-scenario`.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -11869,7 +11889,7 @@
      "issues": [
       585
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] group.update (src/actions/group/update.ts): managing role with left_at null, active/archived only, appends group.updated naming the fields. Built in #158 (no Reviewed by line); #944 (Reviewed by) added stops to the same handler; deploy-health green on 1ebe680 and 0083294. #1181 (2026-11-05, Reviewed by) changed `update.ts` for the label set only; the active-owner check and the `group.updated` event are untouched [V reread 2026-11-20]. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. unmarked: update.test.ts ('refuses a stranger', 'writes an event naming the fields that changed'). Check ticket #585",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.update` (`src/actions/group/update.ts`) needs a managing role with `left_at` null on an active or archived Page and appends `group.updated` naming the fields. Built in #158 (no `Reviewed by:`); #944 and #1181 changed the same handler without touching the check or the event. Checked: unmarked tests (#585). Shipped: green on 1ebe680, 0083294, 591ab70. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -11893,7 +11913,7 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [],
-     "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] no values_statement column in supabase/migrations or src; tests/migrations-page-identity.test.ts asserts only that one migration does not add it. Same conflict as 1b: the values line is cut, so the column this guards does not exist. Routed to scope-scenario [V reread 2026-11-20] unchanged.",
+     "note": "Spec conflict, unchanged [V]: the column this guards does not exist (no `values_statement` in `supabase/migrations` or `src`); same cut as 1b. Routed to `scope-scenario`.",
      "gaps": [
       "SPEC-CONFLICT"
      ],
@@ -11916,7 +11936,7 @@
      "issues": [
       584
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] no tagline column in supabase/migrations, no field in group.update or Edit, nothing in the Page's generateMetadata. TileCard takes a tagline prop but OwnPages passes the description into it. Ticket #584, no milestone [V reread 2026-11-20] still no tagline column, field or metadata (grep `tagline`: only `TileCard`'s prop and unrelated pages); #584 is open.",
+     "note": "Reread 2026-12-11 [V]: not built. No tagline column in `supabase/migrations`, no field in `group.update` or Edit, nothing in the Page's metadata; `TileCard` takes a tagline prop but `OwnPages` passes the description (grep `tagline`). #584 open, no milestone.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -11937,9 +11957,10 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      845
+      845,
+      1683
      ],
-     "note": "Reread 2026-12-04 [V]: `[guards F056.5]` still in `ShopPublicPage.test.tsx`; #845 closed 2026-12-04. #1540 (11-29, area:ops) added a 'Shows last updated' line to `ShopPublicPage`, rendered only when a venue import set `shows_read_at`, so an empty Page still shows no nag line. Smoked: the page route opens the first Page Explore lists, never an empty one; unknown. Earlier: [V] ShopPublicPage omits an empty description, placement line, map, Contact and badge (sections built in #472, reworked by #926 and #944, all with Reviewed by; deploy-health green on 614c920, d453170, 0083294). Checked: ShopPublicPage.test.tsx 'F056 criterion 5 — every optional field empty' `[guards F056.5]` (#1066, tightened by #1067; seen failing with an 'Add a description' line) renders a Page with description, photo, links, tags, contact and place all empty for a visitor, a member and the owner and matches no nag line; the owner's deliberate 'add your first product' prompt (#920) is allowed by the check, which settles the [A] from 2026-10-23. #1081 (Wonders, 2026-10-26) added a Wonders panel to ShopPublicPage after the check merged [A: CI on main stayed green]. Smoked: unknown, `smoke-live` opens the first Page Explore lists (green on `main` 2026-11-19), not one with every field empty. #845 is still open though its check merged.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `ShopPublicPage` omits an empty description, placement line, map, Contact and badge (#472, #926, #944, all with `Reviewed by:`); #1540 added a 'Shows last updated' line only for venue imports, so an empty Page still shows no nag. Checked: `[guards F056.5]` in `ShopPublicPage.test.tsx` (#1066, #1067); #845 closed 12-04 as done. Shipped: green on 614c920, d453170, 0083294. Smoked: unknown; no run opens a Page at all (#1683), let alone an empty one.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -11963,7 +11984,7 @@
      "issues": [
       585
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] WhereFields + PinAdjustMap (#351, Reviewed by), 'Drop a pin' saves the map's coordinates (#441, Reviewed by); #944 (Reviewed by) rebuilt WhereFields as seven answers with 'Street address' keeping the search, pin and refusal; deploy-health green on 3492589, e79a69d, 0083294. With no map key the address is used as found and no map is drawn. Only #1302 (American spelling, 2026-11-16) touched src/components/locations since 2026-10-23 [V]. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. unmarked: WhereFields.test.tsx ('says so when nothing matches the address'), PinAdjustMap.test.tsx, LocationPlaceFields.test.tsx. Check ticket #585",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `WhereFields` with `PinAdjustMap` (#351), 'Drop a pin' saves the map's point (#441), rebuilt as seven answers in #944 with 'Street address' keeping search, pin and the loud refusal; all carry `Reviewed by:`. With no map key the address is used as found and no map is drawn. Checked: unmarked tests (#585). Shipped: green on 3492589, e79a69d, 0083294. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -11990,7 +12011,7 @@
       586,
       585
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] seeded boundaries (#350: 88 places, 165 neighbourhoods; no Reviewed by line); the pick in #351 and #468 (Reviewed by), now the 'Neighbourhood only' answer in #944 (Reviewed by); saves a neighborhoodId and no point (where-save.ts). deploy-health green on 32c0cdc, 3492589, d41939a, 0083294. Invariant: #944 and #926 added per-answer privacy tests ('an area-only Page never sends its exact point') but no standing guard over every surface that reads a Page's location (#586). #1038 (2026-10-24) made neighbourhood search read no MSA without touching the pick or where-save. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. unmarked: where-save.test.ts, tests/boundaries-db.test.ts. Split from 7: the pin is 7b #1278 now reads a Page's address signed out \"at the precision the owner chose (an area anchor is an area)\" (`resolve-shop.ts`), so an area-only Page still sends no exact point; still no standing guard over every surface (#586) [V reread 2026-11-20].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: seeded boundaries (#350, no `Reviewed by:`), the pick (#351, #468), now the 'Neighbourhood only' answer (#944); saves a `neighborhoodId` and no point (`where-save.ts`); #1278's signed-out read keeps an area anchor an area (`resolve-shop.ts`). Invariant without a standing guard over every surface that reads a Page's location (#586); per-answer privacy tests exist but are unmarked (#585). Reviewed: #350 none, #1038 `review-skipped`. Shipped: green on 32c0cdc, 3492589, d41939a, 0083294, 337830c. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]. #1592 (needs-pm) touches 'where they will be next', not this pick.",
      "gaps": [
       "INVARIANT-UNPROVEN",
       "NOT-REVIEWED",
@@ -12035,7 +12056,7 @@
      "issues": [
       585
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V reread 2026-11-20] Built differently since 2026-11-05: #1181 (Listed under, Reviewed by; deploy-health green on 591ab70) replaced the free tag box with labels from one shared list (12 interest labels, 66 finer ones), up to 3, a pick pinned; `group.update` still replaces the set and refuses to leave none, and `group.activate` never publishes a Page unlisted (labels sent, else saved, else a word match on the name and description, else Neighborhood life) (`update.ts`, `activate.ts`, `labels.ts`). Built first in #288 (no Reviewed by line; green on a5ab3a1), so Reviewed stays no. Smoked: unknown. unmarked: update.test.ts ('refuses to leave a Page with no tags'), activate.test.ts, ShopPublicPage.test.tsx ('shows no category chip'). Check ticket #585",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: since #1181 (`Reviewed by:`) labels come from one shared list, up to 3, one pinned; `group.update` refuses to leave none and `group.activate` never publishes a Page unlisted (`update.ts`, `activate.ts`, `labels.ts`). First built in #288 (no `Reviewed by:`), so no. Checked: unmarked `update.test.ts`, `activate.test.ts` (#585). Shipped: green on a5ab3a1, 591ab70. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -12081,7 +12102,7 @@
      "issues": [
       585
      ],
-     "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] groups.contact_phone granted to authenticated only (#305, no Reviewed by line; deploy-health green on 7381f60); #926 (Reviewed by; green on d453170) moved it into the Contact card, shown only when signed in ('signed out, no Contact at all' test). Text follows the 2026-10-07 ruling (phone defaults to members). Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the Contact card; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. #1278's anonymous read holds `groups.contact_phone` back (migration 20261113000000_visitors_read, comments at lines 17 and 46) [V].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `groups.contact_phone` granted to authenticated only (#305, no `Reviewed by:`); the Contact card shows it only signed in (#926); #1278's anonymous read holds it back (migration `20261113000000_visitors_read`). Checked: unmarked ('signed out, no Contact at all'; #585). Shipped: green on 7381f60, d453170. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -12105,9 +12126,10 @@
      "smoked": "no",
      "pm_looked": "no",
      "issues": [
-      480
+      480,
+      1593
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] 2026-10-07 ruling: each contact field carries everyone/members, phone and Contact email default to members. No visibility column, no switch and no Contact email in supabase/migrations or src; #926 notes 'no public email field in the schema'. Open Issue #480 (change, milestone After beta), so nothing new filed [V reread 2026-11-20] #480 still open, After beta; nothing built.",
+     "note": "Reread 2026-12-11 [V]: not built. The 2026-10-07 ruling gives each contact field an everyone/members setting (phone and Contact email default to members); no visibility column, switch or Contact email column exists in `supabase/migrations` (`contact_email` appears only in an old optional type in `src/lib/types.ts`). #480 open (change, After beta). #1593 (12-05) restates the defaults and asks for a signed-out test.",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12123,7 +12145,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "page-editing/F069-non-business-pages-resolve-everywhere.md",
    "n": 4,
    "totals": {
@@ -12175,9 +12197,10 @@
      "pm_looked": "no",
      "issues": [
       591,
-      22
+      22,
+      1683
      ],
-     "note": "Reread 2026-12-04 [V]: `resolveShop` still takes no kind filter; #1540 (11-29, venue shows line) only added `shows_read_at` to its select. smoke-live since 11-27: 11-29 on 0f356a0 smoked page, page-business, explore and you (page-edit and page-private have no live address, so skipped) and was red on member/page, ownerBusiness/page, ownerBusiness/page-business, operator/page and member/explore; the page route opens the first Page Explore lists, never a non-business one, so Smoked stays unknown. Earlier: [V] /g/<id> uses resolvePageById and resolveShop, whose kinds filter is optional and defaults to every kind (resolve-shop.ts:177-217; T156, #174, no Reviewed by line; deploy-health green on 9dde664). #1025 and #1074 (bug #978, review-skipped, 'Reviewed by: build lane') reworked the same read for speed this week and kept no kind filter; deploy-health green on 264fa51 and 4d71a8c. Smoked: unknown. `smoke-live` on `main` 2026-11-19 (05178ea) was green on `page` and `you`, but `page` opens the first Page Explore lists, never a non-business one [V gh run view 2026-11-20]. unmarked: src/lib/groups/resolve-shop.test.ts ('a non-business Page carries its own name and description'). Check ticket #591 Since 2026-10-30 #1146 (readable addresses, Reviewed by) and #1278 (F134) changed the read and the new `/[place]/[page]` route resolves through `resolveShop` with no kind filter, so a non-business Page still resolves [V reread 2026-11-20].",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `/g/<id>` and `/[place]/[page]` resolve through `resolvePageById` and `resolveShop`, whose kind filter is optional and defaults to every kind (`src/lib/groups/resolve-shop.ts`). Built by #174 (no `Reviewed by:`), reworked by #1025 and #1074 (`review-skipped`), #1146 and #1278 (reviewed). Checked: `resolve-shop.test.ts` ('a non-business Page carries its own name and description') is unmarked (#591). Shipped: Deploy health green on 9dde664, 264fa51, 4d71a8c, 8a9fb51, def1e35 [V]. Smoked: unknown; no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts].",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -12204,7 +12227,7 @@
       1573,
       591
      ],
-     "note": "Reread 2026-12-04 [V]: `resolve-product.ts:116` and `resolve-service.ts:98` still `.eq('kind', 'business')`; nothing in `src/lib/items` changed since #920. #22 (old T134 stub) was closed 2026-12-04 as already done, citing `resolveShop`, which is criterion 1, so filed #1573 for this criterion and commented on #22. Earlier: [V] gatherings: resolve-gathering.ts has no kind filter (built half). Products and services: resolve-product.ts:116 and resolve-service.ts:98 still `.eq('kind', 'business')` on the group lookup, so they 404 under any other Page; no commit touched src/lib/items since 2026-10-23. #920 lets any Page feature up to 12 products and services on the Page itself with no link to the item's own URL, so the gap is reachable but not visible from the Page. Tickets #22 (T134) and #591 (gathering half only) [V reread 2026-11-20] unchanged: `resolve-product.ts:116` and `resolve-service.ts:98` still filter `.eq('kind', 'business')`; nothing in `src/lib/items` changed since 2026-10-23.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V]: gatherings resolve with no kind filter (`resolve-gathering.ts`); products and services still filter `.eq('kind', 'business')` (`src/lib/items/resolve-product.ts:116`, `resolve-service.ts:98`), so they 404 under any other Page. #920 shows up to 12 products and services on any Page with no link to their own URL, so the gap is not visible from the Page. Open: #1573 (the build), #591 (the check).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12228,7 +12251,7 @@
       591,
       24
      ],
-     "note": "Reread 2026-12-04 [V]: `getOwnPages` unchanged since 11-20; #24 closed 2026-12-04 as duplicate of #591, which stays open. `you` was green in the 11-29 smoke but the builder accounts hold one Page each, so Smoked stays unknown. Earlier: [V] getOwnPages lists every founded or managed Page on /you (limit 50); Create starts a new draft and chooses nothing. First built in f19adc6, a direct commit with no PR and no deploy-health run (none for that sha); later edits #181, #254, #389, #424, #472 carry no Reviewed by except #472. #966's Following row is a finder surface, not a producer one. Smoked: unknown, `you` is green on `main` 2026-11-19 but the smoke accounts hold one Page each. unmarked: src/lib/member/own-pages.test.ts. Check ticket #591",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `getOwnPages` lists every founded or managed Page on You (limit 50); Create starts a new draft and picks nothing. First built in f19adc6, a direct commit with no PR and no Deploy health run, so shipped unknown; later edits #181, #254, #389, #424 carry no `Reviewed by:` (#472 does). Checked: `src/lib/member/own-pages.test.ts` is unmarked (#591). Smoked: `you` green for the signed-in personas on 12-05 and 12-06, but the member's You reads 'You haven't made a Page yet' and no builder holds several Pages, so the 'several' case is not shown; unknown.",
      "gaps": [
       "NO-CHECK",
       "NOT-REVIEWED",
@@ -12253,10 +12276,9 @@
      "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      846,
-      24
+      846
      ],
-     "note": "Reread 2026-12-04 [V]: `[guards F069.4]` still in `OwnPages.drafts.test.tsx`; #846 closed 2026-12-04 (check shipped). Earlier: [V] 'Unfinished Pages' on You lists every draft with Continue and Delete (#516, Reviewed by; deploy-health green on 0e3b4bd). Checked: OwnPages.drafts.test.tsx `[guards F069.4]` (#1068, seen failing against a mutant that keeps only the first draft) runs the real getOwnPages and OwnPages over three drafts and finds all three, each with Continue and Delete. Smoked: unknown, `you` is green on `main` 2026-11-19 but the builder accounts hold no second draft. #846 is still open though its check merged.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: 'Unfinished Pages' on You lists every draft with Continue and Delete (#516, `Reviewed by:`; Deploy health green on 0e3b4bd). Checked: `[guards F069.4]` in `src/components/member/OwnPages.drafts.test.tsx` (#1068) runs `getOwnPages` and `OwnPages` over three drafts [V grep]; #846 closed 12-04 as done. Smoked: `you` green on 12-05 and 12-06, but no builder account holds a second draft; unknown.",
      "gaps": [
       "NOT-SMOKED",
       "NOT-LOOKED"
@@ -12273,7 +12295,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-11",
    "path": "page-editing/F106-page-says-where-giveback-goes.md",
    "n": 6,
    "totals": {
@@ -12326,7 +12348,7 @@
      "issues": [
       700
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no give-back field or column (grep `give_back`, `giveBack`, `give-back` in src, supabase, tests); `page_home_place_slug` unchanged; #700, #701 open. Earlier: [V 2026-11-06, reread 2026-11-20: unchanged] #1146 (8a9fb51, 2026-11-01) freezes a Page's home town at first publish: `groups.place_url_slug` from `page_home_place_slug(anchor_location_id)` (migration 20261101120000; the column comment calls it \"the Page's home town in its address\"); city polygon first, then the Location's own place, postal city, county. Checked: no test claims criterion 1 and no `[guards F106` marker exists. Reviewed: #1146 carries `Reviewed by:` a second session, no `review-skipped`. Shipped: deploy-health green on 8a9fb51. Smoked: no run covers the address, and nothing shows it as a home town. Comment added to #700. Since 2026-11-06 #1146 is the only change to the home town, and no test or `[guards F106` marker has been added (grep) [V]. #1278 reads the address signed out; the stored value is unchanged.",
+     "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: #1146 (8a9fb51, 2026-11-01) freezes a Page's home town at first publish: `groups.place_url_slug` from `page_home_place_slug(anchor_location_id)` (migration 20261101120000). Checked: no `[guards F106` marker anywhere [V grep]; #700's 11-06 comment takes the check. Reviewed: #1146 carries `Reviewed by:` a second session. Shipped: Deploy health green on 8a9fb51 [V]. Smoked: unknown; no smoke run opens a Page (#1683), and no screen presents the address as a home town.",
      "gaps": [
       "NO-CHECK",
       "NOT-SMOKED",
@@ -12351,7 +12373,7 @@
      "issues": [
       700
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no give-back field or column (grep `give_back`, `giveBack`, `give-back` in src, supabase, tests); `page_home_place_slug` unchanged; #700, #701 open. Earlier: [V 2026-11-06, reread 2026-11-20: unchanged] `page_home_place_slug` returns null for a Page with no anchor Location and the trigger then leaves the address unset (`if place is null then return new`); the member's `home_town` exists (F103.5, migrations 20261012060000 and 20261018191800) but nothing falls back to it for a Page. Deferred, not beta (#700).",
+     "note": "Reread 2026-12-11 [V]: not built. `page_home_place_slug` returns null for a Page with no anchor Location and the trigger leaves the address unset; nothing falls back to the owner's `home_town`. Deferred, not beta (#700).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12375,7 +12397,7 @@
      "issues": [
       700
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no give-back field or column (grep `give_back`, `giveBack`, `give-back` in src, supabase, tests); `page_home_place_slug` unchanged; #700, #701 open. Earlier: [V 2026-11-06, reread 2026-11-20: unchanged] No give-back field, column or setting anywhere in src, scripts, supabase or tests (grep give_back, giveBack, give-back finds nothing). Deferred (#700).",
+     "note": "Reread 2026-12-11 [V]: no give-back field, column or setting in `src`, `supabase` or `tests` (grep `give_back`, `giveBack`, `give-back`: only the knowledge store's seed text in `scripts/knowledge/v2-seed`, data not code). Not built (#700, deferred).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12398,7 +12420,7 @@
      "issues": [
       701
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no give-back field or column (grep `give_back`, `giveBack`, `give-back` in src, supabase, tests); `page_home_place_slug` unchanged; #700, #701 open. Earlier: [V reread 2026-11-20] Not built as written: no give-back town exists to key a badge to. What exists instead: #875 (2026-10-16, review-skipped) shows 'Claimed local owner' whenever the owner has made the Locally Owned claim, with no distance or town test, on Don's words that day ('Local will be solely determined by if money comes back to where it was generated'; for now 'Yes claim'). That badge is the interim, not this criterion. Badge wording is the PM's (#701)",
+     "note": "Reread 2026-12-11 [V]: no give-back field, column or setting in `src`, `supabase` or `tests` (grep `give_back`, `giveBack`, `give-back`: only the knowledge store's seed text in `scripts/knowledge/v2-seed`, data not code). Not built as written. The interim is #875's 'Claimed local owner' badge, shown whenever the owner made the Locally Owned claim, with no town test. Badge wording is the PM's (#701).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12421,7 +12443,7 @@
      "issues": [
       701
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no give-back field or column (grep `give_back`, `giveBack`, `give-back` in src, supabase, tests); `page_home_place_slug` unchanged; #700, #701 open. Earlier: [V reread 2026-11-20] Not built; depends on F105 vantage and on criterion 3 (#701)",
+     "note": "Reread 2026-12-11 [V]: no give-back field, column or setting in `src`, `supabase` or `tests` (grep `give_back`, `giveBack`, `give-back`: only the knowledge store's seed text in `scripts/knowledge/v2-seed`, data not code). Not built; depends on F105 vantage and on criterion 3 (#701).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -12444,7 +12466,7 @@
      "issues": [
       700
      ],
-     "note": "Reread 2026-12-04 [V]: unchanged: no give-back field or column (grep `give_back`, `giveBack`, `give-back` in src, supabase, tests); `page_home_place_slug` unchanged; #700, #701 open. Earlier: [V reread 2026-11-20] Not built; no declaration exists to change (#700)",
+     "note": "Reread 2026-12-11 [V]: no give-back field, column or setting in `src`, `supabase` or `tests` (grep `give_back`, `giveBack`, `give-back`: only the knowledge store's seed text in `scripts/knowledge/v2-seed`, data not code). Not built; no declaration exists to change (#700).",
      "gaps": [
       "NOT-BUILT"
      ],
@@ -14102,14 +14124,14 @@
      "unknown": 0
     },
     "shipped": {
-     "yes": 42,
+     "yes": 40,
      "no": 16,
-     "unknown": 2
+     "unknown": 4
     },
     "smoked": {
-     "yes": 1,
-     "no": 19,
-     "unknown": 40
+     "yes": 0,
+     "no": 16,
+     "unknown": 44
     },
     "pm_looked": {
      "yes": 0,
@@ -14325,14 +14347,14 @@
     "unknown": 0
    },
    "shipped": {
-    "yes": 192,
+    "yes": 190,
     "no": 210,
-    "unknown": 33
+    "unknown": 35
    },
    "smoked": {
-    "yes": 54,
-    "no": 213,
-    "unknown": 168
+    "yes": 53,
+    "no": 210,
+    "unknown": 172
    },
    "pm_looked": {
     "yes": 0,
@@ -14788,6 +14810,8 @@
   "NOT-SHIPPED": [
    "F061.3",
    "F072.1a",
+   "F072.2a",
+   "F072.5",
    "F059.10",
    "F070.1",
    "F070.2",
@@ -14852,6 +14876,7 @@
    "F099.8",
    "F099.9",
    "F099.10",
+   "F099.11",
    "F099.12",
    "F099.13",
    "F117.1",
@@ -15231,10 +15256,10 @@
   "F030: area 'sign-in-you' is a guess; no Issue carries an area: label",
   "F060: unknown cells: Smoked 4",
   "F061: unknown cells: Shipped 1, Smoked 3",
-  "F072: unknown cells: Shipped 1, Smoked 4",
+  "F072: unknown cells: Shipped 3, Smoked 5",
   "F074: unknown cells: Smoked 1",
   "F082: unknown cells: Smoked 9",
-  "F099: unknown cells: Smoked 10",
+  "F099: unknown cells: Smoked 13",
   "F117: unknown cells: Smoked 9",
   "F059: unknown cells: Shipped 1",
   "F070: unknown cells: Shipped 3, Smoked 3",

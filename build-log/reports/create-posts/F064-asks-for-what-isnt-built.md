@@ -1,6 +1,6 @@
 # F064: someone asks for something that isn't built
 
-category: create-posts (no Issue carries an `area:` label; closest fit, guess) · as-of: 2026-12-04 · scenario approved 2026-09-07, horizon next (criterion 1 amended 2026-09-15) · gates: none (no line) · tickets: #33 (open, no area label, no milestone) · PRs: none
+category: create-posts (no Issue carries an `area:` label; closest fit, guess) · as-of: 2026-12-11 · scenario approved 2026-09-07, horizon next (criterion 1 amended 2026-09-15) · gates: none (no line) · tickets: #33 (open, no area label, no milestone) · PRs: none
 
 Regenerated whole each run. **[V]** read or run today, **[A]** assumed. Kinds: **behavior** (something works), **invariant** ("never / no / nothing": needs a standing guard, absence of code proves nothing).
 
@@ -18,11 +18,11 @@ Not built: 1, 2, 3, 4, 5. Built unknown: none. Spec conflict: none.
 
 | # | In plain words | Kind | Status | Built | Checked | Reviewed | Shipped | Smoked | PM looked | Issues | What exists / what is missing |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | One signal table, two sources (unmapped label, Other description), each row says which | behavior | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: No signal table in `supabase/migrations` and no code for an unmapped-label or Other-description source [V grep]. Open #33 covers it; its 2026-09-15 comment says build the table and the ranked query only, because both sources sit behind unruled drafts (the label layer, F088 which is still `draft`, horizon later). Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open. |
-| 2 | Tap on a not-built option is acknowledged; second tap by the same person is a no-op via a constraint | behavior | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: No 'not built yet' option and no tap handler exist [V grep]. Covered by #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open. |
-| 3 | No copy in this flow implies a date, plan or queue position | invariant | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: Nothing built, so nothing to guard. A guard ships with #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open. |
-| 4 | The person who signaled sees no count | invariant | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: Nothing built. Covered by #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open. |
-| 5 | Operator can group the raw table by subject, ranked list, no screen | behavior | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-04 [V]: no signal table, handler or copy in migrations or src (grep); no PR cites F064; #33 open. Earlier: Nothing built; no operator query or table. Covered by #33. Re-read 2026-11-20 [V]: no signal table, handler or copy exists (migrations and src grepped); #33 still open. |
+| 1 | One signal table, two sources (unmapped label, Other description), each row says which | behavior | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: no signal table and no `source` column. |
+| 2 | Tap on a not-built option is acknowledged; second tap by the same person is a no-op via a constraint | behavior | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: no acknowledgement and no once-per-person constraint. |
+| 3 | No copy in this flow implies a date, plan or queue position | invariant | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: there is no flow whose copy could imply a date or queue. |
+| 4 | The person who signaled sees no count | invariant | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: nothing to count. |
+| 5 | Operator can group the raw table by subject, ranked list, no screen | behavior | active | **no** | **no** | **no** | **no** | **no** | **no** | #33 | Reread 2026-12-11 [V]: no table, column, constraint or copy for not-yet-built signals on main (grep `signal`, `not_built`, `unmapped` over `supabase/migrations` and `src`); #33 open, last touched 2026-09-15. Not built: no raw table for the operator to group. |
 
 ## Routing
 
@@ -34,13 +34,12 @@ Not built: 1, 2, 3, 4, 5. Built unknown: none. Spec conflict: none.
 
 ## Notes
 
-Not built: **all five**, covered by open #33 [V grep, `gh pr list`, 2026-12-04]. No change since 11-06. #33's body is partly stale (three sources); its 2026-09-15 comment narrows to two and says build the table and the ranked query, then stop, until the label layer and F088 (still `draft`) are ruled on.
-
-Filed: none; every gap is covered by #33. No `gates:` line, so no milestone.
+**What changed since 12-04 [V]:** nothing. Nothing is built; #33 covers all five criteria, so nothing is filed. #1569 mentions F064 only in its chore grouping. Unplanned: no milestone (gates none).
 
 ## PM queue
 
 None.
 
 ## Next, in order
-1. Held by the build freeze. When it lifts: #33 with a table, a `source` column, a unique-per-person constraint and a ranked operator query. 2. Rule on the label layer and F088. 3. Guard 3 and 4 with the build.
+
+1. #33: a signal table with a `source` column, a unique-per-person constraint and a ranked operator query (horizon next; STATUS.md says beta has no freeze). 2. Rule on the label layer and F088. 3. Guard 3 and 4 with the build.
