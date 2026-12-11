@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "launch",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1a",
@@ -23,7 +23,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: `group.activate`, `BeforeYouPublish.tsx` and `creator-rules.ts` unchanged since 11-27; `[guards F082.1]` still in `tests/f082-rules-before-publish-db.test.tsx`. Split on 12-04: the 'again before every new Page' half is 1b, retired by the PM's 2026-11-30 ruling (#1563). `group.activate` refuses without `rulesVersion === RULES_VERSION` (1) on every publish and writes one `creator_rules_agreements` row per Page [V]. Checked: `[guards F082.1]` in `tests/f082-rules-before-publish-db.test.tsx`, including a scan that `members` and `groups` carry no role, type, mode or badge column [V]. Reviewed: #326, #493, #908 carry `Reviewed by:`, but #1135 rewrote the step and is unreviewed. Shipped: green on f89b294, 3df9260. Smoked: no smoke route opens the publish card. Re-read 2026-11-27 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms rules are unchanged since 11-06 (29e04bc added only a Privacy to-do line); #1135 still carries `needs-fix`, \"second session pending\" and no review."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.activate` refuses without `rulesVersion === RULES_VERSION` (1) on every publish and writes one `creator_rules_agreements` row per Page; no account type, role column or mode flag. Checked: `[guards F082.1]` in `tests/f082-rules-before-publish-db.test.tsx`, including a scan that `members` and `groups` carry no role, type, mode or badge column [V grep]. Reviewed: #326, #493, #908 carry `Reviewed by:`, but #1135 (which rewrote the step) says 'second session pending'. Shipped: green on a5eefa3, 96b0ea6, f89b294, 3df9260 [V]. Smoked: no route opens the publish card."
   },
   {
    "id": "1b",
@@ -38,8 +38,10 @@
    "shipped": "no",
    "smoked": "no",
    "pm_looked": "no",
-   "issues": [],
-   "note": "Retired: the PM, 2026-11-30 (records D-0104/D-0105, filed as change #1563 on 12-01): a member agrees once, before their first Page goes live, and again whenever the rules version changes; a second Page does not ask. Newer than the scenario's 2026-09-30 ruling ('every new Page asks'), so it wins; not yet a dated line in F082 `## Rulings`, so `sync-roadmap` amends the scenario. Today `group.activate` still asks on every publish; #1563 (open) changes that. Shown, not counted."
+   "issues": [
+    1563
+   ],
+   "note": "Retired: the PM, 2026-11-30 (records D-0104/D-0105, change #1563, still open): agree once before the first Page goes live and again on a rules change; a second Page does not ask. Newer than the scenario's 2026-09-30 line, so it wins; #1606 (12-05) asks for the dated line in the scenario. Shown, not counted."
   },
   {
    "id": "2a",
@@ -57,7 +59,7 @@
    "issues": [
     1203
    ],
-   "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. Publish has only the button and \"By posting you agree to the Terms\"; the agreements table has no free-text column; `group.activate` calls no lookup or queue [V]. Checked: no marker (#1203, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260. Re-read 2026-11-27 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms rules are unchanged since 11-06 (29e04bc added only a Privacy to-do line); #1135 still carries `needs-fix`, \"second session pending\" and no review."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: Publish shows only the button and 'By posting you agree to the Terms' (`BeforeYouPublish.tsx`); the agreements table has no free-text column; `group.activate` calls no lookup or queue. Checked: no marker (#1203, `launch-blocking`, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260. Smoked: no route opens the publish card."
   },
   {
    "id": "2b",
@@ -72,8 +74,10 @@
    "shipped": "no",
    "smoked": "no",
    "pm_looked": "no",
-   "issues": [],
-   "note": "Spec conflict: Don, 2026-10-31 (#1135) dropped the rules page and the four-rule step for one Terms line [V BeforeYouPublish.tsx:6, next.config.ts:18]. The scenario still has no dated `## Rulings` line for it [V scenario-F082.md], so it cannot be retired here. Routed to `scope-scenario`."
+   "issues": [
+    1606
+   ],
+   "note": "Spec conflict, unchanged: the PM, 2026-10-31 (#1135), replaced the four-rule step with one Terms line [V `BeforeYouPublish.tsx`, `next.config.ts`]; the scenario has no dated `## Rulings` line for it, so it cannot be retired here. #1606 (12-05) covers the F082 spec rewrite. Routed to `scope-scenario`."
   },
   {
    "id": "3",
@@ -89,7 +93,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `creator_rules_agreements` has RLS on, no policy, grants revoked; only `group.activate` names it [V]. Checked: `[guards F082.3]` in `tests/f082-rules-before-publish-db.test.tsx` [V]. Reviewed: #326, #493, #908. Shipped: green on f89b294."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `creator_rules_agreements` has RLS on, no policy, grants revoked; only `group.activate` names it. Checked: `[guards F082.3]` in `tests/f082-rules-before-publish-db.test.tsx`. Reviewed: #326, #493, #908. Shipped: green on a5eefa3, 96b0ea6, f89b294. Smoked: nothing on a screen to smoke."
   },
   {
    "id": "4a",
@@ -105,7 +109,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: `group.activate` is still the only gate; `[guards F082.4]` in `activate.test.ts`. Split on 12-04: 'each new Page' is 4b, retired with 1b. `group.activate` is the only gate; create and draft edits never ask [V]. Checked: `[guards F082.4]` in `activate.test.ts` [V]. Reviewed: #326, #493. Shipped: green on 96b0ea6. #1459 removed a Create menu entry, not the gate [V git show]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.activate` is the only gate; create and draft edits never ask. Checked: `[guards F082.4]` in `activate.test.ts`. Reviewed: #326, #493, #1459. Shipped: green on a5eefa3, 96b0ea6, 722b7a2. Smoked: no route opens the publish card."
   },
   {
    "id": "4b",
@@ -120,8 +124,10 @@
    "shipped": "no",
    "smoked": "no",
    "pm_looked": "no",
-   "issues": [],
-   "note": "Retired: the PM, 2026-11-30 (records D-0104/D-0105, filed as change #1563 on 12-01): a member agrees once, before their first Page goes live, and again whenever the rules version changes; a second Page does not ask. Newer than the scenario's 2026-09-30 ruling ('every new Page asks'), so it wins; not yet a dated line in F082 `## Rulings`, so `sync-roadmap` amends the scenario. Today `group.activate` still asks on every publish; #1563 (open) changes that. Shown, not counted."
+   "issues": [
+    1563
+   ],
+   "note": "Retired with 1b (the PM, 2026-11-30, #1563): 'for each new Page' no longer holds. Shown, not counted."
   },
   {
    "id": "5",
@@ -139,7 +145,7 @@
    "issues": [
     1202
    ],
-   "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. The step's strings are the checklist, the missing-parts line and the Terms line; none classifies or asks for entity information [V BeforeYouPublish.tsx]. No standing guard since #1135 deleted it (#1202, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the step's strings are the checklist, the missing-parts line and the Terms line; none classifies or asks for entity information (`BeforeYouPublish.tsx`). Invariant with no standing guard since #1135 removed it (#1202, `launch-blocking`, open). Reviewed: #1135 unreviewed. Shipped: green on 3df9260."
   },
   {
    "id": "6",
@@ -155,7 +161,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: Still holds under #1563: a rules version bump asks again. `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `RULES_VERSION` compared on every publish, the row written in the publish transaction, no client policy [V]. Checked: `[guards F082.6]` x2 in `activate.test.ts` and one in `create/actions.test.ts` [V grep]. Reviewed: #493. Shipped: green on 96b0ea6. \"Rules\" now means the Terms (see 2b)."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `RULES_VERSION` compared on every publish; the row is written in the publish transaction, no client policy. Holds under #1563 (a version bump asks again). Checked: `[guards F082.6]` x2 in `activate.test.ts`, one in `create/actions.test.ts`. Reviewed: #493. Shipped: green on 96b0ea6."
   },
   {
    "id": "7",
@@ -173,7 +179,7 @@
    "issues": [
     1204
    ],
-   "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `/rules` 301s to `/terms` (`next.config.ts:19`), and `/terms` is one click from the Publish card and elsewhere [V]. Checked: unmarked tests (#1204, open). Reviewed: #772 review-skipped, #1135 unreviewed. Shipped: green on 3df9260. Smoked: `/terms` is not in LIVE_PATHS [V evals/smoke/live.spec.ts]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `/rules` 301s to `/terms` (`next.config.ts`), and `/terms` is one click from the Publish card and the footer. Checked: unmarked tests (#1204, `launch-blocking`, open). Reviewed: #772 `review-skipped`, #1135 unreviewed. Shipped: green on edb6bcb, 3df9260. Smoked: `/terms` is not in LIVE_PATHS."
   },
   {
    "id": "8",
@@ -189,7 +195,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. `group.activate` requires name, location and description; \"Listed under\" is filled from the Page's words so a Page is never unlisted (#1181); photo optional with `DefaultArt` [V]. Checked: `[guards F082.8]` [V]. Reviewed: #326, #493, #908, #1181. Shipped: green on f89b294, 591ab70."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.activate` requires name, location and description; 'Listed under' is filled from the Page's words so a Page is never unlisted (#1181); photo optional with `DefaultArt`. Checked: `[guards F082.8]`. Reviewed: #326, #493, #908, #1181. Shipped: green on a5eefa3, 96b0ea6, f89b294, 591ab70."
   },
   {
    "id": "9",
@@ -205,7 +211,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: `BeforeYouPublish.tsx`, `group.activate`, `creator-rules.ts` and the Terms text unchanged since 11-27. In the Terms: \"No photos of kids, ever. ...\" (`src/lib/text-pages.ts:42`), agreed by the Terms line [V]. Checked: `[guards F082.9]` [V]. Reviewed: moved by #1135, unreviewed. Shipped: green on 3df9260."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the Terms say 'No photos of kids, ever.' (`src/lib/text-pages.ts`), agreed by the Terms line. Checked: `[guards F082.9]`. Reviewed: moved by #1135, unreviewed. Shipped: green on 3df9260."
   }
  ]
 }

@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
@@ -22,7 +22,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `groups.picture_url`; `group.update` and `update_draft` take `pictureUrl`; a 'Page picture' picker beside Photo in the Page editor for both kinds [V]. Checked: [guards F099.1] in `PageEditor.test.tsx`, `update.test.ts`, `update-draft.test.ts`. Reviewed: #502 `Reviewed by:`. Smoked: `page-edit` opens green (10-21 to 10-23), but the picker needs a tap, which the read-only smoke does not do. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `groups.picture_url`; `group.update` and `update_draft` take `pictureUrl`; one 'Page picture' picker in the Page editor for every kind (#502, `Reviewed by:`; Deploy health green on af769e1). Checked: `[guards F099.1]` in `PageEditor.test.tsx`, `update.test.ts`, `update-draft.test.ts`. Smoked: no route opens the editor."
   },
   {
    "id": "2",
@@ -35,12 +35,13 @@
    "checked": "no",
    "reviewed": "yes",
    "shipped": "yes",
-   "smoked": "no",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
-    632
+    632,
+    1683
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Smoked: no. The latest run on each route is red for signed-in personas: `page` on 11-29 (0f356a0: member, ownerBusiness, operator) and `explore` on 12-03 (member, ownerBusiness, operator; pages did not open in time, #1166, #1189); 12-02 was green on explore. Earlier: `DefaultArt` by kind on the Page and the post card; since #969 (10-19) the signed-out withheld card draws it too when the Page has no photo [V]. Checked: no `[guards F099.2]` marker (#632); F082.8's guard (#908) asserts the kind's default art on a photoless Page's Explore card as a side effect. Earlier smoke (10-21 to 10-23): `page` and `explore` green on 10-21 to 10-23, after the last merge, a load check only. Smoked: yes; smoke-live was green on 05178ea (11-19), after the last merge (#1360, 9882024), on the Page and Explore routes, signed out and signed in, which draw the placeholder [V gh run]; a load check, not a pixel check [A]. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `DefaultArt` by kind on the Page and the post card, including signed out since #969. Checked: no `[guards F099.2]` marker (#632); F082.8's guard asserts the default art on a photoless Page's card only as a side effect. Reviewed: #502, #969 carry `Reviewed by:`. Shipped: green on af769e1, bfbbd61. Smoked: unknown; no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts]. Explore cards were green signed in on 12-10 and 12-11, but the criterion says every viewer, and signed-out runs see only 'not open near you'. Was no on 12-04 (red Explore rows); now unknown, not yes."
   },
   {
    "id": "3",
@@ -56,7 +57,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `page_posts.photo_url`, one URL in `group.post_create` and `post_edit`, never a list [V]. Checked: [guards F099.3] in `post.test.ts` (second refused), `PagePosts.test.tsx`, `tests/migrations-post-photos.test.ts`. Reviewed: #498 and #502. Smoked: the composer is not opened by smoke-live. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `page_posts.photo_url`, one URL in `group.post_create` and `post_edit`, never a list. Checked: `[guards F099.3]` in `post.test.ts` (second refused), `PagePosts.test.tsx`, `tests/migrations-post-photos.test.ts`. Reviewed: #498, #502. Shipped: green on 451bfd7, af769e1. Smoked: the composer is not opened by smoke-live."
   },
   {
    "id": "4",
@@ -72,7 +73,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Create and edit write `page_posts` only; `resolvePagePosts` selects no `groups` column [V]. Checked: [guards F099.4] in `post.test.ts` (no `groups` update on create) and `page-posts.test.ts`; the edit path is not asserted, though the handler reads clean. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: create and edit write `page_posts` only; `resolvePagePosts` selects no `groups` column. Checked: `[guards F099.4]` in `post.test.ts` and `page-posts.test.ts`; the edit path is not asserted, though the handler reads clean. Reviewed: #498. Shipped: green on 451bfd7."
   },
   {
    "id": "5",
@@ -88,7 +89,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `isOwnMediaUrl` on both; the WebP, 5 MB and byte checks come from the reused F070 `PagePhotoPicker` path [A, not re-read]. Checked: [guards F099.5] in `post.test.ts`, `update.test.ts`, `update-draft.test.ts` (own folder; the rest is F070's). Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built: `isOwnMediaUrl` on both writes [V]; the WebP, 5 MB and byte checks come from the reused F070 `PagePhotoPicker` path [A, not re-read today]. Checked: `[guards F099.5]` in `post.test.ts`, `update.test.ts`, `update-draft.test.ts` (own folder; the rest is F070's). Reviewed: #498, #502. Shipped: green on 451bfd7, af769e1."
   },
   {
    "id": "6",
@@ -101,10 +102,12 @@
    "checked": "yes",
    "reviewed": "yes",
    "shipped": "yes",
-   "smoked": "no",
+   "smoked": "unknown",
    "pm_looked": "no",
-   "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Smoked: no. The latest run on each route is red for signed-in personas: `page` on 11-29 (0f356a0: member, ownerBusiness, operator) and `explore` on 12-03 (member, ownerBusiness, operator; pages did not open in time, #1166, #1189); 12-02 was green on explore. Earlier: `browse_feed` resolves `photo_url` and `photo_source` in SQL; Page posts and `BrowseResultCard` fall to `DefaultArt` [V]. Since 10-16: #931 (#922 B) made the post card text-led with the one image as an 80px thumbnail, `Reviewed by:` and the F099.6 checks still pass; #983, #989 and #992 (review-skipped, image `src` and `loading` attributes only) serve card-sized WebP at 1x and 2x, the same image. Checked: [guards F099.6] in `tests/migrations-browse-feed.test.ts` (three cases), `BrowseResultCard.test.tsx`, `PagePosts.test.tsx`. Shipped: deploy-health green on 0ebfaa1, 4d4417e, 0455ca2, 3753fd2. Earlier smoke (10-21 to 10-23): `explore` and `page` green on 10-23 after every merge; `root` (Home) was last opened green on 10-19, before the sizing PRs; a load check only. Smoked: yes; smoke-live was green on 05178ea (11-19), after the last merge, on the Explore and Page routes where the card shows its one image [V gh run]; Home (`root`) was not in that run. Since 10-23 the card was reworked (#1126, #1143, #1168, #1170, all `Reviewed by:`); the F099.6 and F099.10 checks still pass [V]. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "issues": [
+    1683
+   ],
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `browse_feed` resolves `photo_url` and `photo_source` in SQL; Page posts and `BrowseResultCard` fall to `DefaultArt`; #931 made the card text-led with the one image as a thumbnail. Checked: `[guards F099.6]` in `tests/migrations-browse-feed.test.ts` (three cases), `BrowseResultCard.test.tsx`, `PagePosts.test.tsx`. Reviewed: #498, #502, #931, #1126, #1143, #1168, #1170 carry `Reviewed by:`; #983, #989, #992 (`review-skipped`) only resize the same image. Shipped: green on every merge [V]. Smoked: unknown. Browse: `explore` green for all five personas on 12-10 (7545296, with `root`) and 12-11 (ae6f491); red on 12-08 for ownerBusiness and operator only (pages did not open in time) [V gh run]; Home (`root`) green on 12-10. On its Page: no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts]. Was no on 12-04 (red Explore rows)."
   },
   {
    "id": "7",
@@ -120,7 +123,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `browse_feed` takes the post photo or Page picture only when its hidden and removed stamps are null; `resolvePagePosts` nulls the URL [V]. Checked: [guards F099.7] in `tests/migrations-browse-feed.test.ts` (hidden or removed post photo never leaves the database; hidden Page picture and photo leave no URL) and `page-posts.test.ts`. #633's title still names 7, which is guarded; 11a remains. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `browse_feed` takes the post photo or Page picture only when its hidden and removed stamps are null; `resolvePagePosts` nulls the URL. Checked: `[guards F099.7]` in `tests/migrations-browse-feed.test.ts` and `page-posts.test.ts`. Reviewed: #498, #502. Shipped: green."
   },
   {
    "id": "8",
@@ -136,7 +139,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `reports.subject_kind` widened to `page_picture` and `post_photo`; `report.create`, `decide` and `reverse`; `HiddenPhotoNotice which=` [V]. #938 (10-19, `Reviewed by:`) labelled the entries: 'Report this Page's photo', 'Report this photo'. Checked: [guards F099.8] in `report/create.test.ts`, `review.test.ts`, `report-actions.test.ts`, `ReportControl.test.tsx`, `HiddenPhotoNotice.test.tsx`, `ReportEntry.test.tsx`, `PagePosts.test.tsx`, `page-posts.test.ts`, `review-subjects.test.ts`. Reviewed: #502 and #938 yes, but #501 (the report-decision fix) is `review-skipped`. Shipped: 647eccb green. The report sheet is opened by smoke-live on a business Page (`report-sheet`), last on 10-19, before #938. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `reports.subject_kind` takes `page_picture` and `post_photo`; `report.create`, `decide`, `reverse`; `HiddenPhotoNotice which=`; entries 'Report this Page's photo' and 'Report this photo' (#938). Checked: `[guards F099.8]` in nine files including `report/create.test.ts`, `ReportControl.test.tsx`, `HiddenPhotoNotice.test.tsx`. Reviewed: #502 and #938 yes, #501 (the report-decision fix) `review-skipped`, so no. Shipped: green on af769e1, e1ed1b8, 647eccb. Smoked: the `report-sheet` route needs a Page, and no run opens one (#1683)."
   },
   {
    "id": "9",
@@ -154,7 +157,7 @@
    "issues": [
     632
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. #632 open. Both pickers are `PagePhotoPicker` with the F080 ask [V]. Checked: the only marker, [guards F099.9] in `PagePosts.test.tsx`, covers the post photo; `PagePhotoPicker.test.tsx` asserts the ask unmarked, and nothing marked covers the Page picture (#632). Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: both pickers are `PagePhotoPicker` with the F080 sensitive-content ask. Checked: the only marker, `[guards F099.9]` in `PagePosts.test.tsx`, covers the post photo; `PagePhotoPicker.test.tsx` asserts the ask unmarked and nothing marked covers the Page picture (#632). Reviewed: #498, #502. Shipped: green. Smoked: needs an upload tap."
   },
   {
    "id": "10",
@@ -170,7 +173,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Page picture alt is the Page name; a post photo's alt on the Page is the first line of the post (read as 'the owner's words' [A]); Explore cards fall back to `cardImageAlt` [V PagePosts.tsx, BrowseResultCard.tsx]. #931 kept the F099.10 checks passing on the restyled card. Checked: [guards F099.10] in `BrowseResultCard.test.tsx` and `PagePosts.test.tsx`. Earlier smoke (10-21 to 10-23): `page` and `explore` green on 10-23, a load check only. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the Page picture's alt is the Page name; a post photo on its Page takes the post's first line (`PagePosts.tsx:699`, read as 'the owner's words' [A]); Explore cards fall back to `cardImageAlt`. Checked: `[guards F099.10]` in `BrowseResultCard.test.tsx` and `PagePosts.test.tsx`. Reviewed: #502, #931. Shipped: green. Smoked: the smoke reads page text, not alt attributes."
   },
   {
    "id": "11a",
@@ -215,12 +218,13 @@
    "checked": "no",
    "reviewed": "yes",
    "shipped": "yes",
-   "smoked": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
-    633
+    633,
+    1683
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. Smoked: yes stays. This criterion is the signed-out view, and `signedOut` was green on `page` (11-29) and on `explore` (12-03, 12-02); the red rows were signed-in personas. Earlier: Built by F134 #1278 (merged 11-12, `Reviewed by:` a second session; Deploy health green on def1e35): `anon` reads `page_posts` including `photo_url`, `browse_feed` no longer returns nothing signed out, and the withheld card is gone, so the placeholder and Page picture come from the same cards as signed in [V migration 20261113000000, browse-feed.ts, `tests/f134-visitors-read-rest.test.ts` selects `photo_url` as anon]. Checked: no: the only markers name F134 (`[guards F134.1]`), not F099.11, so a test that asserts this criterion by name is missing; #633 covers it (its text was written for the old criterion and has a comment of 11-20) [V grep]. Smoked: yes; smoke-live green on 05178ea (11-19) on explore and page with the signed-out persona [V gh run, evals/smoke/live.spec.ts]. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278)."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: F134 (#1278, `Reviewed by:` a second session; Deploy health green on def1e35): `anon` reads `page_posts` with `photo_url`, `browse_feed` returns rows signed out, and the withheld card is gone. Checked: only `[guards F134.1]` markers, none names F099.11 (#633). Smoked: unknown, corrected from yes: the signed-out smoke runner is outside the market, so its `explore` and `page` text on 12-05, 12-06 and 12-11 is 'SocialUs isn't open near you yet', with no posts; and `page` opened Explore (#1683) [V run artifacts]."
   },
   {
    "id": "12",
@@ -236,7 +240,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `group.update` event payload `fields:['picture_url']`; `group.post_edited` with `photo:'removed'` [V]. Checked: [guards F099.12] in `update.test.ts` and `post.test.ts`. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.update` records `fields:['picture_url']`; `group.post_edited` records `photo:'removed'`. Checked: `[guards F099.12]` in `update.test.ts` and `post.test.ts`. Reviewed: #498, #502. Shipped: green."
   },
   {
    "id": "13",
@@ -252,7 +256,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `BrowseResultCard.tsx`, `PagePosts.tsx`, `src/components/media`, `post.ts`, `update.ts`, `page-posts.ts` or the Page editor since 11-19; markers unchanged. `photo_url` is untouched; `picture_url` is a new nullable column, null by default [V migration 20261007290000]. Checked: [guards F099.13] in `PageEditor.test.tsx`. Re-read 2026-11-20 [V]: post card and Page picture code unchanged except F134 (#1278), which removed the withheld announcement card and let signed-out readers see posts and their photos; #1360 (11-18) touched the venue importer only."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `photo_url` untouched; `picture_url` a new nullable column, null by default (migration 20261007290000). Checked: `[guards F099.13]` in `PageEditor.test.tsx`. Reviewed: #502. Shipped: green on af769e1."
   }
  ]
 }

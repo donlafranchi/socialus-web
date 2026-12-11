@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1a",
@@ -25,7 +25,7 @@
    "issues": [
     599
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `requireManagingRole` (via `managingRoleForKind`) gates `group.post_create`, `group.post_edit` and `group.post_delete`; an edit is an `update` of the same row id [V src/actions/group/post.ts]. Checked: no `[guards F072.n]` marker anywhere [V grep]; `post.test.ts` and `PagePosts.test.tsx` are unmarked (#599). Reviewed: built by #115 and #183, neither carries `Reviewed by:` [V gh]. Shipped: Deploy health green on cff5bbf (#183); no run on f680032 (#115, predates the workflow), so unknown [V]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `requireManagingRole` (via `managingRoleForKind`) gates `group.post_create`, `group.post_edit` and `group.post_delete`; an edit updates the same row id (`src/actions/group/post.ts`). Checked: no `[guards F072.n]` marker anywhere [V grep]; `post.test.ts` and `PagePosts.test.tsx` are unmarked (#599). Reviewed: #115, #183, #319 carry no `Reviewed by:` [V]. Shipped: #115 (f680032) has no Deploy health run (it predates the workflow), so unknown; #183 and #319 green. Smoked: no route opens a Page or its controls (#1683)."
   },
   {
    "id": "1b",
@@ -54,14 +54,15 @@
    "built": "yes",
    "checked": "no",
    "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "no",
+   "shipped": "unknown",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     599,
-    601
+    601,
+    1683
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. Posts show on their Page and in Explore as the Page's, with no price or buy control in the composer, `PagePosts.tsx` or the browse cards [V grep]. #1459 (11-26) made Explore a list at every width; the post cards are unchanged [V git show]. Checked: unmarked tests; nothing scans for listing chrome (#599, #601). Reviewed: #1126, #1143, #1168, #1170 carry `Reviewed by:`; #115, #183, #258 and #1140 do not [V]. Shipped: green on each merge commit [V]. Smoked: the 11-26 smoke-live on 71107bc opened the page routes and was red on operator/page and member/page-business; the 11-25 green run opened only explore routes [V gh run]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: posts show on their Page and in Explore as the Page's, with no price field, buy control or listing chrome in the composer, `PagePosts.tsx` or `BrowseResultCard.tsx` (a price typed into the words is the owner's text). Checked: unmarked tests; nothing scans for listing chrome (#599, #601). Reviewed: #1126, #1143, #1168, #1170, #1459 carry `Reviewed by:`; #115, #183, #258, #1140 do not. Shipped: unknown, corrected today: #115 built the Page half (`PagePosts.tsx`, `post.ts`) and has no Deploy health run (f680032); every later merge is green [V]. Smoked: unknown. The Explore half: `explore` green for all five personas on 12-10 (7545296, with `root`) and 12-11 (ae6f491); red on 12-08 for ownerBusiness and operator only (pages did not open in time) [V gh run]. The Page half: no smoke run opens a Page: the `page` route fell back to `/explore` on 12-05 and 12-06 (its `page.txt` equals `explore.txt` for all five personas, because Explore's cards no longer link to `/g/`; #1683) [V run artifacts]."
   },
   {
    "id": "2b",
@@ -109,9 +110,10 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
-    599
+    599,
+    173
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `group.post_create` writes `starts_at`, `ends_at` and `location_id`; `browse_feed` (last in 20261031120000_post_kinds.sql) compares timestamptz bounds; `METRO_TIME_ZONE` is one constant until the metro carries its own zone (#173, open) [V]. Checked: unmarked `metro-time.test.ts`, `post.test.ts`, `tests/announcement-card-db.test.ts` (#599). Reviewed: #183, #212, #258 have no `Reviewed by:`. Shipped: green on cff5bbf, ea90c1e, 82da793 [V]. Smoked: no smoke route opens the composer or a time window."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.post_create` writes `starts_at`, `ends_at` and `location_id`; `browse_feed` (last in `20261031120000_post_kinds.sql`) compares timestamptz bounds; `METRO_TIME_ZONE` is one constant until the metro carries its own zone (#173 open). Checked: `metro-time.test.ts`, `post.test.ts`, `tests/announcement-card-db.test.ts` are unmarked (#599). Reviewed: #183, #212, #258 carry no `Reviewed by:`. Shipped: green on cff5bbf, ea90c1e, 82da793 [V]. Smoked: no route opens the composer or a time window."
   },
   {
    "id": "4",
@@ -131,7 +133,7 @@
     599,
     601
    ],
-   "note": "Reread 2026-12-04 [V]: #744 (delivering posts to followers) was closed 2026-12-04 as done by push (`src/lib/notify/push/sender.ts`); the restricted setting in `AudienceSwitch.tsx` is still visible but not postable. no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `AudienceSwitch.tsx`: Anyone by default, the restricted setting visible but not postable (delivery is cut), the count in words at zero [V]. Checked: one unmarked label test in `PagePosts.test.tsx`; nothing scans every label (#601, #599). Reviewed: #183 has no `Reviewed by:`. Shipped: green on cff5bbf. Smoked: no smoke route opens the composer."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `AudienceSwitch.tsx`: Anyone by default; the restricted setting is visible but not postable (feed delivery cut 2026-09-20; #744 closed 12-04 as delivered by push instead); the count reads in words at zero. Checked: one unmarked label test in `PagePosts.test.tsx`; nothing scans every label for 'announcement' or 'bulletin' (#601, #599). Reviewed: #183 none. Shipped: green on cff5bbf. Smoked: no route opens the composer."
   },
   {
    "id": "5",
@@ -143,13 +145,13 @@
    "built": "yes",
    "checked": "no",
    "reviewed": "no",
-   "shipped": "yes",
+   "shipped": "unknown",
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     599
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. `group.post_create` inserts the post and its tags in one transaction; a failure rolls back [V post.ts]. Checked: unmarked tests; no guard (#599). Reviewed: #183 none. Shipped: green on cff5bbf."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.post_create` writes the post and its labels in the handler's one transaction; a failure leaves no row. Checked: unmarked tests, no guard (#599). Reviewed: #115 and #183 none. Shipped: unknown, corrected today: the handler and its write came with #115 (`post.ts`, migration `20260916003100_page_post_write.sql`), which has no Deploy health run; #183 is green."
   },
   {
    "id": "6",
@@ -166,9 +168,10 @@
    "pm_looked": "no",
    "issues": [
     596,
-    599
+    599,
+    1592
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/actions/group/post.ts`, `PagePosts.tsx`, `AudienceSwitch.tsx` or the browse cards since 11-27; still no `[guards F072.n]` marker. Half built: `ends_at` (#263), `AddToCalendarLink` with DTEND (#261), and title-date-place alt text on browse cards [V]. Missing: a Page's own post photo still takes the post's first line as alt (`PagePosts.tsx:699`), with no title-date-place fallback (#596). No commit touched it since 11-06 [V git log]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Half built [V]: `ends_at` (#263), `AddToCalendarLink` with DTEND (#261), and title-date-place alt text on Explore cards. Missing: a post photo on its Page takes the post's first line as alt (`PagePosts.tsx:699`), with no title-date-place fallback (#596). #1592 (12-05, `needs-pm`) asks where end time, add-to-calendar and alt text live once Events are Items (#1560); it does not change this criterion."
   }
  ]
 }

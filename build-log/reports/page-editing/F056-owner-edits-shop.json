@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1a",
@@ -24,7 +24,7 @@
    "issues": [
     1006
    ],
-   "note": "Reread 2026-12-04 [V]: #1006 closed 2026-12-04 (check shipped, marker `[guards F056.1 partial …]` still in `EditCards.basics-whole.test.tsx`); no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] Edit page Basics card prefills image, name and description (EditCards.tsx, #472, Reviewed by) and saves through group.update (#158, no Reviewed by line); deploy-health green on 1ebe680 and 614c920. Checked: EditCards.basics-whole.test.tsx (#1073, seen failing with the description dropped from the save) opens the sheet prefilled, saves image, name and about in one save and reads all three back on the public Page; its marker is `[guards F056.1 partial: image, name and about; the values line was cut]` since #1089, because socialus-plan's marker lint knows criterion 1, not the report's 1a; the part it leaves out is exactly 1b. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. Since 2026-10-30 the editor changed twice without touching the Basics card: #1181 (2026-11-05) swapped the tag box for a Listed-under card and #1146 (2026-11-01) readable addresses; the whole-half check and its marker are still in `EditCards.basics-whole.test.tsx` and CI on `main` is green [V reread 2026-11-20]. #1006 is still open though its check merged."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: the Edit page's Basics card prefills image, name and description (`EditCards.tsx`, #472 `Reviewed by:`) and saves through `group.update` (#158, no `Reviewed by:`, so no). Checked: `[guards F056.1 partial: image, name and about …]` in `EditCards.basics-whole.test.tsx` (#1073) opens the sheet prefilled and reads all three back after one save; #1006 closed 12-04 as done. Shipped: green on 1ebe680, 614c920. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]."
   },
   {
    "id": "1b",
@@ -40,7 +40,7 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] no values field and no column; the 'Values & badges' card in EditCards.tsx is a 'Coming soon' placeholder (#465, planned not built). Conflict: the scenario's approved line and the 2026-09-07 ruling cut the values statement, yet the criterion text still names it. #16 was closed 2026-10-18 saying 'shop image, description and values are edited in the Page editor'; values are not. Routed to scope-scenario [V reread 2026-11-20] still no values column or field (grep `values_statement` over `src` and `supabase/migrations`: none)."
+   "note": "Spec conflict, unchanged [V]: the 2026-09-07 ruling cut the values statement, yet the criterion still names a free-text values line; no values field or column (grep `values_statement` over `src`, `supabase/migrations`: none); the 'Values & badges' card is a 'Coming soon' placeholder. Routed to `scope-scenario`."
   },
   {
    "id": "2",
@@ -58,7 +58,7 @@
    "issues": [
     585
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] group.update (src/actions/group/update.ts): managing role with left_at null, active/archived only, appends group.updated naming the fields. Built in #158 (no Reviewed by line); #944 (Reviewed by) added stops to the same handler; deploy-health green on 1ebe680 and 0083294. #1181 (2026-11-05, Reviewed by) changed `update.ts` for the label set only; the active-owner check and the `group.updated` event are untouched [V reread 2026-11-20]. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. unmarked: update.test.ts ('refuses a stranger', 'writes an event naming the fields that changed'). Check ticket #585"
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `group.update` (`src/actions/group/update.ts`) needs a managing role with `left_at` null on an active or archived Page and appends `group.updated` naming the fields. Built in #158 (no `Reviewed by:`); #944 and #1181 changed the same handler without touching the check or the event. Checked: unmarked tests (#585). Shipped: green on 1ebe680, 0083294, 591ab70. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]."
   },
   {
    "id": "3",
@@ -74,7 +74,7 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] no values_statement column in supabase/migrations or src; tests/migrations-page-identity.test.ts asserts only that one migration does not add it. Same conflict as 1b: the values line is cut, so the column this guards does not exist. Routed to scope-scenario [V reread 2026-11-20] unchanged."
+   "note": "Spec conflict, unchanged [V]: the column this guards does not exist (no `values_statement` in `supabase/migrations` or `src`); same cut as 1b. Routed to `scope-scenario`."
   },
   {
    "id": "4",
@@ -92,7 +92,7 @@
    "issues": [
     584
    ],
-   "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] no tagline column in supabase/migrations, no field in group.update or Edit, nothing in the Page's generateMetadata. TileCard takes a tagline prop but OwnPages passes the description into it. Ticket #584, no milestone [V reread 2026-11-20] still no tagline column, field or metadata (grep `tagline`: only `TileCard`'s prop and unrelated pages); #584 is open."
+   "note": "Reread 2026-12-11 [V]: not built. No tagline column in `supabase/migrations`, no field in `group.update` or Edit, nothing in the Page's metadata; `TileCard` takes a tagline prop but `OwnPages` passes the description (grep `tagline`). #584 open, no milestone."
   },
   {
    "id": "5",
@@ -108,9 +108,10 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
-    845
+    845,
+    1683
    ],
-   "note": "Reread 2026-12-04 [V]: `[guards F056.5]` still in `ShopPublicPage.test.tsx`; #845 closed 2026-12-04. #1540 (11-29, area:ops) added a 'Shows last updated' line to `ShopPublicPage`, rendered only when a venue import set `shows_read_at`, so an empty Page still shows no nag line. Smoked: the page route opens the first Page Explore lists, never an empty one; unknown. Earlier: [V] ShopPublicPage omits an empty description, placement line, map, Contact and badge (sections built in #472, reworked by #926 and #944, all with Reviewed by; deploy-health green on 614c920, d453170, 0083294). Checked: ShopPublicPage.test.tsx 'F056 criterion 5 — every optional field empty' `[guards F056.5]` (#1066, tightened by #1067; seen failing with an 'Add a description' line) renders a Page with description, photo, links, tags, contact and place all empty for a visitor, a member and the owner and matches no nag line; the owner's deliberate 'add your first product' prompt (#920) is allowed by the check, which settles the [A] from 2026-10-23. #1081 (Wonders, 2026-10-26) added a Wonders panel to ShopPublicPage after the check merged [A: CI on main stayed green]. Smoked: unknown, `smoke-live` opens the first Page Explore lists (green on `main` 2026-11-19), not one with every field empty. #845 is still open though its check merged."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `ShopPublicPage` omits an empty description, placement line, map, Contact and badge (#472, #926, #944, all with `Reviewed by:`); #1540 added a 'Shows last updated' line only for venue imports, so an empty Page still shows no nag. Checked: `[guards F056.5]` in `ShopPublicPage.test.tsx` (#1066, #1067); #845 closed 12-04 as done. Shipped: green on 614c920, d453170, 0083294. Smoked: unknown; no run opens a Page at all (#1683), let alone an empty one."
   },
   {
    "id": "6",
@@ -128,7 +129,7 @@
    "issues": [
     585
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] WhereFields + PinAdjustMap (#351, Reviewed by), 'Drop a pin' saves the map's coordinates (#441, Reviewed by); #944 (Reviewed by) rebuilt WhereFields as seven answers with 'Street address' keeping the search, pin and refusal; deploy-health green on 3492589, e79a69d, 0083294. With no map key the address is used as found and no map is drawn. Only #1302 (American spelling, 2026-11-16) touched src/components/locations since 2026-10-23 [V]. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. unmarked: WhereFields.test.tsx ('says so when nothing matches the address'), PinAdjustMap.test.tsx, LocationPlaceFields.test.tsx. Check ticket #585"
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `WhereFields` with `PinAdjustMap` (#351), 'Drop a pin' saves the map's point (#441), rebuilt as seven answers in #944 with 'Street address' keeping search, pin and the loud refusal; all carry `Reviewed by:`. With no map key the address is used as found and no map is drawn. Checked: unmarked tests (#585). Shipped: green on 3492589, e79a69d, 0083294. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]."
   },
   {
    "id": "7a",
@@ -148,7 +149,7 @@
     586,
     585
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] seeded boundaries (#350: 88 places, 165 neighbourhoods; no Reviewed by line); the pick in #351 and #468 (Reviewed by), now the 'Neighbourhood only' answer in #944 (Reviewed by); saves a neighborhoodId and no point (where-save.ts). deploy-health green on 32c0cdc, 3492589, d41939a, 0083294. Invariant: #944 and #926 added per-answer privacy tests ('an area-only Page never sends its exact point') but no standing guard over every surface that reads a Page's location (#586). #1038 (2026-10-24) made neighbourhood search read no MSA without touching the pick or where-save. Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the editor; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. unmarked: where-save.test.ts, tests/boundaries-db.test.ts. Split from 7: the pin is 7b #1278 now reads a Page's address signed out \"at the precision the owner chose (an area anchor is an area)\" (`resolve-shop.ts`), so an area-only Page still sends no exact point; still no standing guard over every surface (#586) [V reread 2026-11-20]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: seeded boundaries (#350, no `Reviewed by:`), the pick (#351, #468), now the 'Neighbourhood only' answer (#944); saves a `neighborhoodId` and no point (`where-save.ts`); #1278's signed-out read keeps an area anchor an area (`resolve-shop.ts`). Invariant without a standing guard over every surface that reads a Page's location (#586); per-answer privacy tests exist but are unmarked (#585). Reviewed: #350 none, #1038 `review-skipped`. Shipped: green on 32c0cdc, 3492589, d41939a, 0083294, 337830c. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]. #1592 (needs-pm) touches 'where they will be next', not this pick."
   },
   {
    "id": "7b",
@@ -182,7 +183,7 @@
    "issues": [
     585
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V reread 2026-11-20] Built differently since 2026-11-05: #1181 (Listed under, Reviewed by; deploy-health green on 591ab70) replaced the free tag box with labels from one shared list (12 interest labels, 66 finer ones), up to 3, a pick pinned; `group.update` still replaces the set and refuses to leave none, and `group.activate` never publishes a Page unlisted (labels sent, else saved, else a word match on the name and description, else Neighborhood life) (`update.ts`, `activate.ts`, `labels.ts`). Built first in #288 (no Reviewed by line; green on a5ab3a1), so Reviewed stays no. Smoked: unknown. unmarked: update.test.ts ('refuses to leave a Page with no tags'), activate.test.ts, ShopPublicPage.test.tsx ('shows no category chip'). Check ticket #585"
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: since #1181 (`Reviewed by:`) labels come from one shared list, up to 3, one pinned; `group.update` refuses to leave none and `group.activate` never publishes a Page unlisted (`update.ts`, `activate.ts`, `labels.ts`). First built in #288 (no `Reviewed by:`), so no. Checked: unmarked `update.test.ts`, `activate.test.ts` (#585). Shipped: green on a5ab3a1, 591ab70. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]."
   },
   {
    "id": "8b",
@@ -217,7 +218,7 @@
    "issues": [
     585
    ],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/group/edit`, `src/actions/group/update.ts` or `src/components/locations` since 11-20. Smoked: `page-edit` still has no live address in `evals/smoke/live.spec.ts`, so the 11-29 run skipped it for every persona; unknown. Earlier: [V] groups.contact_phone granted to authenticated only (#305, no Reviewed by line; deploy-health green on 7381f60); #926 (Reviewed by; green on d453170) moved it into the Contact card, shown only when signed in ('signed out, no Contact at all' test). Text follows the 2026-10-07 ruling (phone defaults to members). Smoked: unknown. `page-edit` still has no `LIVE_PATHS` entry in `evals/smoke/live.spec.ts`, so no run opens the Contact card; `smoke-live` on `main` 2026-11-19 (05178ea) was green on `explore`, `page` and `you` only [V gh run view, grep 2026-11-20]. #1278's anonymous read holds `groups.contact_phone` back (migration 20261113000000_visitors_read, comments at lines 17 and 46) [V]."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Built [V]: `groups.contact_phone` granted to authenticated only (#305, no `Reviewed by:`); the Contact card shows it only signed in (#926); #1278's anonymous read holds it back (migration `20261113000000_visitors_read`). Checked: unmarked ('signed out, no Contact at all'; #585). Shipped: green on 7381f60, d453170. Smoked: `page-edit` has no entry in LIVE_PATHS (`evals/smoke/live.spec.ts`), so no run opens the editor [V]."
   },
   {
    "id": "9b",
@@ -233,9 +234,10 @@
    "smoked": "no",
    "pm_looked": "no",
    "issues": [
-    480
+    480,
+    1593
    ],
-   "note": "Reread 2026-12-04 [V]: unchanged (grep `tagline`, `values_statement`; #584, #480 open). Earlier: [V] 2026-10-07 ruling: each contact field carries everyone/members, phone and Contact email default to members. No visibility column, no switch and no Contact email in supabase/migrations or src; #926 notes 'no public email field in the schema'. Open Issue #480 (change, milestone After beta), so nothing new filed [V reread 2026-11-20] #480 still open, After beta; nothing built."
+   "note": "Reread 2026-12-11 [V]: not built. The 2026-10-07 ruling gives each contact field an everyone/members setting (phone and Contact email default to members); no visibility column, switch or Contact email column exists in `supabase/migrations` (`contact_email` appears only in an old optional type in `src/lib/types.ts`). #480 open (change, After beta). #1593 (12-05) restates the defaults and asks for a signed-out test."
   }
  ]
 }

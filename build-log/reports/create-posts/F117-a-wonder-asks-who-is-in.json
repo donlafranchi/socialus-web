@@ -6,7 +6,7 @@
  "area_source": "guess",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
@@ -22,7 +22,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. A Proposal (internally `wonder`) is a post kind on a Page the member manages: words, an optional whole-number goal, optional sizes; Create's + menu has 'Propose something' (#1094, plan #218). Since 10-30: renamed and the goal made optional (#1150, `Reviewed by:` second session). Checked: `[guards F117.1]` and the optional-goal partial in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 (v1) is review-skipped with 'Reviewed by: Code agent (build)', so no. Shipped: Deploy health green on dc65fac and 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: a Proposal (internally `wonder`) is a post kind on a Page the member manages: words, an optional whole-number goal, optional sizes; the + menu offers 'Propose something'. Checked: `[guards F117.1]` and the optional-goal partials in `tests/wonders-db.test.ts`."
   },
   {
    "id": "2",
@@ -38,7 +38,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. `wonderJoin` once per member, one size when it has sizes, change or leave [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.2]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: join once per member, one size when it has sizes, change or leave (`src/actions/wonder/`, the wonders migrations). Checked: `[guards F117.2]` in `tests/wonders-db.test.ts`."
   },
   {
    "id": "3",
@@ -54,7 +54,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. the count to anyone who can see the post, with the goal bar only when a goal is set, counting past it [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.3]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: the count to anyone who can see the post, the goal bar only when a goal is set, counting past it. Checked: `[guards F117.3]` in `tests/wonders-db.test.ts`."
   },
   {
    "id": "4",
@@ -70,7 +70,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. per-size counts for the poster only [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.4]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: per-size counts for the poster only; the database withholds the split from others. Checked: `[guards F117.4]`."
   },
   {
    "id": "5",
@@ -86,7 +86,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. `wonderOffer` with one or more of the eight roles and an optional note [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.5]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: an offer with one or more of the eight roles and an optional note. Checked: `[guards F117.5]`."
   },
   {
    "id": "6",
@@ -102,7 +102,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. accept or decline by the poster; accepted helpers by name and role [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.6]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: the poster accepts or declines each offer; accepted helpers show by display name and role. Checked: `[guards F117.6]`."
   },
   {
    "id": "7a",
@@ -119,7 +119,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. who is in and who helps by name to anyone who can see it, sizes to the poster, own state to oneself (#1142) [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.7]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names. Signed out (F134.7) the names are withheld: see 7b."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: who is in and who helps by display name to anyone who can see it, sizes to the poster only, own state to oneself (#1142). Checked: `[guards F117.7]`."
   },
   {
    "id": "7b",
@@ -152,7 +152,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. a Proposal is reportable like any post [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.8]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: a Proposal is reportable like any post. Checked: `[guards F117.8]`."
   },
   {
    "id": "9",
@@ -168,7 +168,7 @@
    "smoked": "unknown",
    "pm_looked": "no",
    "issues": [],
-   "note": "Reread 2026-12-04 [V]: no commit to `src/components/wonders`, `src/actions/wonder` or a wonder migration since 11-19; `[guards F117.n]` markers unchanged in `tests/wonders-db.test.ts`; no smoke route opens a Proposal, so Smoked stays unknown. no money column or call in the Proposal schema [V src/actions/wonder/, migrations *_wonders.sql]. Checked: `[guards F117.9]` in `tests/wonders-db.test.ts` (whole, DB-gated) [V]. Reviewed: #1081 is review-skipped and #1142 says 'none yet'; #1150 was reviewed, so no. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa. Smoked: unknown; smoke-live was green on 05178ea (11-19; routes explore, page, you; 15 passed) [V gh run] but opens no route that shows this criterion. Re-read 2026-11-20 [V]: #1302 (11-16) changed WonderPanel copy to US spelling and carries 'second session (requested next)', not counted as reviewed; F134 (#1278) made `wonder_view` answer signed-out readers without names."
+   "note": "Reread 2026-12-11. [V] No commit to this feature's code since the 12-04 report: `git diff c2f35bc..ae6f491` outside `build-log` touches only the knowledge store, the Explore chat agent (#1666), copy tooling and CI files; every file the evidence below names exists on main, unchanged since 12-04. Reviewed (whole feature): #1081 is `review-skipped` ('Code agent (build)') and #1142 says 'none yet', so no; #1150, #1278, #1302 carry `Reviewed by:`. Shipped: Deploy health green on dc65fac, 45f0c40, 844b8fa [V]. Smoked: no smoke route opens a Proposal; the 'Sample ·' Proposal #1675 put on a builder Page (12-10) was not on the first Explore screen in the 12-11 smoke text [V]. Built [V]: no money column or call in the Proposal schema. Checked: `[guards F117.9]`."
   }
  ]
 }
