@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
@@ -14,15 +14,15 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] `src/lib/knowledge/answers.ts` (#1252) [V]. Checked: `[guards F131.1]` in `tests/knowledge-answers.test.ts`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. answers.ts, live-state.ts and knowledge-answers.yml deleted; the D-0371 ruling stays in the scenario (#1604 open)."
   },
   {
    "id": "2",
@@ -30,15 +30,15 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.2]` in `tests/knowledge-answers.test.ts`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Its code, tables and tests went with #1610 [V: no `guards F131` marker left on main]."
   },
   {
    "id": "3",
@@ -46,15 +46,15 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.3]` in `tests/knowledge-answers.test.ts`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Its code, tables and tests went with #1610 [V: no `guards F131` marker left on main]."
   },
   {
    "id": "4",
@@ -62,15 +62,15 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.4]` in `tests/knowledge-answers.test.ts`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Its code, tables and tests went with #1610 [V: no `guards F131` marker left on main]."
   },
   {
    "id": "5",
@@ -78,17 +78,17 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
+   "status": "spec-conflict",
    "built": "no",
    "checked": "no",
-   "reviewed": "yes",
+   "reviewed": "no",
    "shipped": "no",
    "smoked": "no",
    "pm_looked": "no",
    "issues": [
     1398
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Half built: `knowledge.live_state` and `knowledge-answers.yml` (nightly 12:07 UTC) cover alarms, deploy, failing checks, launch blockers and PM items in socialus-web. Missing: items waiting on the PM in socialus-plan and socialus-ops (the workflow token reaches only this repo), per #1252 PR body [V]. Checked: only `[guards F131.5 partial]`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Was never built; #1398 (open, needs-pm)."
   },
   {
    "id": "6",
@@ -97,15 +97,15 @@
     "behavior",
     "invariant"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built in #1252 [V]. Checked: `[guards F131.6]` in `tests/knowledge-answers.test.ts`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Its code, tables and tests went with #1610 [V: no `guards F131` marker left on main]."
   },
   {
    "id": "7",
@@ -113,15 +113,15 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Same three texts written to socialus-plan `ANSWERS.md` by auto-merging PR (#1252) [V]. Checked: `[guards F131.7]` in `tests/knowledge-answers.test.ts`."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Its code, tables and tests went with #1610 [V: no `guards F131` marker left on main]."
   },
   {
    "id": "8",
@@ -129,7 +129,7 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
+   "status": "spec-conflict",
    "built": "no",
    "checked": "no",
    "reviewed": "no",
@@ -139,7 +139,7 @@
    "issues": [
     1254
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1252 PR body 'F131.8 ... #1254'. #1254 (open) starts a week after the first nightly run."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Its code, tables and tests went with #1610 [V: no `guards F131` marker left on main]."
   },
   {
    "id": "9",
@@ -147,7 +147,7 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
+   "status": "spec-conflict",
    "built": "no",
    "checked": "no",
    "reviewed": "no",
@@ -157,7 +157,7 @@
    "issues": [
     1255
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Not built [V]: #1252 PR body 'F131.9 ... #1255'. #1255 (open)."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1252. Was never built; #1255 (open). Separately, #1620 (open, needs-pm) proposes moving each repo's CLAUDE.md into the v2 store."
   }
  ]
 }

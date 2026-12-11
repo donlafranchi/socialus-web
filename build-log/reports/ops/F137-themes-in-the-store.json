@@ -6,7 +6,7 @@
  "area_source": "label",
  "gates": "none",
  "retired": false,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "criteria": [
   {
    "id": "1",
@@ -14,17 +14,17 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [
     1498
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: e15cf9a, #1529: `theme` kind (TH-) with a why and status; only the PM's key records one live. Checked: three `[guards F137.1]` in `supabase/tests/knowledge_themes.sql`. Reviewed: second-session review posted on #1529. #1498 closed as done 2026-12-04. Shipped: deploy-health green on e15cf9a."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1529, #1532, #1533, #1554. Nearest in v2 [V v2-seed/trees.json]: two strategic-theme nodes (opening-a-town, members-choose-local-pages), each with epics under it; the theme_journeys table was dropped."
   },
   {
    "id": "2",
@@ -32,17 +32,17 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
-   "reviewed": "yes",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
+   "reviewed": "no",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [
     1499
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1529: `knowledge.theme_journeys`, append-only, latest row wins. Checked: two `[guards F137.2]` in `supabase/tests/knowledge_themes.sql`. Reviewed: second-session review posted on #1529. #1499 closed as done. Shipped: deploy-health green on e15cf9a."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1529, #1532, #1533, #1554. Direct clash: the 2026-11-29 planning-trees ruling gives every node one parent per framework, and v2 refuses a second parent in the same framework [V migration], so a journey under several themes cannot be stored."
   },
   {
    "id": "3",
@@ -50,17 +50,18 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
    "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [
-    1500
+    1500,
+    1555
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1529 (`theme_of`, `themes_for`) and #1532 (the `theme` verb); #1554 fixed agent-key timeouts (bug #1553, reviewed). Checked: `[guards F137.3]` in `knowledge_themes.sql` and `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review and no `Reviewed by:` line, so no. Open friction #1555: built() runs hundreds of times per theme lookup. #1500 closed as done. Shipped: deploy-health green on e15cf9a, ce3c123, 0f356a0."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1529, #1532, #1533, #1554. The `theme` verb (#1532) is deleted; v2 `tree()` walks one parent. #1555 (open, a speed bug in the deleted `built()`) is moot."
   },
   {
    "id": "4",
@@ -68,17 +69,17 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
    "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [
     1501
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1532: `fits` names the themes as well as the journey, or 'no theme yet'. Checked: `[guards F137.4]` in `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review, so no. #1501 closed as done. Shipped: deploy-health green on ce3c123."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1529, #1532, #1533, #1554. Its code, tables and tests went with #1610 [V: no `guards F137` marker left on main]."
   },
   {
    "id": "5",
@@ -86,17 +87,17 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
    "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [
     1502
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1533: `maps-seed.json` gains TH-GROW and TH-LOCAL with their journeys, loaded by the import as the operator. Checked: `[guards F137.5]` in `tests/knowledge-themes.test.ts`. Reviewed: #1533 has no review, so no. Live load rests on the manual imports of 11-28/11-29 [A]; scheduled imports are dry runs and real imports are on hold (#1558). #1502 closed as done. Shipped: deploy-health green on 1e5ecf3."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1529, #1532, #1533, #1554. The two themes loaded by #1533 are gone with the old tables; v2's two strategic themes have other names."
   },
   {
    "id": "6",
@@ -104,17 +105,17 @@
    "kind": [
     "behavior"
    ],
-   "status": "active",
-   "built": "yes",
-   "checked": "yes",
+   "status": "spec-conflict",
+   "built": "no",
+   "checked": "no",
    "reviewed": "no",
-   "shipped": "yes",
-   "smoked": "unknown",
+   "shipped": "no",
+   "smoked": "no",
    "pm_looked": "no",
    "issues": [
     1503
    ],
-   "note": "[V 2026-12-04: scenario, markers, Issues and PRs reread] Built: #1532: every theme answer one phone screen, no ticket numbers. Checked: `[guards F137.6]` in `tests/knowledge-themes.test.ts`. Reviewed: #1532 has no review, so no. #1503 closed as done. Shipped: deploy-health green on ce3c123."
+   "note": "Spec conflict [V 2026-12-11]: the old knowledge store that built this was deleted on 2026-12-05 by #1610 (the PM: \"delete the old store now\"; migration 20261205120000 applied to production by apply.yml that day; deploy-health green on b60aac5), after the PM's 2026-12-04 ruling on #1558 replaced it with knowledge store v2 (#1585). The scenario is still approved and unamended, and v2 does not carry this as written, so the approved scenario and the newer ruling disagree on the knowledge surface: routed to `scope-scenario` (retire it, or rebuild it on v2). Nothing filed. Built before by #1529, #1532, #1533, #1554. Its code, tables and tests went with #1610 [V: no `guards F137` marker left on main]."
   }
  ]
 }
