@@ -9,11 +9,11 @@
 | builders-seed | 6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0 |
 | create-posts | 60 | 44/60 | 26/60 | 16/60 | 40/60 (4?) | 0/60 (44?) | 0/60 | 2 |
 | explore-map | 126 | 72/126 | 40/126 | 34/126 | 61/126 (11?) | 41/126 (31?) | 0/126 | 2 |
-| moderation | 75 | 63/75 | 63/75 | 6/75 | 48/75 (15?) | 5/75 (58?) | 0/75 | 12 |
+| moderation | 75 | 63/75 | 63/75 | 6/75 | 48/75 (15?) | 3/75 (60?) | 0/75 | 12 |
 | ops | 97 | 9/97 | 8/97 | 8/97 | 8/97 (1?) | 0/97 (9?) | 0/97 | 0 |
 | page-editing | 21 | 11/21 | 3/21 | 4/21 | 10/21 (1?) | 0/21 (11?) | 0/21 | 0 |
-| sign-in-you | 50 | 26/50 | 14/50 | 3/50 | 23/50 (3?) | 7/50 (19?) | 0/50 | 15 |
-| **All** | 435 | 225/435 | 154/435 | 71/435 | 190/435 (35?) | 53/435 (172?) | 0/435 | 31 |
+| sign-in-you | 50 | 26/50 | 14/50 | 3/50 | 23/50 (3?) | 6/50 (20?) | 0/50 | 15 |
+| **All** | 435 | 225/435 | 154/435 | 71/435 | 190/435 (35?) | 50/435 (175?) | 0/435 | 31 |
 
 ## By feature
 
@@ -45,7 +45,7 @@
 | explore-map | [F119 A member asks a question, and the app opens the page that answers it](explore-map/F119-ask-bar-opens-the-page.md) | none | 9 | 0/9 | 0/9 | 0/9 | 0/9 | 0/9 | 0/9 | 0 |
 | explore-map | [F121 shelves are data, and we try several to learn which ones help](explore-map/F121-shelves-are-data.md) | none | 19 | 14/19 | 12/19 | 14/19 | 14/19 | 9/19 (5?) | 0/19 | 0 |
 | explore-map | [F134 visitors read everything; anything that writes asks them to sign in first](explore-map/F134-visitors-read-everything.md) | none | 11 | 10/11 | 6/11 | 10/11 | 10/11 | 5/11 (5?) | 0/11 | 0 |
-| moderation | [F058 a member reports something, and the operator can take a photo down](moderation/F058-report-and-remove-a-photo.md) | launch | 6 | 6/6 | 6/6 | 0/6 | 5/6 (1?) | 2/6 (4?) | 0/6 | 0 |
+| moderation | [F058 a member reports something, and the operator can take a photo down](moderation/F058-report-and-remove-a-photo.md) | launch | 6 | 6/6 | 6/6 | 0/6 | 5/6 (1?) | 0/6 (6?) | 0/6 | 0 |
 | moderation | [F078 flagged content hides itself, and the poster is told why](moderation/F078-flagged-content-hides-itself.md) | launch | 12 | 12/12 | 12/12 | 0/12 | 12/12 | 2/12 (10?) | 0/12 | 0 |
 | moderation | [F080 no sensitive content in photos; the uploader confirms, a report hides](moderation/F080-no-sensitive-photos.md) | launch | 7 | 5/7 | 5/7 | 0/7 | 5/7 | 0/7 (5?) | 0/7 | 2 |
 | moderation | [F100 an AI reads every reported item first, and a person makes the call](moderation/F100-ai-first-pass-review.md) | launch | 13 | 11/13 | 11/13 | 3/13 | 11/13 | 0/13 (11?) | 0/13 | 2 |
@@ -68,7 +68,7 @@
 | sign-in-you | [F030 a newcomer signs up, finishes onboarding and lands in the app](sign-in-you/F030-newcomer-signs-up-and-lands.md) | none | 8 | 4/8 | 1/8 | 1/8 | 4/8 | 2/8 (2?) | 0/8 | 0 |
 | sign-in-you | [F057 someone who isn't selling yet finds the way in](sign-in-you/F057-you-shows-the-way-in.md) | none | 6 | 3/6 | 1/6 | 1/6 | 2/6 (1?) | 2/6 (1?) | 0/6 | 0 |
 | sign-in-you | [F065 someone follows a person, Page or venue, and nothing else changes](sign-in-you/F065-someone-follows-something.md) | none | 6 | 5/6 | 1/6 | 0/6 | 3/6 (2?) | 0/6 (5?) | 0/6 | 0 |
-| sign-in-you | [F077 members see a display name; the legal name stays with the platform](sign-in-you/F077-display-name-public-legal-name-private.md) | none | 3 | 2/3 | 1/3 | 0/3 | 2/3 | 2/3 | 0/3 | 0 |
+| sign-in-you | [F077 members see a display name; the legal name stays with the platform](sign-in-you/F077-display-name-public-legal-name-private.md) | none | 3 | 2/3 | 1/3 | 0/3 | 2/3 | 1/3 (1?) | 0/3 | 0 |
 | sign-in-you | [F081 everyone signs up the same way, and the zip sets the market](sign-in-you/F081-one-signup-zip-sets-metro.md) | launch | 20 | 7/20 | 5/20 | 1/20 | 7/20 | 0/20 (7?) | 0/20 | 13 |
 | sign-in-you | [F103 a market is a set of towns, and the zip decides which one a person is in](sign-in-you/F103-the-zip-decides-the-market.md) | launch | 7 | 5/7 | 5/7 | 0/7 | 5/7 | 1/7 (4?) | 0/7 | 2 |
 
@@ -82,7 +82,7 @@
 | NO-CHECK | 49 | F061.1, F061.2, F072.3, F082.2a, F082.7, F099.2, F099.9, F099.11, F059.1, F059.2b, F059.6c, F059.8, F059.9, F059.10, F070.1, F070.2, F070.3, F070.4, F070.5b, F076.3, F076.7, F076.8, F091.1a, F091.5, F091.7, F118.8, F118.9, F121.1a, F121.3b, F134.2, F134.8, F134.9, F134.10, F133.8, F056.2, F056.6, F056.8a, F056.9a, F069.1, F069.3, … (9 more) | `write-tickets` (check) then `build-ticket`, tests seen failing |
 | NOT-REVIEWED | 152 | F060.1, F060.2, F060.3, F061.1, F061.2, F061.3, F072.1a, F072.2a, F072.3, F072.4, F072.5, F074.1, F082.1a, F082.2a, F082.5, F082.7, F082.9, F099.8, F117.1, F117.2, F117.3, F117.4, F117.5, F117.6, F117.7a, F117.8, F117.9, F059.1, F059.2b, F059.2c, F059.3, F059.4b, F059.8, F059.9, F059.10, F070.1, F070.2, F070.3, F070.4, F070.5b, … (112 more) | `review-pr-bundle` |
 | NOT-SHIPPED | 35 | F061.3, F072.1a, F072.2a, F072.5, F059.10, F070.1, F070.2, F070.3, F076.4, F076.5, F076.6, F076.9, F076.10a, F076.11, F076.12, F058.1, F101.1, F101.2, F101.3, F101.4, F101.5, F101.6, F101.7, F101.8, F101.9, F101.10, F101.11, F101.14, F102.14, F102.18, F130.6b, F069.3, F057.5, F065.1, F065.4 | CI: `deploy-health` green on the merge commit |
-| NOT-SMOKED | 171 | F060.1, F060.2, F060.3, F061.1, F061.2, F061.3, F072.1a, F072.2a, F072.3, F072.4, F072.5, F074.1, F082.1a, F082.2a, F082.3, F082.4a, F082.5, F082.6, F082.7, F082.8, F082.9, F099.1, F099.2, F099.3, F099.4, F099.5, F099.6, F099.7, F099.8, F099.9, F099.10, F099.11, F099.12, F099.13, F117.1, F117.2, F117.3, F117.4, F117.5, F117.6, … (131 more) | CI: a `smoke-live` run that covers the route |
+| NOT-SMOKED | 174 | F060.1, F060.2, F060.3, F061.1, F061.2, F061.3, F072.1a, F072.2a, F072.3, F072.4, F072.5, F074.1, F082.1a, F082.2a, F082.3, F082.4a, F082.5, F082.6, F082.7, F082.8, F082.9, F099.1, F099.2, F099.3, F099.4, F099.5, F099.6, F099.7, F099.8, F099.9, F099.10, F099.11, F099.12, F099.13, F117.1, F117.2, F117.3, F117.4, F117.5, F117.6, … (134 more) | CI: a `smoke-live` run that covers the route |
 | NOT-LOOKED | 223 | F060.1, F060.2, F060.3, F061.1, F061.2, F061.3, F072.1a, F072.2a, F072.3, F072.4, F072.5, F074.1, F082.1a, F082.2a, F082.3, F082.4a, F082.5, F082.6, F082.7, F082.8, F082.9, F099.1, F099.2, F099.3, F099.4, F099.5, F099.6, F099.7, F099.8, F099.9, F099.10, F099.11, F099.12, F099.13, F117.1, F117.2, F117.3, F117.4, F117.5, F117.6, … (183 more) | `record-pm-review` (UAT Issue), after the rows above |
 
 ## Data problems
@@ -110,7 +110,7 @@
 - F118: unknown cells: Smoked 3
 - F121: unknown cells: Smoked 5
 - F134: unknown cells: Smoked 5
-- F058: unknown cells: Shipped 1, Smoked 4
+- F058: unknown cells: Shipped 1, Smoked 6
 - F078: unknown cells: Smoked 10
 - F080: unknown cells: Smoked 5
 - F100: unknown cells: Smoked 11
@@ -124,5 +124,6 @@
 - F030: unknown cells: Smoked 2
 - F057: unknown cells: Shipped 1, Smoked 1
 - F065: unknown cells: Shipped 2, Smoked 5
+- F077: unknown cells: Smoked 1
 - F081: unknown cells: Smoked 7
 - F103: unknown cells: Smoked 4
