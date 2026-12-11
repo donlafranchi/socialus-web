@@ -38,12 +38,13 @@
    "checked": "yes",
    "reviewed": "no",
    "shipped": "yes",
-   "smoked": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
-    1013
+    1013,
+    1683
    ],
-   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: yes, `page`, `page-private` and `you` were smoked green for all five personas on 2026-12-05 (3cc7ce2, run 47556190596) and 2026-12-06 (7545296, run 47687595545); `page` is where Started by shows. It looks for stray emails, not names [V gh run view]. It looks for stray emails, not names."
+   "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: yes, `page`, `page-private` and `you` were smoked green for all five personas on 2026-12-05 (3cc7ce2, run 47556190596) and 2026-12-06 (7545296, run 47687595545); `page` is where Started by shows. It looks for stray emails, not names [V gh run view]. It looks for stray emails, not names. Corrected 2026-12-11 to unknown: the smoke's `page` route opens /explore, not a Page, and signed-out runs see only 'not open near you' (#1683), so a green `page` run covers no Page screen [V]."
   },
   {
    "id": "3",

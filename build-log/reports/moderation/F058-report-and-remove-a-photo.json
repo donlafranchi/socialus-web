@@ -19,12 +19,13 @@
    "checked": "yes",
    "reviewed": "no",
    "shipped": "unknown",
-   "smoked": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
-    578
+    578,
+    1683
    ],
-   "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `sendReportAction` refuses signed-out callers and passes the member's words through for a Page and a post; the shop page and its posts carry the report control (#81, #82; #938 relabelled; #1184 added member posts) [V]. Checked: `[guards F058.1]` in `src/actions/report/f058-criteria.test.tsx` [V]. Reviewed: #81 and #82 carry no `Reviewed by:` [V]. Shipped: #81 and #82 (0007a1a, c2b1ce1) merged 2026-09-14, before the first deploy-health run (2026-09-16), so no run exists; #938 and #1184 green [V]. Smoked: yes, `smoke-live` 2026-12-06 on `main` 7545296 (and 12-05, 3cc7ce2) was green on `page` for member, stranger, ownerBusiness and operator, after the last building merge (#1184, 11-05); it loads the page, it sends no report [V]. Was no last week (11-29 run red on `page`)."
+   "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `sendReportAction` refuses signed-out callers and passes the member's words through for a Page and a post; the shop page and its posts carry the report control (#81, #82; #938 relabelled; #1184 added member posts) [V]. Checked: `[guards F058.1]` in `src/actions/report/f058-criteria.test.tsx` [V]. Reviewed: #81 and #82 carry no `Reviewed by:` [V]. Shipped: #81 and #82 (0007a1a, c2b1ce1) merged 2026-09-14, before the first deploy-health run (2026-09-16), so no run exists; #938 and #1184 green [V]. Smoked: yes, `smoke-live` 2026-12-06 on `main` 7545296 (and 12-05, 3cc7ce2) was green on `page` for member, stranger, ownerBusiness and operator, after the last building merge (#1184, 11-05); it loads the page, it sends no report [V]. Was no last week (11-29 run red on `page`). Corrected 2026-12-11 to unknown: the smoke's `page` route opens /explore, not a Page, and signed-out runs see only 'not open near you' (#1683), so a green `page` run covers no Page screen [V]."
   },
   {
    "id": "2",
@@ -71,13 +72,14 @@
    "checked": "yes",
    "reviewed": "no",
    "shipped": "yes",
-   "smoked": "yes",
+   "smoked": "unknown",
    "pm_looked": "no",
    "issues": [
     577,
-    833
+    833,
+    1683
    ],
-   "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: removal sets `photo_removed_at`, keeps `photo_url`, writes `report_decisions`; Page, share cards, Browse and the map read it (#151, #152, #779) [V grep]. Checked: `[guards F058.4]` in `tests/f058-remove-every-surface-db.test.ts` (DB test, not run locally today [A] it runs in CI; seen failing against five mutants in #912); the map marker in `useMapPages.test.ts` is partial [V]. Reviewed: #151, #152, #779 carry no `Reviewed by:`; #912 does [V]. Shipped: deploy-health green on 311a373, 1c1b0c9, a265d7c, 99c10e5 [V]. Smoked: yes, `page` and `explore` green on `main` 2026-12-06 (7545296) and `explore-map` green 2026-12-11 (ae6f491), all after the last building merge; the smoke removes no photo, it opens the screens that read the projection [V]. Was no last week (11-29 `page` red)."
+   "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: removal sets `photo_removed_at`, keeps `photo_url`, writes `report_decisions`; Page, share cards, Browse and the map read it (#151, #152, #779) [V grep]. Checked: `[guards F058.4]` in `tests/f058-remove-every-surface-db.test.ts` (DB test, not run locally today [A] it runs in CI; seen failing against five mutants in #912); the map marker in `useMapPages.test.ts` is partial [V]. Reviewed: #151, #152, #779 carry no `Reviewed by:`; #912 does [V]. Shipped: deploy-health green on 311a373, 1c1b0c9, a265d7c, 99c10e5 [V]. Smoked: yes, `page` and `explore` green on `main` 2026-12-06 (7545296) and `explore-map` green 2026-12-11 (ae6f491), all after the last building merge; the smoke removes no photo, it opens the screens that read the projection [V]. Was no last week (11-29 `page` red). Corrected 2026-12-11 to unknown: the smoke's `page` route opens /explore, not a Page, and signed-out runs see only 'not open near you' (#1683), so a green `page` run covers no Page screen [V]."
   },
   {
    "id": "5",

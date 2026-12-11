@@ -6960,9 +6960,9 @@
      "unknown": 1
     },
     "smoked": {
-     "yes": 2,
+     "yes": 0,
      "no": 0,
-     "unknown": 4
+     "unknown": 6
     },
     "pm_looked": {
      "yes": 0,
@@ -6983,18 +6983,20 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "unknown",
-     "smoked": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      578
+      578,
+      1683
      ],
-     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `sendReportAction` refuses signed-out callers and passes the member's words through for a Page and a post; the shop page and its posts carry the report control (#81, #82; #938 relabelled; #1184 added member posts) [V]. Checked: `[guards F058.1]` in `src/actions/report/f058-criteria.test.tsx` [V]. Reviewed: #81 and #82 carry no `Reviewed by:` [V]. Shipped: #81 and #82 (0007a1a, c2b1ce1) merged 2026-09-14, before the first deploy-health run (2026-09-16), so no run exists; #938 and #1184 green [V]. Smoked: yes, `smoke-live` 2026-12-06 on `main` 7545296 (and 12-05, 3cc7ce2) was green on `page` for member, stranger, ownerBusiness and operator, after the last building merge (#1184, 11-05); it loads the page, it sends no report [V]. Was no last week (11-29 run red on `page`).",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: `sendReportAction` refuses signed-out callers and passes the member's words through for a Page and a post; the shop page and its posts carry the report control (#81, #82; #938 relabelled; #1184 added member posts) [V]. Checked: `[guards F058.1]` in `src/actions/report/f058-criteria.test.tsx` [V]. Reviewed: #81 and #82 carry no `Reviewed by:` [V]. Shipped: #81 and #82 (0007a1a, c2b1ce1) merged 2026-09-14, before the first deploy-health run (2026-09-16), so no run exists; #938 and #1184 green [V]. Smoked: yes, `smoke-live` 2026-12-06 on `main` 7545296 (and 12-05, 3cc7ce2) was green on `page` for member, stranger, ownerBusiness and operator, after the last building merge (#1184, 11-05); it loads the page, it sends no report [V]. Was no last week (11-29 run red on `page`). Corrected 2026-12-11 to unknown: the smoke's `page` route opens /explore, not a Page, and signed-out runs see only 'not open near you' (#1683), so a green `page` run covers no Page screen [V].",
      "gaps": [
       "NOT-REVIEWED",
       "NOT-SHIPPED",
+      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 3,
+     "score": 2,
      "red": false
     },
     {
@@ -7056,18 +7058,20 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
       577,
-      833
+      833,
+      1683
      ],
-     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: removal sets `photo_removed_at`, keeps `photo_url`, writes `report_decisions`; Page, share cards, Browse and the map read it (#151, #152, #779) [V grep]. Checked: `[guards F058.4]` in `tests/f058-remove-every-surface-db.test.ts` (DB test, not run locally today [A] it runs in CI; seen failing against five mutants in #912); the map marker in `useMapPages.test.ts` is partial [V]. Reviewed: #151, #152, #779 carry no `Reviewed by:`; #912 does [V]. Shipped: deploy-health green on 311a373, 1c1b0c9, a265d7c, 99c10e5 [V]. Smoked: yes, `page` and `explore` green on `main` 2026-12-06 (7545296) and `explore-map` green 2026-12-11 (ae6f491), all after the last building merge; the smoke removes no photo, it opens the screens that read the projection [V]. Was no last week (11-29 `page` red).",
+     "note": "Reread 2026-12-11 [V]: no report-path, review-queue, moderation-lib or moderation-migration file changed on `main` since 2026-12-04 (git log); the f058 and f078 criteria tests and the map test pass today (31 tests) [V]. Built: removal sets `photo_removed_at`, keeps `photo_url`, writes `report_decisions`; Page, share cards, Browse and the map read it (#151, #152, #779) [V grep]. Checked: `[guards F058.4]` in `tests/f058-remove-every-surface-db.test.ts` (DB test, not run locally today [A] it runs in CI; seen failing against five mutants in #912); the map marker in `useMapPages.test.ts` is partial [V]. Reviewed: #151, #152, #779 carry no `Reviewed by:`; #912 does [V]. Shipped: deploy-health green on 311a373, 1c1b0c9, a265d7c, 99c10e5 [V]. Smoked: yes, `page` and `explore` green on `main` 2026-12-06 (7545296) and `explore-map` green 2026-12-11 (ae6f491), all after the last building merge; the smoke removes no photo, it opens the screens that read the projection [V]. Was no last week (11-29 `page` red). Corrected 2026-12-11 to unknown: the smoke's `page` route opens /explore, not a Page, and signed-out runs see only 'not open near you' (#1683), so a green `page` run covers no Page screen [V].",
      "gaps": [
       "NOT-REVIEWED",
+      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 3,
      "red": false
     },
     {
@@ -13128,9 +13132,9 @@
      "unknown": 0
     },
     "smoked": {
-     "yes": 2,
+     "yes": 1,
      "no": 1,
-     "unknown": 0
+     "unknown": 1
     },
     "pm_looked": {
      "yes": 0,
@@ -13173,17 +13177,19 @@
      "checked": "yes",
      "reviewed": "no",
      "shipped": "yes",
-     "smoked": "yes",
+     "smoked": "unknown",
      "pm_looked": "no",
      "issues": [
-      1013
+      1013,
+      1683
      ],
-     "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: yes, `page`, `page-private` and `you` were smoked green for all five personas on 2026-12-05 (3cc7ce2, run 47556190596) and 2026-12-06 (7545296, run 47687595545); `page` is where Started by shows. It looks for stray emails, not names [V gh run view]. It looks for stray emails, not names.",
+     "note": "[V 2026-12-11: scenario (last changed 2026-11-27), Issues, `guards` markers, smoke runs and git log reread; no commit on sign-in-you code or tests since 2026-11-19] the display name is collected at signup (OnboardingFlow, #497 review-skipped) and is what every peer-facing surface shows: a Page's 'Started by' line reads page_founder_public, which returns display_name only (migration 20260930180000, #249, no Reviewed by, deploy-health green on aba449d), and the following list shows display_name (get-member-follows.ts); signed out, F134 (#1278) hides the name entirely ('a neighbour'). Posts are by Pages, responses do not exist, the member profile is retired (#303). The 2026-11-12 signup rulings keep 'a first or display name', so the criterion stands. Checked: yes, tests/f077-display-name-db.test.ts marked [guards F077.2] (#1072, deploy-health green on a9d265d): the Started by read returns the display name and no legal-name column to the founder and a peer and nothing to a stranger; seen failing against a Page function that also returns legal_name. Reviewed: no, #497 skipped and #249 has none. Smoked: yes, `page`, `page-private` and `you` were smoked green for all five personas on 2026-12-05 (3cc7ce2, run 47556190596) and 2026-12-06 (7545296, run 47687595545); `page` is where Started by shows. It looks for stray emails, not names [V gh run view]. It looks for stray emails, not names. Corrected 2026-12-11 to unknown: the smoke's `page` route opens /explore, not a Page, and signed-out runs see only 'not open near you' (#1683), so a green `page` run covers no Page screen [V].",
      "gaps": [
       "NOT-REVIEWED",
+      "NOT-SMOKED",
       "NOT-LOOKED"
      ],
-     "score": 4,
+     "score": 3,
      "red": false
     },
     {
@@ -14203,9 +14209,9 @@
      "unknown": 15
     },
     "smoked": {
-     "yes": 5,
+     "yes": 3,
      "no": 12,
-     "unknown": 58
+     "unknown": 60
     },
     "pm_looked": {
      "yes": 0,
@@ -14314,9 +14320,9 @@
      "unknown": 3
     },
     "smoked": {
-     "yes": 7,
+     "yes": 6,
      "no": 24,
-     "unknown": 19
+     "unknown": 20
     },
     "pm_looked": {
      "yes": 0,
@@ -14352,9 +14358,9 @@
     "unknown": 35
    },
    "smoked": {
-    "yes": 53,
+    "yes": 50,
     "no": 210,
-    "unknown": 172
+    "unknown": 175
    },
    "pm_looked": {
     "yes": 0,
@@ -14919,8 +14925,10 @@
    "F134.6",
    "F134.7",
    "F134.10",
+   "F058.1",
    "F058.2",
    "F058.3",
+   "F058.4",
    "F058.5",
    "F058.6",
    "F078.2",
@@ -15005,6 +15013,7 @@
    "F065.3",
    "F065.4",
    "F065.5",
+   "F077.2",
    "F081.2",
    "F081.3",
    "F081.4",
@@ -15267,7 +15276,7 @@
   "F118: unknown cells: Smoked 3",
   "F121: unknown cells: Smoked 5",
   "F134: unknown cells: Smoked 5",
-  "F058: unknown cells: Shipped 1, Smoked 4",
+  "F058: unknown cells: Shipped 1, Smoked 6",
   "F078: unknown cells: Smoked 10",
   "F080: unknown cells: Smoked 5",
   "F100: unknown cells: Smoked 11",
@@ -15281,6 +15290,7 @@
   "F030: unknown cells: Smoked 2",
   "F057: unknown cells: Shipped 1, Smoked 1",
   "F065: unknown cells: Shipped 2, Smoked 5",
+  "F077: unknown cells: Smoked 1",
   "F081: unknown cells: Smoked 7",
   "F103: unknown cells: Smoked 4"
  ]
