@@ -1,28 +1,11 @@
-'use client'
+// Sign-in happens in the chat window, by phone and texted code (rule.sign-in-phone-and-code-only,
+// proposed 2026-12-09). The emailed code is gone. This address stays because every "sign in first"
+// link in the app points here: it opens the front door on the phone step, carrying where to go after.
+import { redirect } from 'next/navigation'
+import { safeNext } from '@/lib/safe-next'
 
-import { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
-import { SignInForm } from '@/components/auth/SignInForm'
-import { LINK_FAILED } from '@/lib/auth/link-failed'
-import { AuthCard } from '@/components/shell/AuthCard'
-
-function LoginInner() {
-  const searchParams = useSearchParams()
-  const next = searchParams.get('next')
-  // Only our own words: the query string is anyone's to write.
-  const initialError = searchParams.get('error') ? LINK_FAILED : null
-
-  return (
-    <AuthCard testId="auth-card">
-      <SignInForm next={next} initialError={initialError} />
-    </AuthCard>
-  )
-}
-
-export default function LoginPage() {
-  return (
-    <Suspense>
-      <LoginInner />
-    </Suspense>
-  )
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const { next } = await searchParams
+  const safe = safeNext(next, '')
+  redirect(safe && safe !== '/' ? `/?join=1&next=${encodeURIComponent(safe)}` : '/?join=1')
 }
