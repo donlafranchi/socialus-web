@@ -8,7 +8,7 @@
   "smoked",
   "pm_looked"
  ],
- "as_of": "2026-12-11",
+ "as_of": "2026-12-19",
  "features": [
   {
    "feature": "F114",
@@ -17,7 +17,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "builders-seed/F114-test-member-with-history.md",
    "n": 6,
    "totals": {
@@ -202,7 +202,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F060-start-without-opening-a-shop.md",
    "n": 5,
    "totals": {
@@ -375,7 +375,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F061-create-asks-one-question.md",
    "n": 3,
    "totals": {
@@ -501,7 +501,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F064-asks-for-what-isnt-built.md",
    "n": 5,
    "totals": {
@@ -662,7 +662,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F072-announce-with-a-time.md",
    "n": 6,
    "totals": {
@@ -930,7 +930,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F074-a-series-repeats.md",
    "n": 9,
    "totals": {
@@ -1190,7 +1190,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F082-rules-before-publish.md",
    "n": 10,
    "totals": {
@@ -1514,7 +1514,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F099-every-post-shows-a-picture.md",
    "n": 13,
    "totals": {
@@ -1898,7 +1898,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "create-posts/F117-a-wonder-asks-who-is-in.md",
    "n": 9,
    "totals": {
@@ -2172,7 +2172,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": true,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F044-inline-list-map-toggle.md",
    "n": 0,
    "totals": {
@@ -2333,7 +2333,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": true,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F045-filter-icon-and-sheet.md",
    "n": 4,
    "totals": {
@@ -2647,7 +2647,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": true,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F046-scroll-hides-the-bottom-nav.md",
    "n": 5,
    "totals": {
@@ -2880,7 +2880,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F059-browse-finds-the-neighbourhood.md",
    "n": 15,
    "totals": {
@@ -3390,7 +3390,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F063-someone-says-theyre-coming.md",
    "n": 4,
    "totals": {
@@ -3528,7 +3528,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F070-every-page-has-a-face.md",
    "n": 5,
    "totals": {
@@ -3724,7 +3724,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F076-metro-waitlist.md",
    "n": 18,
    "totals": {
@@ -4262,7 +4262,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F091-whats-happening-today-and-this-week.md",
    "n": 8,
    "totals": {
@@ -4494,7 +4494,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F092-narrowing-in-a-modal.md",
    "n": 6,
    "totals": {
@@ -4695,7 +4695,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": true,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F093-signed-out-sees-something-is-happening.md",
    "n": 0,
    "totals": {
@@ -4972,7 +4972,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F104-explore-ordered-by-towns.md",
    "n": 5,
    "totals": {
@@ -5153,7 +5153,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F105-look-from-a-typed-place.md",
    "n": 5,
    "totals": {
@@ -5334,7 +5334,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F113-thumbs-up-teaches-taste.md",
    "n": 9,
    "totals": {
@@ -5588,7 +5588,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F118-neighbours-open-their-town.md",
    "n": 12,
    "totals": {
@@ -5916,7 +5916,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F119-ask-bar-opens-the-page.md",
    "n": 9,
    "totals": {
@@ -6172,7 +6172,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F121-shelves-are-data.md",
    "n": 19,
    "totals": {
@@ -6639,7 +6639,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "explore-map/F134-visitors-read-everything.md",
    "n": 11,
    "totals": {
@@ -6935,7 +6935,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "moderation/F058-report-and-remove-a-photo.md",
    "n": 6,
    "totals": {
@@ -7134,7 +7134,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "moderation/F078-flagged-content-hides-itself.md",
    "n": 12,
    "totals": {
@@ -7503,7 +7503,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "moderation/F080-no-sensitive-photos.md",
    "n": 7,
    "totals": {
@@ -7741,7 +7741,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "moderation/F100-ai-first-pass-review.md",
    "n": 13,
    "totals": {
@@ -8109,7 +8109,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "moderation/F101-one-page-of-flagged-posts.md",
    "n": 15,
    "totals": {
@@ -8542,7 +8542,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "moderation/F102-poster-answers-first.md",
    "n": 22,
    "totals": {
@@ -9151,7 +9151,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F125-one-store-for-decisions-and-whys.md",
    "n": 14,
    "totals": {
@@ -9506,7 +9506,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F126-things-wait-on-the-conditions-they-need.md",
    "n": 9,
    "totals": {
@@ -9753,7 +9753,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F127-versions-are-plans-of-feature-slices.md",
    "n": 8,
    "totals": {
@@ -9972,7 +9972,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F128-how-we-work-lives-in-the-store.md",
    "n": 9,
    "totals": {
@@ -10221,7 +10221,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F129-what-socialus-can-and-cant-do.md",
    "n": 8,
    "totals": {
@@ -10439,7 +10439,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F130-a-concept-keeps-one-identity.md",
    "n": 10,
    "totals": {
@@ -10709,7 +10709,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F131-three-short-answers.md",
    "n": 9,
    "totals": {
@@ -10951,7 +10951,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F132-story-maps-in-the-store.md",
    "n": 8,
    "totals": {
@@ -11165,7 +11165,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F133-usage-counts-in-our-own-database.md",
    "n": 8,
    "totals": {
@@ -11391,7 +11391,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F135-run-history-for-repeated-routines.md",
    "n": 8,
    "totals": {
@@ -11609,7 +11609,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "ops/F137-themes-in-the-store.md",
    "n": 6,
    "totals": {
@@ -11794,7 +11794,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "page-editing/F056-owner-edits-shop.md",
    "n": 11,
    "totals": {
@@ -12149,7 +12149,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "page-editing/F069-non-business-pages-resolve-everywhere.md",
    "n": 4,
    "totals": {
@@ -12299,7 +12299,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "page-editing/F106-page-says-where-giveback-goes.md",
    "n": 6,
    "totals": {
@@ -12486,7 +12486,7 @@
    "area_source": "guess",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "sign-in-you/F030-newcomer-signs-up-and-lands.md",
    "n": 8,
    "totals": {
@@ -12721,7 +12721,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "sign-in-you/F057-you-shows-the-way-in.md",
    "n": 6,
    "totals": {
@@ -12909,7 +12909,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "sign-in-you/F065-someone-follows-something.md",
    "n": 6,
    "totals": {
@@ -13107,7 +13107,7 @@
    "area_source": "label",
    "gates": "none",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "sign-in-you/F077-display-name-public-legal-name-private.md",
    "n": 3,
    "totals": {
@@ -13334,7 +13334,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "sign-in-you/F081-one-signup-zip-sets-metro.md",
    "n": 20,
    "totals": {
@@ -13858,7 +13858,7 @@
    "area_source": "label",
    "gates": "launch",
    "retired": false,
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-19",
    "path": "sign-in-you/F103-the-zip-decides-the-market.md",
    "n": 7,
    "totals": {
