@@ -1,5 +1,5 @@
 {"schema": 1, "feature": "F080", "title": "no sensitive content in photos; the uploader confirms, a report hides", "area": "moderation", "area_source": "label",
- "gates": "launch", "retired": false, "as_of": "2026-12-11",
+ "gates": "launch", "retired": false, "as_of": "2026-12-19",
  "criteria": [
   {"id": "1a", "text": "No image of a child, an animal or pet, or anyone who can't fend for themselves is permitted; the uploader confirms a photo shows no children", "kind": ["behavior"], "status": "active",
    "built": "yes", "checked": "yes", "reviewed": "no", "shipped": "yes", "smoked": "unknown", "pm_looked": "no", "issues": [835],
