@@ -12,7 +12,7 @@ import { NotFoundError } from '../_lib/errors'
 const ME = '11111111-1111-1111-1111-111111111111'
 const METRO = '22222222-2222-2222-2222-222222222222'
 const ctx = { actingMemberId: ME } as never
-const input = { legalName: 'Maya Rivera', displayName: 'Maya', zip: '95819', adultConfirmed: true as const, metroId: METRO }
+const input = { displayName: 'Maya', zip: '95819', adultConfirmed: true as const, metroId: METRO }
 
 beforeEach(() => query.mockReset())
 
@@ -23,7 +23,8 @@ describe('memberSignupProfileSet', () => {
     const [sql, params] = query.mock.calls[0]!
     expect(sql).toMatch(/update public\.members/)
     expect(sql).toMatch(/adult_confirmed_at = now\(\)/)
-    expect(params).toEqual(['Maya Rivera', 'Maya', '95819', METRO, ME])
+    expect(params).toEqual(['Maya', '95819', METRO, ME])
+    expect(sql).not.toMatch(/legal_name/)
   })
 
   // [guards F103.5 partial: signup in an open market stores the market and the home town the zip decides, in the same write]
@@ -34,13 +35,13 @@ describe('memberSignupProfileSet', () => {
     expect(sql).toMatch(/home_market_key\s*=/)
     expect(sql).toMatch(/home_town\s*=/)
     expect(sql).toMatch(/home_town_geoid\s*=/)
-    expect(sql).toMatch(/public\.zip_home\(\$3\)/)
+    expect(sql).toMatch(/public\.zip_home\(\$2\)/)
   })
 
   it('a zip with no metro leaves home_metro_id empty rather than guessing', async () => {
     query.mockResolvedValue({ rowCount: 1, rows: [{ id: ME }] })
     await expect(memberSignupProfileSet(ctx, { ...input, metroId: null })).resolves.toEqual({ memberId: ME, metroId: null })
-    expect(query.mock.calls[0]![1]).toEqual(['Maya Rivera', 'Maya', '95819', null, ME])
+    expect(query.mock.calls[0]![1]).toEqual(['Maya', '95819', null, ME])
   })
 
   it('refuses without the 18+ confirmation', async () => {

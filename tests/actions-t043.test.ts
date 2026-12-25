@@ -61,6 +61,12 @@ describe('T043 — action layer scaffold structure', () => {
 })
 
 describe('T043 — handle derivation (pure)', () => {
+  it('makes a handle from the login id for a phone sign-in, which has no email', async () => {
+    const { handleFromId } = await import('../src/actions/_lib/handle-derivation')
+    expect(handleFromId('3F2A9C10-0000-4000-8000-000000000001')).toBe('member-3f2a9c10')
+    expect(handleFromId('3f2a9c10-0000-4000-8000-000000000001')).toMatch(/^[a-z0-9-]{4,30}$/)
+  })
+
   it('lowercases and strips non-alnum-hyphen', async () => {
     const { deriveHandleFromEmail } = await import('../src/actions/_lib/handle-derivation')
     expect(deriveHandleFromEmail('Maya.Sourdough+test@example.com')).toBe('maya-sourdough-test')

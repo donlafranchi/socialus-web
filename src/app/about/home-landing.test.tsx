@@ -1,8 +1,9 @@
-// `/` — Don's reviewed copy, word for word, the copywriter's final (2026-10-31); pending bits left out with a TODO.
+// About (was `/` until the chat front door) — Don's reviewed copy, word for word, the copywriter's final (2026-10-31); pending bits left out with a TODO.
 
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { render, screen, cleanup } from '@testing-library/react'
 import HomeLanding from './page'
+import { TEXT_PAGES } from '@/lib/text-pages'
 import { HOME, HOME_TODO } from '@/lib/home-landing'
 import { navHidden } from '@/components/shell/nav-hidden'
 
@@ -11,13 +12,13 @@ vi.mock('next/font/local', () => ({ default: () => ({ variable: '--font-landing'
 
 afterEach(cleanup)
 
-describe('the front door', () => {
+describe('About, the marketing page', () => {
   it('leads with the two-line headline and the primary action', () => {
     render(<HomeLanding />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(HOME.hero.lines.join(''))
     const ctas = screen.getAllByRole('link', { name: HOME_TODO.primaryCta })
     expect(ctas.length).toBe(3)
-    for (const a of ctas) expect(a.getAttribute('href')).toBe('/auth/login')
+    for (const a of ctas) expect(a.getAttribute('href')).toBe('/?join=1')
   })
 
   it('carries Don’s 2026-11-01 copy: Why SocialUs, Third spaces, the launch line, the hobby sentence', () => {
@@ -69,8 +70,14 @@ describe('the front door', () => {
     expect((container.textContent + imgs.map((i) => i.alt).join(' ')).toLowerCase()).not.toMatch(/neighbo/)
   })
 
-  it('hides the app’s own nav and footer', () => {
+  it('hides the app’s own nav and footer, as the chat front door does', () => {
+    expect(navHidden('/about')).toBe(true)
     expect(navHidden('/')).toBe(true)
     expect(navHidden('/explore')).toBe(false)
+  })
+
+  it('keeps the dedication that was About’s whole text', () => {
+    render(<HomeLanding />)
+    expect(screen.getByTestId('about-dedication').textContent).toBe(TEXT_PAGES.about.body[0])
   })
 })

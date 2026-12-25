@@ -27,7 +27,8 @@ export const dynamic = 'force-dynamic'
 
 const triggerPayloadSchema = z.object({
   authUserId: z.string().uuid(),
-  email: z.string().email(),
+  // Null for a phone sign-in (the trigger sends new.email as it is).
+  email: z.string().email().nullish(),
   handleSuggestion: z
     .string()
     .min(4)
@@ -94,7 +95,7 @@ export async function POST(req: NextRequest) {
   // Normalize: pass `undefined` to the handler if the trigger sent null.
   const handlerInput = {
     authUserId: parsed.authUserId,
-    email: parsed.email,
+    ...(parsed.email ? { email: parsed.email } : {}),
     ...(parsed.handleSuggestion ? { handleSuggestion: parsed.handleSuggestion } : {}),
     ...(parsed.displayName ? { displayName: parsed.displayName } : {}),
   }

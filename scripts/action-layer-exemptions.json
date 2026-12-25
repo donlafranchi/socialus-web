@@ -1,7 +1,13 @@
 [
   {
     "path": "src/app/api/internal/auth-before-user-created/route.ts",
-    "reason": "Supabase before-user-created hook receiver. POST performs no database writes — it verifies the webhook signature and returns an admit/reject verdict, so there is no action-layer call to route through. Revisit when Rule 2 gains a read-only route classification.",
+    "reason": "Supabase before-user-created hook receiver. POST performs no database writes \u2014 it verifies the webhook signature and returns an admit/reject verdict, so there is no action-layer call to route through. Revisit when Rule 2 gains a read-only route classification.",
+    "expires_at": "2027-03-01T00:00:00Z",
+    "follow_up_ticket": "T111"
+  },
+  {
+    "path": "src/app/api/phone-check/route.ts",
+    "reason": "The VoIP line-type check for a login adding a phone (#1662). POST performs no database writes: it looks a number up and returns allow or refuse. A route rather than a server action because the phone gate refuses this login's writes. Revisit when Rule 2 gains a read-only route classification.",
     "expires_at": "2027-03-01T00:00:00Z",
     "follow_up_ticket": "T111"
   }

@@ -135,6 +135,18 @@ describe.skipIf(!WRITABLE)('the anonymous waitlist, against real rows', () => {
     expect(err).toMatch(/one_identity/i)
   })
 
+  // #1662 — the chat window's waitlist by phone: a phone alone is an identity, once per number.
+  it('takes a row with a phone and nothing else, and refuses the same number twice', async () => {
+    const [ok, dup] = await inRollback(async (q) => {
+      const { a, b } = await metros(q)
+      const first = await attempt(q, 'metro_id, role, phone', '$1,$2,$3', [a, 'patron', '+15305550177'])
+      const second = await attempt(q, 'metro_id, role, phone', '$1,$2,$3', [b, 'creator', '+15305550177'])
+      return [first, second]
+    })
+    expect(ok).toBeNull()
+    expect(dup, 'one number waiting twice would be counted twice').toMatch(/phone_unique|duplicate/i)
+  })
+
   it('refuses a row carrying both', async () => {
     const err = await inRollback(async (q) => {
       const { a } = await metros(q)

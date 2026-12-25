@@ -106,4 +106,5 @@ export const HOME = {
   },
 }
 
-export const JOIN_HREF = '/auth/login'
+// Sign-up happens in the chat window at `/`, opened on the phone step.
+export const JOIN_HREF = '/?join=1'

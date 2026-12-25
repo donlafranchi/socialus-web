@@ -1,174 +1,82 @@
-// `/` is the signed-out front door (2026-10-26). A signed-in member never sees
-// it: the proxy sends them to Explore, so this page reads no session and stays
-// static. Look: Don's concept (2026-10-31) — warm off-white, terracotta, sage,
-// a dark footer — set in Family Type's Aime, Don's pick (2026-10-31).
+// `/` is the chat window, the one front door for everyone (guideline.onboarding-in-the-chat-window,
+// proposed 2026-12-09). The marketing page moved to /about. This page only decides who is looking:
+// a visitor, a login still to finish sign-up, or a member in an open or a closed town. The window
+// itself is ChatFrontDoor.
 
-import Link from 'next/link'
-import { ART, CONSENT_LINE, HOME, HOME_TODO, JOIN_HREF } from '@/lib/home-landing'
-import { aime, BTN, CanBlocks, EthosSpot, HEAD, HeroHeadline, PRIMARY, SECONDARY, WRAP } from '@/components/landing/landing-shared'
+import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase-server'
+import { ChatFrontDoor, type FrontDoorViewer } from '@/components/onboarding/ChatFrontDoor'
+import { visitorPrompts } from '@/lib/onboarding/front-door'
+import { marketForZip } from '@/lib/signup/zip-market'
+import { waitingCountFor } from '@/lib/metro/waitlist-counts'
+import { standingFromCombined } from '@/lib/metro/waitlist-standing'
+import { safeNext } from '@/lib/safe-next'
+import { countUse } from '@/lib/usage/count-use'
+import { PHONE_SIGNUP_DISPLAY_NAME } from '@/actions/_lib/handle-derivation'
 
-const CTA = { href: JOIN_HREF, label: HOME_TODO.primaryCta }
+export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: 'SocialUs' }
 
-export default function HomeLanding() {
+type Search = Promise<{ join?: string; next?: string }>
+
+async function whoIsLooking(): Promise<{ viewer: FrontDoorViewer; firstLook: boolean }> {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  const viewer = await viewerFor(supabase, user)
+  const member = viewer.kind === 'member-open' || viewer.kind === 'member-closed'
+  // F133 — the last sign-up step, once per member: their first look at the window after the card.
+  const firstLook = member && !!user && user.user_metadata?.welcomed !== true
+  if (firstLook) await countUse({ step: 'welcomed' }, user!.id)
+  return { viewer, firstLook }
+}
+
+type Server = Awaited<ReturnType<typeof createClient>>
+type User = Awaited<ReturnType<Server['auth']['getUser']>>['data']['user']
+
+async function viewerFor(supabase: Server, user: User): Promise<FrontDoorViewer> {
+  if (!user) return { kind: 'visitor' }
+
+  const builder = user.app_metadata?.builder === true
+  // F081 — a login made before phone sign-in adds a phone first, while the check is on (#707).
+  if (process.env.PHONE_VERIFICATION_REQUIRED === '1' && !user.phone_confirmed_at && !builder) return { kind: 'needs-phone' }
+
+  const { data } = await supabase.from('members').select('display_name, zip, adult_confirmed_at').eq('id', user.id).maybeSingle()
+  const m = data as { display_name: string | null; zip: string | null; adult_confirmed_at: string | null } | null
+  const signedUp = Boolean(m?.adult_confirmed_at) || user.user_metadata?.onboarded === true
+  if (!signedUp) {
+    // F133 — the first sign-up step a member can be counted at: signed in, with the card still to do.
+    await countUse({ step: 'signed_in' }, user.id)
+    // The placeholder name a phone sign-in starts with is not offered back as theirs.
+    const name = m?.display_name && m.display_name !== PHONE_SIGNUP_DISPLAY_NAME ? m.display_name : ''
+    return { kind: 'needs-profile', displayName: name }
+  }
+
+  // The market is read from the zip each visit, so a town that opens turns chat on with no step.
+  const market = m?.zip ? await marketForZip(supabase, m.zip) : null
+  if (!market) return { kind: 'member-open', town: null }
+  if (market.open) return { kind: 'member-open', town: market.name }
+  const waiting = await waitingCountFor(market.metroId)
+  return { kind: 'member-closed', market: { id: market.metroId, name: market.name }, standing: waiting === null ? null : standingFromCombined(waiting) }
+}
+
+export default async function FrontDoor({ searchParams }: { searchParams: Search }) {
+  const sp = await searchParams
+  const { viewer, firstLook } = await whoIsLooking()
+  const next = sp.next ? safeNext(sp.next, '') || null : null
+  // A write sent them to sign in; once they are a member, they go back to it.
+  if (next && (viewer.kind === 'member-open' || viewer.kind === 'member-closed')) redirect(next)
+
   return (
-    <div className={`landing ${aime.variable} min-h-full font-[family-name:var(--font-landing)] text-body`}>
-      <header className="border-b border-[var(--color-rule)]">
-        <nav aria-label="Primary" className={`${WRAP} flex items-center gap-8 py-4`}>
-          <Link href="/" className={`${HEAD} text-title-1 text-[var(--color-ink)]`}>
-            SocialUs
-          </Link>
-          <ul className="ml-auto hidden items-center gap-6 md:flex">
-            {HOME.nav.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="inline-flex min-h-tap items-center text-body-sm text-[var(--color-ink)] underline-offset-4 hover:underline">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Link href={CTA.href} className={`${PRIMARY} ml-auto md:ml-0`}>
-            {CTA.label}
-          </Link>
-        </nav>
-      </header>
-
-      <main>
-        <section className={`${WRAP} flex flex-col-reverse items-center gap-10 py-12 text-center md:flex-row md:gap-12 md:py-16 md:text-left`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized webp set; next/image adds nothing here */}
-          <img
-            src={ART.hero.src}
-            srcSet={ART.hero.srcSet}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            alt={ART.hero.alt}
-            width={ART.hero.width}
-            height={ART.hero.height}
-            fetchPriority="high"
-            className="h-auto w-full rounded-xs md:flex-1"
-          />
-          <div className="md:flex-1">
-            <HeroHeadline />
-            {HOME.hero.body.map((p, i) => (
-              <p key={p} className={`${i ? 'mt-4 font-semibold text-[var(--color-ink)]' : 'mt-6 text-[var(--color-ink-muted)]'} mx-auto max-w-read text-lede md:mx-0`}>
-                {p}
-              </p>
-            ))}
-            <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center md:justify-start">
-              <Link href={CTA.href} className={PRIMARY}>
-                {CTA.label}
-              </Link>
-              <a href="#what-you-can-do" className={SECONDARY}>
-                {HOME.hero.secondary}
-              </a>
-            </div>
-            <p className="mt-6 text-body-sm font-semibold text-[var(--color-ink-muted)]">{HOME.hero.launch}</p>
-          </div>
-        </section>
-
-        <EthosSpot className={`${WRAP} pt-4 text-center`} />
-
-        <section id="what-you-can-do" aria-labelledby="what-you-can-do-title" className="scroll-mt-4 py-12 md:py-16">
-          <div className={WRAP}>
-            <h2 id="what-you-can-do-title" className="sr-only">
-              {HOME.hero.secondary}
-            </h2>
-            <CanBlocks />
-            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized webp set; next/image adds nothing here */}
-            <img
-              src={ART.localBusinesses.src}
-              srcSet={ART.localBusinesses.srcSet}
-              sizes="(min-width: 1200px) 1100px, 100vw"
-              alt={ART.localBusinesses.alt}
-              width={ART.localBusinesses.width}
-              height={ART.localBusinesses.height}
-              loading="lazy"
-              className="mt-10 h-auto w-full rounded-xs"
-            />
-          </div>
-        </section>
-
-        <section id="why" className="scroll-mt-4 bg-white py-16 md:py-24">
-          <div className={`${WRAP} flex flex-col gap-8 text-center md:flex-row md:gap-16 md:text-left`}>
-            <h2 className={`${HEAD} text-section md:text-section-lg text-[var(--color-ink)] md:flex-1`}>{HOME.why.title}</h2>
-            <div className="mx-auto max-w-read md:mx-0 md:flex-1">
-              {HOME.why.body.map((p, i) => (
-                <p key={p} className={`${i ? 'mt-5' : 'font-semibold text-[var(--color-ink)]'} text-lede text-[var(--color-ink-muted)]`}>
-                  {p}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[var(--color-sage)] py-16 md:py-24">
-          <div className={`${WRAP} flex flex-col items-center gap-10 text-center md:flex-row md:gap-16 md:text-left`}>
-            <div className="max-w-read md:flex-1">
-              <h2 className={`${HEAD} text-section md:text-section-lg text-[var(--color-ink)]`}>{HOME.thirdSpaces.title}</h2>
-              {HOME.thirdSpaces.body.map((p, i) => (
-                <p key={p} className={`${i ? 'mt-5' : 'mt-6 font-semibold'} text-lede text-[var(--color-ink)]`}>
-                  {p}
-                </p>
-              ))}
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized webp set; next/image adds nothing here */}
-            <img
-              src={ART.thirdSpaces.src}
-              srcSet={ART.thirdSpaces.srcSet}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              alt={ART.thirdSpaces.alt}
-              width={ART.thirdSpaces.width}
-              height={ART.thirdSpaces.height}
-              loading="lazy"
-              className="h-auto w-full rounded-xs md:flex-1"
-            />
-          </div>
-        </section>
-
-        <section id="join" className="on-dark scroll-mt-4 bg-[var(--color-clay)] py-16 text-center md:py-24">
-          <div className={`${WRAP} max-w-read`}>
-            <h2 className={`${HEAD} text-section md:text-section-lg text-[var(--color-paper)]`}>{HOME.launch.title}</h2>
-            {HOME.launch.body.map((p) => (
-              <p key={p} className="mt-6 text-lede font-semibold text-[var(--color-paper)]">
-                {p}
-              </p>
-            ))}
-            <p className="mt-4 text-lede text-[var(--color-paper)]">{HOME.launch.outOfMarket}</p>
-            <Link href={CTA.href} className={`${BTN} mt-8 bg-white px-8 text-lede text-[var(--color-clay)] hover:bg-[var(--color-paper)]`}>
-              {CTA.label}
-            </Link>
-            {/* TODO(Don): consent line pending its final wording (see CONSENT_LINE). */}
-            {CONSENT_LINE && <p className="mt-4 text-body-sm text-[var(--color-paper)]">{CONSENT_LINE}</p>}
-          </div>
-        </section>
-      </main>
-
-      <footer className="on-dark bg-[var(--color-ink)] py-10 text-[var(--color-paper)]">
-        <div className={`${WRAP} flex flex-col gap-8 md:flex-row md:justify-between`}>
-          <div>
-            <p className={`${HEAD} text-title-1`}>SocialUs</p>
-            <p className="mt-1 text-body-sm text-[var(--color-ink-soft)]">{HOME.footer.line}</p>
-          </div>
-          <div className="flex gap-12">
-            <ul>
-              {HOME.nav.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="inline-flex min-h-tap items-center text-body-sm text-[var(--color-paper)] underline-offset-4 hover:underline">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ul>
-              {HOME.footer.links.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} prefetch={false} className="inline-flex min-h-tap items-center text-body-sm text-[var(--color-paper)] underline underline-offset-4">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </footer>
-    </div>
+    <ChatFrontDoor
+      key={viewer.kind}
+      viewer={viewer}
+      visitorPrompts={visitorPrompts()}
+      startWithSignUp={sp.join === '1' || Boolean(next)}
+      next={next}
+      markWelcomed={firstLook}
+    />
   )
 }

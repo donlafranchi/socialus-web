@@ -1,114 +1,123 @@
-// F081 criteria 1 and 5 across every screen of the live signup, in order: the email, the emailed 6-digit code,
-// the profile form, and the screen after it (open or waiting). The password screen at /auth/password is retired
-// (builder accounts only) and is not walked here.
+// F081 criteria 1 and 5 across every step of the live sign-up, in order, as it now runs in the chat window
+// (guideline.onboarding-in-the-chat-window, proposed 2026-12-09): the zip first (the PM, 2026-12-09), then in an
+// open town the phone, the texted 6-digit code, the one inline card, and the window after it. The password screen at /auth/password is
+// builder accounts only and is not walked here.
 
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor, cleanup, within } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { COPY } from '@/lib/copy'
-import { SignInForm } from '@/components/auth/SignInForm'
-import { OnboardingFlow, type OnboardingActions } from './OnboardingFlow'
+import { ChatFrontDoor, type FrontDoorViewer, type FrontDoorDeps } from './ChatFrontDoor'
+import type { SaveProfileResult } from '@/app/onboarding/actions'
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
+vi.mock('@/app/onboarding/actions', () => ({ completeOnboardingAction: vi.fn(), checkPhoneAction: vi.fn(), introPagesAction: vi.fn(async () => []), markWelcomedAction: vi.fn(), checkSignupZipAction: vi.fn(), joinWaitlistByPhoneAction: vi.fn() }))
+vi.mock('@/app/_actions/metro-waitlist-actions', () => ({ joinMetroWaitlistAction: vi.fn() }))
 
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
 })
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
-const auth = vi.hoisted(() => ({ signInWithOtp: vi.fn(), verifyEmailCode: vi.fn() }))
-vi.mock('@/hooks/useAuth', () => ({ useAuth: () => auth }))
-
-const assign = vi.fn()
-beforeEach(() => {
-  localStorage.clear()
-  auth.signInWithOtp.mockResolvedValue({ error: null })
-  auth.verifyEmailCode.mockResolvedValue({ error: null })
-  Object.defineProperty(window, 'location', { configurable: true, value: { ...window.location, assign } })
-})
-const actions = (res: Awaited<ReturnType<OnboardingActions['completeOnboarding']>>): OnboardingActions => ({
-  completeOnboarding: vi.fn(async () => res),
-})
 const OPEN = { ok: true as const, metro: { name: 'Sacramento' }, waiting: null }
 const WAITING = { ok: true as const, metro: null, waiting: { metroId: 'm-yuba', name: 'Yuba County, CA', town: null } }
+type Done = typeof OPEN | typeof WAITING
 
-/** The inputs a person can type into or tick, by what they are (a read-only copy kept for password managers is not one). */
+/** The inputs a person can type into or tick, by what they are. */
 function fields(root: HTMLElement) {
-  return [...root.querySelectorAll('input, select, textarea')].filter((el) => !(el as HTMLInputElement).readOnly).map((el) => {
+  return [...root.querySelectorAll('main input, main select, main textarea')].filter((el) => !(el as HTMLInputElement).readOnly).map((el) => {
     const i = el as HTMLInputElement
-    return i.type === 'checkbox' || i.type === 'radio' ? `${i.type}` : i.type === 'email' ? 'email' : i.id || i.name || i.type
+    return i.type === 'checkbox' || i.type === 'radio' ? `${i.type}` : i.id || i.name || i.type
   })
 }
 
-/** The live way in (the PM, 2026-10-18): the email, then the emailed 6-digit code. Signing in creates the account when the email is new. */
-async function liveScreens() {
+/** What the page renders after the card: the server reads the member again and picks the window. */
+const after = (res: Done): FrontDoorViewer =>
+  res.metro ? { kind: 'member-open', town: res.metro.name } : { kind: 'member-closed', market: { id: res.waiting!.metroId, name: res.waiting!.name }, standing: null }
+
+async function walk(res: Done) {
   const seen: { name: string; fields: string[]; text: string }[] = []
-  const view = render(<SignInForm next="/onboarding" />)
-  const snap = (name: string) => seen.push({ name, fields: fields(view.container), text: view.container.textContent ?? '' })
-  snap('email')
-  fireEvent.change(screen.getByTestId('email-input'), { target: { value: 'maya@example.test' } })
-  fireEvent.click(screen.getByTestId('submit-button'))
-  await screen.findByTestId('code-sent')
-  expect(auth.signInWithOtp).toHaveBeenCalledWith('maya@example.test', '/onboarding')
+  const phoneAuth = { sendCode: vi.fn(async () => ({ ok: true as const })), verifyCode: vi.fn(async () => ({ ok: true as const })) }
+  const saveProfile = vi.fn(async (): Promise<SaveProfileResult> => res)
+  let refreshed = 0
+  const checkZip = vi.fn(async () => ({ ok: true as const, open: true as const, name: 'Sacramento' }))
+  const deps: FrontDoorDeps = { phoneAuth, saveProfile, checkZip, refresh: () => void refreshed++, navigate: vi.fn() }
+  sessionStorage.clear()
+  const prompts = [{ label: 'Live music tonight', q: 'live music' }]
+
+  const view = render(<ChatFrontDoor viewer={{ kind: 'visitor' }} visitorPrompts={prompts} startWithSignUp deps={deps} />)
+  const snap = (name: string) => seen.push({ name, fields: fields(view.container), text: view.container.querySelector('main')?.textContent ?? '' })
+  snap('zip')
+  fireEvent.change(screen.getByTestId('signup-zip'), { target: { value: '95819' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+  await screen.findByTestId('phone-form')
+  snap('phone')
+  fireEvent.change(screen.getByLabelText(/phone number/i), { target: { value: '(916) 555-0134' } })
+  fireEvent.click(screen.getByRole('button', { name: /text me a code/i }))
+  await screen.findByTestId('code-form')
+  expect(phoneAuth.sendCode).toHaveBeenCalledWith('+19165550134')
   snap('code')
-  fireEvent.change(screen.getByTestId('code-input'), { target: { value: '123456' } })
-  await waitFor(() => expect(auth.verifyEmailCode).toHaveBeenCalledWith('maya@example.test', '123456'))
-  await waitFor(() => expect(assign).toHaveBeenCalledWith('/onboarding'))
+  fireEvent.change(screen.getByLabelText(/^code$/i), { target: { value: '123456' } })
+  fireEvent.click(screen.getByRole('button', { name: /verify/i }))
+  await waitFor(() => expect(refreshed).toBe(1))
   cleanup()
-  return seen
-}
 
-async function onboardingScreens(res: typeof OPEN | typeof WAITING) {
-  const a = actions(res)
-  const seen: { name: string; fields: string[]; text: string }[] = []
-  const phone = render(<OnboardingFlow actions={a} onNavigate={vi.fn()} />)
-  const form = await screen.findByTestId('onboarding-form')
-  seen.push({ name: 'profile', fields: fields(form), text: phone.container.textContent ?? '' })
-  fireEvent.change(screen.getByTestId('onboarding-legal-name'), { target: { value: 'Maya Rivera' } })
-  fireEvent.change(screen.getByTestId('onboarding-name'), { target: { value: 'Maya' } })
-  fireEvent.change(screen.getByTestId('onboarding-zip'), { target: { value: '95819' } })
-  const box = screen.getByTestId('onboarding-adult') as HTMLInputElement
+  const card = render(<ChatFrontDoor viewer={{ kind: 'needs-profile', displayName: '' }} visitorPrompts={prompts} deps={deps} />)
+  seen.push({ name: 'profile', fields: fields(card.container), text: card.container.querySelector('main')?.textContent ?? '' })
   const label = screen.getByTestId('onboarding-adult-label')
-  const boxStartedUnticked = !box.checked
-  fireEvent.click(box)
+  const boxStartedUnticked = !(screen.getByTestId('onboarding-adult') as HTMLInputElement).checked
+  await screen.findByTestId('onboarding-zip-known')
+  fireEvent.change(screen.getByTestId('onboarding-name'), { target: { value: 'Maya' } })
+  fireEvent.click(screen.getByTestId('onboarding-adult'))
   fireEvent.click(screen.getByTestId('onboarding-continue'))
-  await screen.findByTestId(res.metro ? 'onboarding-metro' : 'waitlist-market')
-  seen.push({ name: res.metro ? 'open' : 'waiting', fields: fields(phone.container), text: phone.container.textContent ?? '' })
+  await waitFor(() => expect(refreshed).toBe(2))
+  const labelText = label.textContent
+  const termsHref = within(label).getByRole('link', { name: 'Terms' }).getAttribute('href')
   cleanup()
-  return { seen, a, label, boxStartedUnticked }
+
+  const window = render(<ChatFrontDoor viewer={after(res)} visitorPrompts={prompts} deps={deps} />)
+  seen.push({ name: res.metro ? 'open' : 'waiting', fields: fields(window.container).filter((f) => f !== 'radio'), text: window.container.querySelector('main')?.textContent ?? '' })
+  cleanup()
+  return { seen, saveProfile, labelText, termsHref, boxStartedUnticked }
 }
 
-describe('F081.1 — signup collects four fields and the 18+ box, and verifies the email', () => {
-  // [guards F081.1 partial: the phone step waits on #707 — "every member is verified as a person" is built but switched off by PHONE_VERIFICATION_REQUIRED until its keys; that production requires email confirmation is a Supabase dashboard setting, outside the repo]
-  it('asks for the email, then its emailed code, then legal name, display name and zip with an unticked 18+ box beside the Terms; asks nothing else', async () => {
-    const live = await liveScreens()
-    expect(live.map((s) => [s.name, s.fields])).toEqual([
-      ['email', ['email']],
-      ['code', ['email-code']],
-    ])
-    const { seen, a, label, boxStartedUnticked } = await onboardingScreens(OPEN)
+describe('F081.1 — sign-up is the zip, then in an open town a phone, its texted code, and one card: display name and the 18+ box', () => {
+  // [guards F081.1 partial: the texted code is sent and checked by Supabase's phone provider (Twilio), switched on in its dashboard outside the repo]
+  it('asks the zip, then the phone, then its texted code, then display name with an unticked 18+ box beside the Terms; asks nothing else', async () => {
+    const { seen, saveProfile, labelText, termsHref, boxStartedUnticked } = await walk(OPEN)
     expect(seen.map((s) => [s.name, s.fields])).toEqual([
-      ['profile', ['onboarding-legal-name', 'onboarding-name', 'onboarding-zip', 'checkbox']],
+      ['zip', ['signup-zip']],
+      ['phone', ['phone-number']],
+      ['code', ['phone-code']],
+      ['profile', ['onboarding-name', 'checkbox']],
       ['open', []],
     ])
     expect(boxStartedUnticked).toBe(true)
-    expect(label.textContent?.replace(/’/g, "'").replace(/\s+/g, ' ').trim()).toBe("I'm 18 or older and agree to the Terms")
-    expect(within(label).getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms')
-    expect(a.completeOnboarding).toHaveBeenCalledWith({ legalName: 'Maya Rivera', displayName: 'Maya', zip: '95819', adultConfirmed: true })
+    expect(labelText?.replace(/’/g, "'").replace(/\s+/g, ' ').trim()).toBe("I'm 18 or older and agree to the Terms")
+    expect(termsHref).toBe('/terms')
+    expect(saveProfile).toHaveBeenCalledWith({ displayName: 'Maya', zip: '95819', adultConfirmed: true })
+  })
+
+  it('asks no email, no password and no legal name anywhere on the way', async () => {
+    const { seen } = await walk(OPEN)
+    for (const s of seen) {
+      expect(s.fields.join(' ')).not.toMatch(/email|password|legal/i)
+      expect(s.text).not.toMatch(/legal name|password|email/i)
+    }
   })
 })
 
 // The family of lines F081.5 forbids: anything promising not to sell member information.
 const NEVER_SELL = /\b(never|not|don['’]?t|do not|won['’]?t|will not)\s+(ever\s+)?(sell|share|rent|trade)\b|\bsell(ing)?\s+(your|member|personal)\b/i
 
-describe('F081.5 — the signup screen says what the app is for, and nothing about not selling member information', () => {
+describe('F081.5 — the sign-up card says what the app is for, and nothing about not selling member information', () => {
   // [guards F081.5]
-  it('the line is on the profile screen, word for word, and no screen of the live path carries a never-sell line', async () => {
-    const live = await liveScreens()
-    const open = await onboardingScreens(OPEN)
-    const waiting = await onboardingScreens(WAITING)
-    const screens = [...live, ...open.seen, ...waiting.seen]
-    expect(screens.filter((s) => s.text.includes(COPY.signupLine)).map((s) => s.name)).toEqual(['profile', 'profile'])
-    expect(screens.filter((s) => NEVER_SELL.test(s.text)).map((s) => s.name)).toEqual([])
+  it('the line is on the card, word for word, and no step of the live path carries a never-sell line', async () => {
+    const open = await walk(OPEN)
+    const waiting = await walk(WAITING)
+    const steps = [...open.seen, ...waiting.seen]
+    expect(steps.filter((s) => s.text.includes(COPY.signupLine)).map((s) => s.name)).toEqual(['profile', 'profile'])
+    expect(steps.filter((s) => NEVER_SELL.test(s.text)).map((s) => s.name)).toEqual([])
     expect(NEVER_SELL.test(COPY.signupLine)).toBe(false)
   })
 
