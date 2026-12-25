@@ -59,6 +59,10 @@ Files live only in Don's project repos (socialus-plan, socialus-ops, socialus-we
 - **Provenance is git.** `git log --grep F060` is everything built for that scenario. No registers here.
 - **No build-log file:** the PR body is the record (why, what changed, how it was checked). Git and PR bodies are the only history (socialus-plan ruling 2026-10-12).
 
+## Parked work (the PM, 2026-12-09)
+
+An issue labelled `parked`, in any repo, is an idea for later: never build, ticket, scope or pick it up, whatever else it says or however well it fits the work at hand. Feature ideas live in socialus-plan as `Later · …` Feature issues, written as a goal plus ordered slices from the smallest useful version to the most robust. The PM promotes one slice at a time; only that slice, as its own issue without `parked`, enters the pipeline.
+
 ## Before opening a ticket
 
 Classify it by `socialus-ops/process/PIPELINE.md`'s five kinds first: scenario, change, bug, process, chore. Only a scenario carries acceptance checks. If a change or bug starts needing acceptance checks, it's actually a scenario — stop and ask `socialus-plan` for one before ticketing it as anything else.
