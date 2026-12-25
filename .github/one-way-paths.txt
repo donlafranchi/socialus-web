@@ -19,3 +19,4 @@
 ^\.github/one-way-paths\.txt$                           # this list
 ^\.github/second-review-paths\.txt$                     # what needs a second review
 ^scripts/check-door\.cjs$                               # the door check itself
+^scripts/migrations-auto-apply\.cjs$                    # decides which migrations apply without the PM

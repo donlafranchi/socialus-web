@@ -144,13 +144,39 @@ describe('the workflow runs the guard before applying anything, and proves it ea
     expect(wfRaw).toMatch(/allow_multiple:[\s\S]*?type: boolean[\s\S]*?default: false/)
   })
 
-  it('can read the branch’s pull requests, and nothing more', () => {
-    expect(wfRaw).toMatch(/permissions:\s*\n\s*contents: read\s*\n\s*pull-requests: read/)
+  it('can read the branch’s pull requests, and only the failure comment writes', () => {
+    expect(wfRaw).toMatch(/\npermissions:\s*\n\s*contents: read\s*\n\s*pull-requests: read\s*\n/)
+    expect(wfRaw.match(/pull-requests: write/g)).toHaveLength(1)
+    expect(wfRaw).toMatch(/tell-on-failure:[\s\S]*?permissions:\s*\n\s*pull-requests: write/)
   })
 
-  it('is started by hand only: workflow_dispatch, no push, pull_request or merge_group', () => {
-    const on = wfRaw.slice(wfRaw.indexOf('\non:'), wfRaw.indexOf('\nconcurrency:'))
+  // Option A (the PM, 2026-12-05, #1648): by hand, or by itself after CI; never on a push, a schedule or a PR event.
+  it('is started by hand or after CI only: workflow_dispatch and workflow_run of CI', () => {
+    const on = wfRaw.slice(wfRaw.indexOf('\non:'), wfRaw.indexOf('\npermissions:'))
     expect(on).toMatch(/workflow_dispatch/)
-    expect(on).not.toMatch(/\b(push|pull_request|pull_request_target|merge_group|schedule|workflow_run)\b/)
+    expect(on).toMatch(/workflow_run:\s*\n\s*workflows: \[CI\]\s*\n\s*types: \[completed\]/)
+    expect(on).not.toMatch(/\b(push|pull_request|pull_request_target|merge_group|schedule)\b/)
+  })
+
+  it('applies by itself only when the decision from main says so', () => {
+    expect(wfRaw).toMatch(/apply:\s*\n\s*name: Apply to socialus-db\s*\n\s*needs: decide\s*\n\s*if: \$\{\{ !cancelled\(\) && \(github\.event_name == 'workflow_dispatch' \|\| needs\.decide\.outputs\.apply == 'true'\) \}\}/)
+    expect(wfRaw).toMatch(/decide:[\s\S]*?ref: \$\{\{ github\.event\.repository\.default_branch \}\}[\s\S]*?migrations-auto-apply\.cjs/)
+  })
+
+  it('takes only the migration files from the branch on the automatic path', () => {
+    expect(wfRaw).toMatch(/git checkout "\$SHA" -- 'supabase\/migrations\/\*\.sql'\n/)
+  })
+
+  it('finishes quietly when a second CI run finds the migration already applied', () => {
+    expect(wfRaw).toMatch(/echo "done=true" >> "\$GITHUB_OUTPUT"/)
+    expect(wfRaw).toMatch(/name: Push migrations\s*\n\s*if: steps\.pending\.outputs\.done != 'true'/)
+  })
+
+  it('comments only on a real failure, not a cancelled run', () => {
+    expect(wfRaw).toMatch(/needs\.apply\.result == 'failure'/)
+  })
+
+  it('still asks the PM to type "apply" when run by hand', () => {
+    expect(wfRaw).toMatch(/name: Check the confirmation\s*\n\s*if: github\.event_name == 'workflow_dispatch'/)
   })
 })
