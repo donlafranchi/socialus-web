@@ -63,6 +63,7 @@
   "src/lib/home-landing.ts | \"near you\" or \"nearby\" | Illustration of friends sharing coffee at a picnic table in a park, with a community garden, string lights, bikes and a dog nearby.",
   "src/lib/knowledge/v2.ts | hustle word | Every record carries a domain; a node sits under a parent exactly one level up in its framework. The PM's key edits every domain; a department key only its own.",
   "src/lib/notify/push/copy.ts | \"near you\" or \"nearby\" | This weekend near you",
+  "src/lib/onboarding/front-door.ts | \"near you\" or \"nearby\" | Christmas tree farms nearby",
   "src/lib/signup-policy.ts | em dash | Please sign up with a permanent email address — temporary inboxes are not accepted.",
   "src/lib/unclaimed/samples.ts | \"near you\" or \"nearby\" | Local rate at {name} this month: 10% off your first repair for people nearby.",
   "src/lib/waitlist/journey.ts | \"near you\" or \"nearby\" | People nearby can find what you make, teach or organize. All optional.",

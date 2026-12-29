@@ -21,8 +21,9 @@ const VISITOR = 'b4000000-0000-4000-8000-000000000262'
 const PAGE = 'c4000000-0000-4000-8000-000000000262'
 const ANCHOR = 'd4000000-0000-4000-8000-000000000262'
 const POST = 'e4000000-0000-4000-8000-000000000262'
-const START = '2026-12-11T02:00:00.000Z'
-const END = '2026-12-11T04:00:00.000Z'
+// Relative, because Explore drops what has ended: a fixed date fails once it passes.
+const START = new Date(Date.now() + 24 * 3_600_000).toISOString()
+const END = new Date(Date.now() + 26 * 3_600_000).toISOString()
 
 let pool: Pool
 let client: PoolClient

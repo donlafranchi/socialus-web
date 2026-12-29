@@ -23,8 +23,10 @@ const B = 'b2000000-0000-4000-8000-000000000852'
 const ZIP = '95746'
 const ROOT = resolve(__dirname, '..')
 
-// The only code that reads members.zip: signup writes it, You shows the member their own, the zip change writes it.
+// The only code that reads members.zip: signup writes it, You shows the member their own, the zip change writes it,
+// and the front door turns the signed-in member's own zip into their town (#1662), never rendering it.
 const ZIP_READERS = new Set([
+  'src/app/page.tsx',
   'src/actions/member/signup-profile-set.ts',
   'src/actions/member/zip-set.ts',
   'src/app/you/page.tsx',
