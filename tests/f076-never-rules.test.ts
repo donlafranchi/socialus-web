@@ -156,6 +156,7 @@ const LIVE_COUNT_READERS = [
   'src/actions/metro/waitlist-join.ts',
   'src/actions/metro/waitlist-join-anonymous.ts',
   'src/actions/metro/waitlist-journey-join.ts',
+  'src/actions/metro/waitlist-phone-join.ts', // moves the count, returns none (#1662)
   'src/lib/metro/waitlist-counts.ts',
   'src/lib/metro/waitlist-standing.ts',
 ]

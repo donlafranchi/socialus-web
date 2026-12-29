@@ -1,5 +1,7 @@
 # Knowledge store v2 seed (prepared 2026-11-29; nothing proposed, committed or imported)
 
+**As of 2026-12-05** · Source: hand-written · Maintained by: hand (set by tend-docs from the last commit date; the owner confirms on next edit)
+
 **Counts:** guides.json 71 (34 principle incl. 16 other live or proposed PH-*, 22 rule, 15 practice) · ontology.json 52 concepts (33 domain, 19 the model itself) · trees.json 53 nodes (waitlist 23, Know your Page owner 30) · asks.json 17 · coverage.tsv 255 DROP rows (73 covered, 182 uncovered). Rebuild and check: `python3 _build.py` (JSON parses, slugs and links resolve, parent one level up, text ≤140, each KEEP/MERGE id in exactly one `was`).
 
 **Where the 45 KEEP-AS went:** 34 to guides.json (D-0437 and D-0451 became rules), 9 to ontology.json as noun concepts (concept.member, page-member, post, proposal, venue, market, market-ring, ask, page-owner). Concept KEEPs that stated a relation were folded into nouns: e.g. "page-post-event" is concept.post + concept.event. Merge targets PH-0013/20/21/22/33/34/36/37/38/39/40/44/47/48 and the 5 practice.* targets are in guides.json with merged ids in `was`. `philosophy.*` slugs became `principle.*`.

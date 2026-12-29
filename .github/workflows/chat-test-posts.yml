@@ -1,0 +1,50 @@
+# #1666 Test posts for the chat agent on production: list, add or remove. Run from the GitHub iOS app:
+# Actions → Chat test posts → Run workflow. Writes go through the same handler as a member's post.
+name: Chat test posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'list, add or remove'
+        required: true
+        type: choice
+        options: [list, add, remove]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chat-test-posts
+  cancel-in-progress: false
+
+jobs:
+  posts:
+    name: Chat test posts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the database connection string
+        id: dburl
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          url="$(bash scripts/supabase-db-url.sh)"
+          echo "::add-mask::$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Run
+        env:
+          DATABASE_URL: ${{ steps.dburl.outputs.url }}
+          ACTION: ${{ inputs.action }}
+        run: npx tsx scripts/chat-test-posts.ts "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
