@@ -616,6 +616,7 @@
     ],
     "serves_by": [
       "principle.people-organize-to-shape-their-future",
+      "principle.engine-for-cooperation",
       "principle.real-relationships-in-real-life",
       "principle.local-money-stays-local",
       "principle.you-choose",
@@ -626,6 +627,23 @@
       "principle.encourage-decency"
     ],
     "was": [],
+    "domain": "building"
+  },
+  {
+    "slug": "principle.engine-for-cooperation",
+    "kind": "principle",
+    "name": "An engine for cooperation",
+    "holds": null,
+    "status": "provisional",
+    "text": "An engine for cooperation: people creating together, economically and socially.",
+    "why": "The PM, 2026-12-08: the why behind what we build and where it is headed, kept apart from how collaboration is built (forkable businesses stay feature requests). Replaces the plan's never-moved 'two things' line (local discovery, and an engine for cooperation, collaboration and community development).",
+    "other_names": [
+      "economic engine",
+      "social engine",
+      "two halves",
+      "engine for cooperation"
+    ],
+    "awaiting": "PM approval with operator key",
     "domain": "building"
   },
   {
