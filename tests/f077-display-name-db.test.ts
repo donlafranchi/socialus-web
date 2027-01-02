@@ -95,7 +95,7 @@ describe('F077 criterion 2 — the display name, never the legal name', () => {
       expect(JSON.stringify(rows), sub).not.toContain(LEGAL)
     }
 
-    // The following list reads display_name, and the legal name is read only by the signup gate and profile form.
+    // The following list reads display_name, and the legal name is read only by the operators' report queue (sign-up no longer asks it).
     const follows = readFileSync(join(ROOT, 'src/lib/follows/get-member-follows.ts'), 'utf8')
     expect(follows).toMatch(/select\('id, handle, display_name/)
     expect(follows).not.toMatch(/legal_?name/i)
@@ -105,13 +105,7 @@ describe('F077 criterion 2 — the display name, never the legal name', () => {
       .sort()
     expect(readers).toEqual([
       'src/app/admin/reports/ReportEntry.tsx',
-      'src/lib/auth/legal-name.ts',
-      'src/app/onboarding/page.tsx',
-      'src/components/onboarding/OnboardingFlow.tsx',
       'src/lib/admin/reports-queue.ts',
-      'src/lib/signup/profile.ts',
-      'src/proxy.ts',
-      'src/actions/member/signup-profile-set.ts',
     ].sort())
   })
 })

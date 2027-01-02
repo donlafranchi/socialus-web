@@ -1,19 +1,18 @@
-// #222 (F081) — signup collects exactly four fields, plus the 18+ box.
+// Sign-up collects display name and zip, plus the 18+ box. No legal name (concept.member).
 
 import { describe, it, expect } from 'vitest'
 import { validateSignupProfile } from './profile'
 
-const ok = { legalName: 'Maya Rivera', displayName: 'Maya', zip: '95819', adultConfirmed: true }
+const ok = { displayName: 'Maya', zip: '95819', adultConfirmed: true }
 
 describe('validateSignupProfile', () => {
-  it('accepts the four fields and the 18+ confirmation, trimmed', () => {
-    expect(validateSignupProfile({ ...ok, legalName: '  Maya Rivera ', displayName: ' Maya ' })).toEqual({ ok: true, value: ok })
+  it('accepts the two fields and the 18+ confirmation, trimmed', () => {
+    expect(validateSignupProfile({ ...ok, displayName: ' Maya ', zip: ' 95819 ' })).toEqual({ ok: true, value: ok })
   })
 
-  it('wants a legal name of at least two characters', () => {
-    expect(validateSignupProfile({ ...ok, legalName: ' ' })).toMatchObject({ ok: false, field: 'legalName' })
-    expect(validateSignupProfile({ ...ok, legalName: 'M' })).toMatchObject({ ok: false, field: 'legalName' })
-    expect(validateSignupProfile({ ...ok, legalName: 'x'.repeat(121) })).toMatchObject({ ok: false, field: 'legalName' })
+  it('asks for no legal name, and keeps none that is sent', () => {
+    const res = validateSignupProfile({ ...ok, legalName: 'Maya Rivera' } as typeof ok)
+    expect(res).toEqual({ ok: true, value: ok })
   })
 
   it('wants a display name of 1–60 characters', () => {
@@ -29,7 +28,7 @@ describe('validateSignupProfile', () => {
     expect(validateSignupProfile({ ...ok, adultConfirmed: false })).toMatchObject({ ok: false, field: 'adultConfirmed' })
   })
 
-  it('reports the first problem in the order the screen asks', () => {
-    expect(validateSignupProfile({ legalName: '', displayName: '', zip: '', adultConfirmed: false })).toMatchObject({ field: 'legalName' })
+  it('reports the first problem in the order the card asks', () => {
+    expect(validateSignupProfile({ displayName: '', zip: '', adultConfirmed: false })).toMatchObject({ field: 'displayName' })
   })
 })

@@ -23,7 +23,6 @@ import { Client } from 'pg'
 import { getHandler, groupCreate, groupActivate, memberSignupProfileSet } from '../../src/actions'
 import { resolveActionContext } from '../../src/lib/action-context'
 import { RULES_VERSION } from '../../src/lib/creator-rules'
-import { NAMED_COOKIE } from '../../src/lib/auth/legal-name'
 
 const need = (name: string) => {
   const v = process.env[name]?.trim()
@@ -62,9 +61,9 @@ async function member(i: number): Promise<string> {
   if (!(await one(`select 1 from public.members where id = $1`, [id]))) {
     await getHandler('member.create')!(ctx('self-bootstrap'), { authUserId: id, email: email(i), handleSuggestion: `load-member-${pad(i)}`, displayName: `Load ${pad(i)}` })
   }
-  // Onboarding, as /onboarding saves it: without a legal name every page sends a member there first.
-  if (!(await one(`select 1 from public.members where id = $1 and legal_name is not null`, [id]))) {
-    await memberSignupProfileSet(ctx(id), { legalName: `Load Member ${pad(i)}`, displayName: `Load ${pad(i)}`, zip: '95817', adultConfirmed: true, metroId: null })
+  // Sign-up, as the front door's card saves it.
+  if (!(await one(`select 1 from public.members where id = $1 and adult_confirmed_at is not null`, [id]))) {
+    await memberSignupProfileSet(ctx(id), { displayName: `Load ${pad(i)}`, zip: '95817', adultConfirmed: true, metroId: null })
   }
   return id
 }
@@ -97,12 +96,7 @@ async function cookieFor(i: number): Promise<string> {
   })
   const { error } = await sb.auth.signInWithPassword({ email: email(i), password: password(i) })
   if (error) throw new Error(`sign-in ${email(i)}: ${error.message}`)
-  const session = [...jar].map(([n, v]) => `${n}=${v}`).join('; ')
-  // A browser keeps the cookie the app sets after its legal-name check and skips the check from then on;
-  // without it every signed-in request in the run would pay a lookup no member pays.
-  const res = await fetch(BASE + '/explore', { headers: { Cookie: session }, redirect: 'manual' })
-  const named = res.headers.getSetCookie().map((c) => c.split(';')[0]!).find((c) => c.startsWith(`${NAMED_COOKIE}=`))
-  return named ? `${session}; ${named}` : session
+  return [...jar].map(([n, v]) => `${n}=${v}`).join('; ')
 }
 
 function actionIds(): Record<'heart' | 'report', string> {

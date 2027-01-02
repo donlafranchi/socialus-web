@@ -21,7 +21,7 @@ const RUNNABLE = requireRunnable({
 })
 
 const h = vi.hoisted(() => ({ client: null as unknown, user: null as { id: string } | null }))
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
 vi.mock('@/lib/supabase-server', async () => {
   const { pgSupabase: make } = await import('./support/pg-supabase')
   return { createClient: async () => make(h.client as PoolClient, () => h.user) }
@@ -29,7 +29,8 @@ vi.mock('@/lib/supabase-server', async () => {
 // The count is an hour-cached Next read (unstable_cache); it has no bearing on where anyone waits.
 vi.mock('@/lib/metro/waitlist-counts', () => ({ waitingCountFor: async () => null }))
 
-import { OnboardingFlow } from '@/components/onboarding/OnboardingFlow'
+import { useState } from 'react'
+import { ChatFrontDoor, type FrontDoorViewer } from '@/components/onboarding/ChatFrontDoor'
 import { ZipChange } from '@/components/member/ZipChange'
 import { changeZipAction } from '@/app/_actions/zip-actions'
 import { joinMetroWaitlistAction } from '@/app/_actions/metro-waitlist-actions'
@@ -90,13 +91,44 @@ afterAll(async () => {
   await pool.end()
 })
 
+/** The chat window's sign-up card, then the window the page renders after it: an open town (chat on) or a
+ *  closed one (the waitlist). The page decides that from the member it reads again; here, from what the card
+ *  saved, which is the same zip → market lookup. */
+function SignUpThenWindow() {
+  const [viewer, setViewer] = useState<FrontDoorViewer>({ kind: 'needs-profile', displayName: '' })
+  return (
+    <ChatFrontDoor
+      key={viewer.kind}
+      viewer={viewer}
+      visitorPrompts={[]}
+      deps={{
+        onJoinWaitlist: joinMetroWaitlistAction,
+        navigate: vi.fn(),
+        refresh: vi.fn(),
+        saveProfile: async (input) => {
+          const { completeOnboardingAction } = await import('@/app/onboarding/actions')
+          const res = await completeOnboardingAction(input)
+          if (res.ok)
+            setTimeout(() =>
+              setViewer(
+                res.metro
+                  ? { kind: 'member-open', town: res.metro.name }
+                  : { kind: 'member-closed', market: { id: res.waiting!.metroId, name: res.waiting!.name }, standing: null },
+              ),
+            )
+          return res
+        },
+      }}
+    />
+  )
+}
+
 function signUpScreen(as: string) {
   h.user = { id: as }
-  return render(<OnboardingFlow onNavigate={vi.fn()} onJoinWaitlist={joinMetroWaitlistAction} />)
+  return render(<SignUpThenWindow />)
 }
 
 function submit(zip: string) {
-  fireEvent.change(screen.getByTestId('onboarding-legal-name'), { target: { value: 'Maya Rivera' } })
   fireEvent.change(screen.getByTestId('onboarding-name'), { target: { value: 'Maya' } })
   fireEvent.change(screen.getByTestId('onboarding-zip'), { target: { value: zip } })
   fireEvent.click(screen.getByTestId('onboarding-adult'))
@@ -111,12 +143,11 @@ function expectNothingToPick(root: HTMLElement) {
 
 // Every file the signup path runs through: the screens, the actions, the lookup, the handler.
 const SIGNUP_PATH = [
-  'src/components/auth/EmailFirstSignup.tsx',
-  'src/components/onboarding/OnboardingFlow.tsx',
+  'src/app/page.tsx',
+  'src/components/onboarding/ChatFrontDoor.tsx',
+  'src/components/onboarding/ProfileCard.tsx',
   'src/components/onboarding/PhoneVerifyStep.tsx',
-  'src/app/onboarding/page.tsx',
   'src/app/onboarding/actions.ts',
-  'src/app/onboarding/phone-actions.ts',
   'src/lib/signup/profile.ts',
   'src/lib/signup/zip-market.ts',
   'src/actions/member/signup-profile-set.ts',
@@ -136,7 +167,7 @@ describe.skipIf(!RUNNABLE)('F081.3 / F103.3 — the zip decides, nobody picks', 
     expect(screen.getByTestId('onboarding-zip')).toHaveValue('') // no pre-filled default
     expectNothingToPick(open.container)
     submit('95746')
-    expect(await screen.findByTestId('onboarding-metro', {}, { timeout: 10_000 })).toHaveTextContent('You’re in Sacramento')
+    expect(await screen.findByTestId('member-open', {}, { timeout: 10_000 })).toHaveTextContent('You’re in Sacramento')
     expectNothingToPick(open.container)
     expect(await member(OPEN)).toMatchObject({ zip: '95746', home_market_key: 'sacramento', home_metro_id: sacMetro })
     cleanup()
@@ -144,7 +175,7 @@ describe.skipIf(!RUNNABLE)('F081.3 / F103.3 — the zip decides, nobody picks', 
     const waiting = signUpScreen(WAIT)
     submit('10001')
     expect(await screen.findByTestId('waitlist-market', {}, { timeout: 10_000 })).toHaveTextContent('New York County, NY')
-    expect(screen.queryByTestId('onboarding-metro')).toBeNull()
+    expect(screen.queryByTestId('member-open')).toBeNull()
     expect(waiting.container.querySelectorAll('select, datalist')).toHaveLength(0)
     expect(screen.queryByRole('combobox')).toBeNull()
     expect(await member(WAIT)).toMatchObject({ zip: '10001', home_market_key: 'county-36061', home_metro_id: null, home_town: null })
@@ -219,7 +250,7 @@ describe.skipIf(!RUNNABLE)('F081.4 — nobody picks a market at signup; the zip 
     const signup = signUpScreen(MOVER)
     expectNothingToPick(signup.container)
     submit('95746')
-    await screen.findByTestId('onboarding-metro', {}, { timeout: 10_000 })
+    await screen.findByTestId('member-open', {}, { timeout: 10_000 })
     expectNothingToPick(signup.container)
     expect(await member(MOVER)).toMatchObject({ zip: '95746', home_market_key: 'sacramento', home_town: 'Granite Bay' })
     cleanup()
@@ -241,7 +272,7 @@ describe.skipIf(!RUNNABLE)('F081.6 — signup neither asks nor records whether t
   // [guards F081.6]
   it('no field, control or string on the signup screens asks it, the handler takes no such input, and a signup writes no such column', async () => {
     const { memberSignupProfileSetInput } = await import('@/actions/member/signup-profile-set')
-    expect(Object.keys(memberSignupProfileSetInput.shape).sort()).toEqual(['adultConfirmed', 'displayName', 'legalName', 'metroId', 'zip'])
+    expect(Object.keys(memberSignupProfileSetInput.shape).sort()).toEqual(['adultConfirmed', 'displayName', 'metroId', 'zip'])
 
     const before = await member(PLAIN)
     const view = signUpScreen(PLAIN)
@@ -252,14 +283,14 @@ describe.skipIf(!RUNNABLE)('F081.6 — signup neither asks nor records whether t
       return [root.textContent ?? '', ...controls].filter((s) => MAKE_OR_FIND.test(s))
     }
     expect(asks(view.container)).toEqual([])
-    expect(view.container.querySelectorAll('input')).toHaveLength(4)
+    expect(view.container.querySelectorAll('main input')).toHaveLength(3)
     submit('95819')
-    await screen.findByTestId('onboarding-metro', {}, { timeout: 10_000 })
+    await screen.findByTestId('member-open', {}, { timeout: 10_000 })
     expect((view.container.textContent ?? '').match(MAKE_OR_FIND)).toBeNull()
 
     const after = await member(PLAIN)
     const changed = Object.keys(after).filter((k) => JSON.stringify(after[k]) !== JSON.stringify(before[k]))
-    const SIGNUP_COLUMNS = ['legal_name', 'display_name', 'zip', 'adult_confirmed_at', 'home_metro_id', 'home_market_key', 'home_town', 'home_town_geoid', 'updated_at']
+    const SIGNUP_COLUMNS = ['display_name', 'zip', 'adult_confirmed_at', 'home_metro_id', 'home_market_key', 'home_town', 'home_town_geoid', 'updated_at']
     expect(changed.filter((k) => !SIGNUP_COLUMNS.includes(k))).toEqual([])
     expect(changed).toContain('zip')
   }, 60_000)

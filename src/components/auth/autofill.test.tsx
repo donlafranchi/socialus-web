@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
-import { SignInForm } from './SignInForm'
 import { EmailFirstSignup, type EmailFirstDeps } from './EmailFirstSignup'
 import { LAST_EMAIL_KEY } from '@/lib/auth/remembered-email'
 
-// #332 — sign-in remembers the email and lets password managers do their job.
+// #332 — the password screen (builder accounts only, for automated checks) remembers the email and lets
+// password managers do their job. The emailed-code sign-in it shared this with is gone: members sign in by phone.
 
 const signInWithOtp = vi.fn(async () => ({ error: null }))
 vi.mock('@/hooks/useAuth', () => ({
@@ -58,11 +58,6 @@ afterEach(() => {
 })
 
 describe('#332 — the email field', () => {
-  it('on the code sign-in, is a real email field in a form', () => {
-    render(<SignInForm />)
-    expectEmailField(email(), 'email')
-  })
-
   it('on the password sign-in and sign-up, names itself the username', () => {
     render(<EmailFirstSignup onAuthenticated={vi.fn()} deps={deps()} />)
     expectEmailField(email(), 'username')
@@ -117,26 +112,10 @@ describe('#332 — the password step', () => {
 })
 
 describe('#332 — the last-used email, remembered on this device', () => {
-  it('is pre-filled on the code sign-in, and stays editable', () => {
-    localStorage.setItem(LAST_EMAIL_KEY, 'maya@example.test')
-    render(<SignInForm />)
-    expect(email()).toHaveValue('maya@example.test')
-    fireEvent.change(email(), { target: { value: 'other@example.test' } })
-    expect(email()).toHaveValue('other@example.test')
-  })
-
   it('is pre-filled on the password sign-in', () => {
     localStorage.setItem(LAST_EMAIL_KEY, 'maya@example.test')
     render(<EmailFirstSignup onAuthenticated={vi.fn()} deps={deps()} />)
     expect(email()).toHaveValue('maya@example.test')
-  })
-
-  it('is saved once a code is sent', async () => {
-    render(<SignInForm />)
-    fireEvent.change(email(), { target: { value: ' maya@example.test ' } })
-    submit()
-    await screen.findByTestId('code-sent')
-    expect(localStorage.getItem(LAST_EMAIL_KEY)).toBe('maya@example.test')
   })
 
   it('is saved after a password sign-in', async () => {
@@ -147,12 +126,4 @@ describe('#332 — the last-used email, remembered on this device', () => {
     expect(localStorage.getItem(LAST_EMAIL_KEY)).toBe('maya@example.test')
   })
 
-  it('a page with no storage still works', () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
-      throw new Error('blocked')
-    })
-    render(<SignInForm />)
-    expect(email()).toHaveValue('')
-    vi.restoreAllMocks()
-  })
 })

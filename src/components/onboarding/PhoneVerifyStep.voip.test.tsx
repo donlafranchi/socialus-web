@@ -8,10 +8,12 @@ import '@testing-library/jest-dom/vitest'
 import { COPY } from '@/lib/copy'
 
 const h = vi.hoisted(() => ({ sendCode: vi.fn(), verifyOtp: vi.fn() }))
-vi.mock('@/lib/supabase', () => ({ createClient: () => ({ auth: { updateUser: h.sendCode, verifyOtp: h.verifyOtp } }) }))
+vi.mock('@/lib/supabase', () => ({ createClient: () => ({ auth: { updateUser: h.sendCode, signInWithOtp: h.sendCode, verifyOtp: h.verifyOtp } }) }))
 vi.mock('@/lib/supabase-server', () => ({
   createClient: async () => ({ auth: { getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }) } }),
 }))
+
+vi.mock('@/app/explore/load', () => ({ loadBrowse: vi.fn() }))
 
 import { PhoneVerifyStep } from './PhoneVerifyStep'
 
@@ -52,7 +54,7 @@ describe('F081.9 — a VoIP number is refused before any code is sent', () => {
 
     lookup.mockReset().mockImplementation(lineType('mobile'))
     await tryNumber('(916) 555-0199')
-    await waitFor(() => expect(h.sendCode).toHaveBeenCalledWith({ phone: '+19165550199' }))
+    await waitFor(() => expect(h.sendCode).toHaveBeenCalledWith(expect.objectContaining({ phone: '+19165550199' })))
     expect(lookup.mock.invocationCallOrder[0]!).toBeLessThan(h.sendCode.mock.invocationCallOrder[0]!)
     expect(await screen.findByLabelText(/^code$/i)).toBeInTheDocument()
   })
@@ -61,13 +63,13 @@ describe('F081.9 — a VoIP number is refused before any code is sent', () => {
     render(<PhoneVerifyStep onVerified={vi.fn()} />)
     lookup.mockImplementation(() => Promise.resolve(new Response('busy', { status: 503 })))
     await tryNumber('(916) 555-0134')
-    await waitFor(() => expect(h.sendCode).toHaveBeenCalledWith({ phone: '+19165550134' }))
+    await waitFor(() => expect(h.sendCode).toHaveBeenCalledWith(expect.objectContaining({ phone: '+19165550134' })))
     cleanup()
 
     h.sendCode.mockClear()
     render(<PhoneVerifyStep onVerified={vi.fn()} />)
     lookup.mockReset().mockImplementation(() => Promise.reject(new Error('offline')))
     await tryNumber('(916) 555-0134')
-    await waitFor(() => expect(h.sendCode).toHaveBeenCalledWith({ phone: '+19165550134' }))
+    await waitFor(() => expect(h.sendCode).toHaveBeenCalledWith(expect.objectContaining({ phone: '+19165550134' })))
   })
 })

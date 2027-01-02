@@ -204,6 +204,17 @@ describe('T044 — input validation', () => {
     expect(mockHandler).not.toHaveBeenCalled()
   })
 
+  it('accepts a phone sign-in, where the trigger sends email = null, and passes no email on', async () => {
+    mockHandler.mockReset()
+    mockHandler.mockResolvedValueOnce({ memberId: 'm-1', handle: 'member-00000000' })
+    const body = { authUserId: '00000000-0000-0000-0000-0000000000ef', email: null, handleSuggestion: null }
+    const bodyText = JSON.stringify(body)
+    const res = await POST(makeReq(bodyText, { 'x-signature': sign(bodyText) }))
+    expect(res.status).toBe(200)
+    const [, input] = mockHandler.mock.calls[0]
+    expect(input).not.toHaveProperty('email')
+  })
+
   it('accepts handleSuggestion = null from the trigger', async () => {
     mockHandler.mockReset()
     mockHandler.mockResolvedValueOnce({ memberId: 'm-1', handle: 'alice' })

@@ -43,6 +43,15 @@ export function deriveDisplayNameFromEmail(email: string): string {
   return tidied.charAt(0).toUpperCase() + tidied.slice(1)
 }
 
+// A phone sign-in has no email to derive from: the handle is "member-" and the first
+// eight hex characters of the login id. Unique in practice, and the collision suffix covers the rest.
+export function handleFromId(authUserId: string): string {
+  return `member-${authUserId.replace(/[^a-f0-9]/gi, '').slice(0, 8).toLowerCase()}`
+}
+
+// Shown only until the sign-up card asks for a real one, moments later.
+export const PHONE_SIGNUP_DISPLAY_NAME = 'New member'
+
 // Given a base handle, compute the suffixed handle for the given collision
 // number. n=0 returns the base; n=1 returns base, n=2 returns "base-2", ...
 // 99 is the max suffix before we give up.

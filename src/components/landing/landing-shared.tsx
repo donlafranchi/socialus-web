@@ -1,5 +1,5 @@
-// The front door's look, shared with the one-time welcome (/welcome): the font, the class
-// strings, the hero headline and the "What you can do" blocks, so the two cannot drift apart.
+// The marketing look (About), shared by the About page: the font, the class
+// strings, the hero headline and the "What you can do" blocks.
 
 import localFont from 'next/font/local'
 import { ETHOS_LINE, HOME } from '@/lib/home-landing'

@@ -19,6 +19,8 @@ import { appendEvent } from '../_lib/event-log'
 import {
   deriveHandleFromEmail,
   deriveDisplayNameFromEmail,
+  handleFromId,
+  PHONE_SIGNUP_DISPLAY_NAME,
   suffixedHandle,
   MAX_HANDLE_COLLISION_SUFFIX,
 } from '../_lib/handle-derivation'
@@ -26,7 +28,10 @@ import type { ActionContext } from '../_lib/context'
 
 export const memberCreateInput = z.object({
   authUserId: z.string().uuid(),
-  email: z.string().email(),
+  // Null for a phone sign-in, now the only way in (rule.sign-in-phone-and-code-only, proposed
+  // 2026-12-09): the handle is then made from the login id, and the display name waits for the
+  // sign-up card.
+  email: z.string().email().nullish(),
   handleSuggestion: z
     .string()
     .min(4)
@@ -47,8 +52,8 @@ export const memberCreate = defineHandler(
   'member.create',
   memberCreateInput,
   async (ctx: ActionContext, input: MemberCreateInput): Promise<MemberCreateResult> => {
-    const baseHandle = input.handleSuggestion ?? deriveHandleFromEmail(input.email)
-    const displayName = input.displayName ?? deriveDisplayNameFromEmail(input.email)
+    const baseHandle = input.handleSuggestion ?? (input.email ? deriveHandleFromEmail(input.email) : handleFromId(input.authUserId))
+    const displayName = input.displayName ?? (input.email ? deriveDisplayNameFromEmail(input.email) : PHONE_SIGNUP_DISPLAY_NAME)
 
     return withTransaction(async (client) => {
       // The withTransaction wrapper opens a client + BEGIN. The caller's
