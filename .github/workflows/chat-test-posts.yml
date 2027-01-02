@@ -47,4 +47,5 @@ jobs:
         env:
           DATABASE_URL: ${{ steps.dburl.outputs.url }}
           ACTION: ${{ inputs.action }}
+        shell: bash
         run: npx tsx scripts/chat-test-posts.ts "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
